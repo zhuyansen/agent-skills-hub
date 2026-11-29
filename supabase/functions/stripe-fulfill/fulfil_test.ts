@@ -34,6 +34,8 @@ Deno.test("sessions are classified as the poll classifies them", () => {
   assertEquals(classify(order()), ["pro", "web"]);
   assertEquals(classify(order({ client_reference_id: "cigate--acme--team", payment_link: null })), ["cigate", "acme/team"]);
   assertEquals(classify(order({ client_reference_id: null, payment_link: "plink_1UchmwC0OZ4h2np2J1kAJkOW" })), ["fasttrack", "(not provided)"]);
+  assertEquals(classify(order({ client_reference_id: null, payment_link: "plink_1UgzRAC0OZ4h2np2aID8YJyu" })), ["fasttrack", "(not provided)"]);
+  assertEquals(classify(order({ client_reference_id: null, payment_link: "plink_1UgzUyC0OZ4h2np2GtR3MNok" })), ["sponsor", "homepage-rail"]);
   assertEquals(classify(order({ client_reference_id: "x", metadata: { source: "agentskillshub", sku: "pro" } })), ["pro", "x"]);
 });
 

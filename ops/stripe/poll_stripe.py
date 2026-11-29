@@ -82,8 +82,10 @@ EARLY_BIRD_SOLD = 0
 PAYMENT_LINK_SKUS = {
     "plink_1Uci7YC0OZ4h2np2hIc1ZLGo": "pro",  # $49/yr standard
     "plink_1UchmqC0OZ4h2np2kGFSR5Qr": "pro",  # $29/yr early bird
-    "plink_1UchmwC0OZ4h2np2J1kAJkOW": "fasttrack",  # $49 one-time
+    "plink_1UchmwC0OZ4h2np2J1kAJkOW": "fasttrack",  # $49 one-time (legacy)
+    "plink_1UgzRAC0OZ4h2np2aID8YJyu": "fasttrack",  # $19 one-time launch promo
     "plink_1UchmyC0OZ4h2np253XNPeHj": "cigate",  # $49/mo
+    "plink_1UgzUyC0OZ4h2np2GtR3MNok": "sponsor",  # $69/mo homepage side-rail sponsor
 }
 
 

@@ -37,8 +37,10 @@ export const SIGNATURE_TOLERANCE_SECONDS = 300;
 export const PAYMENT_LINK_SKUS: Record<string, Sku> = {
   "plink_1Uci7YC0OZ4h2np2hIc1ZLGo": "pro", // $49/yr standard
   [EARLY_BIRD_LINK]: "pro", // $29/yr early bird
-  "plink_1UchmwC0OZ4h2np2J1kAJkOW": "fasttrack", // $49 one-time
+  "plink_1UchmwC0OZ4h2np2J1kAJkOW": "fasttrack", // $49 one-time (legacy)
+  "plink_1UgzRAC0OZ4h2np2aID8YJyu": "fasttrack", // $19 one-time launch promo
   "plink_1UchmyC0OZ4h2np253XNPeHj": "cigate", // $49/mo
+  "plink_1UgzUyC0OZ4h2np2GtR3MNok": "sponsor", // $69/mo homepage side-rail sponsor
 };
 
 const PREFIXES: [string, Sku, string][] = [

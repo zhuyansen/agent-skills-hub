@@ -108,6 +108,8 @@ def test_pro_fulfillment_redacts_key_and_email_from_public_issue(monkeypatch):
 
 def test_standard_link_classified():
     assert poll_stripe.classify_session({"payment_link": "plink_1Uci7YC0OZ4h2np2hIc1ZLGo"}) == ("pro", "pro-member")
+    assert poll_stripe.classify_session({"payment_link": "plink_1UgzRAC0OZ4h2np2aID8YJyu"}) == ("fasttrack", "(not provided)")
+    assert poll_stripe.classify_session({"payment_link": "plink_1UgzUyC0OZ4h2np2GtR3MNok"}) == ("sponsor", "homepage-rail")
 
 
 def test_subscription_periods_and_cancellation():
