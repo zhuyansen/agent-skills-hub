@@ -10744,5 +10744,113 @@
    "general": 0.06
   },
   "kind": "promo"
+ },
+ {
+  "repo": "lumtekvn/lumreels",
+  "stars": 103,
+  "description": "Text to vertical video in 100+ styles: AI codes each scene (HTML/SVG/WebGL), renders a 9:16 MP4 with music and English/Vietnamese voice. MCP, CLI and REST for AI agents.",
+  "scores": {
+   "promo": 0.38,
+   "explainer": 0.44,
+   "music": 0.23,
+   "motion": 0.25,
+   "shorts": 0.96,
+   "editing": 0.69,
+   "demo": 0.27,
+   "story": 0.19,
+   "avatar": 0.06,
+   "general": 0.19
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "prakhar2603/collage-skill",
+  "stars": 8,
+  "description": "Free Claude Code skill: turn any topic into a Vox-style paper-collage video (HyperFrames, no paid tools)",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.96,
+   "music": 0.04,
+   "motion": 0.4,
+   "shorts": 0.8,
+   "editing": 0.12,
+   "demo": 0.23,
+   "story": 0.09,
+   "avatar": 0.04,
+   "general": 0.09
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "DeaglePC/ai-video-workflow-skills",
+  "stars": 8,
+  "description": "全自动自进化 LOOP × 一句话直出高质量短视频：5 套开源 Agent Skills（选题/生产/独立审片打回/多平台发布/数据复盘）+ 一键安装脚本",
+  "scores": {
+   "promo": 0.16,
+   "explainer": 0.52,
+   "music": 0.11,
+   "motion": 0.1,
+   "shorts": 0.88,
+   "editing": 0.1,
+   "demo": 0.2,
+   "story": 0.27,
+   "avatar": 0.18,
+   "general": 0.49
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "AskEditor/video-skills",
+  "stars": 6,
+  "description": "Skills that teach Claude to make one kind of video well. Drawn-eyes true story Shorts, and how to make a skill of your own.",
+  "scores": {
+   "promo": 0.2,
+   "explainer": 0.56,
+   "music": 0.03,
+   "motion": 0.11,
+   "shorts": 0.91,
+   "editing": 0.06,
+   "demo": 0.17,
+   "story": 0.38,
+   "avatar": 0.13,
+   "general": 0.18
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "cumalibilgic/cinematic-3d-video",
+  "stars": 5,
+  "description": "Claude skill for making 3D-animation-style videos with Three.js, headless Chrome and ffmpeg",
+  "scores": {
+   "promo": 0.43,
+   "explainer": 0.19,
+   "music": 0.07,
+   "motion": 0.45,
+   "shorts": 0.09,
+   "editing": 0.03,
+   "demo": 0.21,
+   "story": 0.13,
+   "avatar": 0.03,
+   "general": 0.21
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "munvard/video-skill",
+  "stars": 5,
+  "description": "Type /video in Claude Code and get a launch film for your app: motion design or 3D, with sound, checked frame by frame.",
+  "scores": {
+   "promo": 0.94,
+   "explainer": 0.16,
+   "music": 0.11,
+   "motion": 0.31,
+   "shorts": 0.53,
+   "editing": 0.03,
+   "demo": 0.44,
+   "story": 0.44,
+   "avatar": 0.04,
+   "general": 0.18
+  },
+  "kind": "promo"
  }
 ]

@@ -1993,7 +1993,8 @@
     "nguyencaotai1969/telegram-bot-router",
     "hlibsuslov/telegram-bot-ui",
     "qwwiwi/codex-cli-telegram-plugin",
-    "helderpgoncalves/feedbot"
+    "helderpgoncalves/feedbot",
+    "shakhruz/mila-agent"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2649,7 +2650,16 @@
     "nocodehack/make-short",
     "bookwjitchieni1986/blender-ai-mcp-addon",
     "racdeufindurch198812/Blender-AI-MCP-Studio",
-    "baney75/smoothstone"
+    "baney75/smoothstone",
+    "Doug-218/blender-ai-copilot-forge",
+    "baiblinocun1986/blender-ai-copilot-hub",
+    "benzgasfuncring197110/blender-ai-copilot-bridge",
+    "credoksopho1984/blender-ai-copilot-studio",
+    "findavoulot1973/Blender-AI-MCP-Suite",
+    "fumbdendade19718/blender-ai-copilot-desk",
+    "precygtrucqui1981/blender-ai-copilot-lab",
+    "tiobeharxi1987/blender-ai-copilot-flow",
+    "zovulrira1974/blender-ai-copilot-assets"
    ]
   },
   "related": [
@@ -4250,7 +4260,8 @@
     "kheif/quiver",
     "enulus/OpenPackage",
     "nodemode-dev/formskills",
-    "Jerome1337/ccc"
+    "Jerome1337/ccc",
+    "SpatariuRares/agent-config-manager"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -5190,7 +5201,9 @@
     "igotlinux/humanizeai-cli",
     "trina-app/community-humanizer",
     "shandaiqiecheng-commits/aigc-humanizer-skill",
-    "tasarren/x-anti-slop"
+    "tasarren/x-anti-slop",
+    "eugeniughelbur/clearmode",
+    "mgiovani/stopslop"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6256,7 +6269,8 @@
     "pycodebr/hedesign",
     "yashh1323/atelier-ui",
     "webkubor/logo-brand-designer",
-    "RayVelez27/instalanding.ai"
+    "RayVelez27/instalanding.ai",
+    "epoko77-ai/design-diversity"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -7397,7 +7411,8 @@
     "YuanMouJun/yuanmou-ppt-skill",
     "johnnyknocke/pptx-from-layouts-skill",
     "Rich627/slides-skill",
-    "yigengjiang/paper-to-slides"
+    "yigengjiang/paper-to-slides",
+    "epoko77-ai/design-diversity"
    ],
    "featured": [
     "op7418/guizang-ppt-skill",
@@ -9565,7 +9580,13 @@
     "generalizingai/claude-animated-documentary-skill",
     "srvjha/reel-animated-explainer",
     "mahamsultana/polycast",
-    "DisturbedMediaGroup/claude-animation-skill"
+    "DisturbedMediaGroup/claude-animation-skill",
+    "lumtekvn/lumreels",
+    "prakhar2603/collage-skill",
+    "DeaglePC/ai-video-workflow-skills",
+    "AskEditor/video-skills",
+    "cumalibilgic/cinematic-3d-video",
+    "munvard/video-skill"
    ],
    "sub_skills": [
     {

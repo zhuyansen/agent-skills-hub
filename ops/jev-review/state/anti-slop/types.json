@@ -4422,5 +4422,33 @@
    "rules": 0.07
   },
   "kind": "design"
+ },
+ {
+  "repo": "eugeniughelbur/clearmode",
+  "stars": 5,
+  "description": "An anti-AI-slop writing standard and checker for AI-drafted text. Scores any document 0-100 against 43 rules on four axes: plain words, human voice, structure, information density. One JSON rule pack compiles to 18 targets - Claude Code skill, AGENTS.md, Cursor rule, system prompt, Vale style. Zero dependencies, runs offline.",
+  "scores": {
+   "writing": 0.64,
+   "detector": 0.98,
+   "chinese": 0.04,
+   "code": 0.15,
+   "design": 0.07,
+   "rules": 0.91
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "mgiovani/stopslop",
+  "stars": 5,
+  "description": "A fast linter for AI slop in code, prose, stylesheets and images. No model, no API key, zero tokens.",
+  "scores": {
+   "writing": 0.09,
+   "detector": 0.98,
+   "chinese": 0.03,
+   "code": 0.64,
+   "design": 0.79,
+   "rules": 0.14
+  },
+  "kind": "detector"
  }
 ]

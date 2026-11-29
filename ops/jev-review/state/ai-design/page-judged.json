@@ -15948,5 +15948,42 @@
   "days": 51,
   "stars_per_day": 5.294117647058823,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "epoko77-ai/design-diversity",
+  "name": "design-diversity",
+  "stars": 243,
+  "description": "AI가 만든 PPT·웹사이트·발표가 다 비슷해 보이는 문제를 푸는 디자인 팩 100종 — PPT 60(편집 가능한 네이티브 .pptx) + 웹 30(단일 HTML 원페이지) + HTML 발표 10(브라우저에서 바로 발표하는 다이내믹 덱). Claude Code design-pick 스킬 포함 · v5 powered by Opus 5.5",
+  "topics": [
+   "claude-code",
+   "claude-skills",
+   "design-system",
+   "html-presentation",
+   "html-template",
+   "korean",
+   "powerpoint-template",
+   "pptx",
+   "presentation",
+   "slides"
+  ],
+  "created": "2026-05-20",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 6087,
+  "names_model": false,
+  "on_subject": 0.92,
+  "is_software": 0.98,
+  "shows_result": 0.78,
+  "one_command_start": 0.44,
+  "specific_outcome": 0.89,
+  "complete_docs": 0.74,
+  "novel_angle": 0.79,
+  "shareable_output": 0.83,
+  "quality": 0.7125,
+  "tier": "中",
+  "hit_prior": 0.7999999999999999,
+  "days": 193,
+  "stars_per_day": 1.2590673575129534,
+  "verdict": "low_quality"
  }
 ]

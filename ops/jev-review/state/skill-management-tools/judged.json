@@ -12332,5 +12332,39 @@
   "days": 52,
   "stars_per_day": 0.36538461538461536,
   "verdict": "off_topic"
+ },
+ {
+  "repo": "SpatariuRares/agent-config-manager",
+  "name": "agent-config-manager",
+  "stars": 6,
+  "description": "One local panel to see and manage Claude Code, Codex, Gemini CLI and Copilot CLI: plugins, skills, agents, MCP servers and hooks.",
+  "topics": [
+   "claude-code",
+   "codex",
+   "copilot-cli",
+   "developer-tools",
+   "gemini-cli",
+   "mcp",
+   "orca-plugin"
+  ],
+  "created": "2026-11-25",
+  "pushed": "2026-11-27",
+  "source": "topic",
+  "readme_chars": 5828,
+  "names_model": false,
+  "on_subject": 0.71,
+  "is_software": 0.99,
+  "shows_result": 0.63,
+  "one_command_start": 0.27,
+  "specific_outcome": 0.82,
+  "complete_docs": 0.61,
+  "novel_angle": 0.65,
+  "shareable_output": 0.76,
+  "quality": 0.5825,
+  "tier": "中",
+  "hit_prior": 0.68,
+  "days": 4,
+  "stars_per_day": 1.5,
+  "verdict": "admit"
  }
 ]

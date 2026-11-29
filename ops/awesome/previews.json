@@ -527,6 +527,14 @@
   "type": "image/gif",
   "bytes": 5666328
  },
+ "AskEditor/video-skills": {
+  "repo": "AskEditor/video-skills",
+  "url": "https://raw.githubusercontent.com/AskEditor/video-skills/HEAD/skills/drawn-eyes/poster.jpg",
+  "alt": "A man in a captain",
+  "score": 1.95,
+  "type": "image/jpeg",
+  "bytes": 50815
+ },
  "AtlasCloudAI/cli": {
   "repo": "AtlasCloudAI/cli",
   "url": "https://raw.githubusercontent.com/AtlasCloudAI/cli/main/demo.gif",
@@ -846,6 +854,14 @@
   "score": 4.95,
   "type": "image/gif",
   "bytes": 734726
+ },
+ "DeaglePC/ai-video-workflow-skills": {
+  "repo": "DeaglePC/ai-video-workflow-skills",
+  "url": "https://raw.githubusercontent.com/DeaglePC/ai-video-workflow-skills/HEAD/docs/workflow.png",
+  "alt": "全自动自进化 LOOP × 一句话直出高质量短视频",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 2627047
  },
  "DeepCodeAI/vscode-extension": {
   "repo": "DeepCodeAI/vscode-extension",
@@ -2343,6 +2359,14 @@
   "type": "image/png",
   "bytes": 68047
  },
+ "SpatariuRares/agent-config-manager": {
+  "repo": "SpatariuRares/agent-config-manager",
+  "url": "https://raw.githubusercontent.com/SpatariuRares/agent-config-manager/HEAD/docs/screenshots/copy-to-agent-light.png",
+  "alt": "Copying an MCP server from Claude Code to Gemini CLI",
+  "score": -0.05,
+  "type": "image/png",
+  "bytes": 185302
+ },
  "SpatiaOS/Procedura": {
   "repo": "SpatiaOS/Procedura",
   "url": "https://raw.githubusercontent.com/SpatiaOS/Procedura/HEAD/assets/wordmark.png",
@@ -3711,6 +3735,14 @@
   "type": "image/webp",
   "bytes": 52746
  },
+ "cumalibilgic/cinematic-3d-video": {
+  "repo": "cumalibilgic/cinematic-3d-video",
+  "url": "https://raw.githubusercontent.com/cumalibilgic/cinematic-3d-video/HEAD/examples/title-reveal/preview.gif",
+  "alt": "Logo and title reveal",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 695844
+ },
  "cymcymcymcym/notes-to-video": {
   "repo": "cymcymcymcym/notes-to-video",
   "url": "https://raw.githubusercontent.com/cymcymcymcym/notes-to-video/HEAD/docs/teaser.gif",
@@ -4127,6 +4159,14 @@
   "type": "image/webp",
   "bytes": 29296
  },
+ "epoko77-ai/design-diversity": {
+  "repo": "epoko77-ai/design-diversity",
+  "url": "https://raw.githubusercontent.com/epoko77-ai/design-diversity/HEAD/assets/v5-renewal.png",
+  "alt": "Design Diversity v5 — AI에게 맡겨도, 뻔하지 않게. Claude Code엔 한 줄 명령, ChatGPT·Claude·Gemi",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 1504060
+ },
  "erduo1998-cell/erduo-broll-loop-engineering": {
   "repo": "erduo1998-cell/erduo-broll-loop-engineering",
   "url": "https://raw.githubusercontent.com/erduo1998-cell/erduo-broll-loop-engineering/HEAD/docs/images/demos/homepage-showcase.gif",
@@ -4182,6 +4222,14 @@
   "score": 1.6,
   "type": "image/webp",
   "bytes": 8552
+ },
+ "eugeniughelbur/clearmode": {
+  "repo": "eugeniughelbur/clearmode",
+  "url": "https://raw.githubusercontent.com/eugeniughelbur/clearmode/HEAD/media/clearcheck.gif",
+  "alt": "A terminal session: a paragraph a model wrote, then clearcheck scoring it 41.4 o",
+  "score": 2.5,
+  "type": "image/gif",
+  "bytes": 371218
  },
  "event4u-app/agent-config": {
   "repo": "event4u-app/agent-config",
@@ -5943,6 +5991,14 @@
   "type": "image/png",
   "bytes": 351994
  },
+ "lumtekvn/lumreels": {
+  "repo": "lumtekvn/lumreels",
+  "url": "https://raw.githubusercontent.com/lumtekvn/lumreels/HEAD/docs/img/readme/demo.webp",
+  "alt": "Six videos made with LumReels: black hole, ten materials, risograph poster, nacr",
+  "score": 1.75,
+  "type": "image/webp",
+  "bytes": 2661132
+ },
  "m4mansoor/seo-agent": {
   "repo": "m4mansoor/seo-agent",
   "url": "https://raw.githubusercontent.com/m4mansoor/seo-agent/main/docs/assets/img/session.png",
@@ -6070,6 +6126,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 75993
+ },
+ "mgiovani/stopslop": {
+  "repo": "mgiovani/stopslop",
+  "url": "https://raw.githubusercontent.com/mgiovani/stopslop/main/assets/demo.gif",
+  "alt": "stopslop demo",
+  "score": 4.8,
+  "type": "image/gif",
+  "bytes": 372127
  },
  "mhmtsrfglu/superwiki": {
   "repo": "mhmtsrfglu/superwiki",
@@ -6270,6 +6334,14 @@
   "score": 1.95,
   "type": "image/png",
   "bytes": 708725
+ },
+ "munvard/video-skill": {
+  "repo": "munvard/video-skill",
+  "url": "https://raw.githubusercontent.com/munvard/video-skill/HEAD/docs/films/media/readme/film-greatwave.webp",
+  "alt": "The camera flies under the claws of a woodblock-style wave",
+  "score": 1.6,
+  "type": "image/webp",
+  "bytes": 187698
  },
  "murathany7/reel-studio": {
   "repo": "murathany7/reel-studio",
@@ -6695,6 +6767,14 @@
   "type": "image/gif",
   "bytes": 932997
  },
+ "prakhar2603/collage-skill": {
+  "repo": "prakhar2603/collage-skill",
+  "url": "https://raw.githubusercontent.com/prakhar2603/collage-skill/HEAD/examples/sunset/preview.jpg",
+  "alt": "Engraving reel: why sunsets are orange",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 346929
+ },
  "precious112/caret-desktop": {
   "repo": "precious112/caret-desktop",
   "url": "https://raw.githubusercontent.com/precious112/caret-desktop/HEAD/assets/docs/edit-text.gif",
@@ -7118,6 +7198,14 @@
   "score": 1.7,
   "type": "image/png",
   "bytes": 621433
+ },
+ "shakhruz/mila-agent": {
+  "repo": "shakhruz/mila-agent",
+  "url": "https://raw.githubusercontent.com/shakhruz/mila-agent/HEAD/assets/readme/chat.png",
+  "alt": "A connected chat: a customer asks if the two-bedroom by the sea is free on Satur",
+  "score": -0.25,
+  "type": "image/png",
+  "bytes": 167128
  },
  "shandaiqiecheng-commits/aigc-humanizer-skill": {
   "repo": "shandaiqiecheng-commits/aigc-humanizer-skill",

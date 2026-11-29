@@ -2882,5 +2882,19 @@
    "general": 0.84
   },
   "kind": "general"
+ },
+ {
+  "repo": "SpatariuRares/agent-config-manager",
+  "stars": 6,
+  "description": "One local panel to see and manage Claude Code, Codex, Gemini CLI and Copilot CLI: plugins, skills, agents, MCP servers and hooks.",
+  "scores": {
+   "cli": 0.16,
+   "sync": 0.13,
+   "app": 0.92,
+   "registry": 0.08,
+   "team": 0.08,
+   "general": 0.93
+  },
+  "kind": "general"
  }
 ]

@@ -4100,5 +4100,19 @@
    "general": 0.06
   },
   "kind": "convert"
+ },
+ {
+  "repo": "epoko77-ai/design-diversity",
+  "stars": 243,
+  "description": "AI가 만든 PPT·웹사이트·발표가 다 비슷해 보이는 문제를 푸는 디자인 팩 100종 — PPT 60(편집 가능한 네이티브 .pptx) + 웹 30(단일 HTML 원페이지) + HTML 발표 10(브라우저에서 바로 발표하는 다이내믹 덱). Claude Code design-pick 스킬 포함 · v5 powered by Opus 5.5",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.95,
+   "html": 0.77,
+   "business": 0.76,
+   "convert": 0.51,
+   "general": 0.9
+  },
+  "kind": "general"
  }
 ]
