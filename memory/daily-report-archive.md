@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-11-29
+1. sybil-solutions/inference-optimisation-skill — 🆕 持续优化本地 LLM 推理速度，全面提升解码吞吐并降低首字延迟（2909★ 232.2/day）
+2. Haruhi764/OmniSolidWorks-Skill — 🆕 驱动 SolidWorks 自动建模，生成参数化零件、装配体与工程图纸（61★ 35.7/day）
+3. SamuelZ12/research-sources — 🆕 抓取 X 与 Reddit 等社交平台讨论，帮智能体补足网页搜索盲区（295★ 34.7/day）
+4. kortix-ai/CompanyOS — 整合数据源并编排多智能体，将技能与记忆统一托管在自有 Git 仓库（20815★ 26.5/day）
+5. jasonc00person/claude-copy-style — 🆕 提取任意视频剪辑风格生成风格卡，驱动 Claude 复刻并渲染原创成片（42★ 18.9/day）
+6. oil-oil/oil-slide — 🆕 生成整套演示设计稿并重建为可编辑 HTML、PPTX 或小红书图文（21★ 13.4/day）
+7. lxe/superharness — 🆕 统一多路复用本地编程智能体并管控 MCP，支持通过配套 iOS 端远程操控（35★ 10.5/day）
+8. FANzR-arch/Numerologist_skills — 固化奇门遁甲与紫微斗数排盘步骤，抑制大模型命理推演时的幻觉（2233★ 9.0/day）
+9. eliorpom-cmd/antipode — 🆕 共享每周未用完的 Claude Code 额度，让智能体自动帮开源项目干活（35★ 8.8/day）
+10. ZingerLittleBee/Heeler — 提供 iPhone 与 iPad 原生控制台，经 SSH 随时操控本机编程智能体（947★ 7.1/day）
+🎯 今日趋势：入选项目正从通用对话走向**垂直专业工作流**与**跨端远程操控**，把工业建模、演示剪辑到移动端运维都纳入智能体自动化闭环。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 153 个日期段，比对 1,515 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 140 条；切回 48h 剩 83 条、去重后 83 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 37 个。**代码硬规则剔除**：baran6117/codex-luau-workspace：名字或描述像破解 / 激活 / 外挂类诱饵；Matteo886/codex-luau-workspace：名字或描述像破解 / 激活 / 外挂类诱饵；SwapnaliKanade/trion-protocol：名字或描述像破解 / 激活 / 外挂类诱饵；runeBl4z3/seedance-2-5-api-sdk：刷星嫌疑：212★ 却 0 个 fork；mouhaa221/supoclip-gateway-whisper：刷星嫌疑：211★ 却 0 个 fork；Birubhai1964/interview-copilot：刷星嫌疑：211★ 却 0 个 fork；thebodytheory01-commits/final-round-ai-desktop：刷星嫌疑：211★ 却 0 个 fork；vikramkathole23/exasol-agent-skills：刷星嫌疑：210★ 却 0 个 fork；khushitheonexai-cloud/events-tracker：刷星嫌疑：209★ 却 0 个 fork；hassaanua01-cpu/build-html-ppt-skill：刷星嫌疑：210★ 却 0 个 fork；vaibhav-shinde07/ai-text-detector：刷星嫌疑：212★ 却 0 个 fork；MathewJames044/ai-api-proxy：刷星嫌疑：211★ 却 0 个 fork；1lamech/ai-image-generator-prompts：刷星嫌疑：211★ 却 0 个 fork；sqwishai/ippon：刷星嫌疑：作者 0 粉、其余仓库最高 1★，60★ 只有 1 个 fork；Asuta/dsh-cdx-plus：刷星嫌疑：103★ 却 0 个 fork；1 个 security_grade 为 caution。**模型排除项**：①rotejin/Keshin2D（184★ 49.1/day）：描述仅为浏览器 2D 虚拟形象制作与驱动工具，未体现与 AI 智能体或开发工具的相关性，且作者 owner_followers 为 0；②zgx949/ai-pojia（1081★ 29.9/day）：主题为「破甲 CodeX」涉嫌绕过模型限制或破解，且作者其余仓库最高仅 23 星、此库却有 1090 live_stars 与 937 forks；③Tencent/WePocketModel（358★ 27.9/day）：category 为 uncategorized，实为端侧多模态基础模型发布，而非 AI 智能体技能或开发工具；④duzhenxun/pop-agent（150★ 27.2/day）：live_stars 达 160 星但仅 1 个 fork，符合百星以上仅 0–1 fork 的异常刷星特征；⑤LuminaBench/lumina-sfx（206★ 26.7/day）：live_stars 达 261 星但作者仅 2 粉丝、0 open_issues，且其余仓库最高仅 14 星，存在异常涨星嫌疑；⑥alchaincyf/flip-for-x（26★ 14.1/day）：category 为 uncategorized，实为 X 平台翻译与屏蔽谩骂的实用脚本，与 AI 智能体或开发工具无关；⑦caglarsu/ai-coders-library（44★ 11.6/day）：内容为开发工作流导航合集而非具体技能或 MCP 服务，且作者仅 1 粉丝、名下仅 2 个仓库且另一仓库 0 星、0 open_issues。🆕 判定＝created_at 距今 14 天内：inference-optimisation-skill（12.5 天）、OmniSolidWorks-Skill（1.7 天）、research-sources（8.5 天）、claude-copy-style（2.2 天）、oil-slide（1.6 天）、superharness（3.3 天）、antipode（4.0 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-11-28
 1. Haruhi764/OmniCAD-Skill — 🆕 辅助 AI 编写并质检二维 CAD 图纸，支持输出可编辑的 DXF、DWG 与 PDF（242★ 27.7/day）
 2. matheusmongarde/central — 🆕 部署 AI 团队协同运营公司业务，内置社媒发布、地图检索与销售技能（31★ 13.2/day）
