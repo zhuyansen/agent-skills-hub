@@ -6,15 +6,37 @@
  * fails and the catalog already graded the repo, the scan now shows that stored verdict instead
  * of an error: 43 of the 48 sessions whose scan failed 2026-11-18..25 were on such a repo.
  */
-import { supabase } from "./supabase";
+import { supabase } from "../lib/supabase";
 import {
   fetchGitHubRepo,
+  fetchRawReadme,
   GitHubReadError,
   scanReadme,
   storedScanResult,
   type ScanResult,
 } from "../utils/securityScanner";
 import { auditOutcome, parseStoredFlags, usableIndexedGrade } from "./auditOutcome.mjs";
+
+/**
+ * Normalize common GitHub URL formats pasted by users into canonical `owner/repo`:
+ *   - https://github.com/owner/repo
+ *   - https://www.github.com/owner/repo/tree/main/skills/foo
+ *   - https://github.com/owner/repo/blob/main/SKILL.md?raw=1#L1
+ *   - git@github.com:owner/repo.git
+ *   - owner/repo
+ */
+export function normalizeGitHubInput(raw: string): string | null {
+  const s = raw.trim();
+  if (!s) return null;
+  const ssh = s.match(/^git@github\.com:([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:\.git)?\/?$/i);
+  if (ssh) return `${ssh[1]}/${ssh[2]}`;
+  const web = s.match(
+    /^(?:https?:\/\/)?(?:www\.)?github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:\.git)?(?:[/?#].*)?$/i,
+  );
+  if (web) return `${web[1]}/${web[2]}`;
+  const bare = s.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:\.git)?\/?$/);
+  return bare ? `${bare[1]}/${bare[2]}` : null;
+}
 
 export interface FullResult {
   repo: {
@@ -82,15 +104,29 @@ type GitHubRead =
   | { ok: true; repo: GitHubRepo }
   | { ok: false; status: number; rateRemaining: string | null; retryAfter: string | null; message: string };
 
+function escapeLike(s: string): string {
+  return s.replace(/[\\%_]/g, "\\$&");
+}
+
 async function readIndex(fullName: string): Promise<IndexRow | null> {
   if (!supabase) return null;
   try {
-    const { data } = await supabase
+    const exact = await supabase
       .from("skills")
       .select(INDEX_COLUMNS)
       .eq("repo_full_name", fullName)
       .maybeSingle();
-    return (data as IndexRow | null) ?? null;
+    if (exact.data) return exact.data as unknown as IndexRow;
+    // Case-insensitive rescue: GitHub owner/repo URLs are case-insensitive while
+    // Postgres `.eq` is case-sensitive. Prevents rate-limited scans from missing
+    // their stored catalog verdict due to casing differences.
+    const ci = await supabase
+      .from("skills")
+      .select(INDEX_COLUMNS)
+      .ilike("repo_full_name", escapeLike(fullName))
+      .limit(1)
+      .maybeSingle();
+    return (ci.data as unknown as IndexRow | null) ?? null;
   } catch {
     return null; // the catalog only adds to a scan; the live read still runs without it
   }
@@ -175,10 +211,32 @@ function indexResult(fullName: string, row: IndexRow): FullResult | null {
 
 /** Scan `owner/repo`. Throws AuditFailure when there is nothing to show. */
 export async function runAudit(fullName: string): Promise<{ result: FullResult; liveError?: string }> {
-  const [row, github] = await Promise.all([readIndex(fullName), readGitHub(fullName)]);
-  if (github.ok) return { result: liveResult(fullName, github.repo, row) };
+  const canonical = normalizeGitHubInput(fullName) ?? fullName.trim();
+  const [row, github] = await Promise.all([readIndex(canonical), readGitHub(canonical)]);
+  if (github.ok) return { result: liveResult(canonical, github.repo, row) };
   const outcome = auditOutcome(github, row);
-  const stored = outcome.kind === "index" && row ? indexResult(fullName, row) : null;
+  const stored = outcome.kind === "index" && row ? indexResult(canonical, row) : null;
   if (stored) return { result: stored, liveError: outcome.reason };
+
+  // When api.github.com rate-limits an unindexed (or ungraded) public repo, fetch its
+  // README.md / SKILL.md directly via raw.githubusercontent.com so the user still gets a
+  // real 44-rule live scan instead of a 403 error. Never runs for not_found or blocked repos.
+  if (outcome.reason === "rate_limited") {
+    const rawReadme = await fetchRawReadme(canonical);
+    if (rawReadme) {
+      const author = row?.author_name || canonical.split("/")[0] || "unknown";
+      const fallbackRepo: GitHubRepo = {
+        stars: row?.stars ?? 0,
+        description: row?.description ?? "",
+        license: row?.license ?? null,
+        author,
+        repoUrl: row?.repo_url || `https://github.com/${canonical}`,
+        homepage: "",
+        readme: rawReadme,
+      };
+      return { result: liveResult(canonical, fallbackRepo, row), liveError: "rate_limited_raw_fallback" };
+    }
+  }
+
   throw new AuditFailure(github.message, outcome.reason, row !== null);
 }

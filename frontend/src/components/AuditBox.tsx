@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useI18n } from "../i18n/I18nContext";
+import { normalizeGitHubInput } from "../lib/auditScan";
 
 /**
  * Homepage conversion hook: paste a GitHub URL → security grade.
@@ -15,7 +16,8 @@ export function AuditBox() {
   const submit = () => {
     const v = value.trim();
     if (!v) return;
-    navigate(`/analyzer/?repo=${encodeURIComponent(v)}`, {
+    const normalized = normalizeGitHubInput(v) ?? v;
+    navigate(`/analyzer/?repo=${encodeURIComponent(normalized)}`, {
       state: { autorun: true },
     });
   };
