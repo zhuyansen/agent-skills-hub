@@ -77,23 +77,23 @@ export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
   const banner = TOP_BANNER_SPONSOR;
   const isExternalBanner = /^https?:\/\//i.test(banner.url);
   const bannerInner = (
-    <div className="max-w-[1680px] mx-auto px-4 py-1.5 flex items-center justify-center gap-2 text-xs sm:text-[13px] font-medium text-slate-900">
-      <span className="opacity-80 hidden sm:inline">
+    <div className="max-w-[1680px] mx-auto px-4 py-1.5 flex items-center justify-center gap-2 text-xs font-medium text-gray-200">
+      <span className="text-gray-400 hidden sm:inline">
         {lang === "zh" ? banner.prefixZh : banner.prefix}
       </span>
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900 text-white text-[11px] font-bold shadow-sm">
-        ⚡ {lang === "zh" ? banner.badgeZh : banner.badge}
+      <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-white/10 text-white text-[11px] font-semibold">
+        {lang === "zh" ? banner.badgeZh : banner.badge}
       </span>
-      <span className="truncate">
+      <span className="truncate text-gray-200">
         {lang === "zh" ? banner.taglineZh : banner.tagline}
       </span>
-      <span aria-hidden="true" className="font-bold shrink-0">→</span>
+      <span aria-hidden="true" className="text-gray-400 shrink-0">→</span>
     </div>
   );
 
   return (
     <>
-      <div className="w-full bg-gradient-to-r from-[#b8c7ff] via-[#dbe4ff] to-[#c4b5fd] border-b border-indigo-300/60">
+      <div className="w-full bg-gray-900 dark:bg-[#0e1426] border-b border-gray-800 dark:border-white/[0.08]">
         {isExternalBanner ? (
           <a
             href={banner.url}
