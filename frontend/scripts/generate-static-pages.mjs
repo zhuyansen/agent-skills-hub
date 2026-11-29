@@ -18,6 +18,7 @@ import { HOW_WE_GRADE_LINK, HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/how
 import { QUALITY_WEIGHTS } from "../src/lib/howWeGradeContent.mjs";
 import { pick } from "../src/lib/proseContent.mjs";
 import { EN as ENTERPRISE } from "../src/data/enterpriseCopy.mjs";
+import { sameAsJson } from "./ash-org-ld.mjs";
 
 const DIST = "dist";
 const SITE = "https://agentskillshub.top";
@@ -393,7 +394,8 @@ const aboutHtml = `<!doctype html>
           "email": "m17551076169@gmail.com",
           "contactType": "editorial & founder"
         }
-      ]
+      ],
+      "sameAs": ${sameAsJson(6)}
     }
   }
   </script>
@@ -608,14 +610,7 @@ const aiInfoHtml = `<!doctype html>
           "contactType": "editorial & founder"
         }
       ],
-      "sameAs": [
-        "https://github.com/ZhuYansen/agent-skills-hub",
-        "https://x.com/agentskillshub",
-        "https://www.npmjs.com/package/@agentskillshub/cli",
-        "https://www.npmjs.com/package/@agentskillshub/mcp",
-        "https://www.crunchbase.com/organization/agent-skills-hub",
-        "https://www.wikidata.org/wiki/Q141986406"
-      ]
+      "sameAs": ${sameAsJson(6)}
     },
     "about": {
       "@type": "Dataset",

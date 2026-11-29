@@ -91,6 +91,10 @@
   {
    "date": "2026-11-27",
    "note": "实体关系（全站，无对照组，不碰 GIGALinks 冻结页）：蓝皮书 12 页的作者改成引用 jasonzhu.ai/#person；/about/、/ai-info/、/skill/、/audit/、/compare/、子技能页和 11 篇博客的 twitter:site 从本人 @GoSailGlobal 改成产品 @agentskillshub（博客另写 twitter:creator @GoSailGlobal）；/about/ 的本人别名和 jasonzhu.ai 对齐，/ai-info/ 的 founder 只留 @id、name、url；/ai-info/ 三处摘要把收录总数从「graded」改成「indexed」；配套数据集换成总 DOI 24387073（/ai-info/、llms.txt、CITATION.cff）。冻结页（全部 /best/、/、/zh/、/how-we-grade/、/analyzer/、/agent-skills-directories/、/daily/、/stats/、/blog/securing-117k-ai-skills/ 和 SPA 外壳 index.html）的同类修复在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并。检查同日扩到每种页面模板（ops/geo/entity_edges.py 12 条）。"
+  },
+  {
+   "date": "2026-11-29",
+   "note": "实体（不是实验，没有对照组，不碰 GIGALinks 冻结页）：/ai-info/ 的 Agent Skills Hub 机构节点（@id https://agentskillshub.top/#organization）sameAs 从 6 个补成首页那 9 个，加上 Glama、Smithery、AlternativeTo，GitHub 仓库网址的大小写也和首页统一（zhuyansen）；/about/ 的机构节点原来没写 sameAs，现在也是这 9 个。两页共用 frontend/scripts/ash-org-ld.mjs，ash-org-ld.test.mjs 拿它和冻结的首页 index.html 逐条比，以后不会再不一致。起因：11-29 OpenSEO 实体检查（二开 A）报出 /ai-info/ 少 3 个。同一份 dist 改前改后各跑一次 generate-static-pages.mjs：只有 /about/、/ai-info/ 两页变，其余 11 个 SPA 外壳（含冻结的 /analyzer/）和 5 个跳转页逐字节一致。经过记在 jasonzhu.ai 的 ops/geo/ENTITY-GRAPH-ITERATION-LOG.md（11-29）。"
   }
  ]
 }
