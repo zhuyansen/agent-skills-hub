@@ -152,7 +152,8 @@ export function isTelemetryPath(pathname) {
     path.startsWith("/how-we-grade") ||
     path.startsWith("/ai-info") ||
     path.startsWith("/llms") ||
-    path.startsWith("/sitemap")
+    path.startsWith("/sitemap") ||
+    path.endsWith(".md")
   );
 }
 
@@ -308,7 +309,16 @@ export default {
     const originResponse = await fetch(request);
     if (!isHomepagePath(url.pathname)) {
       const moved = isRead ? await auditGoneRedirect(url, originResponse) : null;
-      const response = moved || originResponse;
+      let response = moved || originResponse;
+      if (isRead && !moved && response.status === 200 && url.pathname.endsWith(".md") && url.pathname !== "/index.md" && url.pathname !== "/skill.md") {
+        const canonicalPath = `${url.pathname.slice(0, -3)}/`;
+        const body = request.method === "HEAD" ? null : await response.text();
+        const headers = new Headers(response.headers);
+        headers.set("Content-Type", "text/markdown; charset=utf-8");
+        headers.set("Link", `<${url.origin}${canonicalPath}>; rel="canonical"`);
+        if (body !== null) headers.set("x-markdown-tokens", estimateTokens(body));
+        response = new Response(body, { status: 200, headers });
+      }
       scheduleTelemetry(env, ctx, request, url, response);
       return response;
     }

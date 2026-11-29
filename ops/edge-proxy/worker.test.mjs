@@ -76,6 +76,8 @@ test("isTelemetryPath includes core GEO routes and skips /audit/*", () => {
   assert.equal(isTelemetryPath("/how-we-grade/"), true);
   assert.equal(isTelemetryPath("/ai-info/"), true);
   assert.equal(isTelemetryPath("/llms.txt"), true);
+  assert.equal(isTelemetryPath("/best/code-review.md"), true);
+  assert.equal(isTelemetryPath("/how-we-grade.md"), true);
   assert.equal(isTelemetryPath("/sitemap.xml"), true);
   assert.equal(isTelemetryPath("/audit/"), false);
   assert.equal(isTelemetryPath("/audit/heydamir/unslop/"), false);
