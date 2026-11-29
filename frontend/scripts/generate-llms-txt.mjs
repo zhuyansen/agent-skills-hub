@@ -15,8 +15,8 @@
  * into the marked places of dist/about/index.html, which generate-static-pages.mjs writes before
  * the catalog is counted: until 2026-11-09 /about/ stated a count months older than the home page's.
  */
-import { existsSync, readFileSync, writeFileSync } from "fs";
-import { join } from "path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
+import { dirname, join } from "path";
 import { homeCounts, llmsRules, skillMdRules, stampRules } from "./agent-file-counts.mjs";
 import { stampHomeCounts } from "./home-counts.mjs";
 import { buildLlmsFull, htmlToText } from "./llms-full.mjs";
