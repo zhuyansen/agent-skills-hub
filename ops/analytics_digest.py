@@ -8,6 +8,7 @@ partial run (e.g. Clarity hit its 10/day limit) still yields a digest.
 Run: python ops/analytics_digest.py > digest.md
 """
 import json
+import re
 import os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -221,6 +222,90 @@ def print_ga_exclusion():
                   f"把新指纹加进 `fetch_ga.py` 的 AUTOMATION_SCREENS 或 AUTOMATION_FINGERPRINTS。\n")
 
 
+
+# Eli Schwartz GSC Brand & Intent Regex buckets (from Search_Query_Regex.pdf, adapted for ASH)
+GSC_INTENT_BUCKETS = [
+    ("reputation", "⚠️ 高危声誉 (Reputation)",
+     re.compile(r"\b(reviews?|scam|legit|fraud|complaints?|lawsuit|rip\s*off|rating|trustpilot|bbb|scandal|controversy|problems?|unsafe|malware|virus|safe)\b", re.I)),
+    ("comparison", "⚔️ 竞品对比 (Comparison)",
+     re.compile(r"\b(vs\.?|versus|alternatives?|better\s+than|competitors?|compare|similar\s+to|equivalent|killer|best)\b", re.I)),
+    ("technical", "🛠️ 技术/MCP/安装 (Technical)",
+     re.compile(r"\b(api|mcp|cli|install|integration|plugin|extension|manual|guide|tutorial|docs|status|down|outage|slow|bug|error|requirements?|skill\.md)\b", re.I)),
+    ("commercial", "💰 商业/定价 (Commercial)",
+     re.compile(r"\b(price|cost|pricing|quote|expensive|cheap|fees?|discount|coupon|promo|deal|sale|lifetime|offer|free\s*trial|buy|sponsor|fast[- ]track)\b", re.I)),
+    ("support", "🆘 支持/访问 (Support)",
+     re.compile(r"\b(support|help|contact|email|chat|login|sign\s*in|portal|customer\s*service)\b", re.I)),
+    ("churn", "🚪 流失/退款 (Churn)",
+     re.compile(r"\b(cancel|refund|delete|unsubscribe|close\s*account|money\s*back|downgrade|terminate|pause|billing|invoice)\b", re.I)),
+    ("b2b", "🤝 B2B/合作 (B2B)",
+     re.compile(r"\b(affiliate|partner|reseller|agency|investors?|enterprise|white\s*label|referral|submit)\b", re.I)),
+    ("jobs", "🧑‍💻 招聘/团队 (Jobs)",
+     re.compile(r"\b(careers?|jobs?|hiring|salary|internship|culture|glassdoor|founder|team)\b", re.I)),
+]
+
+
+def print_gsc_brand_and_intents(humans):
+    """Print Brand vs Non-Brand split + Eli Schwartz 8-bucket GSC intent regex monitor."""
+    brand_rows = load("gsc/out/brand.json") or []
+    hi = sum(r.get("impressions", 0) for r in humans) if humans else 0
+    hc = sum(r.get("clicks", 0) for r in humans) if humans else 0
+
+    if brand_rows:
+        bi = sum(r.get("impressions", 0) for r in brand_rows)
+        bc = sum(r.get("clicks", 0) for r in brand_rows)
+        b_ctr = (bc / bi * 100) if bi else 0.0
+        share_i = (bi / hi * 100) if hi else 0.0
+        share_c = (bc / hc * 100) if hc else 0.0
+        nb_i = max(0, hi - bi)
+        nb_c = max(0, hc - bc)
+        section("GSC · 品牌 vs 非品牌占比 & 意图 Regex 监控 (90天)")
+        print(f"- **品牌词家族**：曝光 **{bi:,}**（占全站 {share_i:.1f}%）· 点击 **{bc:,}**（占全站 {share_c:.1f}%）· CTR {b_ctr:.1f}% · 共 {len(brand_rows)} 个词")
+        if hi:
+            print(f"- **非品牌词**：曝光 **{nb_i:,}**（{100 - share_i:.1f}%）· 点击 **{nb_c:,}**（{100 - share_c:.1f}%）")
+        top_brand = sorted(brand_rows, key=lambda r: (-r.get("clicks", 0), -r.get("impressions", 0)))[:5]
+        if top_brand:
+            summary = " · ".join(
+                f"`{r['query']}` (pos {r['position']}, {r['clicks']}点击/{r['impressions']}曝光)"
+                for r in top_brand
+            )
+            print(f"- 品牌 Top 5：{summary}")
+    elif humans:
+        section("GSC · 意图 Regex 监控 (90天)")
+
+    by_q = {}
+    for r in (humans or []):
+        by_q[r["query"]] = r
+    for r in brand_rows:
+        by_q.setdefault(r["query"], r)
+    all_rows = list(by_q.values())
+    if not all_rows:
+        return
+
+    bucket_hits = []
+    rep_brand_hits = []
+    brand_set = {r["query"].lower() for r in brand_rows}
+    for key, label, rx in GSC_INTENT_BUCKETS:
+        matched = [r for r in all_rows if rx.search(r.get("query", ""))]
+        if matched:
+            matched.sort(key=lambda r: (-r.get("clicks", 0), -r.get("impressions", 0)))
+            mi = sum(r.get("impressions", 0) for r in matched)
+            mc = sum(r.get("clicks", 0) for r in matched)
+            sample = ", ".join(f"`{r['query'][:32]}`" for r in matched[:3])
+            bucket_hits.append((key, label, len(matched), mc, mi, sample))
+            if key == "reputation":
+                rep_brand_hits = [r for r in matched if r["query"].lower() in brand_set]
+
+    if rep_brand_hits:
+        alerts = ", ".join(f"`{r['query']}` ({r['impressions']}曝光)" for r in rep_brand_hits[:5])
+        print(f"- 🚨 **品牌声誉词告警**：命中 {len(rep_brand_hits)} 个带品牌名的声誉/信任词 — {alerts}")
+
+    if bucket_hits:
+        print("\n| 意图桶 (Regex) | 词数 | 点击 | 曝光 | Top 示例词 |")
+        print("|---|--:|--:|--:|---|")
+        for _, label, cnt, mc, mi, sample in bucket_hits:
+            print(f"| {label} | {cnt} | {mc} | {mi:,} | {sample} |")
+
+
 def main():
     print("# 数据四件套日报 · Analytics Daily Digest")
 
@@ -310,6 +395,7 @@ def main():
             hi = sum(r["impressions"] for r in humans)
             hc = sum(r["clicks"] for r in humans)
             print(f"\n*真人词合计:曝光 {hi:,} · 点击 {hc} · CTR {hc/hi*100:.2f}%*\n")
+        print_gsc_brand_and_intents(humans)
     cmp = load("gsc/out/compare.json")
     if cmp:
         risers = sorted(cmp, key=lambda r: r.get("d_clicks", 0), reverse=True)[:8]
