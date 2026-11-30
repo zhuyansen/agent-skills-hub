@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-11-30
+1. rotejin/Keshin2D — 🆕 将单张角色插画转化为浏览器可动的 2D 虚拟形象与专属模型（184★ 38.4/day）
+2. Zazel-pixel/skeptical-investigator — 🆕 赋予 Claude Code 审慎核查与严谨调研能力，确保高压下数据结论稳定（33★ 23.6/day）
+3. Rain-dust/paper-vinyl — 🆕 驱动 AI 生成唱片折纸微缩场景与双轨提示词并渲染 Blender 短片（68★ 21.0/day）
+4. LunarXuan/paper-deconstruction — 🆕 逆向拆解目标期刊论文语料特征，编译可追溯写作素材与专属 Skill（25★ 8.0/day）
+5. AlphaGBM/alphagbm-trading-skills — 提供财报分析、事件归因、证据复核与交易日志的只读投研工作流（118★ 6.3/day）
+6. Zfinix/another — 镜像并操控安卓手机，在 Mac 上提供 CLI 与智能体 MCP 控制接口（838★ 3.4/day）
+7. digitalhobbit/assetcat — 索引并检索本地游戏资产库，用纯文本记录授权与 AI 来源溯源（75★ 3.4/day）
+8. AlphaGBM/investment-masters — 内置 15 种投资大师方法论框架，辅助智能体对比研究并审视历史公告（637★ 2.7/day）
+9. cyberxiaowan/cyber-xiaowan — 构建个人智能体轻量化外挂大脑，辅助梳理工作、写作与商业决策（334★ 2.3/day）
+10. marckohlbrugge/skills — 复用作者实战沉淀的 Rails 与产品设计技能包，适配主流编程智能体（732★ 2.1/day）
+🎯 今日趋势：智能体技能正从通用编程走向**垂直领域方法论沉淀**与**跨端跨媒介工作流**，把投研、拆论文、设计到设备控制都封装成可复用能力。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 154 个日期段，比对 1,525 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 140 条；切回 48h 剩 101 条、去重后 97 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 38 个。**代码硬规则剔除**：baran6117/codex-luau-workspace：名字或描述像破解 / 激活 / 外挂类诱饵；Matteo886/codex-luau-workspace：名字或描述像破解 / 激活 / 外挂类诱饵；SwapnaliKanade/trion-protocol：名字或描述像破解 / 激活 / 外挂类诱饵；runeBl4z3/seedance-2-5-api-sdk：刷星嫌疑：212★ 却 0 个 fork；mouhaa221/supoclip-gateway-whisper：刷星嫌疑：211★ 却 0 个 fork；Birubhai1964/interview-copilot：刷星嫌疑：211★ 却 0 个 fork；thebodytheory01-commits/final-round-ai-desktop：刷星嫌疑：211★ 却 0 个 fork；vikramkathole23/exasol-agent-skills：刷星嫌疑：210★ 却 0 个 fork；MathewJames044/ai-api-proxy：刷星嫌疑：214★ 却 0 个 fork；khushitheonexai-cloud/events-tracker：刷星嫌疑：209★ 却 0 个 fork；vaibhav-shinde07/ai-text-detector：刷星嫌疑：212★ 却 0 个 fork；hassaanua01-cpu/build-html-ppt-skill：刷星嫌疑：210★ 却 0 个 fork；1lamech/ai-image-generator-prompts：刷星嫌疑：211★ 却 0 个 fork；fierceauditorgrasp/claude-account-switcher：名字或描述像破解 / 激活 / 外挂类诱饵；ianhequn/agent-home-robot-hub：刷星嫌疑：173★ 却 0 个 fork；shamilton67/native-instruments-flesh：刷星嫌疑：账号 2026-11-22 才注册、0 粉，0 个 fork；Asuta/dsh-cdx-plus：刷星嫌疑：103★ 却 0 个 fork；4 个 security_grade 为 caution。**模型排除项**：①lumtekvn/lumreels（103★ 39.5/day）：作者仅1个粉丝且其余仓库全部为0星（[0,0,0]），此仓库2.6天内突增至143星且0个issue，存在刷星嫌疑；②zgx949/ai-pojia（1081★ 29.1/day）：内容主打「破甲」绕过模型限制，属于规避风控/破解类不推荐内容，且作者其余仓库最高仅23星却突爆1115星；③asdfaedfae/fade（4768★ 20.1/day）：作者元数据全部缺失（owner_type与粉丝数均为null）、用户名乱码且4769星下0个issue，仓库数据明显异常；④alchaincyf/flip-for-x（32★ 11.1/day）：category为uncategorized，功能是X平台帖子中英互译与屏蔽谩骂，与AI智能体技能或开发者工具无关；⑤pavelphillips/native-instruments-battery-4（36★ 8.0/day）：冒充付费音频软件 Native Instruments Battery 4 的Windows插件包（疑似恶意软件诱饵），且新账号仅2粉、114星下0个fork；⑥souzayuri12/native-instruments-form（34★ 7.5/day）：冒充付费音频软件 Native Instruments Form 的Windows插件包（疑似恶意软件诱饵），且新账号名下仅此1个仓库、110星下0个fork；⑦Ruigrigoriev/native-instruments-maschine-3（32★ 7.1/day）：冒充付费音频软件 Native Instruments Maschine 3 的Windows安装包（疑似恶意软件诱饵），且新账号其余仓库均0星、112星下0个fork；⑧naheel0/dev-skills（66★ 5.7/day）：作者其余仓库最高仅6星（[6,2,2]），本仓库71星下仅1个fork且0个issue，存在刷星嫌疑；⑨meka-im/google-trends-for-agent（26★ 5.4/day）：作者0粉丝且其余仓库全部为0星（[0,0,0]），本仓库70星下仅1个fork、0个issue，存在刷星嫌疑；⑩token-hunter/CrewVela（23★ 5.2/day）：作者名下仅有此1个公开仓库、粉丝仅3人且0个issue，缺乏其他正常项目作真实性佐证；11.stefanoginella/herdr-powertools（39★ 4.7/day）：描述空泛（仅写Herdr桌面应用工具集），未说明具体功能及与AI智能体的关联；12.liyupi/codefather（9122★ 4.5/day）：实际为编程学习路线图与面试笔记合集且描述堆砌SEO关键词，并非AI智能体技能或MCP工具；13.evanl666/chiefofstaff（122★ 3.4/day）：作者其余2个仓库均为0星（[0,0]），此仓库却突然涨至123星，符合其余仓库极低星而单个爆星的特征；14.lucas9801/solo（42★ 2.9/day）：作者0粉丝且其余仓库全部为0星（[0,0,0]），本仓库43星下仅1个fork且0个issue，存在刷星嫌疑；15.dryforge-ai/dryforge-plugin（452★ 2.5/day）：组织账号刚建（2026-11-29）、0粉丝且名下只有这1个仓库，符合可疑组织刷星特征。**轻红旗**（保留）：rotejin/Keshin2D：作者粉丝数为0，但名下有多个高星项目且本仓库有17个fork与3个issue。🆕 判定＝created_at 距今 14 天内：Keshin2D（4.8 天）、skeptical-investigator（1.4 天）、paper-vinyl（3.2 天）、paper-deconstruction（3.1 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-11-29
 1. sybil-solutions/inference-optimisation-skill — 🆕 持续优化本地 LLM 推理速度，全面提升解码吞吐并降低首字延迟（2909★ 232.2/day）
 2. Haruhi764/OmniSolidWorks-Skill — 🆕 驱动 SolidWorks 自动建模，生成参数化零件、装配体与工程图纸（61★ 35.7/day）
