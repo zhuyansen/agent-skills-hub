@@ -116,7 +116,9 @@
     "MoaKK/AI-Code-Reviewer",
     "n24q02m/better-code-review-graph",
     "wdnmd1265/Audison",
-    "minetechnic2012-lang/claude-ops-inspector"
+    "minetechnic2012-lang/claude-ops-inspector",
+    "mturac/simulacra",
+    "mattzcarey/shippie"
    ]
   },
   "related": [
@@ -1989,7 +1991,10 @@
     "turmyshevd/openclawgotchi",
     "1995parham/ELBoT",
     "nguyencaotai1969/telegram-bot-router",
-    "hlibsuslov/telegram-bot-ui"
+    "hlibsuslov/telegram-bot-ui",
+    "qwwiwi/codex-cli-telegram-plugin",
+    "helderpgoncalves/feedbot",
+    "shakhruz/mila-agent"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2453,7 +2458,10 @@
     "adamd9/skill-image-gen",
     "guilhermealvestech/codex-imagegen",
     "grandamenium/nano-banana-2-skill",
-    "hatchlight/hatchlight"
+    "hatchlight/hatchlight",
+    "jakubcurik/nano-banana",
+    "legolev/mediamcp",
+    "pichalabs/kenya-real-images"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2642,7 +2650,16 @@
     "nocodehack/make-short",
     "bookwjitchieni1986/blender-ai-mcp-addon",
     "racdeufindurch198812/Blender-AI-MCP-Studio",
-    "baney75/smoothstone"
+    "baney75/smoothstone",
+    "Doug-218/blender-ai-copilot-forge",
+    "baiblinocun1986/blender-ai-copilot-hub",
+    "benzgasfuncring197110/blender-ai-copilot-bridge",
+    "credoksopho1984/blender-ai-copilot-studio",
+    "findavoulot1973/Blender-AI-MCP-Suite",
+    "fumbdendade19718/blender-ai-copilot-desk",
+    "precygtrucqui1981/blender-ai-copilot-lab",
+    "tiobeharxi1987/blender-ai-copilot-flow",
+    "zovulrira1974/blender-ai-copilot-assets"
    ]
   },
   "related": [
@@ -3187,7 +3204,8 @@
     "sunflower-of-parchman/codex-hygiene",
     "Alice53211/auth-codex-plugin",
     "Matchameleon/gpt-codex-plugin",
-    "angieruiz17/codex-gpt-plugin"
+    "angieruiz17/codex-gpt-plugin",
+    "mturac/everything-openai-codex"
    ]
   },
   "related": [
@@ -4242,7 +4260,8 @@
     "kheif/quiver",
     "enulus/OpenPackage",
     "nodemode-dev/formskills",
-    "Jerome1337/ccc"
+    "Jerome1337/ccc",
+    "SpatariuRares/agent-config-manager"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -5177,7 +5196,14 @@
     "SadhvikChirunomula/measured-humanizer",
     "LCY000/zh-tw-writing",
     "Logiaweb/limora-unslop",
-    "Yan-W-u/zh-novel-writing-toolkit"
+    "Yan-W-u/zh-novel-writing-toolkit",
+    "ormeilu/avoid-ai-writing-russian",
+    "igotlinux/humanizeai-cli",
+    "trina-app/community-humanizer",
+    "shandaiqiecheng-commits/aigc-humanizer-skill",
+    "tasarren/x-anti-slop",
+    "eugeniughelbur/clearmode",
+    "mgiovani/stopslop"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -5188,7 +5214,8 @@
     "Mutakisa/game-slop-purge",
     "tasteskill/tasteskill",
     "taufiquebuilds/nopurple",
-    "erkamyaman/unslopovich"
+    "erkamyaman/unslopovich",
+    "proffitteoy/Mathematician-Humanizer"
    ]
   },
   "related": [
@@ -5712,7 +5739,9 @@
     "gitroomhq/postiz-content-skills",
     "omerbatutandogan/seekwide",
     "koihq/koi",
-    "ifyour/gefei-seo-skill"
+    "ifyour/gefei-seo-skill",
+    "meka-im/google-trends-for-agent",
+    "BeatAPI/BeatCMO"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6238,7 +6267,10 @@
     "refinist/lanhu-context-mcp",
     "sergiobanhos/generate-icons",
     "pycodebr/hedesign",
-    "yashh1323/atelier-ui"
+    "yashh1323/atelier-ui",
+    "webkubor/logo-brand-designer",
+    "RayVelez27/instalanding.ai",
+    "epoko77-ai/design-diversity"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -7153,7 +7185,8 @@
     "clearfunction/cf-devtools",
     "MiraclePlus/pre-pp",
     "andyluu98/slidefly",
-    "taufiquebuilds/nopurple"
+    "taufiquebuilds/nopurple",
+    "oil-oil/oil-ppt"
    ],
    "admit_reviewed": [
     "2slides/mcp-2slides",
@@ -7369,7 +7402,17 @@
     "realihang/academic-ppt-skill",
     "jeonghun-app/pptx-deck-skill",
     "jialiruo-png/economics-empirical-ppt-skill",
-    "przntperfect/prznt-deck"
+    "przntperfect/prznt-deck",
+    "123zhaozheng/SlideForge",
+    "xiaoli1999/li-talk-skills",
+    "voidful/Slider",
+    "hassaanua01-cpu/build-html-ppt-skill",
+    "oil-oil/oil-slide",
+    "YuanMouJun/yuanmou-ppt-skill",
+    "johnnyknocke/pptx-from-layouts-skill",
+    "Rich627/slides-skill",
+    "yigengjiang/paper-to-slides",
+    "epoko77-ai/design-diversity"
    ],
    "featured": [
     "op7418/guizang-ppt-skill",
@@ -8827,7 +8870,8 @@
     "Todmy/jevqa",
     "glud123/jev-assist",
     "caiovicentino/jev-shield",
-    "mmornati/system-one-router"
+    "mmornati/system-one-router",
+    "OmniJev/Flide"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -9523,7 +9567,26 @@
     "ishu86/after-effects-mcp",
     "davidalfasunarna/3d-engineering-video-claude-skills",
     "iamaanahmad/agents-video-editing-skills",
-    "AmirMakir/papertalk"
+    "AmirMakir/papertalk",
+    "gnawbit/tabretake",
+    "jasonc00person/claude-copy-style",
+    "jasonc00person/claude-video-effects",
+    "muchuanhung/make-demo-video",
+    "Abm32/runsight",
+    "Ding200602/video-shotcraft",
+    "aumpny/lemo-opuscar",
+    "mylxsw/cinematic-video-skill",
+    "jasonlee-breadcrumb/motion-reel",
+    "generalizingai/claude-animated-documentary-skill",
+    "srvjha/reel-animated-explainer",
+    "mahamsultana/polycast",
+    "DisturbedMediaGroup/claude-animation-skill",
+    "lumtekvn/lumreels",
+    "prakhar2603/collage-skill",
+    "DeaglePC/ai-video-workflow-skills",
+    "AskEditor/video-skills",
+    "cumalibilgic/cinematic-3d-video",
+    "munvard/video-skill"
    ],
    "sub_skills": [
     {
@@ -9577,7 +9640,8 @@
     "nocodehack/nocodehack-roblox-engine",
     "kvrancic/oneshot-video",
     "luminexlabs-io/antigravity-remotion-skill",
-    "zz41354899/mografy"
+    "zz41354899/mografy",
+    "aumpny/lemo-opuscar"
    ],
    "tag_matches": [],
    "required_keywords": [

@@ -15,8 +15,8 @@
  * into the marked places of dist/about/index.html, which generate-static-pages.mjs writes before
  * the catalog is counted: until 2026-11-09 /about/ stated a count months older than the home page's.
  */
-import { existsSync, readFileSync, writeFileSync } from "fs";
-import { join } from "path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
+import { dirname, join } from "path";
 import { homeCounts, llmsRules, skillMdRules, stampRules } from "./agent-file-counts.mjs";
 import { stampHomeCounts } from "./home-counts.mjs";
 import { buildLlmsFull, htmlToText } from "./llms-full.mjs";
@@ -48,6 +48,12 @@ function clip(text) {
   return `${text.slice(0, cut > 0 ? cut : DESCRIPTION_CHARS).replace(/[\s,;:]+$/, "")}…`;
 }
 
+/** Convert a canonical trailing-slash route like /best/video/ to its twin Markdown URL /best/video.md */
+function toMarkdownPath(path) {
+  const clean = path.replace(/\/+$/, "");
+  return clean ? `${clean}.md` : "/index.md";
+}
+
 /** The page's title (without the site name) and description, or null when it was not built. */
 function pageInfo(path) {
   const file = join(DIST, ...path.split("/").filter(Boolean), "index.html");
@@ -68,7 +74,8 @@ function sectionLines({ title, sitemap, keep }) {
     .filter((path) => !SKIPPED.has(path) && keep(path));
   const lines = paths.flatMap((path) => {
     const info = pageInfo(path);
-    return info ? [`- [${info.title}](${SITE}${path})${info.description ? `: ${clip(info.description)}` : ""}`] : [];
+    const mdPath = toMarkdownPath(path);
+    return info ? [`- [${info.title}](${SITE}${mdPath})${info.description ? `: ${clip(info.description)}` : ""}`] : [];
   });
   return lines.length ? [`## ${title}`, "", ...lines, ""] : [];
 }
@@ -106,6 +113,32 @@ const fullPages = fullPaths.flatMap((path) => {
 const full = buildLlmsFull(SITE, fullPages);
 writeFileSync(join(DIST, "llms-full.txt"), full);
 console.log(`llms-full.txt: ${fullPages.length} pages, ${(full.length / 1024).toFixed(0)} KB`);
+
+// Per-page clean Markdown twin files (e.g. /best/video-generation.md, /how-we-grade.md)
+// so AI bots & Googlebot following llms.txt can fetch individual pages with zero HTML noise.
+let mdTwinCount = 0;
+for (const page of fullPages) {
+  const mdPath = toMarkdownPath(page.path);
+  if (mdPath === "/index.md") continue;
+  const outPath = join(DIST, ...mdPath.split("/").filter(Boolean));
+  mkdirSync(dirname(outPath), { recursive: true });
+  const canonical = `${SITE}${page.path}`;
+  const mdBody = [
+    "---",
+    `title: ${JSON.stringify(page.title)}`,
+    `canonical_url: "${canonical}"`,
+    `source: "${SITE}/llms.txt"`,
+    "---",
+    "",
+    `# ${page.title}`,
+    "",
+    page.text.trim(),
+    "",
+  ].join("\n");
+  writeFileSync(outPath, mdBody);
+  mdTwinCount++;
+}
+console.log(`per-page .md twins written: ${mdTwinCount} files`);
 
 const SKILL_MD = join(DIST, "skill.md");
 writeFileSync(SKILL_MD, stampRules(readFileSync(SKILL_MD, "utf8"), skillMdRules(counts, indexCount), "skill.md"));

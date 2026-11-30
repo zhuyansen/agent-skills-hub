@@ -1,5 +1,53 @@
 # Daily Report Archive
 
+## 2026-11-29
+1. sybil-solutions/inference-optimisation-skill — 🆕 持续优化本地 LLM 推理速度，全面提升解码吞吐并降低首字延迟（2909★ 232.2/day）
+2. Haruhi764/OmniSolidWorks-Skill — 🆕 驱动 SolidWorks 自动建模，生成参数化零件、装配体与工程图纸（61★ 35.7/day）
+3. SamuelZ12/research-sources — 🆕 抓取 X 与 Reddit 等社交平台讨论，帮智能体补足网页搜索盲区（295★ 34.7/day）
+4. kortix-ai/CompanyOS — 整合数据源并编排多智能体，将技能与记忆统一托管在自有 Git 仓库（20815★ 26.5/day）
+5. jasonc00person/claude-copy-style — 🆕 提取任意视频剪辑风格生成风格卡，驱动 Claude 复刻并渲染原创成片（42★ 18.9/day）
+6. oil-oil/oil-slide — 🆕 生成整套演示设计稿并重建为可编辑 HTML、PPTX 或小红书图文（21★ 13.4/day）
+7. lxe/superharness — 🆕 统一多路复用本地编程智能体并管控 MCP，支持通过配套 iOS 端远程操控（35★ 10.5/day）
+8. FANzR-arch/Numerologist_skills — 固化奇门遁甲与紫微斗数排盘步骤，抑制大模型命理推演时的幻觉（2233★ 9.0/day）
+9. eliorpom-cmd/antipode — 🆕 共享每周未用完的 Claude Code 额度，让智能体自动帮开源项目干活（35★ 8.8/day）
+10. ZingerLittleBee/Heeler — 提供 iPhone 与 iPad 原生控制台，经 SSH 随时操控本机编程智能体（947★ 7.1/day）
+🎯 今日趋势：入选项目正从通用对话走向**垂直专业工作流**与**跨端远程操控**，把工业建模、演示剪辑到移动端运维都纳入智能体自动化闭环。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 153 个日期段，比对 1,515 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 140 条；切回 48h 剩 83 条、去重后 83 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 37 个。**代码硬规则剔除**：baran6117/codex-luau-workspace：名字或描述像破解 / 激活 / 外挂类诱饵；Matteo886/codex-luau-workspace：名字或描述像破解 / 激活 / 外挂类诱饵；SwapnaliKanade/trion-protocol：名字或描述像破解 / 激活 / 外挂类诱饵；runeBl4z3/seedance-2-5-api-sdk：刷星嫌疑：212★ 却 0 个 fork；mouhaa221/supoclip-gateway-whisper：刷星嫌疑：211★ 却 0 个 fork；Birubhai1964/interview-copilot：刷星嫌疑：211★ 却 0 个 fork；thebodytheory01-commits/final-round-ai-desktop：刷星嫌疑：211★ 却 0 个 fork；vikramkathole23/exasol-agent-skills：刷星嫌疑：210★ 却 0 个 fork；khushitheonexai-cloud/events-tracker：刷星嫌疑：209★ 却 0 个 fork；hassaanua01-cpu/build-html-ppt-skill：刷星嫌疑：210★ 却 0 个 fork；vaibhav-shinde07/ai-text-detector：刷星嫌疑：212★ 却 0 个 fork；MathewJames044/ai-api-proxy：刷星嫌疑：211★ 却 0 个 fork；1lamech/ai-image-generator-prompts：刷星嫌疑：211★ 却 0 个 fork；sqwishai/ippon：刷星嫌疑：作者 0 粉、其余仓库最高 1★，60★ 只有 1 个 fork；Asuta/dsh-cdx-plus：刷星嫌疑：103★ 却 0 个 fork；1 个 security_grade 为 caution。**模型排除项**：①rotejin/Keshin2D（184★ 49.1/day）：描述仅为浏览器 2D 虚拟形象制作与驱动工具，未体现与 AI 智能体或开发工具的相关性，且作者 owner_followers 为 0；②zgx949/ai-pojia（1081★ 29.9/day）：主题为「破甲 CodeX」涉嫌绕过模型限制或破解，且作者其余仓库最高仅 23 星、此库却有 1090 live_stars 与 937 forks；③Tencent/WePocketModel（358★ 27.9/day）：category 为 uncategorized，实为端侧多模态基础模型发布，而非 AI 智能体技能或开发工具；④duzhenxun/pop-agent（150★ 27.2/day）：live_stars 达 160 星但仅 1 个 fork，符合百星以上仅 0–1 fork 的异常刷星特征；⑤LuminaBench/lumina-sfx（206★ 26.7/day）：live_stars 达 261 星但作者仅 2 粉丝、0 open_issues，且其余仓库最高仅 14 星，存在异常涨星嫌疑；⑥alchaincyf/flip-for-x（26★ 14.1/day）：category 为 uncategorized，实为 X 平台翻译与屏蔽谩骂的实用脚本，与 AI 智能体或开发工具无关；⑦caglarsu/ai-coders-library（44★ 11.6/day）：内容为开发工作流导航合集而非具体技能或 MCP 服务，且作者仅 1 粉丝、名下仅 2 个仓库且另一仓库 0 星、0 open_issues。🆕 判定＝created_at 距今 14 天内：inference-optimisation-skill（12.5 天）、OmniSolidWorks-Skill（1.7 天）、research-sources（8.5 天）、claude-copy-style（2.2 天）、oil-slide（1.6 天）、superharness（3.3 天）、antipode（4.0 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
+## 2026-11-28
+1. Haruhi764/OmniCAD-Skill — 🆕 辅助 AI 编写并质检二维 CAD 图纸，支持输出可编辑的 DXF、DWG 与 PDF（242★ 27.7/day）
+2. matheusmongarde/central — 🆕 部署 AI 团队协同运营公司业务，内置社媒发布、地图检索与销售技能（31★ 13.2/day）
+3. fus3r/margincue — 🆕 预览 Claude Code 与 Codex 对提示词的解析路径，并在执行前调整决策（48★ 11.0/day）
+4. vkpdeveloper/vmbridge — 🆕 调度自托管云端虚拟机运行编程智能体，支持项目隔离与消息唤醒（55★ 6.8/day）
+5. splashxmoon/friday-code — 聚合 Claude Code、Codex 与 Cursor 等多款编程助手，支持并行协作与互审（129★ 3.9/day）
+6. Xiangyu-CAS/ReaCut — 打造开源 AI 视频剪辑工具，替代传统剪辑软件并提升智能成片效率（164★ 3.6/day）
+7. renjiegod/dsh-godbot — 🆕 协同编排 Claude Code、Codex 与 Antigravity，支持派发任务与接管原生会话（21★ 2.9/day）
+8. Trunks820/grow-loop — 🆕 规范 AI 编程多包交付状态机，支持自动刹车、跨宿主接力与脱敏证据输出（25★ 2.7/day）
+9. Khalidabdi1/design-ai — 提供面向编程智能体与设计工具的 DESIGN.md 规范示例，辅助生成高质量界面（253★ 1.1/day）
+10. use-agent-os/agent-os — 运行本地链上交易智能体，私钥留存本机并自动执行兑换、跨链与止损（83★ 0.6/day）
+🎯 今日趋势：从本次 90 个候选中脱颖而出的项目，明显聚焦于**多智能体协同编排**、**云端与本地隔离执行**以及**工程交付流程可控化**，正在从单点对话走向可验证的生产力闭环。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 152 个日期段，比对 1,505 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 92 条、去重后 90 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 21 个。**代码硬规则剔除**：WalrusQuant/sports-analytic-skills：名字或描述像破解 / 激活 / 外挂类诱饵；68 个 security_grade 为 unknown。**模型排除项**：①51bodila/Gemini-TradingAgents（25★ 10.5/day）：仓库描述为空且分类为 uncategorized，作者仅 5 粉、2 个公开仓库且另一仓库仅 3★，缺乏有效信息与可信度；②1276486/ZERO-X-Bypass-Jailbreak（103★ 10.0/day）：内容为 AI 客户端破甲越狱及免杀、EDR 绕过、远控 C2 等规避安全风控的工具，不符合收录规范；③giakiet22102006/antigravity-custom-theme-skill（59★ 4.7/day）：作者仅 1 粉且其余 2 个仓库均为 0★，该项目暂无 issue 与官网，存在单仓突增刷星嫌疑；④aakashg/growth-podcast-transcripts（40★ 3.5/day）：本质为 166 期播客的 Markdown 文本逐字稿合集，未体现与 AI 智能体或开发者工具的直接集成能力。**轻红旗**（保留）：splashxmoon/friday-code：作者仅 9 粉且其余仓库均为个位数星，但项目有 27 fork、8 issue 及官网；Trunks820/grow-loop：作者仅 1 粉且暂无 issue，但名下另有 69★ 和 54★ 项目且有 2 fork。🆕 判定＝created_at 距今 14 天内：OmniCAD-Skill（8.7 天）、central（2.3 天）、margincue（4.4 天）、vmbridge（8.1 天）、dsh-godbot（7.3 天）、grow-loop（9.2 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
+## 2026-11-27
+1. nexu-io/opengame — 🆕 利用多种 AI 编码智能体快速构建并发布网页游戏，提供百款游戏模板供二次创作。（875★ 458.7/day）
+2. chanke17/KuroCat — 🆕 在桌面提供原生轻量化动态猫咪助手，支持 OBS 推流与多平台交互，无需复杂配置。（672★ 156.2/day）
+3. erkamyaman/rea-games — 🆕 通过行为规格描述实现游戏逆向工程，支持在主流游戏引擎中还原帧级游戏逻辑。（307★ 148.4/day）
+4. EL4CTEO/shrink-anything — 🆕 自动分析并剔除代码库中的无效文件、冗余依赖与死代码，确保在测试通过的前提下瘦身。（268★ 72.7/day）
+5. Moh4696/inkworks-skill — 🆕 为 AI 智能体增加交互式 3D 原理解析页生成能力，以工程制图风格展示工作流程。（97★ 49.6/day）
+6. lukendeasy/open-diagram — 🆕 利用 Python 构建块自动生成具备自校验布局能力的复杂架构图表。（405★ 47.0/day）
+7. Logiaweb/limora-unslop — 🆕 一键调用 AI 为项目生成专属图标、横幅及对比演示视频，优化项目视觉与交付感。（70★ 33.4/day）
+8. op7418/guizang-magi2-skill — 🆕 实现视频转代码与代码驱动视频动作的闭环控制，深度优化提示词并修复 MCP 兼容性。（62★ 31.2/day）
+9. DeadInternetStudios/100x-engineer-skill — 🆕 整合前 Cursor 工程师经验，将自然语言提示词转化为经形式化验证的生产级代码。（117★ 30.1/day）
+10. mutonby/openshorts — 基于 AI 实时监测视频高光点，实现长视频到 9:16 短视频的自动剪辑与配音。（9951★ 29.0/day）
+🎯 今日趋势：近期智能体技能开发向 **游戏自动化构建**、**项目代码质量优化** 以及 **多模态交互辅助** 三个维度深度扩展。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 151 个日期段，比对 1,495 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 87 条、去重后 86 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 26 个。**代码硬规则剔除**：kofimehta06/capture-one-23：刷星嫌疑：118★ 却 0 个 fork；11 个 security_grade 为 unknown。**模型排除项**：①1276486/ZERO-X-Bypass-Jailbreak（103★ 11.1/day）：包含规避风控、免杀、渗透测试及远控工具等内容，不符合安全推荐标准。。**轻红旗**（保留）：chanke17/KuroCat：该用户粉丝较少，但有活跃的在线网页及开源贡献记录。；erkamyaman/rea-games：作者拥有多个高星项目，项目完整度与技术文档规范。。🆕 判定＝created_at 距今 14 天内：opengame（1.9 天）、KuroCat（4.3 天）、rea-games（2.1 天）、shrink-anything（3.7 天）、inkworks-skill（2.0 天）、open-diagram（8.6 天）、limora-unslop（2.1 天）、guizang-magi2-skill（2.0 天）、100x-engineer-skill（3.9 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-11-26
 1. usetuff/tuff — 🆕 整合项目管理、文档与聊天，让你的团队与 AI 智能体在同一个平台上协作完成任务。（215★ 17.4/day）
 2. byttrade/bytx-skills — 🆕 为 AI 智能体提供加密货币交易技能，通过 MCP 服务与 CLI 实现安全可控的量化操作。（90★ 11.6/day）

@@ -696,6 +696,28 @@ function githubErrorMessage(fullName: string, resp: Response): string {
 }
 
 /**
+ * Fetch raw README.md or SKILL.md directly from raw.githubusercontent.com (Fastly CDN,
+ * unaffected by api.github.com's 60 req/hr unauthenticated IP quota).
+ */
+export async function fetchRawReadme(
+  fullName: string,
+  branch = "HEAD",
+): Promise<string | null> {
+  const candidates = ["README.md", "readme.md", "SKILL.md"];
+  for (const file of candidates) {
+    try {
+      const resp = await fetch(
+        `https://raw.githubusercontent.com/${fullName}/${encodeURIComponent(branch)}/${file}`,
+      );
+      if (resp.ok) return await resp.text();
+    } catch {
+      // Try next filename
+    }
+  }
+  return null;
+}
+
+/**
  * Fetch repo info + README from GitHub public API (unauthenticated, 60 req/hr).
  */
 export async function fetchGitHubRepo(fullName: string): Promise<{
@@ -722,7 +744,10 @@ export async function fetchGitHubRepo(fullName: string): Promise<{
   }
 
   const repo = await repoResp.json();
-  const readme = readmeResp.ok ? await readmeResp.text() : "";
+  let readme = readmeResp.ok ? await readmeResp.text() : "";
+  if (!readme && (readmeResp.status === 403 || readmeResp.status === 429)) {
+    readme = (await fetchRawReadme(fullName, repo.default_branch || "HEAD")) ?? "";
+  }
 
   return {
     stars: repo.stargazers_count || 0,

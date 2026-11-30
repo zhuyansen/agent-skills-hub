@@ -37,17 +37,28 @@ interface SearchIndexPayload {
   skills?: IndexEntry[];
 }
 
+interface WebMcpAnnotations {
+  readOnlyHint?: boolean;
+  consequentialHint?: boolean;
+  untrustedContentHint?: boolean;
+  debugging?: boolean;
+}
+
+interface WebMcpExecuteContext {
+  signal?: AbortSignal;
+}
+
 interface ModelContextTool {
   name: string;
   title?: string;
   description: string;
   inputSchema: Record<string, unknown>;
-  annotations?: { readOnlyHint?: boolean };
-  execute: (input: Record<string, unknown>) => Promise<Record<string, unknown>>;
+  annotations?: WebMcpAnnotations;
+  execute: (input: Record<string, unknown>, context?: WebMcpExecuteContext) => Promise<Record<string, unknown>>;
 }
 
 interface ModelContextLike {
-  registerTool?: (tool: ModelContextTool) => unknown;
+  registerTool?: (tool: ModelContextTool, options?: { signal?: AbortSignal }) => unknown;
 }
 
 type NavigatorWithModelContext = Navigator & { modelContext?: ModelContextLike };
@@ -56,10 +67,10 @@ type DocumentWithModelContext = Document & { modelContext?: ModelContextLike };
 let cachedSkills: IndexEntry[] | null = null;
 let inflightLoad: Promise<IndexEntry[]> | null = null;
 
-async function loadCatalog(): Promise<IndexEntry[]> {
+async function loadCatalog(signal?: AbortSignal): Promise<IndexEntry[]> {
   if (cachedSkills) return cachedSkills;
   if (inflightLoad) return inflightLoad;
-  inflightLoad = fetch(INDEX_URL)
+  inflightLoad = fetch(INDEX_URL, { signal })
     .then(async (res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as SearchIndexPayload;
@@ -113,14 +124,14 @@ function formatSkillSummary(item: IndexEntry): Record<string, unknown> {
   };
 }
 
-async function executeSearchSkills(input: Record<string, unknown>): Promise<Record<string, unknown>> {
+async function executeSearchSkills(input: Record<string, unknown>, ctx?: WebMcpExecuteContext): Promise<Record<string, unknown>> {
   const query = typeof input.query === "string" ? input.query.trim().toLowerCase() : "";
   const category = typeof input.category === "string" ? input.category.trim().toLowerCase() : "";
   const minSecurity = typeof input.min_security === "string" ? input.min_security.trim() : "";
   const rawLimit = typeof input.limit === "number" ? Math.trunc(input.limit) : DEFAULT_LIMIT;
   const limit = Math.min(Math.max(rawLimit, 1), MAX_LIMIT);
   const tokens = query.split(/\s+/).filter(Boolean);
-  const skills = await loadCatalog();
+  const skills = await loadCatalog(ctx?.signal);
   const scored: Array<{ score: number; item: IndexEntry }> = [];
   for (const item of skills) {
     if (category && (item.c ?? "").toLowerCase() !== category) continue;
@@ -136,10 +147,10 @@ async function executeSearchSkills(input: Record<string, unknown>): Promise<Reco
   };
 }
 
-async function executeAuditSkill(input: Record<string, unknown>): Promise<Record<string, unknown>> {
+async function executeAuditSkill(input: Record<string, unknown>, ctx?: WebMcpExecuteContext): Promise<Record<string, unknown>> {
   const repo = normalizeRepo(input.repo);
   if (!repo) return { error: "Provide a GitHub repo as 'owner/repo'." };
-  const skills = await loadCatalog();
+  const skills = await loadCatalog(ctx?.signal);
   const match = skills.find((item) => item.f.toLowerCase() === repo);
   if (!match) {
     return {
@@ -160,10 +171,10 @@ async function executeAuditSkill(input: Record<string, unknown>): Promise<Record
   };
 }
 
-async function executeGetInstall(input: Record<string, unknown>): Promise<Record<string, unknown>> {
+async function executeGetInstall(input: Record<string, unknown>, ctx?: WebMcpExecuteContext): Promise<Record<string, unknown>> {
   const repo = normalizeRepo(input.repo);
   if (!repo) return { error: "Provide a GitHub repo as 'owner/repo'." };
-  const skills = await loadCatalog();
+  const skills = await loadCatalog(ctx?.signal);
   const match = skills.find((item) => item.f.toLowerCase() === repo);
   const canonicalRepo = match?.f ?? repo;
   return {
@@ -191,7 +202,7 @@ const WEBMCP_TOOLS: ModelContextTool[] = [
         },
         required: ["query"],
       },
-      annotations: { readOnlyHint: true },
+      annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
       execute: executeSearchSkills,
     },
     {
@@ -205,7 +216,7 @@ const WEBMCP_TOOLS: ModelContextTool[] = [
         },
         required: ["repo"],
       },
-      annotations: { readOnlyHint: true },
+      annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
       execute: executeAuditSkill,
     },
     {
@@ -219,37 +230,63 @@ const WEBMCP_TOOLS: ModelContextTool[] = [
         },
         required: ["repo"],
       },
-      annotations: { readOnlyHint: true },
+      annotations: { readOnlyHint: true, consequentialHint: false, untrustedContentHint: false },
       execute: executeGetInstall,
     },
 ];
 
-function getModelContexts(): ModelContextLike[] {
-  const contexts: ModelContextLike[] = [];
-  const navCtx = typeof navigator !== "undefined" ? (navigator as NavigatorWithModelContext).modelContext : undefined;
+function getPrimaryModelContext(): ModelContextLike | null {
+  // Chrome 149+ WebMCP spec exposes document.modelContext; fall back to early-draft navigator.modelContext only if absent.
   const docCtx = typeof document !== "undefined" ? (document as DocumentWithModelContext).modelContext : undefined;
-  if (navCtx && typeof navCtx.registerTool === "function") contexts.push(navCtx);
-  if (docCtx && docCtx !== navCtx && typeof docCtx.registerTool === "function") contexts.push(docCtx);
-  return contexts;
+  if (docCtx && typeof docCtx.registerTool === "function") return docCtx;
+  const navCtx = typeof navigator !== "undefined" ? (navigator as NavigatorWithModelContext).modelContext : undefined;
+  if (navCtx && typeof navCtx.registerTool === "function") return navCtx;
+  return null;
 }
 
-function registerOnContext(ctx: ModelContextLike, tools: ModelContextTool[]): void {
-  for (const tool of tools) {
+// Chrome 149-162 WebMCP Origin Trial token for https://agentskillshub.top (expires 2027-03-29, registration -1645801781013250047).
+// Injected dynamically via JS so frontend/index.html stays byte-identical during the GIGALinks freeze window.
+const WEBMCP_ORIGIN_TRIAL_TOKEN =
+  "Av4qNLcb6Jnxq9G/Vb1xVmK1nQboDSeyS/8XmOVwjvBdZnqnCdkfq+o0CugmDVMA5Dm/aodgb738bqyoFm9iiwYAAABSeyJvcmlnaW4iOiJodHRwczovL2FnZW50c2tpbGxzaHViLnRvcDo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwfQ==";
+
+function injectOriginTrialToken(): void {
+  if (typeof document === "undefined" || !document.head) return;
+  if (document.head.querySelector('meta[http-equiv="origin-trial"]')) return;
+  const meta = document.createElement("meta");
+  meta.httpEquiv = "origin-trial";
+  meta.content = WEBMCP_ORIGIN_TRIAL_TOKEN;
+  document.head.appendChild(meta);
+}
+
+let registrationController: AbortController | null = null;
+
+function registerNow(controller: AbortController): boolean {
+  const ctx = getPrimaryModelContext();
+  if (!ctx) return false;
+  for (const tool of WEBMCP_TOOLS) {
     try {
-      Promise.resolve(ctx.registerTool?.(tool)).catch(() => {});
+      Promise.resolve(ctx.registerTool?.(tool, { signal: controller.signal })).catch(() => {});
     } catch {
       // Ignore duplicate registration or unsupported browser edge cases.
     }
   }
+  return true;
 }
 
-let registered = false;
-
 /** Registers AgentSkillsHub WebMCP tools once on page load when supported by the browser. */
-export function registerWebMcpTools(): void {
-  if (registered) return;
-  const contexts = getModelContexts();
-  if (contexts.length === 0) return;
-  registered = true;
-  for (const ctx of contexts) registerOnContext(ctx, WEBMCP_TOOLS);
+export function registerWebMcpTools(): () => void {
+  if (registrationController) return () => registrationController?.abort();
+  injectOriginTrialToken();
+  const controller = new AbortController();
+  registrationController = controller;
+  if (!registerNow(controller)) {
+    // Retry once on next tick in case Blink enables document.modelContext asynchronously after meta append.
+    setTimeout(() => {
+      if (!controller.signal.aborted) registerNow(controller);
+    }, 0);
+  }
+  return () => {
+    controller.abort();
+    if (registrationController === controller) registrationController = null;
+  };
 }

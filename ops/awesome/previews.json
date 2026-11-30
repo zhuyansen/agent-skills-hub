@@ -63,6 +63,14 @@
   "type": "image/webp",
   "bytes": 8789556
  },
+ "123zhaozheng/SlideForge": {
+  "repo": "123zhaozheng/SlideForge",
+  "url": "https://raw.githubusercontent.com/123zhaozheng/SlideForge/HEAD/docs/assets/example-1-strategy-house.jpg",
+  "alt": "Example 1 rendered",
+  "score": 1.7,
+  "type": "image/jpeg",
+  "bytes": 246765
+ },
  "124zhe/xigua-msvideo-skill": {
   "repo": "124zhe/xigua-msvideo-skill",
   "url": "https://raw.githubusercontent.com/124zhe/xigua-msvideo-skill/HEAD/skills/youtube-ms-paint-images/assets/frame-007_00m11s839ms.png",
@@ -230,6 +238,14 @@
   "score": -2.5,
   "type": "image/png",
   "bytes": 287639
+ },
+ "Abm32/runsight": {
+  "repo": "Abm32/runsight",
+  "url": "https://raw.githubusercontent.com/Abm32/runsight/HEAD/docs/demo.gif",
+  "alt": "RunSight exploring a sample app and producing an edited demo video",
+  "score": 4.9,
+  "type": "image/gif",
+  "bytes": 3357565
  },
  "AbubakrChan/product-launch-motion": {
   "repo": "AbubakrChan/product-launch-motion",
@@ -511,6 +527,14 @@
   "type": "image/gif",
   "bytes": 5666328
  },
+ "AskEditor/video-skills": {
+  "repo": "AskEditor/video-skills",
+  "url": "https://raw.githubusercontent.com/AskEditor/video-skills/HEAD/skills/drawn-eyes/poster.jpg",
+  "alt": "A man in a captain",
+  "score": 1.95,
+  "type": "image/jpeg",
+  "bytes": 50815
+ },
  "AtlasCloudAI/cli": {
   "repo": "AtlasCloudAI/cli",
   "url": "https://raw.githubusercontent.com/AtlasCloudAI/cli/main/demo.gif",
@@ -550,6 +574,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 735757
+ },
+ "BeatAPI/BeatCMO": {
+  "repo": "BeatAPI/BeatCMO",
+  "url": "https://raw.githubusercontent.com/BeatAPI/BeatCMO/HEAD/assets/beatcmo-social-preview.png",
+  "alt": "BeatCMO — Evidence-First, Multimodal AI CMO for Coding Agents",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 373140
  },
  "Besty0728/Unity-Skills": {
   "repo": "Besty0728/Unity-Skills",
@@ -822,6 +854,14 @@
   "score": 4.95,
   "type": "image/gif",
   "bytes": 734726
+ },
+ "DeaglePC/ai-video-workflow-skills": {
+  "repo": "DeaglePC/ai-video-workflow-skills",
+  "url": "https://raw.githubusercontent.com/DeaglePC/ai-video-workflow-skills/HEAD/docs/workflow.png",
+  "alt": "全自动自进化 LOOP × 一句话直出高质量短视频",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 2627047
  },
  "DeepCodeAI/vscode-extension": {
   "repo": "DeepCodeAI/vscode-extension",
@@ -1943,6 +1983,14 @@
   "type": "image/gif",
   "bytes": 6377089
  },
+ "OmniJev/Flide": {
+  "repo": "OmniJev/Flide",
+  "url": "https://raw.githubusercontent.com/OmniJev/Flide/HEAD/examples/answers.gif",
+  "alt": "An email and its eight answers, all from one forward pass",
+  "score": 2.5,
+  "type": "image/gif",
+  "bytes": 60167
+ },
  "OrenFang/orencut": {
   "repo": "OrenFang/orencut",
   "url": "https://raw.githubusercontent.com/OrenFang/orencut/HEAD/docs/orencut-showcase.gif",
@@ -2055,6 +2103,14 @@
   "type": "image/png",
   "bytes": 709930
  },
+ "RayVelez27/instalanding.ai": {
+  "repo": "RayVelez27/instalanding.ai",
+  "url": "https://raw.githubusercontent.com/RayVelez27/instalanding.ai/HEAD/assets/preview.png",
+  "alt": "InstaLanding.ai — one-shot HTML library",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 253942
+ },
  "ReviewStage/stage-cli": {
   "repo": "ReviewStage/stage-cli",
   "url": "https://raw.githubusercontent.com/ReviewStage/stage-cli/main/assets/screenshot.png",
@@ -2062,6 +2118,14 @@
   "score": -2.7,
   "type": "image/png",
   "bytes": 1853175
+ },
+ "Rich627/slides-skill": {
+  "repo": "Rich627/slides-skill",
+  "url": "https://raw.githubusercontent.com/Rich627/slides-skill/HEAD/docs/previews/pitch-deck.png",
+  "alt": "Pitch deck example",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 470724
  },
  "RohanRatwani/explainer-video-opus-5.5": {
   "repo": "RohanRatwani/explainer-video-opus-5.5",
@@ -2294,6 +2358,14 @@
   "score": 1.75,
   "type": "image/png",
   "bytes": 68047
+ },
+ "SpatariuRares/agent-config-manager": {
+  "repo": "SpatariuRares/agent-config-manager",
+  "url": "https://raw.githubusercontent.com/SpatariuRares/agent-config-manager/HEAD/docs/screenshots/copy-to-agent-light.png",
+  "alt": "Copying an MCP server from Claude Code to Gemini CLI",
+  "score": -0.05,
+  "type": "image/png",
+  "bytes": 185302
  },
  "SpatiaOS/Procedura": {
   "repo": "SpatiaOS/Procedura",
@@ -3071,6 +3143,14 @@
   "type": "image/png",
   "bytes": 161081
  },
+ "aumpny/lemo-opuscar": {
+  "repo": "aumpny/lemo-opuscar",
+  "url": "https://raw.githubusercontent.com/aumpny/lemo-opuscar/HEAD/docs/my-style-before.jpg",
+  "alt": "A library style: Swiss Motion Graphics",
+  "score": 1.9,
+  "type": "image/jpeg",
+  "bytes": 54669
+ },
  "aunysillyme/lean-browser-use": {
   "repo": "aunysillyme/lean-browser-use",
   "url": "https://raw.githubusercontent.com/aunysillyme/lean-browser-use/HEAD/docs/trailer.gif",
@@ -3655,6 +3735,14 @@
   "type": "image/webp",
   "bytes": 52746
  },
+ "cumalibilgic/cinematic-3d-video": {
+  "repo": "cumalibilgic/cinematic-3d-video",
+  "url": "https://raw.githubusercontent.com/cumalibilgic/cinematic-3d-video/HEAD/examples/title-reveal/preview.gif",
+  "alt": "Logo and title reveal",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 695844
+ },
  "cymcymcymcym/notes-to-video": {
   "repo": "cymcymcymcym/notes-to-video",
   "url": "https://raw.githubusercontent.com/cymcymcymcym/notes-to-video/HEAD/docs/teaser.gif",
@@ -4071,6 +4159,14 @@
   "type": "image/webp",
   "bytes": 29296
  },
+ "epoko77-ai/design-diversity": {
+  "repo": "epoko77-ai/design-diversity",
+  "url": "https://raw.githubusercontent.com/epoko77-ai/design-diversity/HEAD/assets/v5-renewal.png",
+  "alt": "Design Diversity v5 — AI에게 맡겨도, 뻔하지 않게. Claude Code엔 한 줄 명령, ChatGPT·Claude·Gemi",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 1504060
+ },
  "erduo1998-cell/erduo-broll-loop-engineering": {
   "repo": "erduo1998-cell/erduo-broll-loop-engineering",
   "url": "https://raw.githubusercontent.com/erduo1998-cell/erduo-broll-loop-engineering/HEAD/docs/images/demos/homepage-showcase.gif",
@@ -4126,6 +4222,14 @@
   "score": 1.6,
   "type": "image/webp",
   "bytes": 8552
+ },
+ "eugeniughelbur/clearmode": {
+  "repo": "eugeniughelbur/clearmode",
+  "url": "https://raw.githubusercontent.com/eugeniughelbur/clearmode/HEAD/media/clearcheck.gif",
+  "alt": "A terminal session: a paragraph a model wrote, then clearcheck scoring it 41.4 o",
+  "score": 2.5,
+  "type": "image/gif",
+  "bytes": 371218
  },
  "event4u-app/agent-config": {
   "repo": "event4u-app/agent-config",
@@ -4391,6 +4495,14 @@
   "type": "image/png",
   "bytes": 1278047
  },
+ "generalizingai/claude-animated-documentary-skill": {
+  "repo": "generalizingai/claude-animated-documentary-skill",
+  "url": "https://raw.githubusercontent.com/generalizingai/claude-animated-documentary-skill/HEAD/animated-documentary/preview.jpg",
+  "alt": "demo",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 265676
+ },
  "geonwoo-jeong/japanese-humanizer": {
   "repo": "geonwoo-jeong/japanese-humanizer",
   "url": "https://raw.githubusercontent.com/geonwoo-jeong/japanese-humanizer/HEAD/assets/social-preview.png",
@@ -4454,6 +4566,14 @@
   "score": -0.65,
   "type": "image/png",
   "bytes": 352146
+ },
+ "gnawbit/tabretake": {
+  "repo": "gnawbit/tabretake",
+  "url": "https://raw.githubusercontent.com/gnawbit/tabretake/HEAD/docs/hero.gif",
+  "alt": "TabRetake recording Vikunja: creating a task, dragging it across a Kanban board,",
+  "score": 2.05,
+  "type": "image/gif",
+  "bytes": 424761
  },
  "gnipbao/knowledge-cat-ppt-skill": {
   "repo": "gnipbao/knowledge-cat-ppt-skill",
@@ -4575,6 +4695,14 @@
   "type": "image/png",
   "bytes": 90274
  },
+ "hassaanua01-cpu/build-html-ppt-skill": {
+  "repo": "hassaanua01-cpu/build-html-ppt-skill",
+  "url": "https://raw.githubusercontent.com/hassaanua01-cpu/build-html-ppt-skill/HEAD/files/preview.png",
+  "alt": "",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 221242
+ },
  "hatchlight/hatchlight": {
   "repo": "hatchlight/hatchlight",
   "url": "https://raw.githubusercontent.com/hatchlight/hatchlight/HEAD/apps/web/public/samples/sdxl-turbo.webp",
@@ -4590,6 +4718,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 18528
+ },
+ "helderpgoncalves/feedbot": {
+  "repo": "helderpgoncalves/feedbot",
+  "url": "https://raw.githubusercontent.com/helderpgoncalves/feedbot/HEAD/docs/assets/install.gif",
+  "alt": "Feedbot installer running curl -fsSL https://get.feedbot.dev | sh",
+  "score": 0.1,
+  "type": "image/gif",
+  "bytes": 1320905
  },
  "helloo1568/image-ppt": {
   "repo": "helloo1568/image-ppt",
@@ -5183,6 +5319,14 @@
   "type": "image/png",
   "bytes": 216008
  },
+ "jakubcurik/nano-banana": {
+  "repo": "jakubcurik/nano-banana",
+  "url": "https://raw.githubusercontent.com/jakubcurik/nano-banana/HEAD/assets/terminal.png",
+  "alt": "Terminal output of one generation: the model, an estimated cost of 0.0504 USD, t",
+  "score": 1.45,
+  "type": "image/png",
+  "bytes": 187362
+ },
  "jammaru/launch-video-craft": {
   "repo": "jammaru/launch-video-craft",
   "url": "https://raw.githubusercontent.com/jammaru/launch-video-craft/HEAD/assets/agent-demo.webp",
@@ -5206,6 +5350,14 @@
   "score": 4.9,
   "type": "image/gif",
   "bytes": 6588161
+ },
+ "jasonlee-breadcrumb/motion-reel": {
+  "repo": "jasonlee-breadcrumb/motion-reel",
+  "url": "https://raw.githubusercontent.com/jasonlee-breadcrumb/motion-reel/HEAD/docs/markup.png",
+  "alt": "Mark up",
+  "score": -0.05,
+  "type": "image/png",
+  "bytes": 445151
  },
  "jaxxchen003/book-video-factory": {
   "repo": "jaxxchen003/book-video-factory",
@@ -5655,6 +5807,14 @@
   "type": "image/jpeg",
   "bytes": 56392
  },
+ "legolev/mediamcp": {
+  "repo": "legolev/mediamcp",
+  "url": "https://raw.githubusercontent.com/legolev/mediamcp/main/assets/banner.png",
+  "alt": "mediamcp",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 892214
+ },
  "lemomo-ai/lemo-animi": {
   "repo": "lemomo-ai/lemo-animi",
   "url": "https://raw.githubusercontent.com/lemomo-ai/lemo-animi/HEAD/docs/readme/cards/clay-en.webp",
@@ -5831,6 +5991,14 @@
   "type": "image/png",
   "bytes": 351994
  },
+ "lumtekvn/lumreels": {
+  "repo": "lumtekvn/lumreels",
+  "url": "https://raw.githubusercontent.com/lumtekvn/lumreels/HEAD/docs/img/readme/demo.webp",
+  "alt": "Six videos made with LumReels: black hole, ten materials, risograph poster, nacr",
+  "score": 1.75,
+  "type": "image/webp",
+  "bytes": 2661132
+ },
  "m4mansoor/seo-agent": {
   "repo": "m4mansoor/seo-agent",
   "url": "https://raw.githubusercontent.com/m4mansoor/seo-agent/main/docs/assets/img/session.png",
@@ -5862,6 +6030,14 @@
   "score": 4.95,
   "type": "image/gif",
   "bytes": 2015038
+ },
+ "mahamsultana/polycast": {
+  "repo": "mahamsultana/polycast",
+  "url": "https://raw.githubusercontent.com/mahamsultana/polycast/HEAD/docs/demo.gif",
+  "alt": "PolyCast demo: the orb says \"Rude. I thought it was me.\" and the host answers",
+  "score": 4.65,
+  "type": "image/gif",
+  "bytes": 4534820
  },
  "manoletre/explainer-video": {
   "repo": "manoletre/explainer-video",
@@ -5935,6 +6111,14 @@
   "type": "image/png",
   "bytes": 12433
  },
+ "meka-im/google-trends-for-agent": {
+  "repo": "meka-im/google-trends-for-agent",
+  "url": "https://raw.githubusercontent.com/meka-im/google-trends-for-agent/HEAD/docs/assets/store-button-en.png",
+  "alt": "Open in Apify Store",
+  "score": -0.5,
+  "type": "image/png",
+  "bytes": 9065
+ },
  "memex-lab/product-launch-video-skill": {
   "repo": "memex-lab/product-launch-video-skill",
   "url": "https://img.youtube.com/vi/oX-KnoRbAM0/maxresdefault.jpg",
@@ -5942,6 +6126,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 75993
+ },
+ "mgiovani/stopslop": {
+  "repo": "mgiovani/stopslop",
+  "url": "https://raw.githubusercontent.com/mgiovani/stopslop/main/assets/demo.gif",
+  "alt": "stopslop demo",
+  "score": 4.8,
+  "type": "image/gif",
+  "bytes": 372127
  },
  "mhmtsrfglu/superwiki": {
   "repo": "mhmtsrfglu/superwiki",
@@ -6127,6 +6319,14 @@
   "type": "image/jpeg",
   "bytes": 119610
  },
+ "muchuanhung/make-demo-video": {
+  "repo": "muchuanhung/make-demo-video",
+  "url": "https://raw.githubusercontent.com/muchuanhung/make-demo-video/HEAD/examples/showreel/demo.gif",
+  "alt": "make-demo-video 的 20 秒 showreel：播放鍵攤開成分鏡板，帶過三種剪法、只重畫一幕與 20 秒重算，再收回播放鍵",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 4842454
+ },
  "mucsbr/ppt-agent-workflow-san": {
   "repo": "mucsbr/ppt-agent-workflow-san",
   "url": "https://raw.githubusercontent.com/mucsbr/ppt-agent-workflow-san/HEAD/2.png",
@@ -6134,6 +6334,14 @@
   "score": 1.95,
   "type": "image/png",
   "bytes": 708725
+ },
+ "munvard/video-skill": {
+  "repo": "munvard/video-skill",
+  "url": "https://raw.githubusercontent.com/munvard/video-skill/HEAD/docs/films/media/readme/film-greatwave.webp",
+  "alt": "The camera flies under the claws of a woodblock-style wave",
+  "score": 1.6,
+  "type": "image/webp",
+  "bytes": 187698
  },
  "murathany7/reel-studio": {
   "repo": "murathany7/reel-studio",
@@ -6335,6 +6543,14 @@
   "type": "image/png",
   "bytes": 895062
  },
+ "oil-oil/oil-slide": {
+  "repo": "oil-oil/oil-slide",
+  "url": "https://raw.githubusercontent.com/oil-oil/oil-slide/HEAD/docs/assets/showcase.webp",
+  "alt": "三套示例：Oil Studio 新版本发布会（银盐黑白里的陶土小人），Oil Book 直播课程介绍（小黄书小人走完课程），Oil UI 开发者大会分享（画廊纸",
+  "score": 1.8,
+  "type": "image/webp",
+  "bytes": 379568
+ },
  "oil-oil/oil-ui": {
   "repo": "oil-oil/oil-ui",
   "url": "https://raw.githubusercontent.com/oil-oil/oil-ui/HEAD/assets/readme/proof-mona-lisa.webp",
@@ -6423,6 +6639,14 @@
   "type": "image/gif",
   "bytes": 2601235
  },
+ "ormeilu/avoid-ai-writing-russian": {
+  "repo": "ormeilu/avoid-ai-writing-russian",
+  "url": "https://raw.githubusercontent.com/ormeilu/avoid-ai-writing-russian/HEAD/docs/demo.gif",
+  "alt": "Детектор aiw-ru находит 14 примет ИИ-стиля в рекламном абзаце, ставит правке 0/1",
+  "score": 4.55,
+  "type": "image/gif",
+  "bytes": 483167
+ },
  "ortegarod/openclaw-vps-deploy": {
   "repo": "ortegarod/openclaw-vps-deploy",
   "url": "https://raw.githubusercontent.com/ortegarod/openclaw-vps-deploy/HEAD/assets/first-reply.jpg",
@@ -6503,6 +6727,14 @@
   "type": "image/png",
   "bytes": 730901
  },
+ "pichalabs/kenya-real-images": {
+  "repo": "pichalabs/kenya-real-images",
+  "url": "https://raw.githubusercontent.com/pichalabs/kenya-real-images/HEAD/docs/images/charity-before.jpg",
+  "alt": "Charity-poster stereotype",
+  "score": 1.5,
+  "type": "image/jpeg",
+  "bytes": 129360
+ },
  "pireel/pireel": {
   "repo": "pireel/pireel",
   "url": "https://cdn.pireel.com/static/landing/editorial-scenes/chat-editing-hero-dark-v8.jpg",
@@ -6534,6 +6766,14 @@
   "score": 4.95,
   "type": "image/gif",
   "bytes": 932997
+ },
+ "prakhar2603/collage-skill": {
+  "repo": "prakhar2603/collage-skill",
+  "url": "https://raw.githubusercontent.com/prakhar2603/collage-skill/HEAD/examples/sunset/preview.jpg",
+  "alt": "Engraving reel: why sunsets are orange",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 346929
  },
  "precious112/caret-desktop": {
   "repo": "precious112/caret-desktop",
@@ -6630,6 +6870,14 @@
   "score": -0.45,
   "type": "image/png",
   "bytes": 67970
+ },
+ "qwwiwi/codex-cli-telegram-plugin": {
+  "repo": "qwwiwi/codex-cli-telegram-plugin",
+  "url": "https://raw.githubusercontent.com/qwwiwi/codex-cli-telegram-plugin/HEAD/docs/images/banner-dark.png",
+  "alt": "Codex CLI Telegram Plugin",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 1239043
  },
  "qybaihe/codex-ppt": {
   "repo": "qybaihe/codex-ppt",
@@ -6951,6 +7199,22 @@
   "type": "image/png",
   "bytes": 621433
  },
+ "shakhruz/mila-agent": {
+  "repo": "shakhruz/mila-agent",
+  "url": "https://raw.githubusercontent.com/shakhruz/mila-agent/HEAD/assets/readme/chat.png",
+  "alt": "A connected chat: a customer asks if the two-bedroom by the sea is free on Satur",
+  "score": -0.25,
+  "type": "image/png",
+  "bytes": 167128
+ },
+ "shandaiqiecheng-commits/aigc-humanizer-skill": {
+  "repo": "shandaiqiecheng-commits/aigc-humanizer-skill",
+  "url": "https://raw.githubusercontent.com/shandaiqiecheng-commits/aigc-humanizer-skill/HEAD/assets/before.jpg",
+  "alt": "原文检测结果",
+  "score": -0.1,
+  "type": "image/jpeg",
+  "bytes": 269409
+ },
  "shariefabdelmonem/interactive-html-presentation": {
   "repo": "shariefabdelmonem/interactive-html-presentation",
   "url": "https://raw.githubusercontent.com/shariefabdelmonem/interactive-html-presentation/HEAD/assets/preview-present-simple.jpg",
@@ -7102,6 +7366,14 @@
   "score": 4.8,
   "type": "image/gif",
   "bytes": 5558350
+ },
+ "srvjha/reel-animated-explainer": {
+  "repo": "srvjha/reel-animated-explainer",
+  "url": "https://raw.githubusercontent.com/srvjha/reel-animated-explainer/HEAD/demo/reel-rag-chunking.gif",
+  "alt": "RAG chunking reel: explainer panel on top, speaker below",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 2021867
  },
  "staryone/motlab": {
   "repo": "staryone/motlab",
@@ -7447,6 +7719,14 @@
   "type": "image/png",
   "bytes": 104009
  },
+ "trina-app/community-humanizer": {
+  "repo": "trina-app/community-humanizer",
+  "url": "https://raw.githubusercontent.com/trina-app/community-humanizer/HEAD/docs/img/quiz-en-light.png",
+  "alt": "Human or AI? Take the quiz",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 35379
+ },
  "trunghaiy/appshot": {
   "repo": "trunghaiy/appshot",
   "url": "https://raw.githubusercontent.com/trunghaiy/appshot/HEAD/examples/bookstreak/app-preview.gif",
@@ -7671,6 +7951,14 @@
   "type": "image/jpeg",
   "bytes": 158147
  },
+ "voidful/Slider": {
+  "repo": "voidful/Slider",
+  "url": "https://raw.githubusercontent.com/voidful/Slider/HEAD/assets/readme/phone-present.jpg",
+  "alt": "Phone remote: notes, timer, previews, and Back and Next",
+  "score": 1.95,
+  "type": "image/jpeg",
+  "bytes": 145485
+ },
  "w1163222589-coder/slide-image-to-editable-pptx": {
   "repo": "w1163222589-coder/slide-image-to-editable-pptx",
   "url": "https://raw.githubusercontent.com/w1163222589-coder/slide-image-to-editable-pptx/HEAD/assets/screenshots/10.jpg?v=20260607-1302",
@@ -7862,6 +8150,14 @@
   "score": -1.45,
   "type": "image/png",
   "bytes": 522783
+ },
+ "xiaoli1999/li-talk-skills": {
+  "repo": "xiaoli1999/li-talk-skills",
+  "url": "https://raw.githubusercontent.com/xiaoli1999/li-talk-skills/HEAD/docs/images/edit.jpg",
+  "alt": "在线编辑：双击路牌上的「投茶」进入改字，旁边浮出字号、颜色、对齐工具条，顶部是改动数、撤销重做和「通知 AI 修改」",
+  "score": -0.7,
+  "type": "image/jpeg",
+  "bytes": 178603
  },
  "xieziyu/duetlens": {
   "repo": "xieziyu/duetlens",

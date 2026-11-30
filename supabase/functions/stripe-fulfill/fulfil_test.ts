@@ -34,6 +34,8 @@ Deno.test("sessions are classified as the poll classifies them", () => {
   assertEquals(classify(order()), ["pro", "web"]);
   assertEquals(classify(order({ client_reference_id: "cigate--acme--team", payment_link: null })), ["cigate", "acme/team"]);
   assertEquals(classify(order({ client_reference_id: null, payment_link: "plink_1UchmwC0OZ4h2np2J1kAJkOW" })), ["fasttrack", "(not provided)"]);
+  assertEquals(classify(order({ client_reference_id: null, payment_link: "plink_1UgzRAC0OZ4h2np2aID8YJyu" })), ["fasttrack", "(not provided)"]);
+  assertEquals(classify(order({ client_reference_id: null, payment_link: "plink_1UgzUyC0OZ4h2np2GtR3MNok" })), ["sponsor", "homepage-rail"]);
   assertEquals(classify(order({ client_reference_id: "x", metadata: { source: "agentskillshub", sku: "pro" } })), ["pro", "x"]);
 });
 
@@ -99,6 +101,15 @@ Deno.test("a Fast-Track order gets no key", async () => {
   const out = await processSession(order({ payment_link: "plink_1UchmwC0OZ4h2np2J1kAJkOW", client_reference_id: "fasttrack--o--r" }), deps);
   assert(out.done && out.keyStatus === "n/a");
   assert(!calls.some((c) => c.startsWith("key")));
+});
+
+Deno.test("a Sponsor rail order alerts ops and opens a placement issue with no key", async () => {
+  const { deps, calls } = stubDeps();
+  const out = await processSession(order({ payment_link: null, client_reference_id: "sponsor--Acme--left__ph_abc", amount_total: 6900 }), deps);
+  assertEquals(out, { done: true, sku: "sponsor", keyStatus: "n/a", issueUrl: "https://github.com/o/r/issues/9" });
+  assert(!calls.some((c) => c.startsWith("key")));
+  assert(calls.includes("mail ops@example.com 💰 69.00 USD [sponsor] 成交:Acme/left"));
+  assert(calls.includes("issue ⭐ Homepage Rail Sponsor — Acme/left"));
 });
 
 Deno.test("a failed alert stops before the issue and the purchase event, so Stripe's retry redoes them", async () => {
