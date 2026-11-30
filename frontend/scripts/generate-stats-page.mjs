@@ -238,7 +238,7 @@ function datasetLd(d, permalink) {
     url: permalink,
     license: LICENSE_URL,
     isAccessibleForFree: true,
-    creator: { "@type": "Organization", name: "Agent Skills Hub", url: SITE },
+    creator: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Agent Skills Hub", url: `${SITE}/` },
     datePublished: date,
     dateModified: date,
     temporalCoverage: `${d.growth[0]?.month || d.period}/${d.period}`,

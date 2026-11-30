@@ -137,7 +137,7 @@ function articleLd({ text, description, url, published, modified }) {
     datePublished: published,
     dateModified: modified,
     inLanguage: LANG,
-    author: { "@type": "Organization", name: "Agent Skills Hub", url: `${SITE}/` },
+    author: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Agent Skills Hub", url: `${SITE}/` },
     publisher: { "@id": `${SITE}/#organization` },
   });
 }

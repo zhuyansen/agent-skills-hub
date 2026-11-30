@@ -8,6 +8,9 @@
  *
  * The home page (frontend/index.html) keeps its own hand-written copy: it is frozen for the GIGALinks readouts
  * until 2027-01-01. ash-org-ld.test.mjs fails when the two lists differ.
+ *
+ * Smithery was on the list until 2026-11-30: its listing page answers 404 (the site moved to /servers/ and no
+ * longer carries this entry), so it came off both copies.
  */
 export const ASH_ORG_SAME_AS = Object.freeze([
   "https://github.com/zhuyansen/agent-skills-hub",
@@ -15,7 +18,6 @@ export const ASH_ORG_SAME_AS = Object.freeze([
   "https://www.npmjs.com/package/@agentskillshub/cli",
   "https://www.npmjs.com/package/@agentskillshub/mcp",
   "https://glama.ai/mcp/servers/zhuyansen/agentskillshub-mcp",
-  "https://smithery.ai/server/m17551076169/agentskillshub",
   "https://alternativeto.net/software/agent-skills-hub/",
   "https://www.crunchbase.com/organization/agent-skills-hub",
   "https://www.wikidata.org/wiki/Q141986406",
