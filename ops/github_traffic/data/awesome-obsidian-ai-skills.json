@@ -251,6 +251,34 @@
   "2026-11-22": {
    "count": 0,
    "uniques": 0
+  },
+  "2026-11-23": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-11-24": {
+   "count": 4,
+   "uniques": 4
+  },
+  "2026-11-25": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-11-26": {
+   "count": 2,
+   "uniques": 2
+  },
+  "2026-11-27": {
+   "count": 2,
+   "uniques": 2
+  },
+  "2026-11-28": {
+   "count": 6,
+   "uniques": 3
+  },
+  "2026-11-29": {
+   "count": 0,
+   "uniques": 0
   }
  },
  "clones": {
@@ -505,6 +533,34 @@
   "2026-11-22": {
    "count": 25,
    "uniques": 16
+  },
+  "2026-11-23": {
+   "count": 11,
+   "uniques": 7
+  },
+  "2026-11-24": {
+   "count": 21,
+   "uniques": 14
+  },
+  "2026-11-25": {
+   "count": 22,
+   "uniques": 14
+  },
+  "2026-11-26": {
+   "count": 11,
+   "uniques": 8
+  },
+  "2026-11-27": {
+   "count": 21,
+   "uniques": 14
+  },
+  "2026-11-28": {
+   "count": 12,
+   "uniques": 7
+  },
+  "2026-11-29": {
+   "count": 10,
+   "uniques": 7
   }
  },
  "referrers": {
@@ -660,6 +716,23 @@
    {
     "referrer": "t.co",
     "count": 2,
+    "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "referrer": "github.com",
+    "count": 3,
+    "uniques": 2
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 1,
     "uniques": 1
    }
   ]
@@ -822,6 +895,28 @@
    },
    {
     "path": "/zhuyansen/awesome-obsidian-ai-skills/tree/main",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/tree/main/data",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills",
+    "count": 42,
+    "uniques": 22
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/blob/main/data/skills.json",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/blob/main/assets/previews/index.json",
     "count": 1,
     "uniques": 1
    },

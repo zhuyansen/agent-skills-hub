@@ -223,6 +223,30 @@
   "2026-11-22": {
    "count": 21,
    "uniques": 16
+  },
+  "2026-11-23": {
+   "count": 22,
+   "uniques": 17
+  },
+  "2026-11-24": {
+   "count": 38,
+   "uniques": 21
+  },
+  "2026-11-25": {
+   "count": 28,
+   "uniques": 17
+  },
+  "2026-11-26": {
+   "count": 43,
+   "uniques": 34
+  },
+  "2026-11-27": {
+   "count": 42,
+   "uniques": 28
+  },
+  "2026-11-28": {
+   "count": 40,
+   "uniques": 25
   }
  },
  "clones": {
@@ -449,6 +473,30 @@
   "2026-11-22": {
    "count": 9,
    "uniques": 8
+  },
+  "2026-11-23": {
+   "count": 9,
+   "uniques": 9
+  },
+  "2026-11-24": {
+   "count": 14,
+   "uniques": 13
+  },
+  "2026-11-25": {
+   "count": 7,
+   "uniques": 7
+  },
+  "2026-11-26": {
+   "count": 3,
+   "uniques": 3
+  },
+  "2026-11-27": {
+   "count": 6,
+   "uniques": 6
+  },
+  "2026-11-28": {
+   "count": 7,
+   "uniques": 7
   }
  },
  "referrers": {
@@ -599,6 +647,33 @@
     "referrer": "Bing",
     "count": 1,
     "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "referrer": "Google",
+    "count": 196,
+    "uniques": 161
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 20,
+    "uniques": 18
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 12,
+    "uniques": 9
+   },
+   {
+    "referrer": "github.com",
+    "count": 12,
+    "uniques": 5
+   },
+   {
+    "referrer": "Bing",
+    "count": 2,
+    "uniques": 2
    }
   ]
  },
@@ -828,6 +903,58 @@
    },
    {
     "path": "/zhuyansen/awesome-ai-image-skills/upload/main",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills",
+    "count": 379,
+    "uniques": 262
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/blob/main/README.zh-CN.md",
+    "count": 35,
+    "uniques": 21
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/blob/main/data/skills.json",
+    "count": 12,
+    "uniques": 11
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/tree/main/assets/previews",
+    "count": 8,
+    "uniques": 7
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/blob/main/README.md",
+    "count": 4,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/tree/main",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/tree/main/data",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/blob/main/LICENSE",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/blob/main/assets/previews/AtlasCloudAI__cli.jpg",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/blob/main/assets/previews/FireTable__comfy-colab-kit.gif",
     "count": 1,
     "uniques": 1
    }

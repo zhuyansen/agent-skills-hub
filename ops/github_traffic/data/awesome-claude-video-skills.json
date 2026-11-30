@@ -259,6 +259,34 @@
   "2026-11-22": {
    "count": 4978,
    "uniques": 2659
+  },
+  "2026-11-23": {
+   "count": 4838,
+   "uniques": 2664
+  },
+  "2026-11-24": {
+   "count": 4785,
+   "uniques": 2692
+  },
+  "2026-11-25": {
+   "count": 4793,
+   "uniques": 2601
+  },
+  "2026-11-26": {
+   "count": 4930,
+   "uniques": 2819
+  },
+  "2026-11-27": {
+   "count": 5111,
+   "uniques": 2835
+  },
+  "2026-11-28": {
+   "count": 5941,
+   "uniques": 3066
+  },
+  "2026-11-29": {
+   "count": 5615,
+   "uniques": 2991
   }
  },
  "clones": {
@@ -521,6 +549,34 @@
   "2026-11-22": {
    "count": 785,
    "uniques": 481
+  },
+  "2026-11-23": {
+   "count": 1093,
+   "uniques": 593
+  },
+  "2026-11-24": {
+   "count": 1141,
+   "uniques": 658
+  },
+  "2026-11-25": {
+   "count": 1723,
+   "uniques": 831
+  },
+  "2026-11-26": {
+   "count": 1814,
+   "uniques": 937
+  },
+  "2026-11-27": {
+   "count": 2112,
+   "uniques": 876
+  },
+  "2026-11-28": {
+   "count": 2391,
+   "uniques": 918
+  },
+  "2026-11-29": {
+   "count": 2026,
+   "uniques": 1026
   }
  },
  "referrers": {
@@ -991,6 +1047,58 @@
     "count": 116,
     "uniques": 87
    }
+  ],
+  "2026-11-30": [
+   {
+    "referrer": "Google",
+    "count": 35104,
+    "uniques": 23747
+   },
+   {
+    "referrer": "github.com",
+    "count": 3691,
+    "uniques": 2205
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 2124,
+    "uniques": 1396
+   },
+   {
+    "referrer": "Bing",
+    "count": 1417,
+    "uniques": 1054
+   },
+   {
+    "referrer": "t.co",
+    "count": 629,
+    "uniques": 389
+   },
+   {
+    "referrer": "Yahoo",
+    "count": 234,
+    "uniques": 145
+   },
+   {
+    "referrer": "DuckDuckGo",
+    "count": 228,
+    "uniques": 150
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 139,
+    "uniques": 110
+   },
+   {
+    "referrer": "youtube.com",
+    "count": 139,
+    "uniques": 93
+   },
+   {
+    "referrer": "yandex.ru",
+    "count": 80,
+    "uniques": 67
+   }
   ]
  },
  "paths": {
@@ -1460,6 +1568,58 @@
     "path": "/zhuyansen/awesome-claude-video-skills/issues",
     "count": 259,
     "uniques": 217
+   }
+  ],
+  "2026-11-30": [
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills",
+    "count": 61060,
+    "uniques": 33824
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/blob/main/README.zh-CN.md",
+    "count": 1423,
+    "uniques": 706
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/tree/main/assets/previews",
+    "count": 1016,
+    "uniques": 764
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/blob/main/README.md",
+    "count": 1008,
+    "uniques": 643
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/blob/main/data/skills.json",
+    "count": 863,
+    "uniques": 723
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/tree/main",
+    "count": 787,
+    "uniques": 490
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/tree/main/.github/ISSUE_TEMPLATE",
+    "count": 655,
+    "uniques": 552
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/tree/main/data",
+    "count": 620,
+    "uniques": 511
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/commit/61c2e73d3dad76afc30dddb2eb7359e36d5fa24a",
+    "count": 281,
+    "uniques": 241
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/issues",
+    "count": 260,
+    "uniques": 221
    }
   ]
  }
