@@ -4114,5 +4114,19 @@
    "general": 0.9
   },
   "kind": "general"
+ },
+ {
+  "repo": "Krocean/PPHTML-BD",
+  "stars": 85,
+  "description": "PowerPoint 슬라이드 쇼 안에서 요즘 웹 페이지가 그대로 움직이게 하는 AI 스킬 (Claude Code·Codex·Gemini CLI) · Live modern web pages inside PowerPoint slides (Edge WebView2)",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.35,
+   "html": 0.6,
+   "business": 0.88,
+   "convert": 0.22,
+   "general": 0.18
+  },
+  "kind": "business"
  }
 ]

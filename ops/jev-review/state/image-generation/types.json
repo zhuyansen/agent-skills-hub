@@ -3918,5 +3918,33 @@
    "mcp": 0.21
   },
   "kind": "gpt_image"
+ },
+ {
+  "repo": "hyeonsangjeon/AIsketcher",
+  "stars": 15,
+  "description": "Model-independent sketch-to-image studies: restored DreamShaper Canny quality, native Apple Silicon MLX FLUX.2, zero-dep stdio MCP server & replayable manifests.",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.89,
+   "editing": 0.07,
+   "design": 0.09,
+   "mcp": 0.72
+  },
+  "kind": "open_models"
+ },
+ {
+  "repo": "ehmo/mj",
+  "stars": 5,
+  "description": "Unofficial Midjourney web CLI and MCP server. Bring your own account; drives a Camoufox browser via gomoufox.",
+  "scores": {
+   "gpt_image": 0.01,
+   "nano_banana": 0.02,
+   "open_models": 0.03,
+   "editing": 0.13,
+   "design": 0.07,
+   "mcp": 0.86
+  },
+  "kind": "mcp"
  }
 ]

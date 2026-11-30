@@ -10852,5 +10852,77 @@
    "general": 0.18
   },
   "kind": "promo"
+ },
+ {
+  "repo": "Rain-dust/paper-vinyl",
+  "stars": 79,
+  "description": "唱片折纸 · A renderable Agent Skill for stylus-triggered paper dioramas, dual-track cues, and Blender shorts.",
+  "scores": {
+   "promo": 0.41,
+   "explainer": 0.27,
+   "music": 0.93,
+   "motion": 0.44,
+   "shorts": 0.13,
+   "editing": 0.05,
+   "demo": 0.3,
+   "story": 0.8,
+   "avatar": 0.02,
+   "general": 0.06
+  },
+  "kind": "music"
+ },
+ {
+  "repo": "ghostfeed-ai/skills",
+  "stars": 5,
+  "description": "Claude skills and plugin for AI video ads, song ads, UGC videos and TikTok slideshows. Runs on the Ghostfeed MCP server.",
+  "scores": {
+   "promo": 0.8,
+   "explainer": 0.25,
+   "music": 0.87,
+   "motion": 0.16,
+   "shorts": 0.81,
+   "editing": 0.11,
+   "demo": 0.2,
+   "story": 0.42,
+   "avatar": 0.42,
+   "general": 0.62
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "erickirmer17-lgtm/motion-director",
+  "stars": 5,
+  "description": "Claude skill: idea → finished motion-graphic video (concept, copy, assets, canvas + Three.js edit, frame-locked sound design, QA, MP4)",
+  "scores": {
+   "promo": 0.79,
+   "explainer": 0.25,
+   "music": 0.2,
+   "motion": 0.54,
+   "shorts": 0.58,
+   "editing": 0.1,
+   "demo": 0.27,
+   "story": 0.3,
+   "avatar": 0.07,
+   "general": 0.21
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "cclank/lanshu-sticker-presenter-video",
+  "stars": 5,
+  "description": "A reusable Codex skill for sticker-collage presenter videos: script, assets, narration, compositing, and QA.",
+  "scores": {
+   "promo": 0.19,
+   "explainer": 0.89,
+   "music": 0.04,
+   "motion": 0.18,
+   "shorts": 0.93,
+   "editing": 0.53,
+   "demo": 0.18,
+   "story": 0.1,
+   "avatar": 0.28,
+   "general": 0.06
+  },
+  "kind": "shorts"
  }
 ]

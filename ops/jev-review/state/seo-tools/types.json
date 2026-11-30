@@ -5166,5 +5166,53 @@
    "marketing": 0.96
   },
   "kind": "marketing"
+ },
+ {
+  "repo": "AlexjComeau/marmalade",
+  "stars": 38,
+  "description": "Stop paying hundreds for AEO / GEO. Open source alternative to Profound, Peec AI and Jam. Find out which brands AI recommends to your buyers.",
+  "scores": {
+   "suite": 0.24,
+   "audit": 0.12,
+   "research": 0.15,
+   "data_mcp": 0.11,
+   "geo": 0.98,
+   "content": 0.33,
+   "links": 0.02,
+   "marketing": 0.19
+  },
+  "kind": "geo"
+ },
+ {
+  "repo": "NicoSKOOL/rea-seo",
+  "stars": 14,
+  "description": "Free Claude skill by AI Ranking: find out why a site is outranked. Checks 5 to 10 keywords, finds the 3 real rivals, compares everything and writes the plan. Runs on the DataForSEO connector. Inspired by REA, not affiliated.",
+  "scores": {
+   "suite": 0.82,
+   "audit": 0.62,
+   "research": 0.81,
+   "data_mcp": 0.11,
+   "geo": 0.2,
+   "content": 0.14,
+   "links": 0.12,
+   "marketing": 0.04
+  },
+  "kind": "suite"
+ },
+ {
+  "repo": "sonnivasquez/gsc-mcp",
+  "stars": 5,
+  "description": "Local Google Search Console MCP server for SEO analysis",
+  "scores": {
+   "suite": 0.11,
+   "audit": 0.19,
+   "research": 0.2,
+   "data_mcp": 0.98,
+   "geo": 0.11,
+   "content": 0.06,
+   "links": 0.03,
+   "marketing": 0.03
+  },
+  "kind": "data_mcp"
  }
 ]

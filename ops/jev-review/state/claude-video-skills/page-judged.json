@@ -5561,5 +5561,42 @@
   "days": 2,
   "stars_per_day": 51.5,
   "verdict": "admit"
+ },
+ {
+  "repo": "Rain-dust/paper-vinyl",
+  "name": "paper-vinyl",
+  "stars": 79,
+  "description": "唱片折纸 · A renderable Agent Skill for stylus-triggered paper dioramas, dual-track cues, and Blender shorts.",
+  "topics": [
+   "agent-skills",
+   "animation",
+   "blender",
+   "codex-skill",
+   "diorama",
+   "papercraft",
+   "vinyl"
+  ],
+  "created": "2026-11-27",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 5250,
+  "names_model": false,
+  "makes_video": 0.96,
+  "agent_driven": 0.97,
+  "code_rendered": 0.21,
+  "reusable_tool": 0.97,
+  "names_opus": 0.03,
+  "shows_result": 0.92,
+  "one_command_start": 0.85,
+  "specific_outcome": 0.95,
+  "complete_docs": 0.96,
+  "novel_angle": 0.93,
+  "shareable_output": 0.9,
+  "quality": 0.9199999999999999,
+  "tier": "高",
+  "hit_prior": 0.9166666666666666,
+  "days": 3,
+  "stars_per_day": 26.333333333333332,
+  "verdict": "admit"
  }
 ]

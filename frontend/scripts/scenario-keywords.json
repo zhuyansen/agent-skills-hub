@@ -2461,7 +2461,9 @@
     "hatchlight/hatchlight",
     "jakubcurik/nano-banana",
     "legolev/mediamcp",
-    "pichalabs/kenya-real-images"
+    "pichalabs/kenya-real-images",
+    "hyeonsangjeon/AIsketcher",
+    "ehmo/mj"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2640,7 +2642,12 @@
     "jiangyurong609/motion-pages",
     "Moh4696/inkworks-skill",
     "Students-of-Local/smoothstone",
-    "wonseokjung/connect-ai-xr"
+    "wonseokjung/connect-ai-xr",
+    "StarKnightt/world-taste",
+    "Rain-dust/paper-vinyl",
+    "chaudharyvivek1/forge3d",
+    "zhicwan/manifold3d-mcp",
+    "dongliang1993/3d-card-master"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -3891,7 +3898,8 @@
     "zenoyang-ai/nihaixia-knowledge-graph",
     "Cashara-io/cupel",
     "substrate-systems/evermatter",
-    "GoogleCloudPlatform/knowledge-compiler"
+    "GoogleCloudPlatform/knowledge-compiler",
+    "ymcbzrgn/engineering-corpus"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5203,7 +5211,12 @@
     "shandaiqiecheng-commits/aigc-humanizer-skill",
     "tasarren/x-anti-slop",
     "eugeniughelbur/clearmode",
-    "mgiovani/stopslop"
+    "mgiovani/stopslop",
+    "NB-Corp/gpt-with-taste",
+    "mocasus/unprompted",
+    "illien-dev/quiron",
+    "meikis/remove-ai-flavor-writing-skill",
+    "fengxingxuerong/quaiwei"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -5215,7 +5228,8 @@
     "tasteskill/tasteskill",
     "taufiquebuilds/nopurple",
     "erkamyaman/unslopovich",
-    "proffitteoy/Mathematician-Humanizer"
+    "proffitteoy/Mathematician-Humanizer",
+    "ilien-dev/quiron"
    ]
   },
   "related": [
@@ -5741,7 +5755,10 @@
     "koihq/koi",
     "ifyour/gefei-seo-skill",
     "meka-im/google-trends-for-agent",
-    "BeatAPI/BeatCMO"
+    "BeatAPI/BeatCMO",
+    "AlexjComeau/marmalade",
+    "NicoSKOOL/rea-seo",
+    "sonnivasquez/gsc-mcp"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -7412,7 +7429,8 @@
     "johnnyknocke/pptx-from-layouts-skill",
     "Rich627/slides-skill",
     "yigengjiang/paper-to-slides",
-    "epoko77-ai/design-diversity"
+    "epoko77-ai/design-diversity",
+    "Krocean/PPHTML-BD"
    ],
    "featured": [
     "op7418/guizang-ppt-skill",
@@ -9586,7 +9604,11 @@
     "DeaglePC/ai-video-workflow-skills",
     "AskEditor/video-skills",
     "cumalibilgic/cinematic-3d-video",
-    "munvard/video-skill"
+    "munvard/video-skill",
+    "Rain-dust/paper-vinyl",
+    "ghostfeed-ai/skills",
+    "erickirmer17-lgtm/motion-director",
+    "cclank/lanshu-sticker-presenter-video"
    ],
    "sub_skills": [
     {

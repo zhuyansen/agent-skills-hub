@@ -5486,5 +5486,19 @@
    "personal": 0.57
   },
   "kind": "graph"
+ },
+ {
+  "repo": "ymcbzrgn/engineering-corpus",
+  "stars": 5,
+  "description": "Research agents that study how open-source projects solved your problem and cite every source: exact lines at a pinned commit, each file's license, a receipt. MCP server and CLI for Claude Code and Codex. MIT, local.",
+  "scores": {
+   "llm_wiki": 0.06,
+   "rag_platform": 0.19,
+   "mcp": 0.97,
+   "docs_qa": 0.84,
+   "graph": 0.18,
+   "personal": 0.1
+  },
+  "kind": "mcp"
  }
 ]

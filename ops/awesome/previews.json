@@ -367,6 +367,14 @@
   "type": "image/gif",
   "bytes": 4118326
  },
+ "AlexjComeau/marmalade": {
+  "repo": "AlexjComeau/marmalade",
+  "url": "https://raw.githubusercontent.com/AlexjComeau/marmalade/HEAD/docs/demo.gif",
+  "alt": "One command builds a sample project, then the report opens: scores, a trend line",
+  "score": 2.15,
+  "type": "image/gif",
+  "bytes": 2749335
+ },
  "Algorythm-Canada/OpenJevSwift": {
   "repo": "Algorythm-Canada/OpenJevSwift",
   "url": "https://raw.githubusercontent.com/Algorythm-Canada/OpenJevSwift/HEAD/docs/assets/triage-demo.gif",
@@ -1599,6 +1607,14 @@
   "type": "image/gif",
   "bytes": 1463389
  },
+ "Krocean/PPHTML-BD": {
+  "repo": "Krocean/PPHTML-BD",
+  "url": "https://raw.githubusercontent.com/Krocean/PPHTML-BD/HEAD/assets/demo.gif",
+  "alt": "PowerPoint 편집 화면에서 슬라이드 쇼를 시작하면 슬라이드마다 웹 페이지가 그 자리에서 움직이는 실제 녹화 화면",
+  "score": 4.8,
+  "type": "image/gif",
+  "bytes": 4421998
+ },
  "KunalKumarkkr01/design-system-extractor": {
   "repo": "KunalKumarkkr01/design-system-extractor",
   "url": "https://raw.githubusercontent.com/KunalKumarkkr01/design-system-extractor/HEAD/banner.png",
@@ -1903,6 +1919,14 @@
   "type": "image/jpeg",
   "bytes": 80818
  },
+ "NB-Corp/gpt-with-taste": {
+  "repo": "NB-Corp/gpt-with-taste",
+  "url": "https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/HEAD/assets/case-first-use-en.png",
+  "alt": "Codex default vs. GPT with Taste: representative excerpts, with unnecessary self",
+  "score": -0.1,
+  "type": "image/png",
+  "bytes": 299402
+ },
  "NPGameDev/godot-mcp-toolkit": {
   "repo": "NPGameDev/godot-mcp-toolkit",
   "url": "https://raw.githubusercontent.com/NPGameDev/godot-mcp-toolkit/HEAD/docs/media/editor-dock-brick-breaker.png",
@@ -1958,6 +1982,14 @@
   "score": -0.05,
   "type": "image/webp",
   "bytes": 21594
+ },
+ "NicoSKOOL/rea-seo": {
+  "repo": "NicoSKOOL/rea-seo",
+  "url": "https://raw.githubusercontent.com/NicoSKOOL/rea-seo/HEAD/docs/report.jpg",
+  "alt": "The report",
+  "score": -2.5,
+  "type": "image/jpeg",
+  "bytes": 260074
  },
  "NomiciAI/mbb-page-maker": {
   "repo": "NomiciAI/mbb-page-maker",
@@ -2086,6 +2118,14 @@
   "score": 1.95,
   "type": "image/png",
   "bytes": 4094828
+ },
+ "Rain-dust/paper-vinyl": {
+  "repo": "Rain-dust/paper-vinyl",
+  "url": "https://raw.githubusercontent.com/Rain-dust/paper-vinyl/HEAD/docs/sidewalk-groove.jpg",
+  "alt": "《街角开舞》中的纸电车与折纸鲸。两幅画面均由仓库模板渲染。",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 114467
  },
  "Raines-01/ai-image-studio": {
   "repo": "Raines-01/ai-image-studio",
@@ -3471,6 +3511,14 @@
   "type": "image/gif",
   "bytes": 2885038
  },
+ "cclank/lanshu-sticker-presenter-video": {
+  "repo": "cclank/lanshu-sticker-presenter-video",
+  "url": "https://raw.githubusercontent.com/cclank/lanshu-sticker-presenter-video/HEAD/docs/assets/preview.gif",
+  "alt": "贴纸拼贴人物口播：静音片段预览",
+  "score": 4.35,
+  "type": "image/gif",
+  "bytes": 1417986
+ },
  "changemaner/design-taste-frontend": {
   "repo": "changemaner/design-taste-frontend",
   "url": "https://raw.githubusercontent.com/changemaner/design-taste-frontend/HEAD/showcase/gallery/air/slide-0.png",
@@ -3486,6 +3534,14 @@
   "score": 4.7,
   "type": "image/gif",
   "bytes": 4962226
+ },
+ "chaudharyvivek1/forge3d": {
+  "repo": "chaudharyvivek1/forge3d",
+  "url": "https://raw.githubusercontent.com/chaudharyvivek1/forge3d/HEAD/docs/demo/flow.gif",
+  "alt": "The forge3d flow: a prompt becomes a model, the model turns, and a viewer page i",
+  "score": 0.5,
+  "type": "image/gif",
+  "bytes": 352892
  },
  "chenchaoge/seo-ai-link": {
   "repo": "chenchaoge/seo-ai-link",
@@ -4014,6 +4070,14 @@
   "score": 1.95,
   "type": "image/png",
   "bytes": 640471
+ },
+ "dongliang1993/3d-card-master": {
+  "repo": "dongliang1993/3d-card-master",
+  "url": "https://raw.githubusercontent.com/dongliang1993/3d-card-master/HEAD/assets/previews/inside-open.jpg",
+  "alt": "翻开内页：三槽手写排版与压印徽章",
+  "score": -0.25,
+  "type": "image/jpeg",
+  "bytes": 73586
  },
  "dongxinsuperman/jev-phone": {
   "repo": "dongxinsuperman/jev-phone",
@@ -4959,6 +5023,14 @@
   "type": "image/gif",
   "bytes": 1959389
  },
+ "hyeonsangjeon/AIsketcher": {
+  "repo": "hyeonsangjeon/AIsketcher",
+  "url": "https://raw.githubusercontent.com/hyeonsangjeon/AIsketcher/main/docs/assets/aisketcher-v05-demo.gif",
+  "alt": "18-second animated AIsketcher v0.5 demo showing Prepare, 4-Seed Scout, Structure",
+  "score": 2.35,
+  "type": "image/gif",
+  "bytes": 1561037
+ },
  "hyhmrright/brooks-lint": {
   "repo": "hyhmrright/brooks-lint",
   "url": "https://raw.githubusercontent.com/hyhmrright/brooks-lint/HEAD/assets/demo.gif",
@@ -5150,6 +5222,14 @@
   "score": -2.65,
   "type": "image/png",
   "bytes": 1900744
+ },
+ "illien-dev/quiron": {
+  "repo": "illien-dev/quiron",
+  "url": "https://raw.githubusercontent.com/illien-dev/quiron/HEAD/assets/demo/quiron-demo-light.gif",
+  "alt": "Animation: an AI-written Stripe tutorial scores 13 of 23 features in the human b",
+  "score": 4.7,
+  "type": "image/gif",
+  "bytes": 271619
  },
  "ilyautov/humanizer-it": {
   "repo": "ilyautov/humanizer-it",
@@ -6238,6 +6318,14 @@
   "score": -2.7,
   "type": "image/png",
   "bytes": 155448
+ },
+ "mocasus/unprompted": {
+  "repo": "mocasus/unprompted",
+  "url": "https://raw.githubusercontent.com/mocasus/unprompted/HEAD/assets/compare/ui/without.png",
+  "alt": "Before: dark slate landing page with purple-pink neon gradients, glowing blur or",
+  "score": 1.65,
+  "type": "image/png",
+  "bytes": 742133
  },
  "mografy/mografy": {
   "repo": "mografy/mografy",
@@ -8350,6 +8438,14 @@
   "score": 1.9,
   "type": "image/jpeg",
   "bytes": 29518
+ },
+ "zhicwan/manifold3d-mcp": {
+  "repo": "zhicwan/manifold3d-mcp",
+  "url": "https://raw.githubusercontent.com/zhicwan/manifold3d-mcp/HEAD/docs/assets/phone-stand-canvas.png",
+  "alt": "Copilot Canvas showing a parametric phone stand with a tilted backrest and widen",
+  "score": -0.15,
+  "type": "image/png",
+  "bytes": 383020
  },
  "zhouwei713/luobo-ppt": {
   "repo": "zhouwei713/luobo-ppt",

@@ -3582,5 +3582,85 @@
    "gen3d": 0.09
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "StarKnightt/world-taste",
+  "stars": 92,
+  "description": "Gives your coding agent taste for 3D worlds. Art direction, real references and a browser check for Three.js builds.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.98,
+   "gen3d": 0.14
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "Rain-dust/paper-vinyl",
+  "stars": 79,
+  "description": "唱片折纸 · A renderable Agent Skill for stylus-triggered paper dioramas, dual-track cues, and Blender shorts.",
+  "scores": {
+   "blender": 0.76,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.03,
+   "gen3d": 0.09
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "chaudharyvivek1/forge3d",
+  "stars": 5,
+  "description": "3D model creation for AI agents — MCP server + agent skill: 6 geometry engines (procedural, image, OpenSCAD, Blender, CadQuery, hosted), 15 equation-defined shape families, a procedural planet generator, profile-based validation, and a single-file Three.js viewer. Text-to-3D providers: Meshy, Tripo, Rodin.",
+  "scores": {
+   "blender": 0.06,
+   "unity": 0.03,
+   "godot": 0.03,
+   "unreal": 0.03,
+   "cad": 0.45,
+   "dcc": 0.04,
+   "web3d": 0.21,
+   "gen3d": 0.47
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "zhicwan/manifold3d-mcp",
+  "stars": 5,
+  "description": "Text-to-CAD and AI 3D modeling for 3D printing. Create editable parametric models with GitHub Copilot or Claude Code, then preview and export 3MF/GLB.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.98,
+   "dcc": 0.03,
+   "web3d": 0.1,
+   "gen3d": 0.45
+  },
+  "kind": "cad"
+ },
+ {
+  "repo": "dongliang1993/3d-card-master",
+  "stars": 5,
+  "description": "Offline 3D paper-cut greeting card skill for Claude Code / Codex (Three.js, cold-press relief & gold foil). PolyForm Noncommercial 1.0.0",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.95,
+   "gen3d": 0.17
+  },
+  "kind": "web3d"
  }
 ]

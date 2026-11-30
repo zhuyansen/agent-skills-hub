@@ -4450,5 +4450,75 @@
    "rules": 0.14
   },
   "kind": "detector"
+ },
+ {
+  "repo": "NB-Corp/gpt-with-taste",
+  "stars": 938,
+  "description": "Make GPT-6.2 (Sol & Astra) speak plain human language and ship tasteful code — standing prompt + runtime Steer hooks for Codex, Cursor, Claude Code, Grok Build, Kiki & 7 more harnesses.",
+  "scores": {
+   "writing": 0.27,
+   "detector": 0.2,
+   "chinese": 0.13,
+   "code": 0.48,
+   "design": 0.31,
+   "rules": 0.79
+  },
+  "kind": "rules"
+ },
+ {
+  "repo": "mocasus/unprompted",
+  "stars": 460,
+  "description": "Universal anti-slop web design skill, rules, reference tokens, and automated UI linter for AI coding agents",
+  "scores": {
+   "writing": 0.54,
+   "detector": 0.92,
+   "chinese": 0.04,
+   "code": 0.81,
+   "design": 0.96,
+   "rules": 0.82
+  },
+  "kind": "design"
+ },
+ {
+  "repo": "illien-dev/quiron",
+  "stars": 69,
+  "description": "AI humanizer skill for Claude Code, Codex and Cursor. Removes AI slop and the signs of AI writing, then measures the rewrite against human baselines.",
+  "scores": {
+   "writing": 0.91,
+   "detector": 0.97,
+   "chinese": 0.02,
+   "code": 0.09,
+   "design": 0.07,
+   "rules": 0.36
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "meikis/remove-ai-flavor-writing-skill",
+  "stars": 5,
+  "description": "去AI味 skill for Codex: a compact Chinese AI writing humanizer for AI味清理, template sentence shells, and fake engagement endings.",
+  "scores": {
+   "writing": 0.93,
+   "detector": 0.62,
+   "chinese": 0.98,
+   "code": 0.08,
+   "design": 0.04,
+   "rules": 0.93
+  },
+  "kind": "chinese"
+ },
+ {
+  "repo": "fengxingxuerong/quaiwei",
+  "stars": 5,
+  "description": "趣AI味 QuAiWei —— 本地离线的「去 AI 味」工具：把 AI 写的中文改得更像人写的。纯 TypeScript 确定性引擎，默认不联网、不花钱、不泄露原文、不新增事实；可选接 LLM 深度改写与 PPL 困惑度检测。Web / Windows 免安装桌面版 / CLI / MCP / Agent Skill 五端。",
+  "scores": {
+   "writing": 0.88,
+   "detector": 0.75,
+   "chinese": 0.98,
+   "code": 0.08,
+   "design": 0.06,
+   "rules": 0.23
+  },
+  "kind": "chinese"
  }
 ]
