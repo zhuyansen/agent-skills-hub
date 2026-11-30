@@ -99,6 +99,10 @@
   {
    "date": "2026-11-29",
    "note": "实体（不是实验，没有对照组，不碰冻结页）：/blog/pivot-to-trust-layer/、/blog/skill-stack-solo-saas-2026/ 和它们的 zh/ 共 4 页原来一段 JSON-LD 都没有，补一段 BlogPosting：headline 取页面 h1，description 取 meta description，datePublished 取 article:published_time（2026-05-17、2026-05-04），inLanguage 取 html lang，author 引用 jasonzhu.ai/#person，publisher 引用 agentskillshub.top/#organization，mainEntityOfPage 是 canonical；pivot 两页有自己的 og:image（diagram.png）才写 image，和另外 8 篇博客的做法一样；页面没写更新日期，所以不写 dateModified。这 4 页不是任何题目的目标页，博客目录页没动。起因：11-29 OpenSEO 实体检查（二开 A）；ops/geo/entity_edges.py 第 11 条只查带 JSON-LD 的博客，所以一直没报。"
+  },
+  {
+   "date": "2026-11-30",
+   "note": "实体（不是实验，没有对照组，不碰 GIGALinks 冻结页）：7 个博客页（check-claude-skill-safety、securing-43k-ai-tools、securing-117k-ai-skills 的 zh/、make-powerpoint-with-claude 和 make-claude-animations-that-dont-look-alike 的中英两版）Article 里的 publisher 原来是没带 @id 的 Organization，被读成第二个「Agent Skills Hub」；现在加上 @id https://agentskillshub.top/#organization，url 统一成带斜杠的写法，和 11-29 补的 4 页一致。其余字段没动。起因：11-30 OpenSEO 站点图谱的站外查询把它列成两个机构实体。还有 3 处同样的写法在冻结页（/blog/securing-117k-ai-skills/ 英文版、/stats/、/how-we-grade/ 和 /agent-skills-directories/ 共用的 prose-page-html.mjs），连同机构 sameAs 里已经 404 的 Smithery 链接，放在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并。"
   }
  ]
 }
