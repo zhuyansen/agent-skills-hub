@@ -13,7 +13,7 @@ export const ASH_STANDARD = Object.freeze({
 });
 
 export const PERSON_STANDARD = Object.freeze({
-  en: "Jason Zhu (祝彦森, Yansen Zhu) is a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs, and the founder of Agent Skills Hub and GoSailGlobal LLC.",
+  en: "Jason Zhu (Yansen Zhu) is a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs, and the founder of Agent Skills Hub and GoSailGlobal LLC.",
   zh: "Jason Zhu（祝彦森，Yansen Zhu），前大厂搜广推与知识图谱算法工程师，Agent Skills Hub 和 GoSailGlobal LLC 的创始人。",
 });
 
