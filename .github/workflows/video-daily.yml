@@ -202,6 +202,8 @@ jobs:
         run: |
           # One list the token cannot write (10-11..13: a 403 on awesome-claude-code-review)
           # must not stop the lists after it; the step still fails and names it.
+          # Retry transient GitHub remote failures (e.g. 11-30: fatal error in commit_refs_rules)
+          # up to 3 times with backoff before marking the list failed.
           failed=""
           for dir in list-repo list-ppt list-jev list-skillmgr list-telegram list-design list-wiki list-hooks list-obsidian list-humanizer list-image list-codereview list-codex list-ccskills list-re list-seo list-3d; do
             (
@@ -211,8 +213,18 @@ jobs:
               git add -A
               if git diff --cached --quiet; then exit 0; fi
               git commit -q -m "Daily update $(date -u +%F)"
-              git pull -q --rebase origin main
-              git push -q origin HEAD:main
+              for attempt in 1 2 3; do
+                if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+                  exit 0
+                fi
+                git rebase --abort 2>/dev/null || true
+                if [ "$attempt" -lt 3 ]; then
+                  wait_s=$((attempt * 10))
+                  echo "::warning::$dir push failed (attempt $attempt/3), retrying in ${wait_s}s..."
+                  sleep "$wait_s"
+                fi
+              done
+              exit 1
             ) || failed="$failed $dir"
           done
           if [ -n "$failed" ]; then echo "::error::list push failed:$failed"; exit 1; fi
