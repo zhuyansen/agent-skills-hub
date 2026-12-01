@@ -43,6 +43,7 @@ import {
 } from "./scenario-links.mjs";
 import { extractQuickStart } from "./scenario-quickstart.mjs";
 import { displayName } from "../src/lib/repoBrand.mjs";
+import { categoryMonetizationHtml } from "./category-partners.mjs";
 import {
   MODIFIED_PATH, declaredDateIn, fingerprint, loadLiveModified, nextModified,
 } from "./scenario-modified.mjs";
@@ -977,6 +978,9 @@ ${methodLd(scenario, pageUrl)}
           </table>
         </div>
       </section>
+
+      <!-- Category-matched commercial partners & Featured Sponsor slot (white-hat SaaS/AI only) -->
+      ${categoryMonetizationHtml({ slug: scenario.slug, category: scenario.category || "", text: scenario.title || "", lang: "en" })}
 
       <!-- Related Scenarios -->
       ${relatedHtml ? `<section style="margin-top:32px">
