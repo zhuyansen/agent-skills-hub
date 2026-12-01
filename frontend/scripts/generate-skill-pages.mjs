@@ -31,6 +31,7 @@ import { homeListsHtml, stampHomeLists } from "./home-lists.mjs";
 import { skillPageLang, skillCopy, flagName, findingText } from "./skill-page-copy.mjs";
 import { SKILL_LINKS, buildDay, firstPicks, linkRing, randomPicks, recentByCategory } from "./related-links.mjs";
 import { browseFooter, relatedMeta, skillLinkBlocks } from "./related-links-html.mjs";
+import { categoryMonetizationHtml } from "./category-partners.mjs";
 import { skillTitle, headingClause, brandedHeading, skillDescription, fallbackTitle, TITLE_FALLBACK, DESCRIPTION_LIMIT } from "../src/lib/skillMeta.mjs";
 import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from "fs";
@@ -651,6 +652,9 @@ ${breadcrumbLd}
       <!-- Recently added + a daily random selection (related-links.mjs) -->
       ${skillLinkBlocks(rotating, c, catText)}
 
+      <!-- Category-matched SaaS/AI partner stack & featured sponsor slot -->
+      ${categoryMonetizationHtml({ slug: skill.repo_full_name, category, text: [skill.repo_name, skill.description, ...(parseJsonArray(skill.topics) || [])].filter(Boolean).join(" "), lang })}
+
       <!-- Trust / methodology (E-E-A-T: how the grade is made, who is responsible) -->
       ${trustBlock(lang)}
 
@@ -826,6 +830,8 @@ ${breadcrumbLd}
         <span style="font-size:13px;color:#94a3b8;margin-right:8px">Also browse:</span>
         ${otherCats}
       </div>
+
+      ${categoryMonetizationHtml({ slug: catSlug, category: catSlug, text: catLabel, lang: "en" })}
 
       <table style="width:100%;border-collapse:collapse">
         <thead>

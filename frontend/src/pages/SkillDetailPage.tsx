@@ -34,6 +34,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { ComboRecommendation } from "../components/ComboRecommendation";
 import { RelatedSkills } from "../components/RelatedSkills";
 import { RotatingLinks } from "../components/RotatingLinks";
+import { CategoryMonetizationStrip } from "../components/CategoryMonetizationStrip";
 import { VerifiedBadge } from "../components/VerifiedBadge";
 import { ContactCreatorModal } from "../components/ContactCreatorModal";
 import {
@@ -573,6 +574,13 @@ export function SkillDetailPage() {
           </div>
           );
         })()}
+
+        <CategoryMonetizationStrip
+          contextKey={detail.repo_full_name}
+          category={detail.category}
+          text={[detail.repo_name, detail.description, ...(detail.topics ?? [])].filter(Boolean).join(" ")}
+          pageType="skill"
+        />
 
         {/* Related Skills (same category) */}
         <RelatedSkills
