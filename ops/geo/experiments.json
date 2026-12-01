@@ -119,6 +119,14 @@
   {
    "date": "2026-12-01",
    "note": "实体（不是实验，没有对照组，冻结页 0 变更，check_frozen.py 无违规）：42f24e8c。① /about/、/ai-info/ 开头可见文字放 Jason 12-01 定的 ASH 标准简介（中英文随页面语言切换），/about/「Who runs this」介绍本人改用本人标准简介，并加公司标准简介；JSON-LD 和 meta 没动。② llms.txt 摘要（> 那行）换成 ASH 英文标准简介，原来带数字的一句挪到下一段，数字照旧构建时填。③ MCP server card（/.well-known/mcp/server-card.json）描述里的收录数改成构建时照首页填，原来手写 267,000+。④ 只改检查、不改页面：entity_audit.py full 模式的 Layer B、C 停用；entity_edges.py 加第 13 条（同一 @id 各页 sameAs 一致）、博客页不带 JSON-LD 也算博客页。同一份 dist 改前改后对比：只有 /about/、/ai-info/、它们的 .md、llms.txt、llms-full.txt 变（server card 那份 dist 的首页数和手写数恰好相同，所以没变）。首页（冻结）的同类简介放在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并。"
+  },
+  {
+   "date": "2026-12-01",
+   "note": "补记（12-01）：冻结页改动 b238fcd8「fix(ui): restore full 10-slot (5 left + 5 right) symmetric homepage sponsor rails」（首页赞助侧栏 frontend/src/components/HomepageSponsorRails.tsx，只改这一个文件）。只在 xl 以上宽屏显示的左右侧栏：原来每边最多显示已付费赞助、没卖出去时最多 2 张自家推荐卡、只有右边一张「Sponsor」招商卡；改成每边 5 格对称，付费赞助在前，空位用自家推荐卡补到第 4 格，还有空位时两边第 5 格都放招商卡。首页（/、/zh/）是冻结页，/submit/ 也用这个侧栏（不冻结）。可见文字和侧栏卡片数变了，JSON-LD、meta、主栏内容没变。当时这个文件不在冻结页守卫名单里，守卫没报；12-01 已加进名单（c901d54f），回放 b238fcd8 能报出。Jason 定留着，读数时算作变量。"
+  },
+  {
+   "date": "2026-12-01",
+   "note": "实体（不是实验，没有对照组，冻结页 0 变更，check_frozen.py 无违规）：a506fd14。本人英文标准简介去掉中文名，改成「Jason Zhu (Yansen Zhu) is a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs, and the founder of Agent Skills Hub and GoSailGlobal LLC.」，页面上只有 /about/ 英文的本人介绍一句跟着变（中文那句、JSON-LD 的 alternateName 不动）。首页 JSON-LD 里的同一句在分支 entity/gigalinks-frozen-fixes 上同步改，2027-01-02 合并。同日只改仓库、不改页面：冻结页守卫名单加 HomepageSponsorRails.tsx 和 42 个只给首页用的文件（c901d54f）；notebooks/ 加 130K 数据集的 Colab 复现 notebook、README 加数据集一节（529c4460），都不进 frontend/dist。"
   }
  ]
 }
