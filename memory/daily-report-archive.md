@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-01
+1. mocasus/unprompted — 🆕 提供反模板化前端设计规范与 UI 自动检查，让 AI 告别千篇一律。（460★ 226.0/day）
+2. joeseesun/qiaomu-ui-learn-agy — 🆕 内置万余张设计图库与视觉风格预设，辅助 Vibe Coding 高效复刻交互界面。（151★ 107.2/day）
+3. wieslawsoltes/LeanUI — 🆕 提供经过 Lean 4 形式化验证的 UI 框架与 54 项 MCP 工具，构建可信的 Agent 界面。（30★ 15.5/day）
+4. atuinsh/atuin — 同步并检索命令行历史与 AI Agent 会话，跨设备无缝恢复工作流。（32758★ 14.6/day）
+5. lynote-ai/local-ai-note-taker — 录制本地会议并调用 Whisper 离线转录，无需机器人入场即可生成纪要。（205★ 10.7/day）
+6. SpectrAI-Initiative/InnoScale — 搭建面向科学创新的 AI 研究智能体，自动化推进科研探索与实验验证。（400★ 1.5/day）
+7. antgroup/ai-vision — 追踪智能体会话、模型消耗与记忆状态，基于 OpenTelemetry 实现自托管诊断。（26★ 1.4/day）
+8. JeffLi1993/open-growth-skills — 集成一站式增长运营 AI 技能集，自动化完成获客推广与增长分析任务。（60★ 1.2/day）
+9. localixai/localix-code — 统一管理多个编程智能体终端会话，随时恢复上下文并集成 Git 与浏览器。（37★ 1.2/day）
+10. illien-dev/quiron — 去除 Claude Code 与 Cursor 生成文本的 AI 腔，并对照人类写作基线量化评估。（69★ 1.0/day）
+🎯 今日趋势：新收录的优质项目明显从泛化对话转向 **AI 编程界面质检** 与 **Agent 会话恢复及可观测性**，同时补齐了会议、科研与增长等垂直工作流技能。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 155 个日期段，比对 1,535 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 99 条、去重后 97 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 27 个。**代码硬规则剔除**：rickhayashi296/codex-executor-luau：名字或描述像破解 / 激活 / 外挂类诱饵；fuseairflow57/codex-executor：名字或描述像破解 / 激活 / 外挂类诱饵；Bjorn364/supermaven-pro-session-manager-v2-x64：名字或描述像破解 / 激活 / 外挂类诱饵；SaiFuller/windsurf-editor-session-manager-win64：名字或描述像破解 / 激活 / 外挂类诱饵；forthsaddle/cursor-ide-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；oLarson908/roo-code-session-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；pixel-jetty/tabnine-local-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；auk530/claude-code-cli-pro-reset：名字或描述像破解 / 激活 / 外挂类诱饵；jVance673/cline-vscode-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；sable3581/claude-code-cli-windows-machine-id-reset：名字或描述像破解 / 激活 / 外挂类诱饵；walnut58/lovable-local-machine-id-reset：名字或描述像破解 / 激活 / 外挂类诱饵；orval66666-source/myasus-gemini-benefit-tool：仓库已删除或不可访问；fierceauditorgrasp/claude-account-switcher：名字或描述像破解 / 激活 / 外挂类诱饵；ianhequn/agent-home-robot-hub：刷星嫌疑：173★ 却 0 个 fork；nhadaututtheky/neural-memory：名字或描述像破解 / 激活 / 外挂类诱饵；29 个 security_grade 为 unknown；2 个 security_grade 为 caution。**模型排除项**：①itsthecsguy/ratchet（268★ 76.0/day）：作者仅 12 粉且其余仓库最高仅 5★（[5, 3, 1]），该仓库却在 3.5 天内暴涨至 308★，符合刷星嫌疑。；②zoefix/claude-manager（118★ 48.1/day）：主打多账号独立指纹与网络出口沙箱，涉及规避平台风控，且 0 issue、作者仅 14 粉。；③StarKnightt/golden-line（84★ 35.4/day）：属于 Three.js 与 WebGPU 浏览器火车动画演示，并非 AI 智能体技能或开发工具。；④QwenAudio/Qwen-Audio-Jev（67★ 33.0/day）：category 为 uncategorized，属于音频决策机器学习模型仓库，并非智能体技能或工具。；⑤AlexjComeau/marmalade（52★ 26.4/day）：作者其余 11 个仓库均为 0★，该仓库却在 2 天内涨至 69★，符合其余仓库低星而单仓突爆的刷星特征。；⑥feng082/fengge-cad-su（24★ 10.9/day）：作者仅 5 粉、0 issue，且其余仓库最高仅 1★（[1, 0, 0]），存在刷星嫌疑。；⑦Krocean/PPHTML-BD（88★ 8.7/day）：作者仅 1 粉、0 issue，其余仓库最高仅 1★（[1, 0, 0]），该仓库却达 90★，存在刷星嫌疑。；⑧liyupi/codefather（9122★ 4.4/day）：属于程序员学习路线图与面试教程合集，并非 AI 智能体技能或 MCP 工具。；⑨moglearn/pronunciada（42★ 2.8/day）：所属组织为 0 粉且名下仅此 1 个仓库（其余仓库列表为空），符合刷星嫌疑且仅为发音评测模型。。**轻红旗**（保留）：mocasus/unprompted：484★ 但仅 3 fork 且 0 issue，不过作者另有 211★ 等多个正常项目；illien-dev/quiron：作者仅 3 粉且 0 issue，但有 5 fork 且另有 24★ 等正常项目。🆕 判定＝created_at 距今 14 天内：unprompted（2.0 天）、qiaomu-ui-learn-agy（1.4 天）、LeanUI（1.9 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-11-30
 1. rotejin/Keshin2D — 🆕 将单张角色插画转化为浏览器可动的 2D 虚拟形象与专属模型（184★ 38.4/day）
 2. Zazel-pixel/skeptical-investigator — 🆕 赋予 Claude Code 审慎核查与严谨调研能力，确保高压下数据结论稳定（33★ 23.6/day）
