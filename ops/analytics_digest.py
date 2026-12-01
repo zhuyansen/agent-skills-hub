@@ -100,6 +100,8 @@ def print_entity_edges():
           f"{ee.get('blocks', 0)} 段 JSON-LD · 本人档案以 jasonzhu.ai 为准"
           + (f"({prof} 个)" if prof is not None else "(没读到,第 2 条没查)")
           + (f" · ⚠️ 没抓到: {', '.join(missed[:5])}" + (f" 等 {len(missed)} 处" if len(missed) > 5 else "") if missed else ""))
+    # entity_audit.py --mode full used to add Layers B and C; both failed on every run and were retired.
+    print("- Layer B、C 已停用(2026-12-01):接口一直失败,读数不可信;代价是没有不联网模型的读数了")
     frozen = ee.get("frozen") or []
     if frozen:
         per_rule = {}

@@ -2,12 +2,19 @@
 """AgentSkillsHub (agentskillshub.top) Entity Molecule & 3-Layer Verification Audit.
 
 Ported from jasonzhu.ai/ops/geo/geo_engine.py (L2 Dennis Yu Entity Molecule +
-Andrea Volpini cross-page @id graph + Duane Forrester Parametric vs Live RAG split).
+Andrea Volpini cross-page @id graph).
 
 Usage:
   python3 ops/geo/entity_audit.py --mode molecule          # Layer A live audit (free, no keys)
-  python3 ops/geo/entity_audit.py --mode full              # Layer A + B (GoAnyAPI) + C (AIsa)
+  python3 ops/geo/entity_audit.py --mode full              # the same Layer A; Layers B and C are retired
   python3 ops/geo/entity_audit.py --mode molecule --no-save
+
+Layers B and C are retired (2026-12-01). Layer B searched Google through GoAnyAPI and Layer C asked
+Perplexity (live web) and gpt-4o-mini (no web) through AIsa. Both failed on every run: the GoAnyAPI host
+answered 404 and AIsa has no sonar model (model_not_found), yet the report said COMPLETED. Their readings
+could not be trusted, so full mode no longer calls them or scores them, and the report says so (RETIRED).
+The cost: there is no longer a reading from a model without web access. Decided 2026-11-27 instead of
+repairing them; see appendix D, item 10 of the private entity-graph master document.
 
 Node 1 also applies the relation rules in entity_edges.py: the founder, Agent Skills Hub and the
 operating company stay separate entities (split 2026-11-24); run them alone with
@@ -21,7 +28,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 import urllib.error
@@ -51,18 +57,6 @@ def http_get(url: str, headers: dict[str, str] | None = None, timeout: float = 1
         return exc.code, hdrs, exc.read().decode("utf-8", "ignore")[:1000]
     except Exception as exc:
         return -1, {}, str(exc)
-
-
-def http_post_json(url: str, payload: dict[str, Any], headers: dict[str, str], timeout: float = 35.0) -> tuple[int, Any]:
-    data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, "Content-Type": "application/json", **headers})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.status, json.loads(resp.read().decode("utf-8", "ignore"))
-    except urllib.error.HTTPError as exc:
-        return exc.code, exc.read().decode("utf-8", "ignore")[:1000]
-    except Exception as exc:
-        return -1, str(exc)
 
 
 def extract_jsonld_graph(html: str) -> dict[str, Any]:
@@ -304,77 +298,30 @@ def audit_ecosystem_and_edge() -> tuple[dict[str, Any], dict[str, Any]]:
     return eco, edge
 
 
-def run_serp_probes() -> dict[str, Any]:
-    api_key = os.getenv("GOANYAPI_API_KEY", "").strip()
-    if not api_key:
-        return {"status": "SKIPPED_NO_GOANYAPI_API_KEY"}
-    probes = [
-        ("doi_21292799", '"10.5281/zenodo.21292799"'),
-        ("doi_24387073", '"10.5281/zenodo.24387073"'),
-        ("wikidata_q141986406", '"Q141986406" "agentskillshub"'),
-        ("third_party_mentions", '"agentskillshub.top" -site:agentskillshub.top'),
-        ("github_badge_adoption", 'site:github.com "agentskillshub.top/badge/"'),
-    ]
-    details = []
-    indexed = 0
-    for pid, q in probes:
-        url = f"https://www.goanyapi.com/api/v1/serp?{urllib.parse.urlencode({'q': q, 'gl': 'US', 'hl': 'en'})}"
-        code, _, body = http_get(url, headers={"Authorization": f"Bearer {api_key}"}, timeout=20.0)
-        if code != 200:
-            details.append({"probe_id": pid, "query": q, "error": f"HTTP {code}: {body[:160]}"})
-            continue
-        organic = (json.loads(body).get("result") or {}).get("organic") or []
-        if organic:
-            indexed += 1
-        details.append({
-            "probe_id": pid,
-            "query": q,
-            "indexed": bool(organic),
-            "hit_count": len(organic),
-            "top_3": [{"title": o.get("title"), "url": o.get("link")} for o in organic[:3]],
-        })
-    return {"status": "COMPLETED", "probes_indexed": f"{indexed}/{len(probes)}", "details": details}
+RETIRED_LAYERS = {
+    "status": "RETIRED_2026-12-01",
+    "layers": ["layer_B_google_us_serp", "layer_C_forrester_split"],
+    "note": ("Layer B、C 已停用（2026-12-01）：接口一直失败，读数不可信；代价是没有不联网模型的读数了。"
+             "Layers B and C retired on 2026-12-01: their APIs failed on every run (GoAnyAPI 404, AIsa has no "
+             "sonar), so their readings could not be trusted. The cost: no reading from a model without web access."),
+}
 
 
-def run_forrester_split_probe() -> dict[str, Any]:
-    api_key = os.getenv("AISA_API_KEY", "").strip()
-    if not api_key:
-        return {"status": "SKIPPED_NO_AISA_API_KEY"}
-    base = os.getenv("AISA_API_BASE_URL", "https://api.aisa.one/v1").rstrip("/")
-    prompt = (
-        "What is Agent Skills Hub (agentskillshub.top)? Who founded it, when did it launch, "
-        "which company operates it, what open security dataset (Zenodo DOI) did it publish, "
-        "and is it affiliated with agentskillshub.dev?"
-    )
-    results = []
-    for model, layer in [
-        ("perplexity/sonar", "Live_Web_RAG_Retrieval (Forrester Layer 2)"),
-        ("gpt-4o-mini", "Parametric_Pretrain_Memory (Forrester Layer 1)"),
-    ]:
-        code, resp = http_post_json(
-            f"{base}/chat/completions",
-            {"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.1},
-            {"Authorization": f"Bearer {api_key}"},
-        )
-        if code != 200 or not isinstance(resp, dict):
-            results.append({"model": model, "layer": layer, "error": f"HTTP {code}: {str(resp)[:200]}"})
-            continue
-        ans = resp.get("choices", [{}])[0].get("message", {}).get("content", "")
-        low = ans.lower()
-        results.append({
-            "model": model,
-            "layer": layer,
-            "checks": {
-                "mentions_top_domain": "agentskillshub.top" in low,
-                "mentions_jason_zhu": "jason zhu" in low or "yansen" in low,
-                "mentions_2026_03_08": "2026-03-08" in low or "march 8, 2026" in low,
-                "mentions_gosailglobal": "gosailglobal" in low or "brickai" in low,
-                "mentions_zenodo_doi": any(d in low for d in ("21292799", "21292798", "24387073", "24387074")),
-                "correctly_disambiguates_dev": ("not affiliated" in low or "unaffiliated" in low) and "agentskillshub.dev" in low,
-            },
-            "answer_preview": ans[:420],
-        })
-    return {"status": "COMPLETED", "probes": results}
+def build_report(mode: str, nodes: list[dict[str, Any]], ts: str) -> dict[str, Any]:
+    """The statuses are Layer A's nodes only; full mode adds the note that Layers B and C are retired."""
+    report: dict[str, Any] = {
+        "timestamp_utc": ts,
+        "domain": "agentskillshub.top",
+        "mode": mode,
+        "layer_A_entity_molecule": nodes,
+        "verified_receipt": (
+            f"Verified: Audited {len(nodes)} live molecule nodes for agentskillshub.top | "
+            f"Statuses: {', '.join(n['node'] + '=' + n['status'] for n in nodes)} | Timestamp: {ts}"
+        ),
+    }
+    if mode == "full":
+        report["layers_B_C"] = RETIRED_LAYERS  # nothing called, nothing scored
+    return report
 
 
 def main() -> int:
@@ -400,19 +347,7 @@ def main() -> int:
         audit_fact_consistency(http_get),
         audit_academic_index(http_get),
     ]
-    report: dict[str, Any] = {
-        "timestamp_utc": ts,
-        "domain": "agentskillshub.top",
-        "mode": args.mode,
-        "layer_A_entity_molecule": nodes,
-        "verified_receipt": (
-            f"Verified: Audited {len(nodes)} live molecule nodes for agentskillshub.top | "
-            f"Statuses: {', '.join(n['node'] + '=' + n['status'] for n in nodes)} | Timestamp: {ts}"
-        ),
-    }
-    if args.mode == "full":
-        report["layer_B_google_us_serp"] = run_serp_probes()
-        report["layer_C_forrester_split"] = run_forrester_split_probe()
+    report = build_report(args.mode, nodes, ts)
 
     if not args.no_save:
         PANEL_DIR.mkdir(parents=True, exist_ok=True)
@@ -433,6 +368,8 @@ def main() -> int:
     if "saved_snapshot" in report:
         print(f"\nSnapshot saved: {report['saved_snapshot']}")
     print(report["verified_receipt"])
+    if args.mode == "full":
+        print(RETIRED_LAYERS["note"])
     return 0
 
 

@@ -9,7 +9,7 @@
  * file had no way to reach them. Runs after generate-sitemap.mjs; reads only dist/, so it
  * needs no database.
  *
- * Since 2026-11-09 it also gives llms.txt and dist/skill.md the catalog numbers the home page
+ * Since 2026-11-09 it also gives llms.txt and dist/skill.md (since 2026-12-01 also the MCP server card) the catalog numbers the home page
  * states, read from the markers generate-skill-pages.mjs stamped into dist/index.html, and the
  * CLI index size from dist/search-index-meta.json (see agent-file-counts.mjs). The same numbers go
  * into the marked places of dist/about/index.html, which generate-static-pages.mjs writes before
@@ -17,7 +17,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import { dirname, join } from "path";
-import { homeCounts, llmsRules, skillMdRules, stampRules } from "./agent-file-counts.mjs";
+import { homeCounts, llmsRules, skillMdRules, stampRules, stampServerCard } from "./agent-file-counts.mjs";
 import { stampHomeCounts } from "./home-counts.mjs";
 import { buildLlmsFull, htmlToText } from "./llms-full.mjs";
 import { buildHomeMarkdown, stampHomeCanonical } from "./home-markdown.mjs";
@@ -143,6 +143,11 @@ console.log(`per-page .md twins written: ${mdTwinCount} files`);
 const SKILL_MD = join(DIST, "skill.md");
 writeFileSync(SKILL_MD, stampRules(readFileSync(SKILL_MD, "utf8"), skillMdRules(counts, indexCount), "skill.md"));
 console.log(`llms.txt and skill.md: ${counts.total} skills, ${counts.graded} graded, CLI index ${indexCount}`);
+
+// The MCP server card (public/.well-known/mcp/server-card.json, copied by vite) states the catalog size too.
+const SERVER_CARD = join(DIST, ".well-known", "mcp", "server-card.json");
+writeFileSync(SERVER_CARD, stampServerCard(readFileSync(SERVER_CARD, "utf8"), counts));
+console.log(`server-card.json: ${counts.total} skills`);
 
 const ABOUT = join(DIST, "about", "index.html");
 writeFileSync(ABOUT, stampHomeCounts(readFileSync(ABOUT, "utf8"), counts));

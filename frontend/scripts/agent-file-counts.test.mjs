@@ -9,7 +9,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  aboutKilo, homeCounts, kilo, kiloPlus, llmsRules, skillMdRules, stampRules,
+  aboutKilo, homeCounts, kilo, kiloPlus, llmsRules, skillMdRules, stampRules, stampServerCard,
 } from "./agent-file-counts.mjs";
 
 const COUNTS = { total: "301,000+", graded: "150,000+", "graded-over-100": "97%", "graded-over-1000": "96%" };
@@ -66,4 +66,17 @@ test("stamping twice gives the same file", () => {
   const source = readFileSync("public/skill.md", "utf8");
   const once = stampRules(source, skillMdRules(COUNTS, INDEX_COUNT), "skill.md");
   assert.equal(stampRules(once, skillMdRules(COUNTS, INDEX_COUNT), "skill.md"), once);
+});
+
+test("public server-card.json takes the home page total and stays valid JSON", () => {
+  const source = readFileSync("public/.well-known/mcp/server-card.json", "utf8");
+  const stamped = stampServerCard(source, COUNTS);
+  assert.match(JSON.parse(stamped).description, /get install commands for 301,000\+ open-source AI agent skills/);
+  assert.equal(stampServerCard(stamped, COUNTS), stamped);
+  assert.throws(() => stampServerCard(source.replace("install commands for", "installs for"), COUNTS), /server-card\.json/);
+});
+
+test("public/llms.txt opens with the standard Agent Skills Hub description (2026-12-01)", () => {
+  const llms = readFileSync("public/llms.txt", "utf8");
+  assert.match(llms, /^# Agent Skills Hub\n\n> Agent Skills Hub \(agentskillshub\.top\) indexes open-source AI agent skills, MCP servers and agent tools and security-grades them against public rules; it was founded by Jason Zhu and is operated by GoSailGlobal LLC\.\n/);
 });

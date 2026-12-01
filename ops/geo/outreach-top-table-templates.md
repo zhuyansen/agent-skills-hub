@@ -73,4 +73,4 @@ Open lightweight GitHub Discussions / PRs on top `Safe`-graded repos (`>500★`)
 ```markdown
 [![Security-graded by Agent Skills Hub](https://agentskillshub.top/badge/{owner}/{repo}.svg)](https://agentskillshub.top/audit/{owner}/{repo}/)
 ```
-Track GitHub adoption monthly via `python3 ops/geo/entity_audit.py --mode full` (`github_badge_adoption` probe).
+Track GitHub adoption by hand (search GitHub for `agentskillshub.top/badge/`): the `github_badge_adoption` probe in `entity_audit.py --mode full` went with Layer B, retired on 2026-12-01 (its GoAnyAPI calls failed on every run).

@@ -271,11 +271,78 @@ class FreezeTests(unittest.TestCase):
 
 
 class BlogPageTests(unittest.TestCase):
-    def test_blog_posts_with_json_ld_are_found_as_site_paths(self):
+    def test_every_blog_post_is_found_as_a_site_path_but_not_the_indexes(self):
         paths = blog_pages()
         self.assertTrue(paths)
         self.assertTrue(all(p.startswith("/blog/") and p.endswith("/") for p in paths))
-        self.assertNotIn("/blog/", paths)  # the index carries no JSON-LD
+        self.assertNotIn("/blog/", paths)
+        self.assertNotIn("/blog/zh/", paths)
+
+    def test_a_post_without_json_ld_still_counts_as_a_post(self):
+        # 2026-11-29: four posts had no JSON-LD and were never treated as posts, so rule 11 could not fire.
+        bare = "<html><head><title>x</title></head><body><h1>x</h1></body></html>"
+        r = check_pages({"/blog/new-post/": bare}, PROFILES, {"/blog/new-post/"})
+        self.assertEqual([(i["rule"], i["detail"]) for i in r["issues"]], [(11, "博客页没有 JSON-LD")])
+
+    def test_posts_only_in_the_blog_sitemap_are_checked(self):
+        bodies = {
+            SITEMAP: f"<sitemapindex><sitemap><loc>{SITE}/sitemap-blog.xml</loc></sitemap></sitemapindex>",
+            f"{SITE}/sitemap-blog.xml": f"<urlset><url><loc>{SITE}/blog/</loc></url>"
+                                        f"<url><loc>{SITE}/blog/built-elsewhere/</loc></url></urlset>",
+            f"{SITE}/": NEW_HOME,
+            PERSON_SOURCE: page({"@type": "Person", "@id": PERSON, "sameAs": sorted(PROFILES),
+                                 "alternateName": ["祝彦森", "Yansen Zhu"]}),
+        }
+
+        def get(url, headers=None, timeout=12.0):
+            if url in bodies:
+                return 200, {}, bodies[url]
+            return 200, {}, NEW_BLOG if "/blog/" in url and not url.endswith("/blog/built-elsewhere/") and not url.endswith("/blog/") else "<html></html>"
+
+        r = audit_entity_edges(get, today=AFTER)
+        self.assertIn("/blog/built-elsewhere/", r["blog_pages"])
+        self.assertNotIn("/blog/", r["blog_pages"])
+        self.assertEqual([(i["rule"], i["page"]) for i in r["issues"]], [(11, "/blog/built-elsewhere/")])
+
+
+ORG_9 = ["https://x.com/agentskillshub", "https://github.com/zhuyansen/agent-skills-hub", "https://glama.ai/a",
+         "https://smithery.ai/b", "https://alternativeto.net/c"]
+
+
+def org_page(same_as):
+    return page({"@type": "Organization", "@id": ASH_ORG, "name": "Agent Skills Hub", "sameAs": same_as})
+
+
+class SameAsAcrossPagesTests(unittest.TestCase):
+    def test_the_11_29_drift_is_found_on_the_page_that_lacks_three(self):
+        r = check_pages({"/about/": org_page(ORG_9), "/x/": org_page(ORG_9), "/ai-info/": org_page(ORG_9[:2])},
+                        PROFILES, set())
+        drift = [i for i in r["issues"] if i["rule"] == 13]
+        self.assertEqual([i["page"] for i in drift], ["/ai-info/"])
+        ai = next(i for i in drift if i["page"] == "/ai-info/")
+        self.assertIn("https://glama.ai/a", ai["detail"])
+        self.assertTrue(ai["fix"])
+
+    def test_on_a_tie_the_home_page_is_the_reference(self):
+        r = check_pages({"/": org_page(ORG_9), "/ai-info/": org_page(ORG_9[:2])}, PROFILES, set())
+        self.assertEqual([(i["rule"], i["page"]) for i in r["issues"] if i["rule"] == 13], [(13, "/ai-info/")])
+
+    def test_same_set_in_any_order_and_bare_references_pass(self):
+        ref = page({"@type": "WebPage", "publisher": {"@id": ASH_ORG, "name": "Agent Skills Hub"}})
+        r = check_pages({"/c/": org_page(ORG_9), "/a/": org_page(list(reversed(ORG_9))), "/b/": ref}, PROFILES, set())
+        self.assertEqual(r["issues"], [])
+
+    def test_the_person_is_left_to_rule_2_while_jasonzhu_ai_is_read(self):
+        person = lambda same: page({"@type": "Person", "@id": PERSON, "name": "Jason Zhu", "sameAs": same})  # noqa: E731
+        pages = {"/a/": person(sorted(PROFILES)), "/b/": person(sorted(PROFILES)[:1])}
+        self.assertEqual(rules(check_pages(pages, PROFILES, set())), [2])
+        self.assertEqual(rules(check_pages(pages, None, set())), [13])
+
+    def test_a_drift_on_a_frozen_page_is_held(self):
+        pages = {"/about/": org_page(ORG_9), "/ai-info/": org_page(ORG_9), "/best/x/": org_page(ORG_9[:3])}
+        r = hold_frozen(check_pages(pages, PROFILES, set()), pages, DURING)
+        self.assertEqual(r["issues"], [])
+        self.assertEqual([(i["rule"], i["page"]) for i in r["frozen"]], [(13, "/best/x/")])
 
 
 if __name__ == "__main__":

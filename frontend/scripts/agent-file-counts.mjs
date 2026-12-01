@@ -1,9 +1,13 @@
 /**
- * The catalog numbers in the two files written for AI agents, dist/llms.txt and dist/skill.md,
+ * The catalog numbers in the files written for AI agents, dist/llms.txt, dist/skill.md and (since
+ * 2026-12-01) dist/.well-known/mcp/server-card.json,
  * copied from the numbers this build has just stamped on the home page (home-counts.mjs), so an
  * agent reads the same figures a person sees. Until 2026-11-09 both files were hand-written and
  * months behind: llms.txt said 186,000+ skills and 24,000+ graded while the home page said
  * 267,000+ and 132,000+, and skill.md put the CLI's catalog at ~20K when it held 49,747.
+ *
+ * The MCP server card said 267,000+ by hand on 2026-12-01 while the home page said 287,000+ (inside the fact
+ * check's 20% tolerance, so nothing reported it); it is stamped from the same markers now.
  *
  * Only the sentences listed below change, and each must appear exactly once. A reworded sentence
  * stops the build instead of shipping a file with some numbers updated and others stale.
@@ -62,6 +66,20 @@ export function skillMdRules(counts, indexCount) {
     { pattern: /(catalog of ~)\d+K( skills locally)/, value: aboutKilo(indexCount) },
     { pattern: /(holds the ~)\d+K( with stars ≥ )/, value: aboutKilo(indexCount) },
   ];
+}
+
+/** The MCP server card's description, the one place the card states the catalog size. */
+export function serverCardRules(counts) {
+  return [
+    { pattern: /(get install commands for )[\d,]+\+( open-source AI agent skills)/, value: counts.total },
+  ];
+}
+
+/** The server card with its numbers stamped; throws if the result is not valid JSON. */
+export function stampServerCard(text, counts) {
+  const out = stampRules(text, serverCardRules(counts), "server-card.json");
+  JSON.parse(out);
+  return out;
 }
 
 /** `text` with each rule's number replaced. Throws when a rule's sentence is missing or repeated. */
