@@ -19,7 +19,7 @@ export function buyerEmail(sku: Sku, key: string): { subject: string; html: stri
 const TITLES: Record<Sku, string> = {
   pro: "⚡ Pro Membership — ", cigate: "🛡️ Team CI Skill Gate — ",
   fasttrack: "🚀 48h Fast-Track Review — ", sponsor: "⭐ Homepage Rail Sponsor — ",
-  deep_audit: "💰 Deep Audit order — ",
+  deep_audit: "💰 Deep Audit order — ", gosailclub: "⛵ GoSail Club Starter ($49/yr) — ",
 };
 
 function checklist(sku: Sku, target: string): string {
@@ -32,6 +32,10 @@ function checklist(sku: Sku, target: string): string {
       "Add sponsor entry to `frontend/src/data/sponsors.ts` (`rel=\"sponsored\"`) and deploy",
       "Email live homepage screenshot + complimentary Fast-Track audit offer to sponsor"],
     deep_audit: [`Run deep audit on \`${target}\``, "Write report", "Send report to customer"],
+    gosailclub: [
+      "Confirm GoSail Club welcome email (`GSC-...` + `ash_pro_...` + `/en/dashboard` access) delivered",
+      "Welcome member if they add WeChat / reply by email",
+    ],
   };
   return [...lines[sku], "Close this issue"].map((l) => `- [ ] ${l}\n`).join("");
 }

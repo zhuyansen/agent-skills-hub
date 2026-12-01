@@ -2,7 +2,7 @@ name: Stripe order poll
 
 on:
   schedule:
-    - cron: "7,37 * * * *" # every 30 min (offset to dodge top-of-hour queue)
+    - cron: "*/5 * * * *" # every 5 min fallback behind Supabase stripe-fulfill webhook
   workflow_dispatch:
     inputs:
       test_notification:

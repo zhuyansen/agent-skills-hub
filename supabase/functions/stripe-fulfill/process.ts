@@ -15,6 +15,7 @@ export interface Deps {
   earlyBirdSold(): Promise<number | null>;
   createIssue(title: string, body: string): Promise<string>;
   capturePurchase(session: Session, sku: Sku): Promise<boolean>;
+  fulfillGosailClub?(session: Session): Promise<string>;
 }
 
 export type Outcome =
@@ -30,13 +31,17 @@ export async function processSession(s: Session, deps: Deps): Promise<Outcome> {
   if (s.livemode !== true) return { done: false, reason: "test_mode" };
   if (await deps.orderRecorded(s.id)) return { done: false, reason: "already_recorded" };
   const [sku, target] = classified;
-  const keyStatus = await deliverKey(s, sku, deps);
+  const keyStatus = sku === "gosailclub"
+    ? (deps.fulfillGosailClub ? await deps.fulfillGosailClub(s) : "pending_poll_fallback")
+    : await deliverKey(s, sku, deps);
   const alert = operatorAlert(s, sku, target, keyStatus, await deps.earlyBirdSold(), EARLY_BIRD_LIMIT);
   if (!(await deps.sendEmail(deps.alertEmail, alert.subject, alert.html))) throw new Error("operator alert failed");
   const issue = orderIssue(s, sku, target, keyStatus);
   const issueUrl = await deps.createIssue(issue.title, issue.body);
-  // After the issue, as in the poll: the issue marks the order done, so a retry never reports it twice.
-  await deps.capturePurchase(s, sku);
+  // GoSail Club records checkout_completed directly in jasonzhu.ai's PostHog project.
+  if (sku !== "gosailclub") {
+    await deps.capturePurchase(s, sku);
+  }
   return { done: true, sku, keyStatus, issueUrl };
 }
 

@@ -139,3 +139,28 @@ Deno.test("a key that could not be kept for the success page is called out in th
   const out = await processSession(order(), deps);
   assert(out.done && out.keyStatus === "issued_and_emailed+success_page_failed");
 });
+
+Deno.test("a GoSail Club checkout on the shared $49/yr link routes to jasonzhu.ai fulfillment", async () => {
+  const clubSession = order({
+    payment_link: "plink_1Uci7YC0OZ4h2np2hIc1ZLGo",
+    client_reference_id: "gosailclub--sc123--octocat--REF88--en__ph_vis99",
+    amount_total: 4900,
+  });
+  assertEquals(classify(clubSession), ["gosailclub", "octocat/en"]);
+  const { deps, calls } = stubDeps({
+    fulfillGosailClub: (s) => (calls.push(`gosail ${s.id}`), Promise.resolve("club_issued_and_emailed")),
+  });
+  const out = await processSession(clubSession, deps);
+  assertEquals(out, {
+    done: true,
+    sku: "gosailclub",
+    keyStatus: "club_issued_and_emailed",
+    issueUrl: "https://github.com/o/r/issues/9",
+  });
+  assertEquals(calls, [
+    "recorded?",
+    "gosail cs_live_a1",
+    "mail ops@example.com 💰 49.00 USD [gosailclub] 成交:octocat/en",
+    "issue ⛵ GoSail Club Starter ($49/yr) — octocat/en",
+  ]);
+});

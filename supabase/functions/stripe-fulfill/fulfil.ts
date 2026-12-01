@@ -26,7 +26,7 @@ export type Session = {
   created?: number;
 };
 
-export type Sku = "pro" | "cigate" | "fasttrack" | "sponsor" | "deep_audit";
+export type Sku = "pro" | "cigate" | "fasttrack" | "sponsor" | "deep_audit" | "gosailclub";
 
 export const EARLY_BIRD_LINK = "plink_1UchmqC0OZ4h2np2kGFSR5Qr";
 export const EARLY_BIRD_LIMIT = 100;
@@ -35,7 +35,7 @@ export const WEBHOOK_WINDOW_SECONDS = 600;
 export const SIGNATURE_TOLERANCE_SECONDS = 300;
 
 export const PAYMENT_LINK_SKUS: Record<string, Sku> = {
-  "plink_1Uci7YC0OZ4h2np2hIc1ZLGo": "pro", // $49/yr standard
+  "plink_1Uci7YC0OZ4h2np2hIc1ZLGo": "pro", // $49/yr standard (also shared with GoSail Club via gosailclub-- prefix)
   [EARLY_BIRD_LINK]: "pro", // $29/yr early bird
   "plink_1UchmwC0OZ4h2np2J1kAJkOW": "fasttrack", // $49 one-time (legacy)
   "plink_1UgzRAC0OZ4h2np2aID8YJyu": "fasttrack", // $19 one-time launch promo
@@ -44,12 +44,35 @@ export const PAYMENT_LINK_SKUS: Record<string, Sku> = {
 };
 
 const PREFIXES: [string, Sku, string][] = [
+  ["gosailclub--", "gosailclub", "club-starter"],
   ["pro--", "pro", "pro-member"],
   ["cigate--", "cigate", "team-ci-gate"],
   ["fasttrack--", "fasttrack", "(not provided)"],
   ["sponsor--", "sponsor", "homepage-rail"],
 ];
-const META_SKUS = new Set(["pro", "fasttrack", "cigate", "sponsor", "deep_audit"]);
+const META_SKUS = new Set(["pro", "fasttrack", "cigate", "sponsor", "deep_audit", "gosailclub"]);
+
+export interface GosailClubRef {
+  intentId: string;
+  github: string;
+  refCode: string;
+  lang: string;
+  posthogDistinctId: string;
+}
+
+/** Parse `gosailclub--<intentId>--<gh>--<ref>--<lang>__ph_<distinctId>`. */
+export function parseGosailClubRef(raw: string | null | undefined): GosailClubRef {
+  const [clean, phId] = splitClientRef(raw);
+  const rest = clean.startsWith("gosailclub--") ? clean.slice("gosailclub--".length) : clean;
+  const [intentId = "", gh = "", ref = "", lang = "en"] = rest.split("--");
+  return {
+    intentId,
+    github: gh && gh !== "nogh" ? gh : "",
+    refCode: ref && ref !== "noref" ? ref : "",
+    lang: lang === "zh" ? "zh" : "en",
+    posthogDistinctId: phId,
+  };
+}
 
 /** "pro--web__ph_<id>" -> ["pro--web", "<id>"]. */
 export function splitClientRef(raw: string | null | undefined): [string, string] {
@@ -74,6 +97,11 @@ export function classify(s: Session): [Sku, string] | null {
   if (META_SKUS.has(metaSku)) {
     const target = ref.includes("--") ? ref.split("--").slice(1).join("--").replaceAll("--", "/") : (ref || "(self-serve)");
     return [metaSku as Sku, target];
+  }
+  if (ref.startsWith("gosailclub--")) {
+    const parsed = parseGosailClubRef(s.client_reference_id);
+    const label = parsed.github ? `${parsed.github}/${parsed.lang}` : `club-starter/${parsed.lang}`;
+    return ["gosailclub", label];
   }
   for (const [prefix, sku, fallback] of PREFIXES) {
     if (ref.startsWith(prefix)) return [sku, ref.slice(prefix.length).replaceAll("--", "/") || fallback];

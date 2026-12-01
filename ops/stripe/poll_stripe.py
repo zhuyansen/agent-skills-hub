@@ -190,6 +190,23 @@ def split_client_ref(raw_ref: str) -> tuple[str, str]:
     return ref, ""
 
 
+def parse_gosailclub_ref(raw_ref: str) -> dict[str, str]:
+    clean, ph_id = split_client_ref(raw_ref)
+    rest = clean.removeprefix("gosailclub--")
+    parts = rest.split("--")
+    intent_id = parts[0] if len(parts) > 0 else ""
+    gh = parts[1] if len(parts) > 1 else ""
+    ref_code = parts[2] if len(parts) > 2 else ""
+    lang = parts[3] if len(parts) > 3 else "en"
+    return {
+        "intent_id": intent_id,
+        "github": gh if gh and gh != "nogh" else "",
+        "ref_code": ref_code if ref_code and ref_code != "noref" else "",
+        "lang": "zh" if lang == "zh" else "en",
+        "posthog_distinct_id": ph_id,
+    }
+
+
 def is_ours(session: dict) -> bool:
     """The Stripe account also sells other products; only fulfill sessions that are provably ours."""
     meta = session.get("metadata") or {}
@@ -197,7 +214,7 @@ def is_ours(session: dict) -> bool:
     return (
         session.get("payment_link") in PAYMENT_LINK_SKUS
         or meta.get("source") == "agentskillshub"
-        or ref.startswith(("pro--", "cigate--", "fasttrack--", "sponsor--"))
+        or ref.startswith(("gosailclub--", "pro--", "cigate--", "fasttrack--", "sponsor--"))
     )
 
 
@@ -212,11 +229,15 @@ def classify_session(session: dict) -> tuple[str, str] | None:
     ref, _ = split_client_ref(session.get("client_reference_id") or "")
     meta_sku = str(meta.get("sku") or "").lower()
 
-    if meta_sku in {"pro", "fasttrack", "cigate", "sponsor", "deep_audit"}:
+    if meta_sku in {"pro", "fasttrack", "cigate", "sponsor", "deep_audit", "gosailclub"}:
         sku = meta_sku
         target = ref.split("--", 1)[1].replace("--", "/") if "--" in ref else (ref or "(self-serve)")
         return sku, target
 
+    if ref.startswith("gosailclub--"):
+        parsed = parse_gosailclub_ref(session.get("client_reference_id") or "")
+        label = f"{parsed['github']}/{parsed['lang']}" if parsed["github"] else f"club-starter/{parsed['lang']}"
+        return "gosailclub", label
     if ref.startswith("pro--"):
         target = ref.removeprefix("pro--").replace("--", "/") or "pro-member"
         return "pro", target
@@ -325,6 +346,58 @@ def send_buyer_key_email(buyer_email: str, sku: str, issued_key: str) -> bool:
         return False
 
 
+GOSAIL_FULFILL_URL = os.environ.get(
+    "GOSAIL_FULFILL_URL", "https://jasonzhu.ai/api/checkout/stripe/fulfill"
+)
+
+
+def fulfill_gosailclub_order(session: dict, buyer_email: str) -> str:
+    """Delegate GoSail Club Starter ($49/yr) provisioning to jasonzhu.ai.
+
+    Returns 'retry_later' on transient 5xx / network errors so process_session skips
+    creating the GitHub issue and the next 5-min cron tick retries automatically.
+    """
+    if not (ISSUE_SECRET and buyer_email and "@" in buyer_email):
+        return "pending_manual_issue"
+    parsed = parse_gosailclub_ref(session.get("client_reference_id") or "")
+    payload = json.dumps({
+        "session_id": session["id"],
+        "email": buyer_email,
+        "amount_cents": int(session.get("amount_total") or 4900),
+        "intent_id": parsed["intent_id"],
+        "github": parsed["github"],
+        "ref_code": parsed["ref_code"],
+        "lang": parsed["lang"],
+        "posthog_distinct_id": parsed["posthog_distinct_id"],
+    }).encode()
+    try:
+        out = http_json(
+            GOSAIL_FULFILL_URL,
+            {
+                "Authorization": f"Bearer {ISSUE_SECRET}",
+                "Content-Type": "application/json",
+            },
+            data=payload,
+            method="POST",
+        )
+        if not out.get("ok"):
+            return "retry_later"
+        status = str(out.get("status") or "club_fulfilled")
+        if status == "completed":
+            return (
+                "club_issued_manual_email_needed"
+                if out.get("emailSent") is False
+                else "club_issued_and_emailed"
+            )
+        return status
+    except urllib.error.HTTPError as exc:
+        print(f"WARNING: gosailclub fulfill HTTP {exc.code} for {session['id']}")
+        return "retry_later" if exc.code >= 500 or exc.code == 429 else f"http_{exc.code}"
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        print(f"WARNING: gosailclub fulfill network error for {session['id']}: {type(exc).__name__}")
+        return "retry_later"
+
+
 def create_issue(session: dict, sku: str, target: str, key_status: str) -> str:
     amount = (session.get("amount_total") or 0) / 100
     currency = (session.get("currency") or "usd").upper()
@@ -336,6 +409,7 @@ def create_issue(session: dict, sku: str, target: str, key_status: str) -> str:
         "fasttrack": f"🚀 48h Fast-Track Review — {target}",
         "sponsor": f"⭐ Homepage Rail Sponsor — {target}",
         "deep_audit": f"💰 Deep Audit order — {target}",
+        "gosailclub": f"⛵ GoSail Club Starter ($49/yr) — {target}",
     }
     checklists = {
         "pro": (
@@ -363,6 +437,11 @@ def create_issue(session: dict, sku: str, target: str, key_status: str) -> str:
             f"- [ ] Run deep audit on `{target}`\n"
             "- [ ] Write report\n"
             "- [ ] Send report to customer\n"
+            "- [ ] Close this issue\n"
+        ),
+        "gosailclub": (
+            "- [ ] Confirm GoSail Club welcome email (`GSC-...` + `ash_pro_...` + `/en/dashboard` access) delivered\n"
+            "- [ ] Welcome member if they add WeChat / reply by email\n"
             "- [ ] Close this issue\n"
         ),
     }
@@ -540,29 +619,36 @@ def write_summary(sessions: list[dict]) -> dict:
     return summary
 
 
-def process_session(session: dict) -> str:
+def process_session(session: dict) -> str | None:
     sku, target = classify_session(session)
     buyer_email = (session.get("customer_details") or {}).get("email", "")
-    key_res = issue_member_key(session, sku, buyer_email)
 
-    key_status = "n/a"
-    if isinstance(key_res, dict):
-        status = key_res.get("status", "unknown")
-        raw_key = key_res.get("key") or ""
-        if status == "issued" and raw_key:
-            sent = send_buyer_key_email(buyer_email, sku, raw_key)
-            key_status = "issued_and_emailed" if sent else "issued_manual_email_needed"
-        else:
-            key_status = str(status)
-    elif sku in {"pro", "cigate"}:
-        key_status = "pending_manual_issue"
+    if sku == "gosailclub":
+        key_status = fulfill_gosailclub_order(session, buyer_email)
+        if key_status == "retry_later":
+            print(f"Deferring {session['id']} to next 5-min poll after transient gosailclub error.")
+            return None
+    else:
+        key_res = issue_member_key(session, sku, buyer_email)
+        key_status = "n/a"
+        if isinstance(key_res, dict):
+            status = key_res.get("status", "unknown")
+            raw_key = key_res.get("key") or ""
+            if status == "issued" and raw_key:
+                sent = send_buyer_key_email(buyer_email, sku, raw_key)
+                key_status = "issued_and_emailed" if sent else "issued_manual_email_needed"
+            else:
+                key_status = str(status)
+        elif sku in {"pro", "cigate"}:
+            key_status = "pending_manual_issue"
 
     sync_subscriptions([session])
     send_alert(session, sku, target, "https://dashboard.stripe.com/payments", key_status)
     issue_url = create_issue(session, sku, target, key_status)
-    # The issue marks the order done (main() skips sessions that have one). Sent before
-    # it, a failed alert or issue made every 30-min retry report the purchase again.
-    send_posthog_purchase(session, sku)
+    # The issue marks the order done (main() skips sessions that have one).
+    # GoSail Club records checkout_completed directly in jasonzhu.ai's PostHog project.
+    if sku != "gosailclub":
+        send_posthog_purchase(session, sku)
     return issue_url
 
 
@@ -572,7 +658,7 @@ def send_test_notification() -> int:
     payload = {"from": EMAIL_FROM, "to": [ALERT_EMAIL],
                "subject": "【测试】Agent Skills Hub Stripe 收款通知已启用",
                "html": "<p>这是一封通知通道测试邮件，没有产生扣款或订单。</p>"
-                       "<p>订单提醒每 30 分钟检查一次，包含金额、产品、发码状态和早鸟销量。</p>"}
+                       "<p>订单提醒每 5 分钟兜底检查一次（Supabase webhook 实时发货），包含金额、产品、发码状态和早鸟销量。</p>"}
     out = http_json("https://api.resend.com/emails",
                     {"Authorization": f"Bearer {RESEND_KEY}", "Content-Type": "application/json"},
                     json.dumps(payload).encode(), "POST")
@@ -608,10 +694,13 @@ def main() -> int:
     seen = existing_order_ids() if sessions else set()
     cutoff = int(time.time()) - LOOKBACK_SECONDS
     new = pending_orders(sessions, seen, cutoff, int(time.time()) - WEBHOOK_WINDOW_SECONDS)
+    recorded = 0
     for session in new:
         issue_url = process_session(session)
-        print(f"NEW ORDER: {session['id']} → {issue_url}")
-    print(f"Orders: {len(new)} new; early bird: {EARLY_BIRD_SOLD}/{EARLY_BIRD_LIMIT}.")
+        if issue_url:
+            recorded += 1
+            print(f"NEW ORDER: {session['id']} → {issue_url}")
+    print(f"Orders: {recorded}/{len(new)} recorded; early bird: {EARLY_BIRD_SOLD}/{EARLY_BIRD_LIMIT}.")
     return 0
 
 
