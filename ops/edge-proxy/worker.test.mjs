@@ -10,6 +10,8 @@ import worker, {
   isTelemetryPath,
   writeTelemetryPoint,
   auditFallbackPath,
+  drainEntry,
+  forwardCrawlerLog,
 } from "./worker.js";
 
 test("prefersMarkdown respects Accept quality values", () => {
@@ -298,5 +300,85 @@ test("remote Streamable HTTP MCP endpoint serves tools/list and executes search_
   } finally {
     globalThis.fetch = origFetch;
     resetMcpCacheForTests();
+  }
+});
+
+function crawlerRequest(userAgent, path = "/best/claude-skills/") {
+  return new Request(`https://agentskillshub.top${path}`, {
+    headers: { "User-Agent": userAgent, "CF-Connecting-IP": "203.0.113.7", "CF-Ray": "abc123-SIN" },
+  });
+}
+
+test("drainEntry records a crawler request and skips a visitor", () => {
+  const request = crawlerRequest("Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)");
+  const response = new Response("x", { status: 404, headers: { "Content-Length": "1" } });
+  const entry = drainEntry(request, new URL(request.url), response, 1796100000000);
+  assert.deepEqual(entry, {
+    id: "ash-edge-abc123-SIN",
+    source: "external",
+    timestamp: 1796100000000,
+    proxy: {
+      timestamp: 1796100000000,
+      host: "agentskillshub.top",
+      path: "/best/claude-skills/",
+      method: "GET",
+      statusCode: 404,
+      userAgent: ["Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)"],
+      clientIp: "203.0.113.7",
+      responseByteSize: 1,
+    },
+  });
+  const visitor = crawlerRequest("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15");
+  assert.equal(drainEntry(visitor, new URL(visitor.url), response), null);
+});
+
+test("forwardCrawlerLog signs the record and stays off without secrets or for visitors", async () => {
+  const sent = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (target, init) => {
+    sent.push({ target, init });
+    return new Response("{}");
+  };
+  try {
+    const waits = [];
+    const ctx = { waitUntil: (promise) => waits.push(promise) };
+    const env = { GEO_DRAIN_URL: "https://relay.example/drain", GEO_DRAIN_SECRET: "s3cret" };
+    const request = crawlerRequest("ClaudeBot/1.0");
+    const url = new URL(request.url);
+    const response = new Response("ok", { status: 200 });
+
+    assert.equal(forwardCrawlerLog({}, ctx, request, url, response), false);
+    assert.equal(forwardCrawlerLog(env, ctx, crawlerRequest("Mozilla/5.0 Safari/605.1.15"), url, response), false);
+    assert.equal(waits.length, 0);
+
+    assert.equal(forwardCrawlerLog(env, ctx, request, url, response), true);
+    await Promise.all(waits);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].target, "https://relay.example/drain");
+    const { createHmac } = await import("node:crypto");
+    const expected = createHmac("sha1", "s3cret").update(sent[0].init.body).digest("hex");
+    assert.equal(sent[0].init.headers["x-vercel-signature"], expected);
+    const [entry] = JSON.parse(sent[0].init.body);
+    assert.equal(entry.proxy.path, "/best/claude-skills/");
+    assert.equal(entry.proxy.statusCode, 200);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("a relay that throws never breaks the response", async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => {
+    throw new Error("relay down");
+  };
+  try {
+    const waits = [];
+    const ctx = { waitUntil: (promise) => waits.push(promise) };
+    const env = { GEO_DRAIN_URL: "https://relay.example/drain", GEO_DRAIN_SECRET: "s3cret" };
+    const request = crawlerRequest("GPTBot/1.0");
+    assert.equal(forwardCrawlerLog(env, ctx, request, new URL(request.url), new Response("ok")), true);
+    await Promise.all(waits);
+  } finally {
+    globalThis.fetch = realFetch;
   }
 });

@@ -12,6 +12,9 @@
  *      `ash_ai_crawl_log`) for core pages (skipping `/audit/*`, zero KV writes).
  *   4. A 301 from an audit page the build no longer writes to the repo's skill
  *      page, which carries the same grade (auditGoneRedirect, 2026-11).
+ *   5. One log record per crawler request, posted to the crawler-log relay
+ *      (forwardCrawlerLog, 2026-12). Off unless GEO_DRAIN_URL and
+ *      GEO_DRAIN_SECRET are set as Worker secrets.
  */
 
 import { OFFICIAL_BOT_CIDRS } from "./bot-ranges.js";
@@ -234,6 +237,75 @@ function scheduleTelemetry(env, _ctx, request, url, response) {
   }
 }
 
+/**
+ * Same test the relay applies: it keeps crawler requests and drops visitors, so
+ * a visitor's address or path never leaves the Worker.
+ */
+const DRAIN_CRAWLER = /bot|crawl|spider|slurp|fetch|agent|-user|cohere|anthropic|openai|perplexity|gemini|mistral|kimi|bytedance|petal/i;
+
+/**
+ * One request as a log-drain record (the shape Vercel Log Drains use, which the
+ * relay and GEOInflow already read), or null for a request that is not a crawler's.
+ */
+export function drainEntry(request, url, response, now = Date.now()) {
+  const userAgent = request.headers.get("User-Agent") || "";
+  if (!DRAIN_CRAWLER.test(userAgent)) return null;
+  const ray = request.headers.get("CF-Ray") || crypto.randomUUID();
+  return {
+    id: `ash-edge-${ray}`,
+    source: "external",
+    timestamp: now,
+    proxy: {
+      timestamp: now,
+      host: url.hostname,
+      path: url.pathname.length > 500 ? url.pathname.slice(0, 500) : url.pathname,
+      method: request.method,
+      statusCode: response.status,
+      userAgent: [userAgent.slice(0, 500)],
+      clientIp: request.headers.get("CF-Connecting-IP") || "",
+      responseByteSize: Number(response.headers.get("Content-Length")) || 0,
+    },
+  };
+}
+
+async function hmacSha1Hex(secret, body) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-1" },
+    false,
+    ["sign"],
+  );
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body)));
+  return Array.from(mac, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Posts a crawler request's record to the relay after the response is on its
+ * way. A relay that is down or slow never touches the page: the send runs in
+ * waitUntil and its failure is dropped.
+ */
+export function forwardCrawlerLog(env, ctx, request, url, response) {
+  const target = env && env.GEO_DRAIN_URL;
+  const secret = env && env.GEO_DRAIN_SECRET;
+  if (!target || !secret || !ctx || typeof ctx.waitUntil !== "function") return false;
+  const entry = drainEntry(request, url, response);
+  if (!entry) return false;
+  const body = JSON.stringify([entry]);
+  ctx.waitUntil(
+    hmacSha1Hex(secret, body)
+      .then((signature) =>
+        fetch(target, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-vercel-signature": signature },
+          body,
+        }),
+      )
+      .catch(() => {}),
+  );
+  return true;
+}
+
 function estimateTokens(markdown) {
   return String(Math.max(1, Math.ceil(markdown.length / 4)));
 }
@@ -293,46 +365,52 @@ export async function auditGoneRedirect(url, originResponse) {
 
 export default {
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
-      return handleMcpRequest(request, url);
-    }
-    const isRead = request.method === "GET" || request.method === "HEAD";
-    if (isRead && isHomepagePath(url.pathname) && prefersMarkdown(request.headers.get("Accept"))) {
-      const mdResponse = await serveMarkdownHome(request, url);
-      if (mdResponse) {
-        scheduleTelemetry(env, ctx, request, url, mdResponse);
-        return mdResponse;
-      }
-    }
-
-    const originResponse = await fetch(request);
-    if (!isHomepagePath(url.pathname)) {
-      const moved = isRead ? await auditGoneRedirect(url, originResponse) : null;
-      let response = moved || originResponse;
-      if (isRead && !moved && response.status === 200 && url.pathname.endsWith(".md") && url.pathname !== "/index.md" && url.pathname !== "/skill.md") {
-        const canonicalPath = `${url.pathname.slice(0, -3)}/`;
-        const body = request.method === "HEAD" ? null : await response.text();
-        const headers = new Headers(response.headers);
-        headers.set("Content-Type", "text/markdown; charset=utf-8");
-        headers.set("Link", `<${url.origin}${canonicalPath}>; rel="canonical"`);
-        if (body !== null) headers.set("x-markdown-tokens", estimateTokens(body));
-        response = new Response(body, { status: 200, headers });
-      }
-      scheduleTelemetry(env, ctx, request, url, response);
-      return response;
-    }
-
-    const headers = new Headers(originResponse.headers);
-    headers.set("Link", HOME_LINK_HEADER);
-    headers.set("Origin-Trial", WEBMCP_ORIGIN_TRIAL_TOKEN);
-    appendVaryAccept(headers);
-    const finalResp = new Response(originResponse.body, {
-      status: originResponse.status,
-      statusText: originResponse.statusText,
-      headers,
-    });
-    scheduleTelemetry(env, ctx, request, url, finalResp);
-    return finalResp;
+    const response = await handle(request, env, ctx);
+    forwardCrawlerLog(env, ctx, request, new URL(request.url), response);
+    return response;
   },
 };
+
+async function handle(request, env, ctx) {
+  const url = new URL(request.url);
+  if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
+    return handleMcpRequest(request, url);
+  }
+  const isRead = request.method === "GET" || request.method === "HEAD";
+  if (isRead && isHomepagePath(url.pathname) && prefersMarkdown(request.headers.get("Accept"))) {
+    const mdResponse = await serveMarkdownHome(request, url);
+    if (mdResponse) {
+      scheduleTelemetry(env, ctx, request, url, mdResponse);
+      return mdResponse;
+    }
+  }
+
+  const originResponse = await fetch(request);
+  if (!isHomepagePath(url.pathname)) {
+    const moved = isRead ? await auditGoneRedirect(url, originResponse) : null;
+    let response = moved || originResponse;
+    if (isRead && !moved && response.status === 200 && url.pathname.endsWith(".md") && url.pathname !== "/index.md" && url.pathname !== "/skill.md") {
+      const canonicalPath = `${url.pathname.slice(0, -3)}/`;
+      const body = request.method === "HEAD" ? null : await response.text();
+      const headers = new Headers(response.headers);
+      headers.set("Content-Type", "text/markdown; charset=utf-8");
+      headers.set("Link", `<${url.origin}${canonicalPath}>; rel="canonical"`);
+      if (body !== null) headers.set("x-markdown-tokens", estimateTokens(body));
+      response = new Response(body, { status: 200, headers });
+    }
+    scheduleTelemetry(env, ctx, request, url, response);
+    return response;
+  }
+
+  const headers = new Headers(originResponse.headers);
+  headers.set("Link", HOME_LINK_HEADER);
+  headers.set("Origin-Trial", WEBMCP_ORIGIN_TRIAL_TOKEN);
+  appendVaryAccept(headers);
+  const finalResp = new Response(originResponse.body, {
+    status: originResponse.status,
+    statusText: originResponse.statusText,
+    headers,
+  });
+  scheduleTelemetry(env, ctx, request, url, finalResp);
+  return finalResp;
+}
