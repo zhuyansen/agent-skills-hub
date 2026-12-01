@@ -103,6 +103,22 @@
   {
    "date": "2026-11-30",
    "note": "实体（不是实验，没有对照组，不碰 GIGALinks 冻结页）：7 个博客页（check-claude-skill-safety、securing-43k-ai-tools、securing-117k-ai-skills 的 zh/、make-powerpoint-with-claude 和 make-claude-animations-that-dont-look-alike 的中英两版）Article 里的 publisher 原来是没带 @id 的 Organization，被读成第二个「Agent Skills Hub」；现在加上 @id https://agentskillshub.top/#organization，url 统一成带斜杠的写法，和 11-29 补的 4 页一致。其余字段没动。起因：11-30 OpenSEO 站点图谱的站外查询把它列成两个机构实体。还有 3 处同样的写法在冻结页（/blog/securing-117k-ai-skills/ 英文版、/stats/、/how-we-grade/ 和 /agent-skills-directories/ 共用的 prose-page-html.mjs），连同机构 sameAs 里已经 404 的 Smithery 链接，放在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并。"
+  },
+  {
+   "date": "2026-11-27",
+   "note": "补记（12-01）：冻结页改动 5a5b1974「feat(best): summarization and content-writing pages open with their end-to-end tests」。/best/summarization/ 和 /best/content-writing/ 两个场景页原来就有，不是新增：这次在 frontend/scripts/scenario-keywords.json 里给两页加了实测方法段和精选工具（content-writing 的 max_results 10 → 16），scenario-runs.json 加了两组端到端实测，frontend/public/best-runs/summary/、best-runs/writing/ 加了每个工具一页的 noindex 证据页，scenario-links.mjs 把 summarization 加进一组相关场景链接（同组场景页的内链跟着变），search-assist.json 跟着重生成。都是 GIGALinks 冻结的 /best/ 页。冻结页守卫（ops/geo/check_frozen.py，frozen-pages.yml）11-28 对后两个报了失败但没人处理；12-01 读数时 check_frozen.py 查出这三个人工提交，都没写 [frozen-ok]。Jason 12-01 定：留着，补记这条，读数时算作变量。"
+  },
+  {
+   "date": "2026-11-28",
+   "note": "补记（12-01）：冻结页改动 8176e5f8「feat(monetization): TrustMRR-style homepage side-rail sponsors & /submit/#sponsor rights (#96)」。首页 Home.tsx 加左右两条赞助侧栏（HomepageSponsorRails.tsx，主栏宽度从 1440 改成 1680 外框里的 1160），同一提交还改了只在首页的 HeroSection.tsx（搜索框移到首屏标题下）和所有 SPA 页共用的 SiteHeader.tsx（页头改版）。首页是品牌题的目标页。12-01 的 b238fcd8 又改了一次侧栏（HomepageSponsorRails.tsx，不在守卫名单里，守卫没报）。冻结页守卫（ops/geo/check_frozen.py，frozen-pages.yml）11-28 对后两个报了失败但没人处理；12-01 读数时 check_frozen.py 查出这三个人工提交，都没写 [frozen-ok]。Jason 12-01 定：留着，补记这条，读数时算作变量。"
+  },
+  {
+   "date": "2026-11-28",
+   "note": "补记（12-01）：冻结页改动 6d5bedaf「feat(webmcp): wire Chrome 149-162 Origin Trial token …」。SPA 外壳 frontend/index.html 的 head 加一行 <meta http-equiv=\"origin-trial\">（WebMCP，Chrome 149–162，2027-03-29 到期），所有从外壳出来的 SPA 页（含冻结的 /、/analyzer/ 等）都继承；同一提交改了 public/_headers 和 src/lib/webmcp.ts。冻结页守卫（ops/geo/check_frozen.py，frozen-pages.yml）11-28 对后两个报了失败但没人处理；12-01 读数时 check_frozen.py 查出这三个人工提交，都没写 [frozen-ok]。Jason 12-01 定：留着，补记这条，读数时算作变量。"
+  },
+  {
+   "date": "2026-12-01",
+   "note": "实体（不是实验，没有对照组，冻结页 0 变更，check_frozen.py 无违规）：42f24e8c。① /about/、/ai-info/ 开头可见文字放 Jason 12-01 定的 ASH 标准简介（中英文随页面语言切换），/about/「Who runs this」介绍本人改用本人标准简介，并加公司标准简介；JSON-LD 和 meta 没动。② llms.txt 摘要（> 那行）换成 ASH 英文标准简介，原来带数字的一句挪到下一段，数字照旧构建时填。③ MCP server card（/.well-known/mcp/server-card.json）描述里的收录数改成构建时照首页填，原来手写 267,000+。④ 只改检查、不改页面：entity_audit.py full 模式的 Layer B、C 停用；entity_edges.py 加第 13 条（同一 @id 各页 sameAs 一致）、博客页不带 JSON-LD 也算博客页。同一份 dist 改前改后对比：只有 /about/、/ai-info/、它们的 .md、llms.txt、llms-full.txt 变（server card 那份 dist 的首页数和手写数恰好相同，所以没变）。首页（冻结）的同类简介放在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并。"
   }
  ]
 }
