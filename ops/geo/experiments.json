@@ -117,6 +117,18 @@
    "note": "补记（12-01）：冻结页改动 6d5bedaf「feat(webmcp): wire Chrome 149-162 Origin Trial token …」。SPA 外壳 frontend/index.html 的 head 加一行 <meta http-equiv=\"origin-trial\">（WebMCP，Chrome 149–162，2027-03-29 到期），所有从外壳出来的 SPA 页（含冻结的 /、/analyzer/ 等）都继承；同一提交改了 public/_headers 和 src/lib/webmcp.ts。冻结页守卫（ops/geo/check_frozen.py，frozen-pages.yml）11-28 对后两个报了失败但没人处理；12-01 读数时 check_frozen.py 查出这三个人工提交，都没写 [frozen-ok]。Jason 12-01 定：留着，补记这条，读数时算作变量。"
   },
   {
+   "date": "2026-11-28",
+   "note": "补记（12-02）：冻结页改动 e8bba7e1「feat(ui): mcp.so-style top announcement/title-sponsor bar + tinted-glass category & scenario cards (#98)」。两部分：① 全站共用的页头 SiteHeader.tsx 上方加一条通栏公告/冠名条（文案和链接在新文件 frontend/src/data/sponsors.ts，外链带 sponsored），所有用这个页头的页面都有，处理组、对照组都受影响，读数时算全站变量；② 首页（/、/zh/，冻结）专用的 AuditBox、CuratedCollections、EcosystemNav、ScenarioTagCloud 四个组件换了卡片样式（毛玻璃底色），场景标签云改了布局。JSON-LD、meta 没动。冻结页守卫当时没报，因为这几个首页组件 12-01 才加进名单（c901d54f）；12-02 用 check_frozen.py 回放能报出。Jason 12-02 定留着，读数时算作变量。"
+  },
+  {
+   "date": "2026-11-28",
+   "note": "补记（12-02）：冻结页改动 d11f1cc7「fix(analyzer): reduce audit_error via case-insensitive index fallback, raw CDN rate-limit fallback, and deep GitHub URL normalization (#101)」。改的是安全评级的扫描逻辑（frontend/src/lib/auditScan.ts、utils/securityScanner.ts），/analyzer/（冻结）和 /submit/ 都用；首页（冻结）的 AuditBox 提交前先把 GitHub 地址规范化。页面文字、JSON-LD、meta 不变，变的是用户在首页和 /analyzer/ 粘贴仓库地址后扫描失败（audit_error）变少。12-02 用 check_frozen.py 回放能报出（AuditBox.tsx）。Jason 12-02 定留着，读数时算作变量。"
+  },
+  {
+   "date": "2026-11-28",
+   "note": "补记（12-02）：冻结页改动 745a9d61「refactor(ui): tone down top banner and homepage sponsor rails (remove gradient, emojis, dashed placeholders; cap unsold house cards)」。把 e8bba7e1 加的全站通栏条（SiteHeader.tsx，全站变量）去掉渐变和 emoji；首页赞助侧栏 HomepageSponsorRails.tsx（首页冻结，/submit/ 也用）去掉虚线占位、限制没卖出去时的自家推荐卡数量。之后 12-01 的 b238fcd8 又把侧栏改成每边 5 格（见 12-01 那条）。JSON-LD、meta 没动。当时 HomepageSponsorRails.tsx 不在守卫名单里所以没报，12-01 已加（c901d54f），12-02 回放能报出。Jason 12-02 定留着，读数时算作变量。"
+  },
+  {
    "date": "2026-12-01",
    "note": "实体（不是实验，没有对照组，冻结页 0 变更，check_frozen.py 无违规）：42f24e8c。① /about/、/ai-info/ 开头可见文字放 Jason 12-01 定的 ASH 标准简介（中英文随页面语言切换），/about/「Who runs this」介绍本人改用本人标准简介，并加公司标准简介；JSON-LD 和 meta 没动。② llms.txt 摘要（> 那行）换成 ASH 英文标准简介，原来带数字的一句挪到下一段，数字照旧构建时填。③ MCP server card（/.well-known/mcp/server-card.json）描述里的收录数改成构建时照首页填，原来手写 267,000+。④ 只改检查、不改页面：entity_audit.py full 模式的 Layer B、C 停用；entity_edges.py 加第 13 条（同一 @id 各页 sameAs 一致）、博客页不带 JSON-LD 也算博客页。同一份 dist 改前改后对比：只有 /about/、/ai-info/、它们的 .md、llms.txt、llms-full.txt 变（server card 那份 dist 的首页数和手写数恰好相同，所以没变）。首页（冻结）的同类简介放在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并。"
   },
