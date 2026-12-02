@@ -116,8 +116,8 @@ export function UpgradeCard({
       </p>
       <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
         {zh
-          ? "续费同价 —— 以哪个价加入,续费永远锁定哪个价。支持全球信用卡 USD 结账。"
-          : "Renewals locked at your joining price, forever. Billed in USD via Stripe."}
+          ? "按年付费,随时可取消(发邮件即可,到期不再扣款)· 7 天内不满意全额退款 · 续费锁定你加入时的价格。USD 结账。"
+          : "Billed yearly. Cancel anytime by email, no further charges. Full refund within 7 days if it's not for you. Renewals stay at your joining price. Billed in USD via Stripe."}
       </p>
 
       {hasStripe ? (
@@ -149,8 +149,8 @@ export function UpgradeCard({
           </a>
           <p className="text-[11px] text-gray-500 dark:text-gray-400">
             {zh
-              ? "付款后系统自动向你的邮箱发送 ash_pro_ 激活码。"
-              : "Your ash_pro_ key is emailed automatically after checkout."}
+              ? "付完 Key 自动发到你的邮箱(ash_pro_ 开头),填到本页最上面的 Key 框就能用。"
+              : "Your key (starts with ash_pro_) is emailed automatically after checkout. Paste it into the key box at the top of this page."}
           </p>
         </div>
       ) : status === "sent" ? (

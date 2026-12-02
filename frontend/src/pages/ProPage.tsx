@@ -425,8 +425,14 @@ export default function ProPage() {
           </a>
         </p>
 
+        <label htmlFor="pro-member-key" className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
+          {zh
+            ? "已有 Key?填在这里(在欢迎邮件里,ash_pro_ 开头)"
+            : "Already a member? Paste your key here (it's in your welcome email, starts with ash_pro_)"}
+        </label>
         <div className="flex flex-col sm:flex-row gap-2 mb-1">
           <input
+            id="pro-member-key"
             type="password"
             value={memberKey}
             onChange={(e) => saveKey(e.target.value)}
@@ -547,6 +553,13 @@ export default function ProPage() {
           </button>
         </div>
 
+        {gate === "unauthorized" && memberKey && (
+          <p className="mb-3 text-sm text-red-600 dark:text-red-400">
+            {zh
+              ? "这个 Key 不对或已过期。请从欢迎邮件里复制完整的 Key;找不到就发邮件到 hello@gosailglobal.com。"
+              : "That key is wrong or has expired. Copy the full key from your welcome email, or email hello@gosailglobal.com if you can't find it."}
+          </p>
+        )}
         {gate === "unauthorized" && <UpgradeCard offer={offer} zh={zh} trialLimit={TRIAL_LIMIT} />}
         {gate === "trial_exhausted" && (
           <>
