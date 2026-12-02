@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-03
+1. AlexjComeau/marmalade — 🆕 追踪品牌在 AI 回答中的推荐率，低成本替代付费监测工具（78★ 24.4/day）
+2. poliucode/antigravity-codex-mcp — 🆕 运行本地 Codex MCP 服务，实时监控 Antigravity 多智能体编排状态（48★ 13.1/day）
+3. Krocean/PPHTML-BD — 🆕 将动态网页嵌入 PowerPoint 幻灯片，用智能体生成可交互演示文稿（97★ 8.6/day）
+4. Mingo07-dev/Clean_your_phone — 🆕 授权 AI 安全清理安卓预装应用并审查隐私，每步操作均可逆（21★ 7.1/day）
+5. JK-Ai-Era/octopi — 将轻量级智能体引擎嵌入自有产品，直接获得自主任务执行能力（126★ 0.7/day）
+6. mrlegendary25/slopstream — 打通不同 MCP 智能体的加密直连对话，告别人工跨助手复制粘贴（30★ 0.6/day）
+7. RightNow-AI/local-kimi — 加速本地部署 Kimi-Linear-48B 服务，提供兼容接口与客户端桥接（47★ 0.4/day）
+8. illien-dev/svipall — 提供免费本地搜索与网页抓取 MCP，把任意网页转为大模型可读 Markdown（24★ 0.3/day）
+9. muhammadbalawal/cisco-pt-mcp — 连接 AI 客户端操控 Cisco Packet Tracer，自动完成网络仿真拓扑实验（39★ 0.2/day）
+10. pardeike/GABS — 搭建游戏与 AI 智能体之间的桥接服务，实现自动化游戏交互控制（41★ 0.1/day）
+🎯 今日趋势：入选项目高度聚焦 **MCP 跨工具桥接** 与 **本地化工作流**，从智能体互连、网页抓取到控制网络仿真器和手机，都在把 AI 深度接入实际工具链。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 156 个日期段，比对 1,545 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 145 条；切回 48h 剩 106 条、去重后 106 条，过了硬规则的不足 20 个，放宽到 72h（去重后共 137 条）。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 20 个。**代码硬规则剔除**：nhadaututtheky/neural-memory：名字或描述像破解 / 激活 / 外挂类诱饵；rickhayashi296/codex-executor-luau：名字或描述像破解 / 激活 / 外挂类诱饵；fuseairflow57/codex-executor：名字或描述像破解 / 激活 / 外挂类诱饵；SaiFuller/windsurf-editor-session-manager-win64：名字或描述像破解 / 激活 / 外挂类诱饵；Bjorn364/supermaven-pro-session-manager-v2-x64：名字或描述像破解 / 激活 / 外挂类诱饵；forthsaddle/cursor-ide-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；oLarson908/roo-code-session-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；auk530/claude-code-cli-pro-reset：名字或描述像破解 / 激活 / 外挂类诱饵；pixel-jetty/tabnine-local-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；sable3581/claude-code-cli-windows-machine-id-reset：名字或描述像破解 / 激活 / 外挂类诱饵；jVance673/cline-vscode-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；walnut58/lovable-local-machine-id-reset：名字或描述像破解 / 激活 / 外挂类诱饵；orval66666-source/myasus-gemini-benefit-tool：仓库已删除或不可访问；105 个 security_grade 为 unknown。**模型排除项**：①QwenAudio/Qwen-Audio-Jev（115★ 35.3/day）：category 为 uncategorized，实为音频条件概率决策模型而非 AI 智能体技能或开发工具（velocity 35.3，live_stars 167）。；②zoefix/claude-manager（118★ 32.0/day）：主打单机多开 Claude 账号的独立指纹与网络出口隔离，有规避平台风控嫌疑（live_stars 150，forks 16）。；③StarKnightt/golden-line（84★ 23.3/day）：虽标为 claude-skill，实为用 Claude 生成的 WebGPU 3D 火车浏览器演示，与智能体技能无关（live_stars 238，forks 49）。；④moglearn/pronunciada（46★ 2.8/day）：组织刚建且为 0 粉、名下仅此 1 个仓库（owner_followers 0，owner_public_repos 1），符合刷星排查特征（live_stars 48）。；⑤dac-plane/dac-plane（36★ 0.7/day）：组织为 0 粉、其余仓库 0 星且本项目 36 星却有 0 个 fork（owner_followers 0，forks 0），疑似缺乏真实使用。；⑥pixgt-ai/awesome-ecommerce-ai-tools（22★ 0.2/day）：仅为电商 AI 视觉工具导航列表，并非智能体技能或可运行工具，且组织仅 3 粉（live_stars 22，owner_followers 3）。；⑦dotaiz/AI-ML（76★ 0.1/day）：仅为 AI/ML 笔记本与资源合集，且仓库建于 964.7 天前但组织建于 2026-10-03 仅 2 粉（live_stars 76，owner_followers 2）。。**轻红旗**（保留）：AlexjComeau/marmalade：作者其余仓库均为 0 星，但本项目有 10 个 fork、5 个 open issue 及 112 粉丝；poliucode/antigravity-codex-mcp：作者仅 2 粉丝且其余仓库最高 2 星，但本项目有 9 个 fork 和 2 个 open issue；Krocean/PPHTML-BD：作者仅 1 粉丝且其余仓库最高 1 星，但有 14 个 fork 和在线示例主页；Mingo07-dev/Clean_your_phone：作者仅 6 粉丝且其余仓库最高 9 星，但本项目有 11 个 fork 且账号建于 2019 年；JK-Ai-Era/octopi：作者仅 7 粉丝且其余仓库最高 1 星，但有 10 个 fork 和独立项目官网；mrlegendary25/slopstream：作者仅 3 粉丝且其余仓库均为 0 星，但有 3 个 fork 和独立主页。🆕 判定＝created_at 距今 14 天内：marmalade（3.2 天）、antigravity-codex-mcp（3.7 天）、PPHTML-BD（11.3 天）、Clean_your_phone（3.0 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-01
 1. mocasus/unprompted — 🆕 提供反模板化前端设计规范与 UI 自动检查，让 AI 告别千篇一律。（460★ 226.0/day）
 2. joeseesun/qiaomu-ui-learn-agy — 🆕 内置万余张设计图库与视觉风格预设，辅助 Vibe Coding 高效复刻交互界面。（151★ 107.2/day）
