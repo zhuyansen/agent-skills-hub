@@ -41,7 +41,9 @@ const GRADES = {
   safe: {
     label: "SAFE",
     color: "#16a34a",
+    darkColor: "#34d399",
     bg: "#f0fdf4",
+    darkBg: "rgba(16,185,129,0.12)",
     icon: "✓",
     verdictEn:
       "Reviewed, no blocking issues found — reasonable for general use. Still confirm credential handling before production use.",
@@ -53,7 +55,9 @@ const GRADES = {
   caution: {
     label: "CAUTION",
     color: "#d97706",
+    darkColor: "#fbbf24",
     bg: "#fffbeb",
+    darkBg: "rgba(245,158,11,0.12)",
     icon: "⚠",
     verdictEn:
       "Has caution flags — fine for personal trials; review credentials and maintainer before brand or production use.",
@@ -65,7 +69,9 @@ const GRADES = {
   unsafe: {
     label: "UNSAFE",
     color: "#dc2626",
+    darkColor: "#f87171",
     bg: "#fef2f2",
+    darkBg: "rgba(239,68,68,0.12)",
     icon: "✕",
     verdictEn:
       "Flagged unsafe — do NOT run against real credentials or production data.",
@@ -76,7 +82,9 @@ const GRADES = {
   reject: {
     label: "REJECT",
     color: "#b91c1c",
+    darkColor: "#f87171",
     bg: "#fef2f2",
+    darkBg: "rgba(239,68,68,0.12)",
     icon: "⛔",
     verdictEn: "Rejected — known serious problems. Avoid.",
     verdictZh: "已拒绝 —— 存在已知严重问题，请避开。",
@@ -93,10 +101,10 @@ const GRADES = {
 function creatorLinkHtml(author) {
   const name = esc(author);
   if (existsSync(`dist/organization/${author}/index.html`))
-    return `<a href="/organization/${name}/" style="color:#4f46e5;text-decoration:none">${name}</a>`;
+    return `<a href="/organization/${name}/" style="color:var(--link,#4f46e5);text-decoration:none">${name}</a>`;
   if (existsSync(`dist/author/${author}/index.html`))
-    return `<a href="/author/${name}/" style="color:#4f46e5;text-decoration:none">${name}</a>`;
-  return `<a href="https://github.com/${name}" style="color:#4f46e5;text-decoration:none">${name}</a>`;
+    return `<a href="/author/${name}/" style="color:var(--link,#4f46e5);text-decoration:none">${name}</a>`;
+  return `<a href="https://github.com/${name}" style="color:var(--link,#4f46e5);text-decoration:none">${name}</a>`;
 }
 
 function flagLabel(f) {
@@ -161,10 +169,10 @@ function pageHtml(skill, related = [], sharedNames = new Set(), rotating = { rec
 
   const flagsHtml = flags.length
     ? `<h2 style="font-size:18px;margin:24px 0 8px">Red flags detected (${flags.length})</h2>
-      <ul style="line-height:1.8;color:#475569;padding-left:20px">
+      <ul style="line-height:1.8;color:var(--body,#475569);padding-left:20px">
         ${flags.map((f) => `<li>\u{1F6A9} <code>${esc(flagLabel(f))}</code></li>`).join("\n        ")}
       </ul>`
-    : `<p style="color:#475569;line-height:1.6">No dangerous patterns were detected: no credential exfiltration, no obfuscated downloads, no sandbox-escape attempts, no prompt-injection markers.</p>`;
+    : `<p style="color:var(--body,#475569);line-height:1.6">No dangerous patterns were detected: no credential exfiltration, no obfuscated downloads, no sandbox-escape attempts, no prompt-injection markers.</p>`;
 
   return `<!doctype html>
 <html lang="en">
@@ -188,50 +196,52 @@ function pageHtml(skill, related = [], sharedNames = new Set(), rotating = { rec
 ${breadcrumbLd}
   </script>
 ${analyticsTags()}
+  <style>:root{--bg:#fff;--fg:#1e293b;--heading:#334155;--body:#475569;--muted:#64748b;--subtle:#94a3b8;--border:#e2e8f0;--btn-border:#cbd5e1;--link:#4f46e5;--g-bg:${g.bg};--g-color:${g.color}}html.dark{--bg:#0a0e1a;--fg:#f1f5f9;--heading:#e2e8f0;--body:#cbd5e1;--muted:#9ca3af;--subtle:#6b7280;--border:#1f2230;--btn-border:#334155;--link:#818cf8;--g-bg:${g.darkBg};--g-color:${g.darkColor}}body{margin:0;font-family:system-ui,-apple-system,sans-serif;color:var(--fg);background:var(--bg)}code{background:rgba(148,163,184,0.14);padding:1px 5px;border-radius:4px}</style>
+  <script>(function(){try{if(localStorage.getItem('theme')!=='light')document.documentElement.classList.add('dark')}catch(e){}})();</script>
 </head>
-<body style="margin:0;font-family:system-ui,-apple-system,sans-serif;color:#1e293b;background:#fff">
+<body>
   <div style="max-width:760px;margin:0 auto;padding:32px 20px">
-    <nav style="font-size:13px;color:#64748b;margin-bottom:20px">
-      <a href="/" style="color:#4f46e5;text-decoration:none">Home</a>
+    <nav style="font-size:13px;color:var(--muted,#64748b);margin-bottom:20px">
+      <a href="/" style="color:var(--link,#4f46e5);text-decoration:none">Home</a>
       <span style="margin:0 6px">&gt;</span>
-      <a href="${esc(categoryUrl)}" style="color:#4f46e5;text-decoration:none">${esc(catLabel)}</a>
+      <a href="${esc(categoryUrl)}" style="color:var(--link,#4f46e5);text-decoration:none">${esc(catLabel)}</a>
       <span style="margin:0 6px">&gt;</span>
       <span>${esc(repo_full_name)}</span>
     </nav>
 
     <h1 style="font-size:26px;margin:0 0 6px">Is ${esc(displayName(repo_full_name, repo_name))} safe to install?</h1>
-    <p style="color:#64748b;margin:0 0 20px">
-      Security audit of <a href="https://github.com/${esc(repo_full_name)}" rel="noopener" style="color:#4f46e5;text-decoration:none">${esc(repo_full_name)}</a>
+    <p style="color:var(--muted,#64748b);margin:0 0 20px">
+      Security audit of <a href="https://github.com/${esc(repo_full_name)}" rel="noopener" style="color:var(--link,#4f46e5);text-decoration:none">${esc(repo_full_name)}</a>
       &middot; ${esc(catLabel)} by ${creatorLinkHtml(author_name)} &middot; ★ ${starsK(stars)}
     </p>
 
     <!-- Verdict card -->
-    <div style="border:1px solid ${g.color}33;background:${g.bg};border-radius:12px;padding:20px;margin-bottom:24px">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+    <div style="border:1px solid ${g.color}44;background:var(--g-bg,${g.bg});border-radius:12px;padding:20px;margin-bottom:24px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">
         <span style="background:${g.color};color:#fff;font-weight:700;font-size:14px;padding:4px 14px;border-radius:999px">${g.icon} ${g.label}</span>
-        <span style="font-size:13px;color:#64748b">Basic audit &middot; rule-based scan &middot; ${RULE_COUNT} published rules</span>
+        <span style="font-size:13px;color:var(--muted,#64748b)">Basic audit &middot; rule-based scan &middot; ${RULE_COUNT} published rules</span>
       </div>
-      <p style="margin:0;line-height:1.6;color:#334155;font-size:15px"><strong>${g.answerEn(esc(repo_name))}</strong></p>
+      <p style="margin:0;line-height:1.6;color:var(--heading,#334155);font-size:15px"><strong>${g.answerEn(esc(repo_name))}</strong></p>
     </div>
 
-    ${description ? `<p style="line-height:1.6;color:#475569"><strong>What it is:</strong> ${esc(description)}</p>` : ""}
+    ${description ? `<p style="line-height:1.6;color:var(--body,#475569)"><strong>What it is:</strong> ${esc(description)}</p>` : ""}
 
     ${flagsHtml}
 
     <h2 style="font-size:18px;margin:24px 0 8px">Audit summary</h2>
     <table style="border-collapse:collapse;width:100%;font-size:14px">
       <tbody>
-        <tr><td style="padding:6px 12px 6px 0;color:#64748b">Security grade</td><td style="padding:6px 0;font-weight:600;color:${g.color}">${g.icon} ${g.label}</td></tr>
-        <tr><td style="padding:6px 12px 6px 0;color:#64748b">Quality score</td><td style="padding:6px 0">${Math.round(quality_score || 0)}/100</td></tr>
-        <tr><td style="padding:6px 12px 6px 0;color:#64748b">GitHub stars</td><td style="padding:6px 0">${starsK(stars)}</td></tr>
-        ${language ? `<tr><td style="padding:6px 12px 6px 0;color:#64748b">Language</td><td style="padding:6px 0">${esc(language)}</td></tr>` : ""}
-        ${license ? `<tr><td style="padding:6px 12px 6px 0;color:#64748b">License</td><td style="padding:6px 0">${esc(license)}</td></tr>` : ""}
-        ${last_commit_at ? `<tr><td style="padding:6px 12px 6px 0;color:#64748b">Last updated</td><td style="padding:6px 0"><time datetime="${last_commit_at}">${formatDate(last_commit_at)}</time></td></tr>` : ""}
+        <tr><td style="padding:6px 12px 6px 0;color:var(--muted,#64748b)">Security grade</td><td style="padding:6px 0;font-weight:600;color:var(--g-color,${g.color})">${g.icon} ${g.label}</td></tr>
+        <tr><td style="padding:6px 12px 6px 0;color:var(--muted,#64748b)">Quality score</td><td style="padding:6px 0">${Math.round(quality_score || 0)}/100</td></tr>
+        <tr><td style="padding:6px 12px 6px 0;color:var(--muted,#64748b)">GitHub stars</td><td style="padding:6px 0">${starsK(stars)}</td></tr>
+        ${language ? `<tr><td style="padding:6px 12px 6px 0;color:var(--muted,#64748b)">Language</td><td style="padding:6px 0">${esc(language)}</td></tr>` : ""}
+        ${license ? `<tr><td style="padding:6px 12px 6px 0;color:var(--muted,#64748b)">License</td><td style="padding:6px 0">${esc(license)}</td></tr>` : ""}
+        ${last_commit_at ? `<tr><td style="padding:6px 12px 6px 0;color:var(--muted,#64748b)">Last updated</td><td style="padding:6px 0"><time datetime="${last_commit_at}">${formatDate(last_commit_at)}</time></td></tr>` : ""}
       </tbody>
     </table>
 
     <h2 style="font-size:18px;margin:24px 0 8px">Check before you install</h2>
-    <ul style="line-height:1.8;color:#475569;padding-left:20px">
+    <ul style="line-height:1.8;color:var(--body,#475569);padding-left:20px">
       <li>What credentials does it ask for, and where are they stored?</li>
       <li>Is the maintainer identifiable and the repo actively maintained?</li>
       <li>Read the install scripts and network calls before trusting it.</li>
@@ -239,22 +249,22 @@ ${analyticsTags()}
 
     <div style="display:flex;flex-wrap:wrap;gap:12px;margin:28px 0">
       <a href="${analyzerUrl}" style="background:#4f46e5;color:#fff;text-decoration:none;padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px">Run a live scan →</a>
-      <a href="${skillUrl}" style="border:1px solid #cbd5e1;color:#334155;text-decoration:none;padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px">Full details &amp; install</a>
-      <a href="/enterprise/" style="border:1px solid #cbd5e1;color:#334155;text-decoration:none;padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px">5-dimension deep audit</a>
+      <a href="${skillUrl}" style="border:1px solid var(--btn-border,#cbd5e1);color:var(--heading,#334155);text-decoration:none;padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px">Full details &amp; install</a>
+      <a href="/enterprise/" style="border:1px solid var(--btn-border,#cbd5e1);color:var(--heading,#334155);text-decoration:none;padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px">5-dimension deep audit</a>
     </div>
 ${related.length ? `
     <h2 style="font-size:18px;margin:24px 0 8px">Related ${esc(catLabel)} audits</h2>
-    <ul style="line-height:1.9;color:#475569;padding-left:20px;font-size:14px">
-      ${related.map((r) => `<li><a href="/audit/${esc(r.repo_full_name)}/" style="color:#4f46e5;text-decoration:none">Is ${esc(displayName(r.repo_full_name, r.repo_name))} safe?</a> <span style="color:#94a3b8">— ${gradeLabel(r)} · ★ ${starsK(r.stars)}</span></li>`).join("\n      ")}
+    <ul style="line-height:1.9;color:var(--body,#475569);padding-left:20px;font-size:14px">
+      ${related.map((r) => `<li><a href="/audit/${esc(r.repo_full_name)}/" style="color:var(--link,#4f46e5);text-decoration:none">Is ${esc(displayName(r.repo_full_name, r.repo_name))} safe?</a> <span style="color:var(--subtle,#94a3b8)">— ${gradeLabel(r)} · ★ ${starsK(r.stars)}</span></li>`).join("\n      ")}
     </ul>
-    <p style="font-size:13px;margin:4px 0 0"><a href="${esc(categoryUrl)}" style="color:#4f46e5;text-decoration:none">Browse all ${esc(catLabel)} skills &rarr;</a></p>
+    <p style="font-size:13px;margin:4px 0 0"><a href="${esc(categoryUrl)}" style="color:var(--link,#4f46e5);text-decoration:none">Browse all ${esc(catLabel)} skills &rarr;</a></p>
 ` : ""}${auditLinkBlocks(rotating, catLabel, gradeLabel)}
-    <p style="font-size:12px;color:#94a3b8;line-height:1.6;border-top:1px solid #e2e8f0;padding-top:16px;margin-top:28px">
-      This is AgentSkillsHub's free basic audit: an automated rule-based scan with <a href="${HOW_WE_GRADE_PATH}" style="color:#94a3b8">${RULE_COUNT} published
+    <p style="font-size:12px;color:var(--subtle,#94a3b8);line-height:1.6;border-top:1px solid var(--border,#e2e8f0);padding-top:16px;margin-top:28px">
+      This is AgentSkillsHub's free basic audit: an automated rule-based scan with <a href="${HOW_WE_GRADE_PATH}" style="color:var(--muted,#94a3b8)">${RULE_COUNT} published
       rules</a> built on SlowMist's agent-security taxonomy (credential theft, obfuscated payloads, privilege escalation, covert instructions to the agent, and more),
       applied the same way to every open-source AI agent skill and MCP server we grade and refreshed every 8 hours. A ${g.label} grade is a scan
       result, not a guarantee &mdash; deep 5-dimension audits (code &middot; credentials &middot; vendor &middot;
-      supply-chain &middot; operational) are available for <a href="/enterprise/" style="color:#4f46e5">enterprise</a>.
+      supply-chain &middot; operational) are available for <a href="/enterprise/" style="color:var(--link,#4f46e5)">enterprise</a>.
       ${skill.security_scanned_at ? `Audited: <time datetime="${skill.security_scanned_at}">${formatDate(skill.security_scanned_at)}</time>.` : ""}
     </p>
     ${browseFooter(["Every skill page, A–Z", "Every security audit, A–Z"], ";border-top:0;padding-top:0;margin-top:8px")}
