@@ -3792,5 +3792,19 @@
    "business": 0.8
   },
   "kind": "assistant"
+ },
+ {
+  "repo": "edwardjones7/keepos",
+  "stars": 5,
+  "description": "An always-on personal agent that lives in your Obsidian vault: headless Claude Code, Telegram, specialist agents, scheduled jobs, a live browser handoff, and a 3D brain graph.",
+  "scores": {
+   "assistant": 0.85,
+   "remote": 0.97,
+   "framework": 0.18,
+   "utility": 0.12,
+   "fun": 0.09,
+   "business": 0.05
+  },
+  "kind": "remote"
  }
 ]

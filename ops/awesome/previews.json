@@ -423,6 +423,14 @@
   "type": "image/gif",
   "bytes": 242311
  },
+ "AmirS2411/agentcut": {
+  "repo": "AmirS2411/agentcut",
+  "url": "https://raw.githubusercontent.com/AmirS2411/agentcut/HEAD/docs/live-render.jpg",
+  "alt": "AgentCut render",
+  "score": -0.1,
+  "type": "image/jpeg",
+  "bytes": 114135
+ },
  "AmirSbss/spotlight": {
   "repo": "AmirSbss/spotlight",
   "url": "https://raw.githubusercontent.com/AmirSbss/spotlight/HEAD/examples/demo/preview.gif",
@@ -494,6 +502,14 @@
   "score": -0.05,
   "type": "image/jpeg",
   "bytes": 137336
+ },
+ "AntonioCardenas/unmistakable": {
+  "repo": "AntonioCardenas/unmistakable",
+  "url": "https://raw.githubusercontent.com/AntonioCardenas/unmistakable/HEAD/assets/unmistakable-showcase.png",
+  "alt": "Hand-drafted specification sheet on graph paper: the Unmistakable wordmark over ",
+  "score": 1.65,
+  "type": "image/png",
+  "bytes": 1491042
  },
  "Arekejoker/qwen21-nsfw-pose-skill": {
   "repo": "Arekejoker/qwen21-nsfw-pose-skill",
@@ -638,6 +654,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 1489086
+ },
+ "CBRR38/learningskill-ppt-html": {
+  "repo": "CBRR38/learningskill-ppt-html",
+  "url": "https://raw.githubusercontent.com/CBRR38/learningskill-ppt-html/HEAD/assets/screenshots/demo-slide-1.png",
+  "alt": "幻灯片示例",
+  "score": 1.8,
+  "type": "image/png",
+  "bytes": 91209
  },
  "Canonry/agent-readiness": {
   "repo": "Canonry/agent-readiness",
@@ -790,6 +814,14 @@
   "score": 4.85,
   "type": "image/gif",
   "bytes": 2222269
+ },
+ "CoraEJones/research_ppt_skill": {
+  "repo": "CoraEJones/research_ppt_skill",
+  "url": "https://raw.githubusercontent.com/CoraEJones/research_ppt_skill/HEAD/assets/showcase-stereo-field-scan.gif",
+  "alt": "双目和单目视场的循环动画，扫描线从近处移向远处并显示各自宽度",
+  "score": 4.85,
+  "type": "image/gif",
+  "bytes": 98945
  },
  "Cuongyd196/remotion-cuongit-template": {
   "repo": "Cuongyd196/remotion-cuongit-template",
@@ -1526,6 +1558,14 @@
   "score": -0.1,
   "type": "image/jpeg",
   "bytes": 297994
+ },
+ "JosuaZxz/ricks-clip-skill": {
+  "repo": "JosuaZxz/ricks-clip-skill",
+  "url": "https://raw.githubusercontent.com/JosuaZxz/ricks-clip-skill/HEAD/docs/showcase-v5.1.png",
+  "alt": "Rendered 9:16 Showcase Frames v5.1.0",
+  "score": 1.7,
+  "type": "image/png",
+  "bytes": 1208601
  },
  "JulienSnsnCode/anti-slop-fr": {
   "repo": "JulienSnsnCode/anti-slop-fr",
@@ -2655,6 +2695,14 @@
   "type": "image/gif",
   "bytes": 301877
  },
+ "WoYun520/codefilm-studio": {
+  "repo": "WoYun520/codefilm-studio",
+  "url": "https://raw.githubusercontent.com/WoYun520/codefilm-studio/HEAD/assets/readme/examples/saas-zoom.webp",
+  "alt": "07-elastic-zoom-demo",
+  "score": 1.6,
+  "type": "image/webp",
+  "bytes": 174408
+ },
  "WoYun520/pixel-gif-sticker-pack": {
   "repo": "WoYun520/pixel-gif-sticker-pack",
   "url": "https://raw.githubusercontent.com/WoYun520/pixel-gif-sticker-pack/HEAD/examples/whale-maid/preview.gif",
@@ -2782,6 +2830,14 @@
   "score": 4.55,
   "type": "image/gif",
   "bytes": 2107654
+ },
+ "aboutai-lab/guoqi-report-ppt-skill": {
+  "repo": "aboutai-lab/guoqi-report-ppt-skill",
+  "url": "https://raw.githubusercontent.com/aboutai-lab/guoqi-report-ppt-skill/HEAD/assets/preview/problem-analysis.png",
+  "alt": "问题分析页示例",
+  "score": 1.95,
+  "type": "image/png",
+  "bytes": 1486655
  },
  "absolument-ai/trop": {
   "repo": "absolument-ai/trop",
@@ -3479,6 +3535,14 @@
   "type": "image/jpeg",
   "bytes": 56840
  },
+ "byungjunjang/motion-graphic-video": {
+  "repo": "byungjunjang/motion-graphic-video",
+  "url": "https://raw.githubusercontent.com/byungjunjang/motion-graphic-video/HEAD/docs/media/promo.gif",
+  "alt": "30초 홍보 영상",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 6918863
+ },
  "caikankan/cyberbin-ppt-skill": {
   "repo": "caikankan/cyberbin-ppt-skill",
   "url": "https://raw.githubusercontent.com/caikankan/cyberbin-ppt-skill/HEAD/assets/preview/cyberbin-pinboard-preview.png",
@@ -4167,6 +4231,14 @@
   "type": "image/webp",
   "bytes": 1355968
  },
+ "edwardjones7/keepos": {
+  "repo": "edwardjones7/keepos",
+  "url": "https://raw.githubusercontent.com/edwardjones7/keepos/HEAD/brain-graph/docs/preview.jpg",
+  "alt": "A brain-shaped 3D graph of notes and links",
+  "score": 1.95,
+  "type": "image/jpeg",
+  "bytes": 216601
+ },
  "egma-ai/jev-code-reviewer": {
   "repo": "egma-ai/jev-code-reviewer",
   "url": "https://raw.githubusercontent.com/egma-ai/jev-code-reviewer/HEAD/docs/preview.png",
@@ -4254,6 +4326,14 @@
   "score": 4.65,
   "type": "image/gif",
   "bytes": 4536200
+ },
+ "erimburak/claude-video-studio": {
+  "repo": "erimburak/claude-video-studio",
+  "url": "https://raw.githubusercontent.com/erimburak/claude-video-studio/HEAD/docs/review.png",
+  "alt": "Review screen: a pinned note on a frame, waveform and words on the timeline",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 303665
  },
  "erkamyaman/unslop-anything": {
   "repo": "erkamyaman/unslop-anything",
@@ -4718,6 +4798,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 36296
+ },
+ "gzimmerdev/consulting-slide-skill": {
+  "repo": "gzimmerdev/consulting-slide-skill",
+  "url": "https://raw.githubusercontent.com/gzimmerdev/consulting-slide-skill/HEAD/docs/images/example-mix_olive.png",
+  "alt": "mix_olive",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 72643
  },
  "hahadu4520/newcut-video-clipping-skill": {
   "repo": "hahadu4520/newcut-video-clipping-skill",
@@ -5359,6 +5447,14 @@
   "type": "image/gif",
   "bytes": 5594680
  },
+ "itwanger/chao-remotion": {
+  "repo": "itwanger/chao-remotion",
+  "url": "https://raw.githubusercontent.com/itwanger/chao-remotion/HEAD/media/chao-knowledge-in-action.gif",
+  "alt": "用户中途取消，Agent 任务怎么停下来？",
+  "score": 2.7,
+  "type": "image/gif",
+  "bytes": 215232
+ },
  "itwanger/one-minute-remotion": {
   "repo": "itwanger/one-minute-remotion",
   "url": "https://raw.githubusercontent.com/itwanger/one-minute-remotion/HEAD/docs/media/science/newton-first-law.gif",
@@ -5390,6 +5486,14 @@
   "score": -0.45,
   "type": "image/gif",
   "bytes": 7492002
+ },
+ "jackylk/huawei-ppt-skills": {
+  "repo": "jackylk/huawei-ppt-skills",
+  "url": "https://raw.githubusercontent.com/jackylk/huawei-ppt-skills/HEAD/skills/huawei-style-ppt/assets/lively-examples.jpg",
+  "alt": "生动版：总览、机制与详细表格",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 320546
  },
  "jakob-meyer/unaverage": {
   "repo": "jakob-meyer/unaverage",
@@ -6055,6 +6159,14 @@
   "type": "image/png",
   "bytes": 1012817
  },
+ "logicore-code/TraceCell": {
+  "repo": "logicore-code/TraceCell",
+  "url": "https://raw.githubusercontent.com/logicore-code/TraceCell/HEAD/docs/images/workbench.png",
+  "alt": "TraceCell 证据账本工作台：五类单据的证据账本",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 582261
+ },
  "lohani-mohit/shipcheck": {
   "repo": "lohani-mohit/shipcheck",
   "url": "https://raw.githubusercontent.com/lohani-mohit/shipcheck/HEAD/assets/demo.gif",
@@ -6118,6 +6230,14 @@
   "score": 4.65,
   "type": "image/gif",
   "bytes": 4534820
+ },
+ "malachi-user/whiteboard-video": {
+  "repo": "malachi-user/whiteboard-video",
+  "url": "https://raw.githubusercontent.com/malachi-user/whiteboard-video/HEAD/docs/media/english.gif",
+  "alt": "יד כותבת Your Monday without a system ומציירת טלפון מוצף בהודעות",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 1724326
  },
  "manoletre/explainer-video": {
   "repo": "manoletre/explainer-video",
@@ -6687,6 +6807,14 @@
   "type": "image/jpeg",
   "bytes": 98175
  },
+ "open-deck-org/opendeck": {
+  "repo": "open-deck-org/opendeck",
+  "url": "https://raw.githubusercontent.com/open-deck-org/opendeck/HEAD/docs/screenshots/thumbnail-rail.png",
+  "alt": "The thumbnail rail showing all five slides",
+  "score": 1.8,
+  "type": "image/png",
+  "bytes": 75897
+ },
  "openqa-cn/codexqa": {
   "repo": "openqa-cn/codexqa",
   "url": "https://raw.githubusercontent.com/openqa-cn/codexqa/HEAD/docs/assets/previews/code-analyzer.png",
@@ -6838,6 +6966,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 21034
+ },
+ "playlikemen/roblox-reels-skill": {
+  "repo": "playlikemen/roblox-reels-skill",
+  "url": "https://raw.githubusercontent.com/playlikemen/roblox-reels-skill/HEAD/docs/demo.gif",
+  "alt": "Clip from Hat Town: the camera climbs a tower of hat blocks to a clock",
+  "score": 4.85,
+  "type": "image/gif",
+  "bytes": 2694995
  },
  "poco-ai/Agentero": {
   "repo": "poco-ai/Agentero",
@@ -8270,6 +8406,14 @@
   "score": 1.5,
   "type": "image/png",
   "bytes": 71764
+ },
+ "xwen111/kinetic-product-commercial": {
+  "repo": "xwen111/kinetic-product-commercial",
+  "url": "https://raw.githubusercontent.com/xwen111/kinetic-product-commercial/HEAD/assets/demo-cocacola.gif",
+  "alt": "Coca-Cola Kinetic Commercial Demo",
+  "score": 4.85,
+  "type": "image/gif",
+  "bytes": 6804599
  },
  "xxxd666/special-achievement-report": {
   "repo": "xxxd666/special-achievement-report",

@@ -3495,5 +3495,18 @@
    "tooling": 0.71
   },
   "kind": "collection"
+ },
+ {
+  "repo": "M4xSec/claude-code-token-counter",
+  "stars": 5,
+  "description": "A status line plugin for Claude Code that displays real-time rate limit usage and context window stats directly in your terminal.",
+  "scores": {
+   "hooks": 0.21,
+   "subagents": 0.02,
+   "statusline": 0.95,
+   "collection": 0.08,
+   "tooling": 0.93
+  },
+  "kind": "statusline"
  }
 ]

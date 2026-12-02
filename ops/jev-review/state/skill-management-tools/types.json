@@ -2896,5 +2896,19 @@
    "general": 0.93
   },
   "kind": "general"
+ },
+ {
+  "repo": "broomva/skills",
+  "stars": 7,
+  "description": "Agent skills monorepo following the agentskills.io spec (120+ skills across 23 categories) for Claude Code, Codex, Cursor, Gemini CLI, Goose, and Copilot. Install: npx skills add broomva/skills --skill <name>.",
+  "scores": {
+   "cli": 0.3,
+   "sync": 0.79,
+   "app": 0.08,
+   "registry": 0.83,
+   "team": 0.24,
+   "general": 0.11
+  },
+  "kind": "registry"
  }
 ]

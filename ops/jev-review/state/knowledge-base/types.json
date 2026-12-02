@@ -5500,5 +5500,19 @@
    "personal": 0.1
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "Synlabs-ai/synrag",
+  "stars": 9,
+  "description": "CPU-native search and context for AI agents: hybrid retrieval, own multilingual embedding model, document parsing, compact cited LLM context, MCP. One 3 MB binary, no GPU.",
+  "scores": {
+   "llm_wiki": 0.05,
+   "rag_platform": 0.27,
+   "mcp": 0.85,
+   "docs_qa": 0.79,
+   "graph": 0.05,
+   "personal": 0.12
+  },
+  "kind": "mcp"
  }
 ]

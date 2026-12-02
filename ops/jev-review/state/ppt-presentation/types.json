@@ -4128,5 +4128,89 @@
    "general": 0.18
   },
   "kind": "business"
+ },
+ {
+  "repo": "CoraEJones/research_ppt_skill",
+  "stars": 6,
+  "description": "",
+  "scores": {
+   "image": 0.04,
+   "pptx": 0.52,
+   "html": 0.03,
+   "business": 0.05,
+   "convert": 0.51,
+   "general": 0.1
+  },
+  "kind": "pptx"
+ },
+ {
+  "repo": "jackylk/huawei-ppt-skills",
+  "stars": 5,
+  "description": "",
+  "scores": {
+   "image": 0.94,
+   "pptx": 0.27,
+   "html": 0.02,
+   "business": 0.77,
+   "convert": 0.3,
+   "general": 0.58
+  },
+  "kind": "image"
+ },
+ {
+  "repo": "aboutai-lab/guoqi-report-ppt-skill",
+  "stars": 5,
+  "description": "面向国央企、政企和数字化项目汇报材料的 image-first PPT 生产 Skill。",
+  "scores": {
+   "image": 0.75,
+   "pptx": 0.06,
+   "html": 0.03,
+   "business": 0.86,
+   "convert": 0.74,
+   "general": 0.12
+  },
+  "kind": "business"
+ },
+ {
+  "repo": "CBRR38/learningskill-ppt-html",
+  "stars": 5,
+  "description": "这是一款skill，当用户说\"生成数学课件\"、\"帮我做数学PPT\"、\"数学幻灯片\"、\"带我学习XXX\"（数学相关）或类似表达时触发。直接生成纯 HTML/CSS/JS 数学幻灯片演示文稿，具备PPT式分页浏览、KaTeX公式渲染、交互式2D/3D可视化。不依赖任何 Python、Node.js 等运行时，生成的课件是纯静态网页文件。",
+  "scores": {
+   "image": 0.02,
+   "pptx": 0.02,
+   "html": 0.98,
+   "business": 0.02,
+   "convert": 0.56,
+   "general": 0.06
+  },
+  "kind": "html"
+ },
+ {
+  "repo": "gzimmerdev/consulting-slide-skill",
+  "stars": 5,
+  "description": "Claude skill that builds finished, editable consulting-style PowerPoint slides from your data (Claude Code and Claude Desktop)",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.96,
+   "html": 0.02,
+   "business": 0.96,
+   "convert": 0.24,
+   "general": 0.06
+  },
+  "kind": "pptx"
+ },
+ {
+  "repo": "open-deck-org/opendeck",
+  "stars": 5,
+  "description": "OpenDeck — build animated, narrated HTML presentation decks with any coding agent. A portable SKILL.md skill + Claude Code plugin marketplace.",
+  "scores": {
+   "image": 0.04,
+   "pptx": 0.02,
+   "html": 0.95,
+   "business": 0.42,
+   "convert": 0.3,
+   "general": 0.48
+  },
+  "kind": "html"
  }
 ]

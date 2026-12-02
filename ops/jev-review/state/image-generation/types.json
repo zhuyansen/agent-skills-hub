@@ -3946,5 +3946,33 @@
    "mcp": 0.86
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "Luxvanyu/prompt-craft",
+  "stars": 126,
+  "description": "把「想画的东西」变成能出图的提示词：先定七维、再测参考图、写完过十四道关、出图量差值。反推一张参考图走「前测 → Layout → 16px 框对齐与叠框核验」，位置写成数字；平面设计与海报版式单独成卷；多格页与角色卡走 MOSS 分格页引擎。含切块看图、二十问盲读、反推前测三件工具。规则来自 174 张出图实验 + 10958 条真实提示词。MOSS / NAI / Anima / Krea 2，网页端手写同样适用。完整版 main + 轻量版 lite。",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.13,
+   "editing": 0.02,
+   "design": 0.1,
+   "mcp": 0.13
+  },
+  "kind": "open_models"
+ },
+ {
+  "repo": "polloaiofficial/skills",
+  "stars": 5,
+  "description": "Official Pollo AI agent skills — teach Claude Code, Cursor, Codex and other coding agents to generate images and videos with Pollo. Install with npx skills add polloaiofficial/skills",
+  "scores": {
+   "gpt_image": 0.03,
+   "nano_banana": 0.03,
+   "open_models": 0.1,
+   "editing": 0.14,
+   "design": 0.02,
+   "mcp": 0.36
+  },
+  "kind": "mcp"
  }
 ]

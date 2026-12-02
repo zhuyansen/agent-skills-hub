@@ -10924,5 +10924,221 @@
    "general": 0.06
   },
   "kind": "shorts"
+ },
+ {
+  "repo": "byungjunjang/motion-graphic-video",
+  "stars": 38,
+  "description": "레퍼런스를 참조하여 완성도 있는 모션 그래픽 영상을 만들어주는 Claude Code / Codex 에이전트",
+  "scores": {
+   "promo": 0.67,
+   "explainer": 0.49,
+   "music": 0.12,
+   "motion": 0.52,
+   "shorts": 0.11,
+   "editing": 0.04,
+   "demo": 0.35,
+   "story": 0.14,
+   "avatar": 0.08,
+   "general": 0.22
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "WoYun520/codefilm-studio",
+  "stars": 35,
+  "description": "1 Unified AI Agent Skill + 32 Pure-Code WebGL2 & Canvas 1080p60 Commercial Film Style Packs (Zero AI Video Credits)",
+  "scores": {
+   "promo": 0.92,
+   "explainer": 0.2,
+   "music": 0.09,
+   "motion": 0.38,
+   "shorts": 0.11,
+   "editing": 0.04,
+   "demo": 0.55,
+   "story": 0.12,
+   "avatar": 0.06,
+   "general": 0.74
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "itwanger/chao-remotion",
+  "stars": 25,
+  "description": "Vibe Motion Agent Skill for Remotion · 把 Markdown 知识稿做成小超风格动效视频（逐章有声预览、机制动画、本地合成提示音），支持 Claude Code / Codex / Antigravity。",
+  "scores": {
+   "promo": 0.18,
+   "explainer": 0.96,
+   "music": 0.04,
+   "motion": 0.3,
+   "shorts": 0.23,
+   "editing": 0.07,
+   "demo": 0.6,
+   "story": 0.08,
+   "avatar": 0.15,
+   "general": 0.08
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "xwen111/kinetic-product-commercial",
+  "stars": 12,
+  "description": "Platform-agnostic Agent Skill & director SOP for producing 10-second high-fashion kinetic product commercials with AIGC MCP, speed-ramped camera motion, Remotion, and 3-track broadcast sound mixing.",
+  "scores": {
+   "promo": 0.97,
+   "explainer": 0.11,
+   "music": 0.12,
+   "motion": 0.4,
+   "shorts": 0.13,
+   "editing": 0.21,
+   "demo": 0.16,
+   "story": 0.13,
+   "avatar": 0.03,
+   "general": 0.14
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "playlikemen/roblox-reels-skill",
+  "stars": 9,
+  "description": "Claude skills for making vertical story reels in code: Roblox-style 'In this town' shorts, cartoon 3D shorts, word-synced captions and Minecraft shorts. three.js + Remotion, no AI video generator.",
+  "scores": {
+   "promo": 0.32,
+   "explainer": 0.43,
+   "music": 0.1,
+   "motion": 0.23,
+   "shorts": 0.94,
+   "editing": 0.09,
+   "demo": 0.39,
+   "story": 0.9,
+   "avatar": 0.08,
+   "general": 0.54
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "kelano86/style-short",
+  "stars": 7,
+  "description": "A free Claude Code skill: make an animated Short in any channel's style from three of its videos and your own idea, keep their rules, make the rest yours, then let Claude improve it in rounds. three.js + Remotion. MIT.",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.42,
+   "music": 0.09,
+   "motion": 0.26,
+   "shorts": 0.73,
+   "editing": 0.07,
+   "demo": 0.36,
+   "story": 0.95,
+   "avatar": 0.07,
+   "general": 0.13
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "AmirS2411/agentcut",
+  "stars": 7,
+  "description": "Screen recorder built for AI agents, for macOS and Windows. MCP server for Claude Code and any MCP client: auto-zoom, click effects, step captions. Get a demo video and a step-by-step guide from one take.",
+  "scores": {
+   "promo": 0.51,
+   "explainer": 0.68,
+   "music": 0.02,
+   "motion": 0.08,
+   "shorts": 0.41,
+   "editing": 0.81,
+   "demo": 0.91,
+   "story": 0.04,
+   "avatar": 0.03,
+   "general": 0.09
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "Hmzbo/animation-skills",
+  "stars": 5,
+  "description": "Monorepo of Agent Skills that turn AI coding agents into an animation studio: Manim, Motion Canvas, Three.js, wgpu, Remotion, GSAP - code-driven motion graphics rendered to MP4",
+  "scores": {
+   "promo": 0.2,
+   "explainer": 0.66,
+   "music": 0.07,
+   "motion": 0.52,
+   "shorts": 0.14,
+   "editing": 0.06,
+   "demo": 0.4,
+   "story": 0.12,
+   "avatar": 0.04,
+   "general": 0.94
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "JosuaZxz/ricks-clip-skill",
+  "stars": 5,
+  "description": "Agent skill and hybrid Blender 5.2 GPU + Remotion pipeline (v5.1) for 9:16 vertical animated story Shorts with Fish Audio TTS, Whisper sync, and -15 LUFS DSP audio.",
+  "scores": {
+   "promo": 0.12,
+   "explainer": 0.54,
+   "music": 0.05,
+   "motion": 0.24,
+   "shorts": 0.95,
+   "editing": 0.06,
+   "demo": 0.21,
+   "story": 0.77,
+   "avatar": 0.1,
+   "general": 0.22
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "SalimLouDev/whats-the-difference-shorts-skill",
+  "stars": 5,
+  "description": "A reusable Codex skill for creating viral-style “What’s the Difference?” YouTube Shorts with bold examples, expressive stickman presenters, energetic Kokoro narration, and synchronized Remotion timelines.",
+  "scores": {
+   "promo": 0.07,
+   "explainer": 0.96,
+   "music": 0.03,
+   "motion": 0.37,
+   "shorts": 0.89,
+   "editing": 0.07,
+   "demo": 0.14,
+   "story": 0.08,
+   "avatar": 0.13,
+   "general": 0.04
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "malachi-user/whiteboard-video",
+  "stars": 5,
+  "description": "✍️ Whiteboard explainer videos, written in code. An agent skill for Claude Code & Codex: a real hand writes, draws and colors your story, renders to MP4 for $0.",
+  "scores": {
+   "promo": 0.22,
+   "explainer": 0.92,
+   "music": 0.07,
+   "motion": 0.23,
+   "shorts": 0.75,
+   "editing": 0.04,
+   "demo": 0.37,
+   "story": 0.14,
+   "avatar": 0.04,
+   "general": 0.06
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "erimburak/claude-video-studio",
+  "stars": 5,
+  "description": "Click on what's wrong in your video. Claude fixes the code. Free local studio for Claude Code.",
+  "scores": {
+   "promo": 0.36,
+   "explainer": 0.53,
+   "music": 0.17,
+   "motion": 0.18,
+   "shorts": 0.44,
+   "editing": 0.17,
+   "demo": 0.55,
+   "story": 0.1,
+   "avatar": 0.06,
+   "general": 0.37
+  },
+  "kind": "explainer"
  }
 ]

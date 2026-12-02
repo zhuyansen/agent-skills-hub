@@ -10132,5 +10132,43 @@
   "days": 75,
   "stars_per_day": 2.4266666666666667,
   "verdict": "admit"
+ },
+ {
+  "repo": "Luxvanyu/prompt-craft",
+  "name": "prompt-craft",
+  "stars": 126,
+  "description": "把「想画的东西」变成能出图的提示词：先定七维、再测参考图、写完过十四道关、出图量差值。反推一张参考图走「前测 → Layout → 16px 框对齐与叠框核验」，位置写成数字；平面设计与海报版式单独成卷；多格页与角色卡走 MOSS 分格页引擎。含切块看图、二十问盲读、反推前测三件工具。规则来自 174 张出图实验 + 10958 条真实提示词。MOSS / NAI / Anima / Krea 2，网页端手写同样适用。完整版 main + 轻量版 lite。",
+  "topics": [
+   "agent-skill",
+   "ai-art",
+   "anima",
+   "claude-skill",
+   "danbooru-tags",
+   "image-prompt",
+   "krea",
+   "moss",
+   "novelai",
+   "prompt-engineering",
+   "text-to-image"
+  ],
+  "created": "2026-11-10",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 12576,
+  "names_model": false,
+  "on_subject": 0.64,
+  "is_software": 0.96,
+  "shows_result": 0.07,
+  "one_command_start": 0.17,
+  "specific_outcome": 0.84,
+  "complete_docs": 0.48,
+  "novel_angle": 0.84,
+  "shareable_output": 0.72,
+  "quality": 0.39,
+  "tier": "低",
+  "hit_prior": 0.5433333333333333,
+  "days": 22,
+  "stars_per_day": 5.7272727272727275,
+  "verdict": "low_quality"
  }
 ]

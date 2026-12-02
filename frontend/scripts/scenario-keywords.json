@@ -1994,7 +1994,8 @@
     "hlibsuslov/telegram-bot-ui",
     "qwwiwi/codex-cli-telegram-plugin",
     "helderpgoncalves/feedbot",
-    "shakhruz/mila-agent"
+    "shakhruz/mila-agent",
+    "edwardjones7/keepos"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2463,7 +2464,9 @@
     "legolev/mediamcp",
     "pichalabs/kenya-real-images",
     "hyeonsangjeon/AIsketcher",
-    "ehmo/mj"
+    "ehmo/mj",
+    "Luxvanyu/prompt-craft",
+    "polloaiofficial/skills"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2932,7 +2935,8 @@
     "SkylarKitchen/skills",
     "cbrock84/headcount",
     "replicate/skills",
-    "explorium-ai/gtm-skills"
+    "explorium-ai/gtm-skills",
+    "jaechang-hits/SciAgent-Skills"
    ]
   },
   "related": [
@@ -3899,7 +3903,8 @@
     "Cashara-io/cupel",
     "substrate-systems/evermatter",
     "GoogleCloudPlatform/knowledge-compiler",
-    "ymcbzrgn/engineering-corpus"
+    "ymcbzrgn/engineering-corpus",
+    "Synlabs-ai/synrag"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -4269,7 +4274,8 @@
     "enulus/OpenPackage",
     "nodemode-dev/formskills",
     "Jerome1337/ccc",
-    "SpatariuRares/agent-config-manager"
+    "SpatariuRares/agent-config-manager",
+    "broomva/skills"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -5216,7 +5222,8 @@
     "mocasus/unprompted",
     "illien-dev/quiron",
     "meikis/remove-ai-flavor-writing-skill",
-    "fengxingxuerong/quaiwei"
+    "fengxingxuerong/quaiwei",
+    "AntonioCardenas/unmistakable"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -7430,7 +7437,13 @@
     "Rich627/slides-skill",
     "yigengjiang/paper-to-slides",
     "epoko77-ai/design-diversity",
-    "Krocean/PPHTML-BD"
+    "Krocean/PPHTML-BD",
+    "CoraEJones/research_ppt_skill",
+    "jackylk/huawei-ppt-skills",
+    "aboutai-lab/guoqi-report-ppt-skill",
+    "CBRR38/learningskill-ppt-html",
+    "gzimmerdev/consulting-slide-skill",
+    "open-deck-org/opendeck"
    ],
    "featured": [
     "op7418/guizang-ppt-skill",
@@ -8889,7 +8902,9 @@
     "glud123/jev-assist",
     "caiovicentino/jev-shield",
     "mmornati/system-one-router",
-    "OmniJev/Flide"
+    "OmniJev/Flide",
+    "Endgame-Labs/understudy",
+    "logicore-code/TraceCell"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -9608,7 +9623,19 @@
     "Rain-dust/paper-vinyl",
     "ghostfeed-ai/skills",
     "erickirmer17-lgtm/motion-director",
-    "cclank/lanshu-sticker-presenter-video"
+    "cclank/lanshu-sticker-presenter-video",
+    "byungjunjang/motion-graphic-video",
+    "WoYun520/codefilm-studio",
+    "itwanger/chao-remotion",
+    "xwen111/kinetic-product-commercial",
+    "playlikemen/roblox-reels-skill",
+    "kelano86/style-short",
+    "AmirS2411/agentcut",
+    "Hmzbo/animation-skills",
+    "JosuaZxz/ricks-clip-skill",
+    "SalimLouDev/whats-the-difference-shorts-skill",
+    "malachi-user/whiteboard-video",
+    "erimburak/claude-video-studio"
    ],
    "sub_skills": [
     {
@@ -9663,7 +9690,8 @@
     "kvrancic/oneshot-video",
     "luminexlabs-io/antigravity-remotion-skill",
     "zz41354899/mografy",
-    "aumpny/lemo-opuscar"
+    "aumpny/lemo-opuscar",
+    "nxrskyaa/motionite"
    ],
    "tag_matches": [],
    "required_keywords": [
@@ -10191,7 +10219,8 @@
     "SanderMuller/claude-statusline",
     "Rylaa/fable5.2-opus5.5-orchestrator",
     "thingineeer/claude-cat",
-    "liuyejinghong/Claude-workflow"
+    "liuyejinghong/Claude-workflow",
+    "M4xSec/claude-code-token-counter"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",

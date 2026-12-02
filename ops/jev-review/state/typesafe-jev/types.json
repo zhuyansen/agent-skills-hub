@@ -5473,5 +5473,35 @@
    "general": 0.48
   },
   "kind": "replica"
+ },
+ {
+  "repo": "Endgame-Labs/understudy",
+  "stars": 10,
+  "description": "A drop-in, CPU-only proxy for System One models (Jev, Rune, Clef). It learns each repeated question from the lead, then answers it itself.",
+  "scores": {
+   "replica": 0.67,
+   "agent": 0.06,
+   "devtool": 0.52,
+   "sdk": 0.56,
+   "business": 0.12,
+   "consumer": 0.05,
+   "general": 0.28
+  },
+  "kind": "replica"
+ },
+ {
+  "repo": "logicore-code/TraceCell",
+  "stars": 5,
+  "description": "可追责的文档解析 Agent：用 MiniCPM-OCR 1.0 + Jev + MiniCPM-V 4.7 把 OCR 结果变成带坐标、置信度与判定状态的证据账本",
+  "scores": {
+   "replica": 0.37,
+   "agent": 0.14,
+   "devtool": 0.12,
+   "sdk": 0.53,
+   "business": 0.92,
+   "consumer": 0.05,
+   "general": 0.15
+  },
+  "kind": "business"
  }
 ]

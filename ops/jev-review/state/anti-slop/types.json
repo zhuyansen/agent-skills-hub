@@ -4520,5 +4520,19 @@
    "rules": 0.23
   },
   "kind": "chinese"
+ },
+ {
+  "repo": "AntonioCardenas/unmistakable",
+  "stars": 5,
+  "description": "Anti-slop frontend design skill for coding agents: bans purple gradients, neon glows, glass cards, heavy shadows, and mixed icon sets, keeps micrographics in one graphic language, with a 57-rule offline scanner, living design systems",
+  "scores": {
+   "writing": 0.07,
+   "detector": 0.65,
+   "chinese": 0.03,
+   "code": 0.18,
+   "design": 0.97,
+   "rules": 0.89
+  },
+  "kind": "design"
  }
 ]
