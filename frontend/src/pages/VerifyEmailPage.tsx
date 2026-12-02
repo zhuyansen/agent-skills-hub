@@ -38,15 +38,15 @@ export function VerifyEmailPage() {
   }, [token]);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#0a0e1a] flex items-center justify-center px-4">
       <Helmet>
         <title>Verify Email - AgentSkillsHub</title>
       </Helmet>
-      <div className="bg-white p-8 rounded-xl shadow-lg border border-gray-200 w-full max-w-md text-center">
+      <div className="bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg border border-gray-200 dark:border-gray-800 w-full max-w-md text-center">
         {status === "loading" && (
           <>
             <div className="w-12 h-12 border-3 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-            <h2 className="text-lg font-semibold text-gray-900">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
               Verifying your email...
             </h2>
           </>
@@ -54,10 +54,10 @@ export function VerifyEmailPage() {
         {(status === "success" || status === "already") && (
           <>
             <div
-              className={`w-16 h-16 ${status === "success" ? "bg-green-100" : "bg-blue-100"} rounded-full flex items-center justify-center mx-auto mb-4`}
+              className={`w-16 h-16 ${status === "success" ? "bg-green-100 dark:bg-green-950/60" : "bg-blue-100 dark:bg-blue-950/60"} rounded-full flex items-center justify-center mx-auto mb-4`}
             >
               <svg
-                className={`w-8 h-8 ${status === "success" ? "text-green-600" : "text-blue-600"}`}
+                className={`w-8 h-8 ${status === "success" ? "text-green-600 dark:text-green-400" : "text-blue-600 dark:text-blue-400"}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -74,10 +74,10 @@ export function VerifyEmailPage() {
                 />
               </svg>
             </div>
-            <h2 className="text-lg font-semibold text-gray-900 mb-2">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
               {status === "success" ? "Email Verified! 🎉" : "Already Verified"}
             </h2>
-            <p className="text-sm text-gray-500">{message}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{message}</p>
 
             {/* PDF Lead Magnet — the reason they subscribed */}
             <div className="mt-6 p-5 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border border-indigo-200 dark:border-indigo-800 rounded-xl">
@@ -118,9 +118,9 @@ export function VerifyEmailPage() {
         )}
         {status === "error" && (
           <>
-            <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-red-100 dark:bg-red-950/60 rounded-full flex items-center justify-center mx-auto mb-4">
               <svg
-                className="w-8 h-8 text-red-600"
+                className="w-8 h-8 text-red-600 dark:text-red-400"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -133,10 +133,10 @@ export function VerifyEmailPage() {
                 />
               </svg>
             </div>
-            <h2 className="text-lg font-semibold text-gray-900 mb-2">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
               Verification Failed
             </h2>
-            <p className="text-sm text-gray-500">{message}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{message}</p>
           </>
         )}
         <Link

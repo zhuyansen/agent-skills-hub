@@ -35,8 +35,8 @@ export function LanguageBarChart({ languages }: Props) {
   }));
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-5">
-      <h3 className="font-semibold text-gray-900 mb-3">{t("chart.languageDist")}</h3>
+    <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
+      <h3 className="font-semibold text-gray-900 dark:text-white mb-3">{t("chart.languageDist")}</h3>
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} layout="vertical" margin={{ left: 5, right: 20, top: 5, bottom: 5 }}>

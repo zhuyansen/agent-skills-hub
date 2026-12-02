@@ -412,12 +412,6 @@ const aboutHtml = `<!doctype html>
       margin: 0;
       padding: 0;
     }
-    @media (prefers-color-scheme: dark) {
-      body { color: #e2e8f0; background: #0a0e1a; }
-      a { color: #818cf8; }
-      .card { background: #111827; border-color: #1f2937; }
-      .metric { background: #0f172a; }
-    }
     .container { max-width: 780px; margin: 0 auto; padding: 40px 24px 80px; }
     header { border-bottom: 1px solid rgba(148, 163, 184, 0.2); padding-bottom: 16px; margin-bottom: 32px; }
     header nav { font-size: 14px; color: #64748b; }
@@ -434,14 +428,20 @@ const aboutHtml = `<!doctype html>
     .metric { background: #f1f5f9; padding: 14px 16px; border-radius: 8px; }
     .metric .num { font-size: 24px; font-weight: 700; color: #0f172a; }
     .metric .label { font-size: 12px; color: #64748b; margin-top: 2px; }
-    @media (prefers-color-scheme: dark) {
-      .metric .num { color: #f8fafc; }
-    }
     ul { padding-left: 22px; }
     li { margin: 6px 0; }
     footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid rgba(148,163,184,0.2); font-size: 13px; color: #64748b; }
     .cta { display: inline-block; padding: 10px 18px; background: #4f46e5; color: white !important; border-radius: 8px; text-decoration: none; font-weight: 500; margin-top: 8px; }
     .cta:hover { background: #4338ca; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e2e8f0; background: #0a0e1a; }
+      a { color: #818cf8; }
+      h3 { color: #cbd5e1; }
+      .tagline, header nav, .metric .label { color: #94a3b8; }
+      .card { background: #14161f; border-color: #1f2230; }
+      .metric { background: #0f172a; }
+      .metric .num { color: #f8fafc; }
+    }
   </style>
 
 </head>
