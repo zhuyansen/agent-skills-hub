@@ -76,6 +76,7 @@ export function letterCounts(pages) {
   return counts;
 }
 
+const THEME_INIT = `<script>(function(){try{if(localStorage.getItem('theme')!=='light')document.documentElement.classList.add('dark')}catch(e){}})();</script>`;
 const LANG_SCRIPT = `<script>(function(){try{var l=localStorage.getItem('lang')||(navigator.language&&navigator.language.toLowerCase().indexOf('zh')===0?'zh':'en');if(l==='zh'){document.documentElement.lang='zh-CN';document.querySelectorAll('[data-zh]').forEach(function(e){e.textContent=e.getAttribute('data-zh')})}}catch(e){}})();</script>`;
 
 function shell({ title, description, path, prev, next, body }) {
@@ -94,8 +95,10 @@ function shell({ title, description, path, prev, next, body }) {
   <meta property="og:url" content="${esc(url)}" />
   <meta property="og:site_name" content="Agent Skills Hub" />
 ${analyticsTags()}
+  <style>:root{--bg:#fff;--fg:#1e293b;--muted:#64748b;--subtle:#94a3b8;--link:#4f46e5}html.dark{--bg:#0a0e1a;--fg:#e2e8f0;--muted:#9ca3af;--subtle:#6b7280;--link:#818cf8}body{margin:0;font-family:system-ui,-apple-system,sans-serif;color:var(--fg);background:var(--bg)}</style>
+  ${THEME_INIT}
 </head>
-<body style="margin:0;font-family:system-ui,-apple-system,sans-serif;color:#1e293b;background:#fff">
+<body>
   <div style="max-width:880px;margin:0 auto;padding:32px 20px">
 ${body}
   </div>
@@ -104,7 +107,7 @@ ${body}
 </html>`;
 }
 
-const A = "color:#4f46e5;text-decoration:none";
+const A = "color:var(--link,#4f46e5);text-decoration:none";
 const label = (en, zh) => `<span ${biAttrs(en, zh)}>${esc(en)}</span>`;
 
 function lettersNav(pages, current = null) {
@@ -120,10 +123,10 @@ const linkCount = (pages) => pages.reduce((sum, p) => sum + p.names.length, 0);
 function hubSection(key, pages) {
   const s = SECTIONS[key];
   const rows = [...letterCounts(pages)].map(([letter, count]) =>
-    `<li style="margin:3px 0"><a href="${pagePath(key, letter, 1)}" style="${A}">${letter.toUpperCase()}</a> <span style="color:#94a3b8">(${count.toLocaleString("en-US")})</span></li>`);
+    `<li style="margin:3px 0"><a href="${pagePath(key, letter, 1)}" style="${A}">${letter.toUpperCase()}</a> <span style="color:var(--subtle,#94a3b8)">(${count.toLocaleString("en-US")})</span></li>`);
   return `    <section id="${key}" style="margin:28px 0">
-      <h2 style="font-size:20px;margin:0 0 6px">${label(s.en, s.zh)} <span style="color:#94a3b8;font-weight:400">(${linkCount(pages).toLocaleString("en-US")})</span></h2>
-      <p style="color:#64748b;margin:0 0 10px;font-size:14px" ${biAttrs(s.introEn, s.introZh)}>${esc(s.introEn)}</p>
+      <h2 style="font-size:20px;margin:0 0 6px">${label(s.en, s.zh)} <span style="color:var(--subtle,#94a3b8);font-weight:400">(${linkCount(pages).toLocaleString("en-US")})</span></h2>
+      <p style="color:var(--muted,#64748b);margin:0 0 10px;font-size:14px" ${biAttrs(s.introEn, s.introZh)}>${esc(s.introEn)}</p>
       <ul style="columns:4 140px;padding-left:18px;margin:0;font-size:15px">
         ${rows.join("\n        ")}
       </ul>
@@ -138,9 +141,9 @@ export function hubHtml(sections) {
     title: "Browse All Skills & Security Audits A–Z | Agent Skills Hub",
     description: `Every indexed skill page and security audit on Agent Skills Hub, A–Z: ${count.toLocaleString("en-US")} pages in plain lists, ${PAGE_SIZE} per page.`,
     path: BROWSE_PATH,
-    body: `    <nav style="font-size:13px;color:#64748b;margin-bottom:16px"><a href="/" style="${A}">${label("Home", "首页")}</a> &gt; ${label("Browse A–Z", "按字母浏览")}</nav>
+    body: `    <nav style="font-size:13px;color:var(--muted,#64748b);margin-bottom:16px"><a href="/" style="${A}">${label("Home", "首页")}</a> &gt; ${label("Browse A–Z", "按字母浏览")}</nav>
     <h1 style="font-size:28px;margin:0 0 8px">${label("Browse every page A–Z", "按字母浏览全部页面")}</h1>
-    <p style="color:#64748b;margin:0" ${biAttrs(...intro)}>${esc(intro[0])}</p>
+    <p style="color:var(--muted,#64748b);margin:0" ${biAttrs(...intro)}>${esc(intro[0])}</p>
 ${hubSection("skills", sections.skills)}
 ${hubSection("audits", sections.audits)}`,
   });
@@ -169,7 +172,7 @@ export function listHtml(page, all) {
     path: page.path,
     prev,
     next,
-    body: `    <nav style="font-size:13px;color:#64748b;margin-bottom:16px"><a href="/" style="${A}">${label("Home", "首页")}</a> &gt; <a href="${BROWSE_PATH}#${page.section}" style="${A}">${label("Browse A–Z", "按字母浏览")}</a> &gt; ${label(s.en, s.zh)} &gt; ${L}</nav>
+    body: `    <nav style="font-size:13px;color:var(--muted,#64748b);margin-bottom:16px"><a href="/" style="${A}">${label("Home", "首页")}</a> &gt; <a href="${BROWSE_PATH}#${page.section}" style="${A}">${label("Browse A–Z", "按字母浏览")}</a> &gt; ${label(s.en, s.zh)} &gt; ${L}</nav>
     <h1 style="font-size:26px;margin:0 0 8px"><span ${biAttrs(`${s.en}: ${L}${part}`, `${s.zh}：${L}${partZh}`)}>${esc(`${s.en}: ${L}${part}`)}</span></h1>
     <p style="font-size:14px;margin:0 0 16px">${lettersNav(all, page.letter)}</p>
     <ol start="${page.start}" style="columns:2 320px;padding-left:44px;line-height:1.8;font-size:14px;margin:0">
