@@ -5214,5 +5214,37 @@
    "marketing": 0.03
   },
   "kind": "data_mcp"
+ },
+ {
+  "repo": "Ryze-AI-Adgent/ads-seo-cursor-plugin",
+  "stars": 6,
+  "description": "Ryze AI Cursor plugin for paid ads and SEO, with access to Google Ads, Meta Ads, GA4, Google Search Console, and other marketing data sources.",
+  "scores": {
+   "suite": 0.25,
+   "audit": 0.1,
+   "research": 0.19,
+   "data_mcp": 0.83,
+   "geo": 0.17,
+   "content": 0.09,
+   "links": 0.03,
+   "marketing": 0.93
+  },
+  "kind": "marketing"
+ },
+ {
+  "repo": "oiov/overseas-web-seo",
+  "stars": 5,
+  "description": "出海 SEO + GEO 实战 skill：找词判词、新词站 SOP、养老站、AI 搜索、外链与流量诊断，给 Claude Code / Codex 等 AI Agent 用",
+  "scores": {
+   "suite": 0.73,
+   "audit": 0.07,
+   "research": 0.65,
+   "data_mcp": 0.03,
+   "geo": 0.37,
+   "content": 0.36,
+   "links": 0.1,
+   "marketing": 0.08
+  },
+  "kind": "suite"
  }
 ]

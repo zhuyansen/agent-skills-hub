@@ -3662,5 +3662,21 @@
    "gen3d": 0.17
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "run58669-maker/lowpoly-photo-collage",
+  "stars": 5,
+  "description": "Agent skill (Claude Code, Codex, Muse, any agent): low-poly models textured with tiny real-photo crops (three.js), turnaround GIFs and wallpapers",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.03,
+   "web3d": 0.9,
+   "gen3d": 0.26
+  },
+  "kind": "web3d"
  }
 ]

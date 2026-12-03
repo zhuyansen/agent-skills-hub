@@ -4212,5 +4212,19 @@
    "general": 0.48
   },
   "kind": "html"
+ },
+ {
+  "repo": "SoberAming/presentation-director",
+  "stars": 5,
+  "description": "PPT视觉总监 · An agent skill for editable PowerPoint presentations.",
+  "scores": {
+   "image": 0.05,
+   "pptx": 0.91,
+   "html": 0.09,
+   "business": 0.77,
+   "convert": 0.79,
+   "general": 0.09
+  },
+  "kind": "pptx"
  }
 ]

@@ -2650,7 +2650,8 @@
     "Rain-dust/paper-vinyl",
     "chaudharyvivek1/forge3d",
     "zhicwan/manifold3d-mcp",
-    "dongliang1993/3d-card-master"
+    "dongliang1993/3d-card-master",
+    "run58669-maker/lowpoly-photo-collage"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -3904,7 +3905,8 @@
     "substrate-systems/evermatter",
     "GoogleCloudPlatform/knowledge-compiler",
     "ymcbzrgn/engineering-corpus",
-    "Synlabs-ai/synrag"
+    "Synlabs-ai/synrag",
+    "AndersonBY/open-livex-wiki"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5223,7 +5225,9 @@
     "illien-dev/quiron",
     "meikis/remove-ai-flavor-writing-skill",
     "fengxingxuerong/quaiwei",
-    "AntonioCardenas/unmistakable"
+    "AntonioCardenas/unmistakable",
+    "monologg/humanizer-kr",
+    "ruijayfeng/zh-writing-humanizer"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -5765,7 +5769,9 @@
     "BeatAPI/BeatCMO",
     "AlexjComeau/marmalade",
     "NicoSKOOL/rea-seo",
-    "sonnivasquez/gsc-mcp"
+    "sonnivasquez/gsc-mcp",
+    "Ryze-AI-Adgent/ads-seo-cursor-plugin",
+    "oiov/overseas-web-seo"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6294,7 +6300,9 @@
     "yashh1323/atelier-ui",
     "webkubor/logo-brand-designer",
     "RayVelez27/instalanding.ai",
-    "epoko77-ai/design-diversity"
+    "epoko77-ai/design-diversity",
+    "mocasus/unprompted",
+    "avivgerz-hue/unslop"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -7443,7 +7451,8 @@
     "aboutai-lab/guoqi-report-ppt-skill",
     "CBRR38/learningskill-ppt-html",
     "gzimmerdev/consulting-slide-skill",
-    "open-deck-org/opendeck"
+    "open-deck-org/opendeck",
+    "SoberAming/presentation-director"
    ],
    "featured": [
     "op7418/guizang-ppt-skill",
@@ -9635,7 +9644,14 @@
     "JosuaZxz/ricks-clip-skill",
     "SalimLouDev/whats-the-difference-shorts-skill",
     "malachi-user/whiteboard-video",
-    "erimburak/claude-video-studio"
+    "erimburak/claude-video-studio",
+    "kelvinkn17/skills",
+    "0xMomo-NGClubs/ai-digital-human",
+    "2boysfromtown/hyperframes-motion",
+    "enraidev/lyricsenrai",
+    "kineticvideo/kinetic-skill",
+    "reelstyles/reelstyles-free",
+    "aituberapp/ai-video-skill"
    ],
    "sub_skills": [
     {

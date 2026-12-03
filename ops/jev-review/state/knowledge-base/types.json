@@ -5514,5 +5514,19 @@
    "personal": 0.12
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "AndersonBY/open-livex-wiki",
+  "stars": 5,
+  "description": "Git-Native, OKF-Compatible Agent Knowledge Base Toolkit for AI Coding Agents",
+  "scores": {
+   "llm_wiki": 0.36,
+   "rag_platform": 0.51,
+   "mcp": 0.59,
+   "docs_qa": 0.64,
+   "graph": 0.97,
+   "personal": 0.14
+  },
+  "kind": "graph"
  }
 ]

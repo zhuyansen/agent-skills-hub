@@ -87,6 +87,14 @@
   "type": "image/png",
   "bytes": 187568
  },
+ "2boysfromtown/hyperframes-motion": {
+  "repo": "2boysfromtown/hyperframes-motion",
+  "url": "https://raw.githubusercontent.com/2boysfromtown/hyperframes-motion/HEAD/media/cover.png",
+  "alt": "hyperframes-motion — After Effects-style motion graphics in HTML + GSAP",
+  "score": -0.5,
+  "type": "image/png",
+  "bytes": 1798771
+ },
  "2slides/mcp-2slides": {
   "repo": "2slides/mcp-2slides",
   "url": "https://2slides.com/images/og_2slides.webp",
@@ -462,6 +470,14 @@
   "score": -2.5,
   "type": "image/png",
   "bytes": 557408
+ },
+ "AndersonBY/open-livex-wiki": {
+  "repo": "AndersonBY/open-livex-wiki",
+  "url": "https://raw.githubusercontent.com/AndersonBY/open-livex-wiki/HEAD/docs/media/olw-demo-en.webp",
+  "alt": "16-second product walkthrough: fragmented RAG snippets structured into an OKF gr",
+  "score": -0.7,
+  "type": "image/webp",
+  "bytes": 1085984
  },
  "Angel-Gril/Kimi-PPT-Skills": {
   "repo": "Angel-Gril/Kimi-PPT-Skills",
@@ -2239,6 +2255,14 @@
   "type": "image/webp",
   "bytes": 385030
  },
+ "Ryze-AI-Adgent/ads-seo-cursor-plugin": {
+  "repo": "Ryze-AI-Adgent/ads-seo-cursor-plugin",
+  "url": "https://raw.githubusercontent.com/Ryze-AI-Adgent/ads-seo-cursor-plugin/HEAD/assets/features/skill-and-ryze.gif",
+  "alt": "Ryze AI: Google Ads, Meta Ads, SEO - Cursor Plugin workflow comparison",
+  "score": 0.35,
+  "type": "image/gif",
+  "bytes": 101594
+ },
  "S4US/Roqer": {
   "repo": "S4US/Roqer",
   "url": "https://raw.githubusercontent.com/S4US/Roqer/HEAD/docs/media/roqer-run.webp",
@@ -2406,6 +2430,14 @@
   "score": 1.75,
   "type": "image/jpeg",
   "bytes": 138768
+ },
+ "SoberAming/presentation-director": {
+  "repo": "SoberAming/presentation-director",
+  "url": "https://raw.githubusercontent.com/SoberAming/presentation-director/HEAD/docs/media/pottery-powerpoint-key-pages.jpg",
+  "alt": "陶器修补夜场的两个六页稿。图中比较照片叠字、收件条件、接缝细节和加场门槛。",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 632281
  },
  "SomeStay07/code-review-agent": {
   "repo": "SomeStay07/code-review-agent",
@@ -7159,6 +7191,14 @@
   "type": "image/gif",
   "bytes": 2423909
  },
+ "reelstyles/reelstyles-free": {
+  "repo": "reelstyles/reelstyles-free",
+  "url": "https://raw.githubusercontent.com/reelstyles/reelstyles-free/HEAD/previews/doodle-film.webp",
+  "alt": "Doodle film",
+  "score": 1.9,
+  "type": "image/webp",
+  "bytes": 540042
+ },
  "renthelautomations/app-launch-video": {
   "repo": "renthelautomations/app-launch-video",
   "url": "https://raw.githubusercontent.com/renthelautomations/app-launch-video/HEAD/docs/images/preview.gif",
@@ -7262,6 +7302,14 @@
   "score": 4.6,
   "type": "image/gif",
   "bytes": 1117575
+ },
+ "run58669-maker/lowpoly-photo-collage": {
+  "repo": "run58669-maker/lowpoly-photo-collage",
+  "url": "https://raw.githubusercontent.com/run58669-maker/lowpoly-photo-collage/HEAD/examples/newspaper.gif",
+  "alt": "newspaper",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 3680418
  },
  "runreal/unreal-mcp": {
   "repo": "runreal/unreal-mcp",
