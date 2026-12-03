@@ -19,7 +19,6 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  issues: write
   contents: read
 
 jobs:
@@ -35,7 +34,9 @@ jobs:
           STRIPE_RESTRICTED_KEY: ${{ secrets.STRIPE_RESTRICTED_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Order issues go to the private repo ash-orders (fine-grained token, Issues only).
+          ORDERS_GH_TOKEN: ${{ secrets.ORDERS_GH_TOKEN }}
+          ORDERS_REPO: zhuyansen/ash-orders
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
           AGENTSKILLSHUB_ISSUE_SECRET: ${{ secrets.AGENTSKILLSHUB_ISSUE_SECRET }}

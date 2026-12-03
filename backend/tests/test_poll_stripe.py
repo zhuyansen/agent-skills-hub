@@ -163,6 +163,7 @@ def test_old_ticketed_order_still_synced(monkeypatch):
     old = {"id": "cs_old", "created": 1, "client_reference_id": "pro--old"}
     synced = []
     monkeypatch.setattr(poll_stripe, "STRIPE_KEY", "test")
+    monkeypatch.setattr(poll_stripe, "GH_TOKEN", "gh-token")
     monkeypatch.setattr(poll_stripe, "stripe_sessions", lambda: [old])
     monkeypatch.setattr(poll_stripe, "existing_order_ids", lambda: {"cs_old"})
     monkeypatch.setattr(poll_stripe, "sync_subscriptions", lambda sessions: synced.extend(sessions))
@@ -241,3 +242,16 @@ def test_an_order_inside_the_webhook_window_is_left_to_the_webhook():
 def test_the_poll_and_the_webhook_agree_on_the_window():
     fn = POLL_PATH.parents[2] / "supabase" / "functions" / "stripe-fulfill" / "fulfil.ts"
     assert f"WEBHOOK_WINDOW_SECONDS = {poll_stripe.WEBHOOK_WINDOW_SECONDS};" in fn.read_text()
+
+
+def test_orders_go_to_private_repo_and_missing_token_stops_the_run(monkeypatch):
+    import pytest
+    assert poll_stripe.GH_REPO == "zhuyansen/ash-orders"
+    monkeypatch.setattr(poll_stripe, "STRIPE_KEY", "test")
+    monkeypatch.setattr(poll_stripe, "GH_TOKEN", "")
+    monkeypatch.setattr(poll_stripe, "stripe_sessions", lambda: [{"id": "cs_x", "created": 1, "client_reference_id": "pro--x"}])
+    monkeypatch.setattr(poll_stripe, "sync_subscriptions", lambda sessions: None)
+    monkeypatch.setattr(poll_stripe, "write_summary", lambda sessions: {})
+    monkeypatch.setattr(poll_stripe, "existing_order_ids", lambda: (_ for _ in ()).throw(AssertionError("read orders without token")))
+    with pytest.raises(RuntimeError, match="ORDERS_GH_TOKEN"):
+        poll_stripe.main()

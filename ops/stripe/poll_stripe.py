@@ -17,14 +17,16 @@ source=agentskillshub, or has one of the prefixes above. Everything else is skip
 Env:
   STRIPE_RESTRICTED_KEY       restricted key, read-only on Checkout Sessions and Subscriptions
   RESEND_API_KEY / EMAIL_FROM notification & buyer delivery email
-  GITHUB_TOKEN / GITHUB_REPOSITORY  issue creation (provided by Actions)
+  ORDERS_GH_TOKEN / ORDERS_REPO  order issues: fine-grained token for the private
+                              repo zhuyansen/ash-orders (Issues read/write only)
   ALERT_EMAIL                 where to send operator alerts
   VITE_SUPABASE_URL / AGENTSKILLSHUB_SUPABASE_URL  for issue_pro_key RPC
   VITE_SUPABASE_ANON_KEY / AGENTSKILLSHUB_ANON_KEY for issue_pro_key RPC
   AGENTSKILLSHUB_ISSUE_SECRET shared secret for issue_pro_key RPC
 
-Privacy: customer email and plaintext `ash_pro_` keys go ONLY into private
-emails, NEVER into the public GitHub issue (this repository is public).
+Privacy: since 2026-12-03 order issues live in the private repo ash-orders, not in
+this public repository. Even there: masked email only, plaintext `ash_pro_` keys
+go ONLY into private emails, never into an issue.
 """
 
 from __future__ import annotations
@@ -44,8 +46,10 @@ STRIPE_KEY = os.environ.get("STRIPE_RESTRICTED_KEY", "")
 RESEND_KEY = os.environ.get("RESEND_API_KEY", "")
 EMAIL_FROM = os.environ.get("EMAIL_FROM", "")
 ALERT_EMAIL = os.environ.get("ALERT_EMAIL", "m17551076169@gmail.com")
-GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
-GH_REPO = os.environ.get("GITHUB_REPOSITORY", "zhuyansen/agent-skills-hub")
+# Order issues go to a private repo (2026-12-03). No fallback to this public repo
+# or its Actions GITHUB_TOKEN: a missing token stops the run instead.
+GH_TOKEN = os.environ.get("ORDERS_GH_TOKEN", "")
+GH_REPO = os.environ.get("ORDERS_REPO") or "zhuyansen/ash-orders"
 
 POSTHOG_PROJECT_KEY = os.environ.get(
     "POSTHOG_PROJECT_KEY", "phc_wCjMwyvaJQAHodWWKMeBWxoCmwo8puNJdyxKtomET8j5"
@@ -691,6 +695,8 @@ def main() -> int:
         )
         return 0
     sync_subscriptions(sessions)
+    if sessions and not GH_TOKEN:
+        raise RuntimeError("ORDERS_GH_TOKEN not set: cannot check or record orders in the private repo")
     seen = existing_order_ids() if sessions else set()
     cutoff = int(time.time()) - LOOKBACK_SECONDS
     new = pending_orders(sessions, seen, cutoff, int(time.time()) - WEBHOOK_WINDOW_SECONDS)
