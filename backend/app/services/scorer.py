@@ -11,12 +11,15 @@ from sqlalchemy.orm import Session
 from app.models.skill import Skill
 from app.services.platform_inferrer import PlatformInferrer
 from app.services.quality_analyzer import QualityAnalyzer
-from app.services.skill_batches import commit_batch
+from app.services.skill_batches import bulk_update_skills, commit_batch
 from app.services.token_estimator import TokenEstimator
 
 logger = logging.getLogger(__name__)
 
-UPDATE_SCORE = text("UPDATE skills SET score = :score, star_momentum = :momentum WHERE id = :id")
+SCORE_COLUMNS = (
+    ("score", "DOUBLE PRECISION"),
+    ("star_momentum", "DOUBLE PRECISION"),
+)
 # Progress line every this many scores written
 SCORE_LOG_EVERY = 2000
 
@@ -135,11 +138,16 @@ class ScoringEngine:
 
         logger.info("Computing normalization stats from %d skills", len(rows))
 
-        # Pre-compute log values for normalization
+        # Pre-compute log values and their global (min, max) bounds once —
+        # avoids O(changed * total) min/max scans over ~300K rows.
         stars_log = [math.log1p(r.stars or 0) for r in rows]
         forks_log = [math.log1p(r.forks or 0) for r in rows]
         followers_log = [math.log1p(r.author_followers or 0) for r in rows]
         commits_log = [math.log1p(r.total_commits or 0) for r in rows]
+        stars_lo, stars_hi = min(stars_log), max(stars_log)
+        forks_lo, forks_hi = min(forks_log), max(forks_log)
+        followers_lo, followers_hi = min(followers_log), max(followers_log)
+        commits_lo, commits_hi = min(commits_log), max(commits_log)
 
         # Momentum z-score stats
         deltas = [(r.stars or 0) - (r.prev_stars or 0) for r in rows]
@@ -161,10 +169,10 @@ class ScoringEngine:
             if changed_set and row.repo_full_name not in changed_set:
                 continue
 
-            norm_stars = self._log_normalize(stars_log[i], stars_log)
-            norm_forks = self._log_normalize(forks_log[i], forks_log)
-            norm_followers = self._log_normalize(followers_log[i], followers_log)
-            norm_commits = self._log_normalize(commits_log[i], commits_log)
+            norm_stars = self._scale_bounds(stars_log[i], stars_lo, stars_hi)
+            norm_forks = self._scale_bounds(forks_log[i], forks_lo, forks_hi)
+            norm_followers = self._scale_bounds(followers_log[i], followers_lo, followers_hi)
+            norm_commits = self._scale_bounds(commits_log[i], commits_lo, commits_hi)
             ir = self._issue_resolution_rate_raw(
                 row.total_issues or 0, row.open_issues or 0)
             recency = self._recency_decay_raw(row.last_commit_at)
@@ -194,7 +202,7 @@ class ScoringEngine:
                 "star_momentum": round(momentum, 3),
             })
 
-        # Bulk UPDATE via raw SQL in batches (much faster than ORM)
+        # Bulk UPDATE via single multi-row VALUES statement per batch
         logger.info("Updating scores for %d skills via bulk SQL", len(updates))
         written = self._write_scores(db, updates, batch_size)
         logger.info("Scored %d skills", written)
@@ -202,13 +210,12 @@ class ScoringEngine:
 
     @staticmethod
     def _write_scores(db: Session, updates: list[dict], batch_size: int) -> int:
-        """Write scores a batch at a time; a batch that fails is rolled back and skipped, not fatal."""
+        """Write scores one multi-row SQL batch at a time; a failing batch is rolled back and skipped."""
         written = 0
         for start in range(0, len(updates), batch_size):
             batch = updates[start:start + batch_size]
             try:
-                for item in batch:
-                    db.execute(UPDATE_SCORE, {"score": item["score"], "momentum": item["star_momentum"], "id": item["id"]})
+                bulk_update_skills(db, SCORE_COLUMNS, batch)
             except SQLAlchemyError as exc:
                 logger.error("Score update: batch at %d failed: %s", start, exc)
                 db.rollback()
@@ -220,17 +227,19 @@ class ScoringEngine:
         return written
 
     @staticmethod
-    def _log_normalize(log_value: float, all_log_values: List[float]) -> float:
+    def _scale_bounds(log_value: float, lo: float, hi: float) -> float:
+        if hi <= lo:
+            return 0.0
+        return (log_value - lo) / (hi - lo)
+
+    @classmethod
+    def _log_normalize(cls, log_value: float, all_log_values: List[float]) -> float:
         """Normalize using log1p values to reduce outlier dominance.
 
         log1p(stars) compresses the range: a repo with 100k stars won't
         dominate 100x more than one with 1k stars (only ~2.3x in log space).
         """
-        lo = min(all_log_values)
-        hi = max(all_log_values)
-        if hi <= lo:
-            return 0.0
-        return (log_value - lo) / (hi - lo)
+        return cls._scale_bounds(log_value, min(all_log_values), max(all_log_values))
 
     @staticmethod
     def _issue_resolution_rate(skill: Skill) -> float:

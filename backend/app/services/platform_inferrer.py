@@ -4,12 +4,15 @@ import logging
 import re
 from typing import List
 
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.models.skill import Skill
-from app.services.skill_batches import commit_batch, skill_batches
+from app.services.skill_batches import bulk_update_skills, commit_batch, skill_batches
 
 logger = logging.getLogger(__name__)
+
+PLATFORM_COLUMNS = (("platforms", "TEXT"),)
 
 
 class PlatformInferrer:
@@ -79,10 +82,20 @@ class PlatformInferrer:
                   repo_names: list[str] | None = None) -> int:
         """Infer platforms for skills. If repo_names given, only those."""
         seen = count = 0
+        use_bulk = hasattr(db, "execute")
         for batch in skill_batches(db, repo_names, batch_size):
-            for skill in batch:
-                skill.platforms = json.dumps(self._infer(skill))
             seen += len(batch)
+            if use_bulk:
+                rows = [{"id": skill.id, "platforms": json.dumps(self._infer(skill))} for skill in batch]
+                try:
+                    bulk_update_skills(db, PLATFORM_COLUMNS, rows)
+                except SQLAlchemyError as exc:
+                    logger.error("Platform inference: batch at %d failed: %s", seen, exc)
+                    db.rollback()
+                    continue
+            else:
+                for skill in batch:
+                    skill.platforms = json.dumps(self._infer(skill))
             if commit_batch(db, "Platform inference", seen):
                 count += len(batch)
         logger.info("Platform inference: %d skills", count)

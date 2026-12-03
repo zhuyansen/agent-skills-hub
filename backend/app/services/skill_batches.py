@@ -18,8 +18,9 @@ priors all stopped there.
 from __future__ import annotations
 
 import logging
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 
+from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -51,6 +52,40 @@ def _all(db: Session, batch_size: int) -> Iterator[list[Skill]]:
             return
         last_id = batch[-1].id  # read before the caller's commit expires the row
         yield batch
+
+
+def bulk_update_skills(
+    db: Session,
+    columns: Sequence[tuple[str, str]],
+    rows: Sequence[dict[str, object]],
+) -> None:
+    """Update a batch of skills in one SQL round-trip via WITH ... VALUES UPDATE ... FROM.
+
+    `columns` lists (column_name, sql_type) pairs excluding `id` (always INTEGER).
+    Runs identically on PostgreSQL (Supabase PgBouncer) and SQLite 3.33+, avoiding
+    one WAN round-trip per row during scoring and quality analysis.
+    """
+    if not rows:
+        return
+    col_names = [name for name, _ in columns]
+    col_list = ", ".join(["id", *col_names])
+    set_clause = ", ".join(f"{name} = v.{name}" for name in col_names)
+    value_tuples: list[str] = []
+    params: dict[str, object] = {}
+    for idx, row in enumerate(rows):
+        id_key = f"id_{idx}"
+        params[id_key] = row["id"]
+        casts = [f"CAST(:{id_key} AS INTEGER)"]
+        for col_idx, (name, sql_type) in enumerate(columns):
+            key = f"c{col_idx}_{idx}"
+            params[key] = row[name]
+            casts.append(f"CAST(:{key} AS {sql_type})")
+        value_tuples.append(f"({', '.join(casts)})")
+    stmt = text(
+        f"WITH v({col_list}) AS (VALUES {', '.join(value_tuples)}) "
+        f"UPDATE skills SET {set_clause} FROM v WHERE skills.id = v.id"
+    )
+    db.execute(stmt, params)
 
 
 def commit_batch(db: Session, what: str, done: int) -> bool:

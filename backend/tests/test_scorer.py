@@ -164,10 +164,11 @@ def test_a_score_batch_that_fails_is_skipped_not_fatal():
 
     class _Db:
         def __init__(self):
-            self.commits = self.rollbacks = 0
+            self.executes = self.commits = self.rollbacks = 0
 
         def execute(self, stmt, params):
-            if params["id"] == 3:
+            self.executes += 1
+            if 3 in (v for k, v in params.items() if k.startswith("id_")):
                 raise OperationalError("UPDATE skills", {}, Exception("canceling statement due to statement timeout"))
 
         def commit(self):
@@ -179,5 +180,118 @@ def test_a_score_batch_that_fails_is_skipped_not_fatal():
     db = _Db()
     updates = [{"id": i, "score": 1.0, "star_momentum": 0.0} for i in range(1, 7)]
     assert ScoringEngine._write_scores(db, updates, 2) == 4  # the batch holding id 3 is dropped
-    assert (db.commits, db.rollbacks) == (2, 1)
+    assert (db.executes, db.commits, db.rollbacks) == (3, 2, 1)
+
+
+def test_bulk_sql_end_to_end_on_real_session():
+    """QualityAnalyzer, PlatformInferrer, TokenEstimator, and ScoringEngine write via 1 VALUES query per batch."""
+    from sqlalchemy import create_engine, event, text
+    from sqlalchemy.orm import sessionmaker
+
+    from app.services.platform_inferrer import PlatformInferrer
+    from app.services.quality_analyzer import QualityAnalyzer
+    from app.services.scorer import ScoringEngine
+    from app.services.token_estimator import TokenEstimator
+
+    engine = create_engine("sqlite:///:memory:")
+    with engine.begin() as conn:
+        conn.execute(text("""
+            CREATE TABLE skills (
+                id INTEGER PRIMARY KEY,
+                repo_full_name TEXT UNIQUE NOT NULL,
+                repo_name TEXT NOT NULL,
+                repo_url TEXT NOT NULL,
+                description TEXT DEFAULT '',
+                homepage_url TEXT DEFAULT '',
+                author_name TEXT NOT NULL,
+                author_avatar_url TEXT DEFAULT '',
+                author_followers INTEGER DEFAULT 0,
+                stars INTEGER DEFAULT 0,
+                forks INTEGER DEFAULT 0,
+                open_issues INTEGER DEFAULT 0,
+                total_issues INTEGER DEFAULT 0,
+                watchers INTEGER DEFAULT 0,
+                total_commits INTEGER DEFAULT 0,
+                contributors_count INTEGER DEFAULT 0,
+                created_at DATETIME,
+                last_commit_at DATETIME,
+                pushed_at DATETIME,
+                category TEXT DEFAULT 'uncategorized',
+                language TEXT DEFAULT '',
+                topics TEXT DEFAULT '[]',
+                tags TEXT DEFAULT '{}',
+                license TEXT DEFAULT '',
+                score REAL DEFAULT 0.0,
+                prev_stars INTEGER DEFAULT 0,
+                star_momentum REAL DEFAULT 0.0,
+                quality_completeness REAL DEFAULT 0.0,
+                quality_clarity REAL DEFAULT 0.0,
+                quality_specificity REAL DEFAULT 0.0,
+                quality_examples REAL DEFAULT 0.0,
+                quality_score REAL DEFAULT 0.0,
+                project_type TEXT DEFAULT 'tool',
+                quality_agent_readiness REAL DEFAULT 0.0,
+                size_category TEXT DEFAULT 'unknown',
+                repo_size_kb INTEGER DEFAULT 0,
+                readme_size INTEGER DEFAULT 0,
+                readme_content TEXT,
+                readme_structure_score REAL DEFAULT 0.0,
+                readme_fetched_at DATETIME,
+                file_count INTEGER DEFAULT 0,
+                platforms TEXT DEFAULT '[]',
+                estimated_tokens INTEGER DEFAULT 0,
+                security_grade TEXT DEFAULT 'unknown',
+                security_flags TEXT DEFAULT '[]',
+                security_scanned_at DATETIME,
+                scanner_version TEXT,
+                security_llm_grade TEXT,
+                security_llm_analysis TEXT,
+                is_official BOOLEAN DEFAULT 0,
+                first_seen DATETIME,
+                last_synced DATETIME
+            )
+        """))
+        for i in range(1, 6):
+            conn.execute(
+                text(
+                    "INSERT INTO skills (id, repo_full_name, repo_name, repo_url, author_name, "
+                    "description, language, topics, stars, repo_size_kb, readme_size, readme_content) "
+                    "VALUES (:id, :full, :name, :url, 'org', 'A claude skill for testing', 'Python', "
+                    "'[\"claude-code\",\"mcp\"]', :stars, 100, 1200, '# Install\n```bash\npip install x\n```')"
+                ),
+                {"id": i, "full": f"org/skill-{i}", "name": f"skill-{i}", "url": f"https://github.com/org/skill-{i}", "stars": i * 50},
+            )
+
+    update_stmts: list[str] = []
+
+    @event.listens_for(engine, "before_cursor_execute")
+    def _track(_conn, _cursor, statement, _params, _ctx, _many):
+        if "UPDATE skills" in statement:
+            update_stmts.append(statement)
+
+    SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+    with SessionLocal() as db:
+        names = [f"org/skill-{i}" for i in range(1, 6)]
+        assert QualityAnalyzer().analyze_all(db, batch_size=3, repo_names=names) == 5
+        assert PlatformInferrer().infer_all(db, batch_size=3, repo_names=names) == 5
+        assert TokenEstimator().estimate_all(db, batch_size=3, repo_names=names) == 5
+        assert ScoringEngine()._write_scores(
+            db,
+            [{"id": i, "score": 50.0 + i, "star_momentum": 0.5} for i in range(1, 6)],
+            batch_size=3,
+        ) == 5
+
+        rows = db.execute(
+            text("SELECT id, quality_score, platforms, estimated_tokens, score, star_momentum FROM skills ORDER BY id")
+        ).fetchall()
+
+    # 5 rows with batch_size=3 => exactly 2 bulk UPDATE statements per phase (8 total, not 20).
+    assert len(update_stmts) == 8
+    assert all("WITH v(" in s and "FROM v" in s for s in update_stmts)
+    for idx, row in enumerate(rows, start=1):
+        assert row.quality_score > 0
+        assert "python" in row.platforms and "claude-code" in row.platforms
+        assert row.estimated_tokens > 0
+        assert row.score == 50.0 + idx
+        assert row.star_momentum == 0.5
 
