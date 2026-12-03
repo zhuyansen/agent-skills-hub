@@ -10,12 +10,23 @@ import json
 import logging
 import re
 
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.models.skill import Skill
-from app.services.skill_batches import commit_batch, skill_batches
+from app.services.skill_batches import bulk_update_skills, commit_batch, skill_batches
 
 logger = logging.getLogger(__name__)
+
+QUALITY_COLUMNS = (
+    ("quality_completeness", "DOUBLE PRECISION"),
+    ("quality_clarity", "DOUBLE PRECISION"),
+    ("quality_specificity", "DOUBLE PRECISION"),
+    ("quality_examples", "DOUBLE PRECISION"),
+    ("readme_structure_score", "DOUBLE PRECISION"),
+    ("quality_agent_readiness", "DOUBLE PRECISION"),
+    ("quality_score", "DOUBLE PRECISION"),
+)
 
 
 class QualityAnalyzer:
@@ -45,10 +56,20 @@ class QualityAnalyzer:
                     repo_names: list[str] | None = None) -> int:
         """Analyze quality for skills. If repo_names given, only those."""
         seen = count = 0
+        use_bulk = hasattr(db, "execute")
         for batch in skill_batches(db, repo_names, batch_size):
-            for skill in batch:
-                self._analyze(skill)
             seen += len(batch)
+            if use_bulk:
+                rows = [{"id": skill.id, **self._compute(skill)} for skill in batch]
+                try:
+                    bulk_update_skills(db, QUALITY_COLUMNS, rows)
+                except SQLAlchemyError as exc:
+                    logger.error("Quality analysis: batch at %d failed: %s", seen, exc)
+                    db.rollback()
+                    continue
+            else:
+                for skill in batch:
+                    self._analyze(skill)
             if commit_batch(db, "Quality analysis", seen):
                 count += len(batch)
         logger.info("Quality analysis: %d skills", count)
@@ -144,17 +165,17 @@ class QualityAnalyzer:
         ],
     }
 
-    def _analyze(self, skill: Skill) -> None:
-        skill.quality_completeness = self._completeness(skill)
-        skill.quality_clarity = self._clarity(skill)
-        skill.quality_specificity = self._specificity(skill)
-        skill.quality_examples = self._examples(skill)
+    def _compute(self, skill: Skill) -> dict[str, float]:
+        completeness = self._completeness(skill)
+        clarity = self._clarity(skill)
+        specificity = self._specificity(skill)
+        examples = self._examples(skill)
 
         readme_struct = self._readme_structure(skill)
-        skill.readme_structure_score = round(readme_struct, 3)
+        readme_structure_score = round(readme_struct, 3)
 
         agent_ready = self._agent_readiness(skill)
-        skill.quality_agent_readiness = round(agent_ready, 3)
+        quality_agent_readiness = round(agent_ready, 3)
 
         procedural = self._procedural_content(skill)
         instruction_q = self._instruction_quality(skill)
@@ -170,31 +191,45 @@ class QualityAnalyzer:
             # so the compressed band spreads across the scale (median 39→~67,
             # top→~81) without inflating — see backend/sim_quality.py validation.
             raw = (
-                skill.quality_completeness * 0.14
-                + skill.quality_clarity * 0.13
-                + skill.quality_specificity * 0.10
-                + skill.quality_examples * 0.12
+                completeness * 0.14
+                + clarity * 0.13
+                + specificity * 0.10
+                + examples * 0.12
                 + readme_struct * 0.16
                 + agent_ready * 0.18
                 + procedural * 0.06
                 + instruction_q * 0.06
                 + security_aw * 0.05
             )
-            skill.quality_score = (raw ** self.CALIBRATION_CURVE) * 100
+            quality_score = (raw ** self.CALIBRATION_CURVE) * 100
         else:
             # Without README: weight concentrates on metadata dims (the README-based
             # dims are ~0). Same calibration curve so these aren't all stuck at 20-30.
             raw = (
-                skill.quality_completeness * 0.22
-                + skill.quality_clarity * 0.22
-                + skill.quality_specificity * 0.20
-                + skill.quality_examples * 0.16
+                completeness * 0.22
+                + clarity * 0.22
+                + specificity * 0.20
+                + examples * 0.16
                 + agent_ready * 0.16
                 + procedural * 0.02
                 + instruction_q * 0.01
                 + security_aw * 0.01
             )
-            skill.quality_score = (raw ** self.CALIBRATION_CURVE) * 100
+            quality_score = (raw ** self.CALIBRATION_CURVE) * 100
+
+        return {
+            "quality_completeness": completeness,
+            "quality_clarity": clarity,
+            "quality_specificity": specificity,
+            "quality_examples": examples,
+            "readme_structure_score": readme_structure_score,
+            "quality_agent_readiness": quality_agent_readiness,
+            "quality_score": quality_score,
+        }
+
+    def _analyze(self, skill: Skill) -> None:
+        for col, val in self._compute(skill).items():
+            setattr(skill, col, val)
 
     def _completeness(self, skill: Skill) -> float:
         """How complete is the project? README, description, license, etc."""
