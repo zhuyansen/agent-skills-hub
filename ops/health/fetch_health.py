@@ -5,7 +5,8 @@
 2. 检查核心外部 API 通道真实连通性与余额：
    - APIMart（FLATROUTER_API_KEY / gemini-4-hydrogen）：最小推理连通性 + /v1/balance 额度与累计已用
    - OpenRouter（OPENROUTER_API_KEY）：GET /api/v1/credits 剩余美元余额（< $2 告警）与周限额剩余
-   - AIsa（AISA_API_KEY）：GET /v1/credits/balance 剩余美元余额（< $1 告警）
+   - Glasser.ai（GLASSER_API_KEY）：GET /v1/balance 剩余美元余额（< $2 告警）；配置后替代 AIsa 告警
+   - AIsa（AISA_API_KEY，仅未配置 GLASSER_API_KEY 时巡检）：GET /v1/credits/balance 剩余美元余额（< $1 告警）
    - TypeSafe Jev（TYPESAFE_API_KEY）：POST /v1/systemone 微型选择题真推理探测（校验返回 answers）
 3. 检查线上站点关键入口真实可用性（SITES）：首页 HTML、sitemap.xml、llms.txt 状态码、内容标记与延迟。
 """
@@ -21,6 +22,7 @@ import requests
 CST = timezone(timedelta(hours=8))
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 REPO = os.environ.get("GITHUB_REPOSITORY") or "zhuyansen/agent-skills-hub"
+MIN_GLASSER_USD = 2.0
 MIN_AISA_USD = 1.0
 MIN_OR_USD = 2.0
 # A run cancelled after this long hit its timeout; a shorter cancel is a newer run superseding it
@@ -209,9 +211,35 @@ def check_channels() -> list[dict]:
             checks.append({"channel": "OpenRouter 余额", "used_by": "专题页 Jev 评测 / 翻译复核",
                            "status_text": "查询失败", "ok": False, "detail": f"{type(e).__name__}: {e}"[:140]})
 
-    # 3. AIsa (AISA_API_KEY)
+    # 3. Glasser.ai (GLASSER_API_KEY) — primary radar data source; replaces AIsa alert when configured
+    glasser_key = (os.environ.get("GLASSER_API_KEY") or "").strip()
+    if glasser_key:
+        try:
+            rg = requests.get(
+                "https://api.glasser.ai/v1/balance",
+                headers={"Authorization": f"Bearer {glasser_key}", "Accept": "application/json"},
+                timeout=30,
+            )
+            gdata = rg.json() if rg.status_code == 200 else {}
+            raw_avail = gdata.get("available_usd") if gdata.get("available_usd") is not None else gdata.get("balance_usd")
+            usd = float(raw_avail) if raw_avail is not None else None
+            held = float(gdata.get("held_usd") or 0) if rg.status_code == 200 else 0.0
+            ok = rg.status_code == 200 and usd is not None and usd >= MIN_GLASSER_USD
+            held_txt = f"（冻结 ${held:,.2f}）" if held > 0 else ""
+            checks.append({
+                "channel": "Glasser.ai 余额",
+                "used_by": "新词雷达 (X / DataForSEO / TikHub)",
+                "status_text": f"可用 ${usd:,.2f}{held_txt}" if usd is not None else f"HTTP {rg.status_code}",
+                "ok": ok,
+                "detail": "" if ok else (f"可用余额低于 ${MIN_GLASSER_USD:.0f}，请及时充值" if usd is not None else rg.text[:140]),
+            })
+        except Exception as e:  # noqa: BLE001
+            checks.append({"channel": "Glasser.ai 余额", "used_by": "新词雷达 (X / DataForSEO / TikHub)",
+                           "status_text": "查询失败", "ok": False, "detail": f"{type(e).__name__}: {e}"[:140]})
+
+    # 3b. AIsa (AISA_API_KEY) — legacy fallback only when GLASSER_API_KEY is not configured
     aisa_key = (os.environ.get("AISA_API_KEY") or "").strip()
-    if aisa_key:
+    if aisa_key and not glasser_key:
         try:
             ra = requests.get("https://api.aisa.one/v1/credits/balance", headers={"Authorization": f"Bearer {aisa_key}"}, timeout=30)
             micros = ra.json().get("available_balance_micros_usd") if ra.status_code == 200 else None
