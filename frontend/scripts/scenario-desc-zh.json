@@ -1263,7 +1263,7 @@
  "Rylaa/fable5.2-opus5.5-orchestrator": "Claude Code 多 agent 编排插件：分层路由（Sonnet 5 执行）、Requirements Ledger、guard hooks、自动回收",
  "Ryze-AI-Adgent/ads-seo-cursor-plugin": "付费广告和SEO的Ryze AI Cursor插件，接入Google Ads、Meta Ads、GA4、Google Search Console等营销数据源",
  "Ryze-AI-Adgent/marketing-engineering-skills": "Claude 营销 skill：49 个，支持 Claude Code、claude.ai，涵盖 Google Ads、Meta Ads、SEO、AI vis…",
- "Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills": "开源 SEO MCP server 与 SEO、GEO skills，支持 Claude 进行关键词研究、排名跟踪、审计、反向链接及基于真实 GSC/GA4/…",
+ "Ryze-AI-Adgent/open-seo-mcp-claude-skills": "开源 SEO MCP server 与 SEO、GEO skills，支持 Claude 进行关键词研究、排名跟踪、审计、反向链接及基于真实 GSC/GA4/…",
  "S4US/Roqer": "面向 Roblox Studio 的开源 AI agent，使用 ChatGPT/Claude 订阅或自定义 API 代你构建、编写脚本和测试。",
  "SAGAR-TAMANG/sarvam-jev": "面向 Indic LLM 的免生成类型化决策。基于 sarvam-1 的开源 Jev 风格推理引擎：用受限 logit 读取替代自回归 JSON，可在浏览器客…",
  "SDLLL/claude-for-safari": "让 AI Agent 控制 macOS 上的 Safari。无需扩展或单独浏览器。",
