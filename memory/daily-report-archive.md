@@ -1,5 +1,12 @@
 # Daily Report Archive
 
+## 2026-12-04
+1. kelvinkn17/skills — 为 Claude Code 和 Codex 提供免费 3D 粒子与等距图标动画技能，快速生成动效。（127★ 3.3/day）
+🎯 今日趋势：近 72 小时的 150 个候选中硬规则剔除 149 个后仅余本项，聚焦 **Claude Code 与 Codex 的免费前端动效技能**。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 157 个日期段，比对 1,555 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 109 条、去重后 109 条，过了硬规则的不足 20 个，放宽到 72h（去重后共 150 条）。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 1 个。**代码硬规则剔除**：nhadaututtheky/neural-memory：名字或描述像破解 / 激活 / 外挂类诱饵；148 个 security_grade 为 unknown。**模型排除项**：无。**轻红旗**（保留）：kelvinkn17/skills：作者其余仓库仅 0–1 星且无 open issue，但账号建于 2020 年并有 5 个 fork 及独立站点。🆕 判定＝created_at 距今 14 天内：无。security_grade：入选 1 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-03
 1. AlexjComeau/marmalade — 🆕 追踪品牌在 AI 回答中的推荐率，低成本替代付费监测工具（78★ 24.4/day）
 2. poliucode/antigravity-codex-mcp — 🆕 运行本地 Codex MCP 服务，实时监控 Antigravity 多智能体编排状态（48★ 13.1/day）
