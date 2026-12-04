@@ -139,9 +139,9 @@
     "d": "大规模存储与查询 AI 向量的向量数据库工具与集成。"
   },
   "browser-automation": {
-    "t": "AI 浏览器自动化:browser-use 与 Playwright MCP",
+    "t": "Playwright MCP vs browser-use vs Stagehand：AI 浏览器自动化对比",
     "k": ["自动化", "playwright"],
-    "d": "browser-use、playwright-mcp、MediaCrawler 等 20+ 开源 AI 浏览器自动化工具对比,带安全评级。"
+    "d": "Playwright MCP、browser-use、Stagehand 实测对比：架构、可控性、登录态安全评级与 20+ 开源 AI 浏览器工具。"
   },
   "data-pipeline": {
     "t": "数据管道",

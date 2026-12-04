@@ -62,8 +62,50 @@ function topHtml(t, skills, run) {
 
 /** The sections, or "" when the scenario has no explainer. A test run with a model line-up (the image
  *  page) puts it between the definition and the picks: which model to use comes before which skill. */
+
+function comparisonHtml(c, skills) {
+  if (!c || !Array.isArray(c.rows) || !c.rows.length || !Array.isArray(c.columns) || !c.columns.length) return "";
+  const byRepo = new Map(skills.map((s) => [s.repo_full_name.toLowerCase(), s]));
+  const headers = [
+    `<th ${biAttrs("Tool", "工具")}>Tool</th>`,
+    ...c.columns.map((col) => `<th ${biAttrs(col.en, col.zh || col.en)}>${esc(col.en)}</th>`),
+    `<th style="text-align:right" ${biAttrs("Stars & Grade", "星标与安全")}>Stars &amp; Grade</th>`,
+  ].join("");
+  const rows = c.rows.map((row) => {
+    const s = row.repo ? byRepo.get(row.repo.toLowerCase()) : null;
+    const toolName = row.label || (s ? displayName(s.repo_full_name, s.repo_name) : row.repo || "");
+    const toolCell = s
+      ? `<td><a href="${SITE}/skill/${esc(s.repo_full_name)}/" style="color:var(--bp-link);font-weight:600;text-decoration:none">${esc(toolName)}</a></td>`
+      : `<td><strong>${esc(toolName)}</strong></td>`;
+    const cells = c.columns.map((col) => {
+      const en = row[col.key] || "—";
+      const zh = row[`${col.key}_zh`] || en;
+      return `<td ${biAttrs(en, zh)}>${esc(en)}</td>`;
+    }).join("");
+    const grade = s?.security_grade ? String(s.security_grade).toUpperCase() : "";
+    const metaEn = s ? `★ ${starsK(s.stars)}${grade ? ` · ${grade}` : ""}` : (row.meta || "—");
+    const metaCell = `<td style="text-align:right;white-space:nowrap">${esc(metaEn)}</td>`;
+    return `<tr>${toolCell}${cells}${metaCell}</tr>`;
+  }).join("\n            ");
+  const note = c.note ? para(c.note, c.note_zh, `${P_STYLE};font-size:13px;margin-top:10px`) : "";
+  return `<section id="head-to-head" style="margin:28px 0">
+        <h2 class="bp-section-title" ${biAttrs(c.h2, c.h2_zh || c.h2)}>${esc(c.h2)}</h2>
+        <div class="bp-table-wrap">
+          <table class="bp-table">
+            <thead>
+              <tr>${headers}</tr>
+            </thead>
+            <tbody>
+            ${rows}
+            </tbody>
+          </table>
+        </div>
+        ${note}
+      </section>`;
+}
+
 export function explainerHtml(scenario, skills, run = null) {
   const e = scenario.explainer;
   if (!e) return "";
-  return [e.what ? whatHtml(e.what) : "", modelsHtml(run), e.top ? topHtml(e.top, skills, run) : ""].filter(Boolean).join("\n      ");
+  return [e.what ? whatHtml(e.what) : "", e.comparison ? comparisonHtml(e.comparison, skills) : "", modelsHtml(run), e.top ? topHtml(e.top, skills, run) : ""].filter(Boolean).join("\n      ");
 }

@@ -101,12 +101,34 @@ test("general scenarios render /pro/ primary and /analyzer/ secondary CTAs with 
   assert.doesNotMatch(flaggedHtml, /\/ci-gate\//);
 
   const cleanHtml = scenarioCtaHtml(
-    { slug: "ppt-presentation" },
+    { slug: "image-generation" },
     { itemCount: 259, safeN: 259, flaggedN: 0 },
   );
   assert.match(cleanHtml, /Filter all 259 skills by security rule, runtime &amp; maintenance with Pro/);
-  assert.match(cleanHtml, /href="\/pro\/\?from=best-ppt-presentation"/);
-  assert.match(cleanHtml, /href="\/analyzer\/\?from=best-ppt-presentation"/);
+  assert.match(cleanHtml, /href="\/pro\/\?from=best-image-generation"/);
+  assert.match(cleanHtml, /href="\/analyzer\/\?from=best-image-generation"/);
+});
+
+test("ppt-presentation renders one-time Team Audit ($49) primary, /pro/ secondary, and /analyzer/ tertiary CTAs", () => {
+  const html = scenarioCtaHtml(
+    { slug: "ppt-presentation" },
+    { itemCount: 259, safeN: 259, flaggedN: 0 },
+  );
+  assert.match(html, /class="bp-intent-cta bp-intent-cta--team"/);
+  assert.match(html, /Rolling out AI PPT skills for a team or client decks\?/);
+  assert.match(html, /one-time \$49 Fast-Track Security Audit/);
+  assert.match(
+    html,
+    /href="\/enterprise\/\?from=best-ppt-presentation"[^>]*data-cta="best_ppt_team_cta_click"[^>]*data-scenario="ppt-presentation"/,
+  );
+  assert.match(
+    html,
+    /href="\/pro\/\?from=best-ppt-presentation"[^>]*data-cta="best_pro_cta_click"[^>]*data-scenario="ppt-presentation"/,
+  );
+  assert.match(
+    html,
+    /href="\/analyzer\/\?from=best-ppt-presentation"[^>]*data-cta="best_analyzer_cta_click"[^>]*data-scenario="ppt-presentation"/,
+  );
 });
 
 test("zhTwin translates both security and general CTAs cleanly into Chinese with zero leftover English prose", () => {
@@ -128,6 +150,8 @@ test("zhTwin translates both security and general CTAs cleanly into Chinese with
     /Filter all \d+ skills/i,
     /triggered security flags/i,
     /Audit all \d+ tools/i,
+    /Rolling out AI PPT/i,
+    /One-Time Team Audit/i,
   ];
 
   for (const { slug, counts } of cases) {
@@ -150,6 +174,11 @@ test("zhTwin translates both security and general CTAs cleanly into Chinese with
       assert.match(text, /在 CI 中拦截高危 Skill/);
       assert.match(text, /免费扫描任意仓库/);
       assert.match(text, /Pro 深度筛选 \(\$39\/年\)/);
+    } else if (slug === "ppt-presentation") {
+      assert.match(twin, /data-cta="best_ppt_team_cta_click"/);
+      assert.match(text, /一次性团队审计 \(\$49\)/);
+      assert.match(text, /Pro 深度筛选 \(\$39\/年\)/);
+      assert.match(text, /免费扫描任意仓库/);
     } else {
       assert.match(text, /解锁 Pro 深度筛选/);
       assert.match(text, /免费扫描任意仓库/);

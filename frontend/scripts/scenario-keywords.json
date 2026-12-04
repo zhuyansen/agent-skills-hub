@@ -1649,8 +1649,8 @@
  },
  {
   "slug": "browser-automation",
-  "title": "browser-use, Playwright MCP & AI Browser Agents",
-  "description": "browser-use, playwright-mcp, MediaCrawler, Scrapling, mcp-chrome and 20+ open-source AI browser agents compared — stars, security grade, and which to install.",
+  "title": "Playwright MCP vs browser-use vs Stagehand: AI Browser Agents",
+  "description": "Playwright MCP vs browser-use vs Stagehand compared head-to-head — architecture, determinism, security grade, stars, and 20+ open-source AI browser agents.",
   "match": {
    "categories": [],
    "primary_keywords": [
@@ -1781,7 +1781,105 @@
     "qZh": "AI agent 能用我已登录的浏览器吗?",
     "aZh": "有专门为此做的工具:Tencent/BrowserSkill 让 agent 使用你真实的、已登录的浏览器,jackwener/OpenCLI 把网站变成命令,在你已登录的浏览器里执行。把登录状态交给它们之前,先看本页的安全评级。"
    }
-  ]
+  ],
+  "explainer": {
+   "what": {
+    "h2": "Playwright MCP vs browser-use vs Stagehand: Which AI browser tool fits?",
+    "h2_zh": "Playwright MCP、browser-use、Stagehand 怎么选？",
+    "text": "AI browser automation splits into three patterns: deterministic MCP tool servers for coding agents (Playwright MCP), autonomous vision/DOM web agents that complete multi-step tasks on their own (browser-use), and hybrid TypeScript/Python SDKs that mix Playwright code with LLM self-healing selectors (Stagehand). Pick by how much determinism vs autonomy your workflow needs — and always check security grades before sharing logged-in browser profiles.",
+    "text_zh": "AI 浏览器自动化主要分三类路线：给编程 Agent 用的确定性 MCP 工具服务（Playwright MCP）、自主规划多步网页任务的视觉/DOM Agent（browser-use），以及把传统 Playwright 代码与 LLM 自愈定位结合的混合 SDK（Stagehand）。选型核心看你的场景更需要确定性还是自主探索，并在挂载已登录浏览器前务必核对安全评级。"
+   },
+   "comparison": {
+    "h2": "Playwright MCP vs browser-use vs Stagehand — At-a-Glance Comparison",
+    "h2_zh": "Playwright MCP vs browser-use vs Stagehand 核心对比表",
+    "columns": [
+     {
+      "key": "arch",
+      "en": "Architecture",
+      "zh": "核心架构"
+     },
+     {
+      "key": "best_for",
+      "en": "Best For",
+      "zh": "最适合场景"
+     },
+     {
+      "key": "control",
+      "en": "Determinism",
+      "zh": "可控性与稳定性"
+     },
+     {
+      "key": "risk",
+      "en": "Session & Security",
+      "zh": "登录态与安全"
+     }
+    ],
+    "rows": [
+     {
+      "repo": "microsoft/playwright-mcp",
+      "label": "Playwright MCP",
+      "arch": "Accessibility-tree MCP server (Node.js)",
+      "arch_zh": "无障碍树驱动的官方 MCP 服务（Node.js）",
+      "best_for": "Claude Code / Cursor QA, E2E debugging & deterministic browser steps",
+      "best_for_zh": "Claude Code / Cursor 联调、E2E 回归测试与可控网页操作",
+      "control": "High — structured snapshot refs, minimal vision hallucination",
+      "control_zh": "高——基于结构化快照引用，极少视觉幻觉",
+      "risk": "Isolated browser profile by default; opt-in persistent context",
+      "risk_zh": "默认隔离浏览器配置，按需开启持久化登录态"
+     },
+     {
+      "repo": "browser-use/browser-use",
+      "label": "browser-use",
+      "arch": "Autonomous Python agent (DOM + vision loop)",
+      "arch_zh": "自主规划 Python Agent（DOM + 视觉闭环）",
+      "best_for": "Open-ended web research, form filling & multi-site workflows",
+      "best_for_zh": "开放式网页调研、跨站填表与长链路自动化任务",
+      "control": "Medium — autonomous retries; higher token spend on long tasks",
+      "control_zh": "中——支持自主重试，长链路任务 Token 消耗较高",
+      "risk": "Review prompt-injection & cookie scope before unattended runs",
+      "risk_zh": "无人值守前需隔离 Cookie 并防范网页 Prompt 注入"
+     },
+     {
+      "repo": "browserbase/stagehand",
+      "label": "Stagehand",
+      "arch": "Hybrid Playwright SDK (act / extract / observe)",
+      "arch_zh": "混合 Playwright SDK（act / extract / observe 原语）",
+      "best_for": "Production scraping & brittle SaaS workflows needing cached actions",
+      "best_for_zh": "生产级采集与页面频繁改版的 SaaS 流程（支持动作缓存）",
+      "control": "High — mix deterministic Playwright code with cached AI steps",
+      "control_zh": "高——常规步骤写 Playwright 代码，易碎环节用可缓存 AI 动作",
+      "risk": "Explicit step boundaries make enterprise review & sandboxing easier",
+      "risk_zh": "步骤边界清晰，适合企业沙箱部署与代码审查"
+     }
+    ],
+    "note": "Stars and security grades above pull directly from our 8-hour index refresh. Inspect any repo's full 44-rule audit before granting access to logged-in sessions.",
+    "note_zh": "上表星标与安全评级随每 8 小时全库索引自动更新。授予已登录浏览器权限前，建议点进详情页查看完整 44 条安全规则扫描报告。"
+   },
+   "top": {
+    "h2": "Top 3 AI browser automation picks to start with",
+    "h2_zh": "首选的 3 个 AI 浏览器自动化工具",
+    "items": [
+     {
+      "repo": "microsoft/playwright-mcp",
+      "label": "Playwright MCP",
+      "line": "Best default for Claude Code, Codex and Cursor. Uses structured accessibility snapshots instead of pixel screenshots, making UI testing and debugging faster and far cheaper per turn.",
+      "line_zh": "Claude Code、Codex 与 Cursor 的默认首选。直接读结构化无障碍树而非逐帧截图，UI 联调与回归测试更快、单轮 Token 成本更低。"
+     },
+     {
+      "repo": "browser-use/browser-use",
+      "label": "browser-use",
+      "line": "Best when you want an autonomous Python agent to navigate unfamiliar sites end-to-end without writing step-by-step Playwright scripts.",
+      "line_zh": "需要让 Python Agent 自主探索陌生网站并端到端完成任务、不想手写逐步 Playwright 脚本时的首选。"
+     },
+     {
+      "repo": "browserbase/stagehand",
+      "label": "Stagehand",
+      "line": "Best for production pipelines where UI selectors break frequently — lock stable steps in plain Playwright and let act()/extract() self-heal only the brittle edges.",
+      "line_zh": "最适合生产流水线：稳定步骤保留原生 Playwright 代码，仅在容易因改版失效的环节用 act()/extract() 自愈。"
+     }
+    ]
+   }
+  }
  },
  {
   "slug": "data-pipeline",
