@@ -17,9 +17,72 @@ import {
   extractAssetTags,
   analyticsTags, buildStaticHeader,
 } from "./shared-utils.mjs";
+import { guideSlugsForComparison } from "../src/data/comparisonLinks.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = "dist";
+
+const FEATURED_GUIDE_SLUGS = [
+  "browser-automation",
+  "cli-tools",
+  "refactoring",
+  "seo-tools",
+  "local-llm",
+  "knowledge-base",
+];
+
+function loadGuideCatalog() {
+  const kwPath = join(__dirname, "scenario-keywords.json");
+  const zhPath = join(__dirname, "scenario-zh.json");
+  const map = new Map();
+  if (!existsSync(kwPath)) return map;
+  const scenarios = JSON.parse(readFileSync(kwPath, "utf-8"));
+  const zh = existsSync(zhPath) ? JSON.parse(readFileSync(zhPath, "utf-8")) : {};
+  for (const sc of scenarios) {
+    if (sc.retired) continue;
+    map.set(sc.slug, { en: sc.title, zh: zh[sc.slug]?.t || sc.title });
+  }
+  return map;
+}
+
+function buildGuidesSectionHtml(slugs, guideMap, headingEn, headingZh) {
+  const items = slugs.filter((s) => guideMap.has(s));
+  if (!items.length) return "";
+  const chips = items
+    .map((slug) => {
+      const g = guideMap.get(slug);
+      return `<a href="/best/${esc(slug)}/" class="bp-related-tag" data-zh="${esc(g.zh)}" data-en="${esc(g.en)}">${esc(g.en)}</a>`;
+    })
+    .join("\n        ");
+  return `<section style="margin-top:32px">
+      <h2 class="bp-section-title" style="font-size:18px" data-zh="${esc(headingZh)}" data-en="${esc(headingEn)}">${esc(headingEn)}</h2>
+      <div class="bp-related">
+        ${chips}
+        <a href="/best/zh/" class="bp-related-tag" data-zh="全部中文工具榜单" data-en="Chinese Guides (/best/zh/)">Chinese Guides (/best/zh/)</a>
+      </div>
+    </section>`;
+}
+
+function buildCompareFooter(year) {
+  return `<footer style="margin-top:48px;padding:24px 0;border-top:1px solid var(--bp-border);text-align:center;font-size:13px;color:var(--bp-text-muted)">
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:8px">
+        <a href="/compare/" style="color:var(--bp-text-secondary);text-decoration:none">Comparisons</a>
+        <a href="/best/browser-automation/" style="color:var(--bp-text-secondary);text-decoration:none">Browser Automation</a>
+        <a href="/best/cli-tools/" style="color:var(--bp-text-secondary);text-decoration:none">CLI Tools</a>
+        <a href="/best/refactoring/" style="color:var(--bp-text-secondary);text-decoration:none">Refactoring</a>
+        <a href="/best/zh/" style="color:var(--bp-text-secondary);text-decoration:none">中文榜单</a>
+        <a href="/browse/" style="color:var(--bp-text-secondary);text-decoration:none">All Pages A–Z</a>
+        <a href="/enterprise/" style="color:var(--bp-text-secondary);text-decoration:none">Enterprise</a>
+        <a href="/contact/" style="color:var(--bp-text-secondary);text-decoration:none">Contact</a>
+        <a href="/about/" style="color:var(--bp-text-secondary);text-decoration:none">About</a>
+        <a href="/blog/" style="color:var(--bp-text-secondary);text-decoration:none">Blog</a>
+        <a href="/privacy/" style="color:var(--bp-text-secondary);text-decoration:none">Privacy</a>
+        <a href="/terms/" style="color:var(--bp-text-secondary);text-decoration:none">Terms</a>
+        <a href="https://github.com/ZhuYansen/agent-skills-hub" style="color:var(--bp-text-secondary);text-decoration:none">GitHub</a>
+      </div>
+      <p style="margin:0">&copy; ${year} Agent Skills Hub, operated by GoSailGlobal LLC. Open-source project.</p>
+    </footer>`;
+}
 
 /* ── Fetch a single skill by repo_full_name ───── */
 
@@ -115,7 +178,7 @@ function friendlyName(repoName) {
 
 /* ── Comparison page HTML builder ──────────────── */
 
-function buildComparisonHtml(pair, skillA, skillB, assetTags, allPairs) {
+function buildComparisonHtml(pair, skillA, skillB, assetTags, allPairs, guideMap) {
   const year = new Date().getFullYear();
   // Optional display names in comparison-pairs.json: some repo names say
   // nothing on their own ("servers" for modelcontextprotocol/servers).
@@ -411,6 +474,9 @@ ${analyticsTags()}
       ${faqHtml}
     </section>
 
+    <!-- Related Best Guides -->
+    ${buildGuidesSectionHtml(guideSlugsForComparison(pair.slug), guideMap, "Related Best Guides", "相关精选指南")}
+
     <!-- Related Comparisons -->
     ${relatedHtml ? `<section style="margin-top:32px">
       <h2 class="bp-section-title" style="font-size:18px" data-zh="更多对比" data-en="Related Comparisons">Related Comparisons</h2>
@@ -428,16 +494,7 @@ ${analyticsTags()}
     </div>
 
     <!-- Footer -->
-    <footer style="margin-top:48px;padding:24px 0;border-top:1px solid var(--bp-border);text-align:center;font-size:13px;color:var(--bp-text-muted)">
-      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:8px">
-        <a href="/about/" style="color:var(--bp-text-secondary);text-decoration:none">About</a>
-        <a href="/blog/" style="color:var(--bp-text-secondary);text-decoration:none">Blog</a>
-        <a href="/privacy/" style="color:var(--bp-text-secondary);text-decoration:none">Privacy</a>
-        <a href="/terms/" style="color:var(--bp-text-secondary);text-decoration:none">Terms</a>
-        <a href="https://github.com/ZhuYansen/agent-skills-hub" style="color:var(--bp-text-secondary);text-decoration:none">GitHub</a>
-      </div>
-      <p style="margin:0">&copy; ${year} Agent Skills Hub, operated by GoSailGlobal LLC. Open-source project.</p>
-    </footer>
+    ${buildCompareFooter(year)}
   </div>
 </body>
 </html>`;
@@ -445,7 +502,7 @@ ${analyticsTags()}
 
 /* ── Index page builder (/compare/) ────────────── */
 
-function buildIndexHtml(pairs, fetchedPairs, assetTags) {
+function buildIndexHtml(pairs, fetchedPairs, assetTags, guideMap) {
   const year = new Date().getFullYear();
   const pageUrl = `${SITE}/compare/`;
   const ogImage = `${SITE}/og-image.png`;
@@ -533,22 +590,14 @@ ${analyticsTags()}
       <h2 class="bp-section-title" data-zh="全部对比" data-en="All Comparisons">All Comparisons</h2>
       ${cardsHtml}
     </section>
+    ${buildGuidesSectionHtml(FEATURED_GUIDE_SLUGS, guideMap, "Featured Tool Guides", "热门场景榜单")}
     ${buildNewsletterCta()}
     <div style="margin:32px 0;text-align:center">
       <a href="/" class="bp-newsletter-btn cta-btn" style="display:inline-block;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px" data-zh="探索全部技能" data-en="Explore All Skills on Agent Skills Hub">Explore All Skills on Agent Skills Hub</a>
     </div>
 
     <!-- Footer -->
-    <footer style="margin-top:48px;padding:24px 0;border-top:1px solid var(--bp-border);text-align:center;font-size:13px;color:var(--bp-text-muted)">
-      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:8px">
-        <a href="/about/" style="color:var(--bp-text-secondary);text-decoration:none">About</a>
-        <a href="/blog/" style="color:var(--bp-text-secondary);text-decoration:none">Blog</a>
-        <a href="/privacy/" style="color:var(--bp-text-secondary);text-decoration:none">Privacy</a>
-        <a href="/terms/" style="color:var(--bp-text-secondary);text-decoration:none">Terms</a>
-        <a href="https://github.com/ZhuYansen/agent-skills-hub" style="color:var(--bp-text-secondary);text-decoration:none">GitHub</a>
-      </div>
-      <p style="margin:0">&copy; ${year} Agent Skills Hub, operated by GoSailGlobal LLC. Open-source project.</p>
-    </footer>
+    ${buildCompareFooter(year)}
   </div>
 </body>
 </html>`;
@@ -566,7 +615,8 @@ async function main() {
     process.exit(1);
   }
   const pairs = JSON.parse(readFileSync(pairsPath, "utf-8"));
-  console.log(`Loaded ${pairs.length} comparison pairs`);
+  const guideMap = loadGuideCatalog();
+  console.log(`Loaded ${pairs.length} comparison pairs (${guideMap.size} live guides for cross-links)`);
 
   // Load asset tags from built index.html
   const indexHtml = readFileSync(join(DIST, "index.html"), "utf-8");
@@ -601,7 +651,7 @@ async function main() {
     mkdirSync(dir, { recursive: true });
     writeFileSync(
       join(dir, "index.html"),
-      buildComparisonHtml(pair, skillA, skillB, assetTags, pairs),
+      buildComparisonHtml(pair, skillA, skillB, assetTags, pairs, guideMap),
     );
     console.log(`  \u2713 /compare/${pair.slug}/ (${skillA.repo_name} vs ${skillB.repo_name})`);
     generated++;
@@ -612,7 +662,7 @@ async function main() {
   mkdirSync(compareDir, { recursive: true });
   writeFileSync(
     join(compareDir, "index.html"),
-    buildIndexHtml(pairs, fetchedPairs, assetTags),
+    buildIndexHtml(pairs, fetchedPairs, assetTags, guideMap),
   );
   console.log(`  \u2713 /compare/ (index page, ${fetchedPairs.length} comparisons)`);
 

@@ -15,7 +15,8 @@ import { InstallCommand } from "../components/InstallCommand";
 import { RepoSubSkills } from "../components/SubSkillList";
 import { TestedByUs } from "../components/TestedByUs";
 import { FeaturedInGuides } from "../components/FeaturedInGuides";
-import { skillTitle, skillDescription, fallbackTitle } from "../lib/skillMeta.mjs";
+import { SkillComparisons } from "../components/SkillComparisons";
+import { skillPageTitle, skillPageDescription, fallbackTitle } from "../lib/skillMeta.mjs";
 import { displayName } from "../lib/repoBrand.mjs";
 import { goneCopy, matchGoneGuide } from "../lib/goneRepo.mjs";
 import {
@@ -176,19 +177,25 @@ export function SkillDetailPage() {
 
   // Same title and description as the static page (scripts/generate-skill-pages.mjs).
   // Google renders this page, so these are what it indexes; deleted repos keep the old
-  // title on both. On a direct load the description is the static page's own; after a
-  // client-side hop it is rebuilt from detail + security grade.
+  // title on both. On a direct load the description is the static page's own (it has the
+  // install command found in the README); after a client-side hop it is rebuilt without it.
+  const serpMeta = {
+    grade: detail.security_grade,
+    quality: detail.quality_score,
+    score: detail.score,
+  };
   const pageTitle =
     detail.repo_status === "gone"
       ? fallbackTitle(detail.repo_full_name)
-      : skillTitle(detail.repo_full_name, detail.repo_name, detail.description);
+      : skillPageTitle(detail.repo_full_name, detail.repo_name, detail.description, serpMeta);
   const metaDescription =
     prerenderedDescription() ??
-    skillDescription(displayName(detail.repo_full_name, detail.repo_name), detail.description, [], {
-      grade: detail.security_grade,
-      quality: detail.quality_score,
-      hasInstall: prerenderedInstalls().length > 0,
-    });
+    skillPageDescription(
+      displayName(detail.repo_full_name, detail.repo_name),
+      detail.description,
+      [],
+      serpMeta,
+    );
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
@@ -523,6 +530,11 @@ export function SkillDetailPage() {
             </div>
           </div>
         </div>
+
+        {/* Head-to-Head Comparisons */}
+        {detail.repo_status !== "gone" && (
+          <SkillComparisons repoFullName={detail.repo_full_name} />
+        )}
 
         {/* Combo Recommendations */}
         <ComboRecommendation

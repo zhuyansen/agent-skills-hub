@@ -66,7 +66,7 @@ export function CompareBar() {
           <button
             onClick={() => {
               const ids = items.map((i) => i.id).join(",");
-              navigate(`/compare?ids=${ids}`);
+              navigate(`/compare/?ids=${ids}`);
             }}
             disabled={items.length < 2}
             className="px-4 py-1.5 bg-blue-600 text-white rounded-lg text-xs font-medium hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"

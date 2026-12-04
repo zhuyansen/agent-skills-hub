@@ -1,13 +1,16 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useI18n } from "../i18n/I18nContext";
+import { isFrozenSpaPath } from "../lib/frozenPages";
 import { useStats } from "../hooks/useStats";
 import { timeAgo } from "../utils/time";
 
 /** "···" overflow menu — collects the secondary header items (X / RSS / WeChat /
  *  last-updated) so the top bar stays clean. */
 export function HeaderMoreMenu() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const { pathname } = useLocation();
+  const showCompareNav = !isFrozenSpaPath(pathname);
   const [open, setOpen] = useState(false);
   const [showWechat, setShowWechat] = useState(false);
 
@@ -46,6 +49,11 @@ export function HeaderMoreMenu() {
                 (from 1024 to ~1165px they squeezed the name to "A…", 11-01).
                 The breakpoints mirror SiteHeader's, so nothing shows twice. */}
             <div className="xl:hidden border-b border-gray-100 dark:border-gray-700 mb-1.5 pb-1.5">
+              {showCompareNav && (
+                <a href="/compare/" className={`${itemCls} lg:hidden`}>
+                  ⚖️ {lang === "zh" ? "对比评测" : "Comparisons"}
+                </a>
+              )}
               <a href="/enterprise/" className={`${itemCls} lg:hidden`}>
                 🏢 Enterprise
               </a>

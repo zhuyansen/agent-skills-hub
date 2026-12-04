@@ -32,7 +32,8 @@ import { skillPageLang, skillCopy, flagName, findingText } from "./skill-page-co
 import { SKILL_LINKS, buildDay, firstPicks, linkRing, randomPicks, recentByCategory } from "./related-links.mjs";
 import { browseFooter, relatedMeta, skillLinkBlocks } from "./related-links-html.mjs";
 import { categoryMonetizationHtml } from "./category-partners.mjs";
-import { skillTitle, headingClause, brandedHeading, skillDescription, fallbackTitle, TITLE_FALLBACK, DESCRIPTION_LIMIT } from "../src/lib/skillMeta.mjs";
+import { skillPageTitle, skillPageDescription, headingClause, brandedHeading, fallbackTitle, TITLE_FALLBACK, DESCRIPTION_LIMIT } from "../src/lib/skillMeta.mjs";
+import { comparisonsForRepo, comparisonsForCategory } from "../src/data/comparisonLinks.mjs";
 import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
@@ -312,7 +313,8 @@ function buildSkillHtml(skill, assetTags, compositions, skillById, categoryIndex
   // 2026-10-18: the part that varies is the repo's own description (skillMeta.mjs),
   // the same function the React page uses for its <title>. Deleted repos keep the old
   // title: /skill/Manavarya09/design-extract/ earns its CTR with it.
-  const title = isGone ? fallbackTitle(repo_full_name) : skillTitle(repo_full_name, repo_name, description);
+  const serpMeta = { grade: security_grade, quality: quality_score, score };
+  const title = isGone ? fallbackTitle(repo_full_name) : skillPageTitle(repo_full_name, repo_name, description, serpMeta);
   const h1Clause = isGone ? "" : headingClause(repo_name, description);
   // A repo named "skills" or "mcp" is headed by its brand: "Remotion Skills (remotion-dev/skills)".
   const h1Branded = isGone ? null : brandedHeading(repo_full_name, repo_name, description);
@@ -386,14 +388,13 @@ function buildSkillHtml(skill, assetTags, compositions, skillById, categoryIndex
   // deleted repos shared one description (OpenSEO audit 2026-11-19). The name goes first.
   let metaDesc = isGone ? truncate(`${repo_full_name}: ${verdict}`, LIMIT - 3) : "";
   if (isGone && metaDesc.length + clause.length <= LIMIT) metaDesc += clause;
-  const descMeta = skillDescMeta(skill, installs);
-  if (!isGone) metaDesc = skillDescription(displayName(repo_full_name, repo_name), description, installs, descMeta);
+  if (!isGone) metaDesc = skillPageDescription(displayName(repo_full_name, repo_name), description, installs, serpMeta);
   // Copies of a repo keep its name and description word for word, so their pages had the same
   // meta description (OpenSEO audit 2026-11-19: anthropics/claude-code and two copies). Which
   // one is the original cannot be told from stars (clone campaigns buy them), so every page in
   // such a group names its owner instead of the bare repo name.
   if (!isGone && (SHARED_DESCRIPTION.get(descriptionKey(skill)) || 0) > 1) {
-    metaDesc = skillDescription(repo_full_name, description, installs, descMeta);
+    metaDesc = skillPageDescription(repo_full_name, description, installs, serpMeta);
   }
 
   // README excerpt: a short summary below our own data (see the file header)
@@ -650,6 +651,19 @@ ${breadcrumbLd}
         <p style="line-height:1.6;color:#475569">${esc(excerpt)}</p>
       </section>
 
+      <!-- Head-to-Head Comparisons -->
+      ${(() => {
+        const pairs = isGone ? [] : comparisonsForRepo(repo_full_name);
+        if (!pairs.length) return "";
+        const heading = lang === "zh" ? "正面对比评测" : "Head-to-Head Comparisons";
+        const allLabel = lang === "zh" ? "查看全部对比 →" : "All comparisons →";
+        const items = pairs.map((p) => `<a href="/compare/${esc(p.slug)}/" style="display:inline-block;padding:6px 12px;margin:0 8px 8px 0;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500">${esc(lang === "zh" ? p.labelZh : p.labelEn)} &rarr;</a>`).join("\n        ");
+        return `<section style="margin:20px 0">
+        <h2 style="font-size:18px;color:#1e293b;margin-bottom:8px">${heading}</h2>
+        <div>${items}<a href="/compare/" style="display:inline-block;padding:6px 10px;color:#4f46e5;text-decoration:none;font-size:13px">${allLabel}</a></div>
+      </section>`;
+      })()}
+
       <!-- Compatible Skills -->
       ${compsHtml}
 
@@ -843,6 +857,16 @@ ${breadcrumbLd}
         <span style="font-size:13px;color:#94a3b8;margin-right:8px">Also browse:</span>
         ${otherCats}
       </div>
+
+      ${(() => {
+        const pairs = comparisonsForCategory(catSlug);
+        if (!pairs.length) return "";
+        const chips = pairs.map((p) => `<a href="/compare/${esc(p.slug)}/" style="display:inline-block;padding:5px 12px;margin:0 8px 8px 0;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500">${esc(p.labelEn)} &rarr;</a>`).join("\n        ");
+        return `<section style="margin:0 0 24px">
+        <h2 style="font-size:16px;color:#1e293b;margin:0 0 8px">Head-to-Head Comparisons</h2>
+        <div>${chips}<a href="/compare/" style="display:inline-block;padding:5px 10px;color:#4f46e5;text-decoration:none;font-size:13px">All comparisons &rarr;</a></div>
+      </section>`;
+      })()}
 
       ${categoryMonetizationHtml({ slug: catSlug, category: catSlug, text: catLabel, lang: "en" })}
 

@@ -62,8 +62,9 @@ export function guidesIndex(scenarios, kinds, zh = {}) {
 /** The static line in the page's language; "" when no guide lists the skill. */
 export function guidesHtml(guides, lang, label) {
   if (!guides.length) return "";
+  const suffix = lang === "zh" ? "zh/" : "";
   const links = guides.slice(0, MAX_GUIDES).map((g) =>
-    `<a href="/best/${esc(g.slug)}/" style="color:#4f46e5;text-decoration:none">${esc(lang === "zh" ? g.titleZh : g.title)}</a>`);
+    `<a href="/best/${esc(g.slug)}/${suffix}" style="color:#4f46e5;text-decoration:none">${esc(lang === "zh" ? g.titleZh : g.title)}</a>`);
   return `<p style="margin:0 0 16px;font-size:14px;color:#475569">
         ${label} ${links.join(" &middot; ")}
       </p>`;

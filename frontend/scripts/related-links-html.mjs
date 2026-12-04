@@ -47,8 +47,18 @@ export function auditLinkBlocks({ recent, random }, catLabel, gradeLabel) {
 
 /** The line under a static page that links the A–Z directory. `labels` = [skills, audits]. */
 export function browseFooter([skills, audits], style = "") {
-  return `<p style="margin:24px 0 0;padding-top:12px;border-top:1px solid var(--border,#e2e8f0);font-size:13px;color:var(--muted,#64748b)${style}">
-        <a href="${BROWSE_PATH}#skills" style="${LINK}">${skills}</a> &middot; <a href="${BROWSE_PATH}#audits" style="${LINK}">${audits}</a>
+  const nav = [
+    `<a href="${BROWSE_PATH}#skills" style="${LINK}">${skills}</a>`,
+    `<a href="${BROWSE_PATH}#audits" style="${LINK}">${audits}</a>`,
+    `<a href="/compare/" style="${LINK}">Comparisons</a>`,
+    `<a href="/best/browser-automation/" style="${LINK}">Browser Automation</a>`,
+    `<a href="/best/cli-tools/" style="${LINK}">CLI Tools</a>`,
+    `<a href="/best/refactoring/" style="${LINK}">Refactoring</a>`,
+    `<a href="/enterprise/" style="${LINK}">Enterprise</a>`,
+    `<a href="/contact/" style="${LINK}">Contact</a>`,
+  ].join(" &middot; ");
+  return `<p style="margin:24px 0 0;padding-top:12px;border-top:1px solid var(--border,#e2e8f0);font-size:13px;line-height:1.8;color:var(--muted,#64748b)${style}">
+        ${nav}
       </p>`;
 }
 
