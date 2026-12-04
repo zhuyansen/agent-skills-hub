@@ -35,6 +35,26 @@ if (typeof Node === "function" && Node.prototype) {
   };
 }
 
+// ── A tab older than the last deploy ────────────────────────────────────────
+// Each deploy replaces /assets/* with newly hashed files and removes the old ones, and the
+// site deploys several times a day. A tab opened before a deploy (or an index.html still in
+// the browser's 10-minute cache) then asks for a lazy chunk that is gone, and the page shows
+// "Failed to fetch dynamically imported module". Vite fires vite:preloadError for that;
+// reload once so the browser fetches the new index.html. If it fails again within 30
+// seconds, or sessionStorage is unavailable to remember the reload, let the error show
+// instead of looping.
+window.addEventListener("vite:preloadError", (event) => {
+  const key = "ash:chunk-reload-at";
+  try {
+    if (Date.now() - (Number(sessionStorage.getItem(key)) || 0) < 30_000) return;
+    sessionStorage.setItem(key, String(Date.now()));
+  } catch {
+    return;
+  }
+  event.preventDefault();
+  window.location.reload();
+});
+
 // Don't hydrate on static-only pages (pre-rendered at build time)
 // These pages have their own HTML and don't need React
 registerWebMcpTools();
