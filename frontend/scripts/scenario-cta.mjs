@@ -78,6 +78,39 @@ export function scenarioCtaHtml(scenario, { itemCount = 0, safeN = 0, flaggedN =
       </aside>`;
   }
 
+
+  if (slug === "ppt-presentation") {
+    const titleEn = "Rolling out AI PPT skills for a team or client decks?";
+    const titleZh = "团队或客户汇报要上线 AI PPT Skill？";
+    const copyEn =
+      itemCount > 0
+        ? `Get a one-time $49 Fast-Track Security Audit (48h verdict, expense-ready invoice, no subscription) or unlock Pro Deep Search ($39/yr) to filter all ${itemCount} PPT skills by editability & safety.`
+        : "Get a one-time $49 Fast-Track Security Audit (48h verdict, expense-ready invoice, no subscription) or unlock Pro Deep Search ($39/yr) to filter PPT skills by editability & safety.";
+    const copyZh =
+      itemCount > 0
+        ? `支持一次性 $49 Fast-Track 深度安全审计（48h 出报告、支持公司报销、零月费绑定），或解锁 Pro 深度筛选（$39/年）按可编辑度与安全规则筛全榜 ${itemCount} 个 PPT Skill。`
+        : "支持一次性 $49 Fast-Track 深度安全审计（48h 出报告、支持公司报销、零月费绑定），或解锁 Pro 深度筛选（$39/年）。";
+
+    const teamEn = "One-Time Team Audit ($49)";
+    const teamZh = "一次性团队审计 ($49)";
+    const proEn = "Pro Deep Search ($39/yr)";
+    const proZh = "Pro 深度筛选 ($39/年)";
+    const scanEn = "Scan Any Repo Free";
+    const scanZh = "免费扫描任意仓库";
+
+    return `<aside class="bp-intent-cta bp-intent-cta--team" aria-label="One-time Team Security Audit &amp; Pro tools" data-safe-count="${safeN}">
+        <div class="bp-intent-cta-body">
+          <strong class="bp-intent-cta-title" ${biAttrs(titleEn, titleZh)}>${esc(titleEn)}</strong>
+          <p class="bp-intent-cta-copy" ${biAttrs(copyEn, copyZh)}>${esc(copyEn)}</p>
+        </div>
+        <div class="bp-intent-cta-actions">
+          <a class="bp-intent-btn bp-intent-btn--primary" href="/enterprise/?from=${from}" data-cta="best_ppt_team_cta_click" data-scenario="${slugEsc}" ${biAttrs(teamEn, teamZh)}>${esc(teamEn)}</a>
+          <a class="bp-intent-btn bp-intent-btn--secondary" href="/pro/?from=${from}" data-cta="best_pro_cta_click" data-scenario="${slugEsc}" ${biAttrs(proEn, proZh)}>${esc(proEn)}</a>
+          <a class="bp-intent-link" href="/analyzer/?from=${from}" data-cta="best_analyzer_cta_click" data-scenario="${slugEsc}" ${biAttrs(scanEn, scanZh)}>${esc(scanEn)}</a>
+        </div>
+      </aside>`;
+  }
+
   const titleEn =
     flaggedN > 0
       ? "Verify before installing — or filter deeper"
