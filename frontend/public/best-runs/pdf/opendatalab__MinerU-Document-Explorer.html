@@ -1,0 +1,286 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>opendatalab/MinerU-Document-Explorer · Codex (GPT-6.2-Sol): PDF to Markdown test</title><style>:root{--bg:#fff;--fg:#1f2328;--mute:#59636e;--line:#d0d7de;--card:#f6f8fa;--ok:#1a7f37;--no:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#9198a1;--line:#30363d;--card:#161b22;--ok:#3fb950;--no:#f85149}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,'PingFang SC',sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#0969da}img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mute{color:var(--mute);font-size:13px}.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}pre{white-space:pre-wrap;word-wrap:break-word;margin:6px 0 0;padding:12px;border:1px solid var(--line);
+border-radius:8px;background:var(--card);font:13px/1.5 ui-monospace,Menlo,monospace;max-height:420px;overflow:auto}summary{cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.two{grid-template-columns:1fr}}</style></head><body><main>
+<p class="mute"><a href="/best/document-parsing/">← Document parsing tools</a></p>
+<h1>opendatalab/MinerU-Document-Explorer · Codex (GPT-6.2-Sol): PDF to Markdown test</h1>
+<p class="mute">Test dates 2026-12-01 – 2026-12-03. Codex (GPT-6.2-Sol) converted six self-made PDFs in fresh Linux ARM64 CPU sandboxes, using the same request 「把 in 文件夹里的每个 PDF 都转成 Markdown，存成 out/文件名.md。表格保留成 Markdown 表格，公式用 LaTeX。」. The control added no tool. Each candidate was installed by the agent from its README, within a 20-minute setup limit. There are 47 checks against a fixed answer key. A separate Codex (GPT-6.2-Sol) session reviewed unmatched formulas and possible additions after the script's checks; the same judge marked both agents. <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/RESULTS.md">All results</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/truth.json">Answer key</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/make_fixture.py">Fixture generator</a></p>
+<p class="mute"><a href="opendatalab__MinerU-Document-Explorer-claude.html">The same tool with Claude Code (Claude Opus 5.5) →</a></p>
+<p><b>No conversion:</b> QMD&#x27;s local PyMuPDF path worked on a setup sample. The local MinerU model for OCR, tables, and formulas did not finish downloading before the 20-minute setup limit, so benchmark conversion did not start.</p>
+<p class=mute>Why it was in the test (our note before the run): MinerU 团队（opendatalab）出的文档引擎，提供 MCP、CLI 和 skill。本地 PyMuPDF 路径提取文本，项目也提供带 OCR、表格和公式支持的本地模型。</p>
+<h2>The install session's last line</h2><pre>SETUP: failed installation reached the time limit
+</pre>
+<h2>Install and conversion commands</h2><pre>Shell (exit 0): /bin/bash -lc &#x27;uname -m &amp;&amp; command -v codex &amp;&amp; command -v uv &amp;&amp; command -v pipx&#x27;
+Shell (exit 0): /bin/bash -lc &quot;pwd &amp;&amp; ls -la &amp;&amp; rg --files --hidden -g &#x27;AGENTS.md&#x27; -g &#x27;TOOL.md&#x27; -g &#x27;&quot;&#x27;!**/.git/**&#x27;&quot;&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &quot;ls -la /home/runner/src &amp;&amp; rg --files --hidden -g &#x27;*README*&#x27; -g &#x27;*SKILL.md&#x27; -g &#x27;AGENTS.md&#x27; -g &#x27;TOOL.md&#x27; -g &#x27;&quot;&#x27;!**/.git/**&#x27;&quot;&#x27; /home/runner/src&quot;
+Shell (exit 0): /bin/bash -lc &#x27;cat AGENTS.md &amp;&amp; if test -f TOOL.md; then cat TOOL.md; fi &amp;&amp; git status --short&#x27;
+Shell (exit 0): /bin/bash -lc &#x27;cat README.md &amp;&amp; cat package.json&#x27;
+Shell (exit 0): /bin/bash -lc &#x27;cat /home/runner/src/skills/mineru-document-explorer/SKILL.md &amp;&amp; codex mcp list &amp;&amp; command -v node &amp;&amp; command -v npm&#x27;
+Shell (exit 127): /bin/bash -lc &quot;ls docs &amp;&amp; sed -n &#x27;1,160p&#x27; CONTRIBUTING.md &amp;&amp; rg -n -i &#x27;mineru.local|transformers|ocr|formula|extract.to|pdf.to.markdown|QMD_PYTHON&#x27; README* docs skills src/backends src/cli&quot;
+Shell (exit 0): /bin/bash -lc &#x27;git status --short &amp;&amp; git log -1 --oneline &amp;&amp; git remote -v &amp;&amp; ls -l bin &amp;&amp; find skills -maxdepth 4 -type f&#x27;
+Shell (exit 0): /bin/bash -lc &#x27;node --version &amp;&amp; npm --version &amp;&amp; command -v bun; python3 --version &amp;&amp; uv --version &amp;&amp; df -h /home/runner &amp;&amp; free -h &amp;&amp; codex login status&#x27;
+Shell (exit 0): /bin/bash -lc &quot;cat bin/qmd &amp;&amp; find src/backends -type f &amp;&amp; sed -n &#x27;70,142p&#x27; skills/mineru-document-explorer/SKILL.md&quot;
+Shell (exit 0): /bin/bash -lc &quot;cat docs/quickstart.md &amp;&amp; grep -RinE &#x27;mineru.local|transformers|ocr|formula|extract.to|pdf.to.markdown|QMD_PYTHON&#x27; docs skills src/backends src/cli | head -160&quot;
+Shell (exit 0): /bin/bash -lc &#x27;git status --short -- in &amp;&amp; find in -maxdepth 2 -type f -exec sha256sum {} + &amp;&amp; printenv PATH&#x27;
+Shell (exit 0): /bin/bash -lc &#x27;cat src/backends/python/extract_pdf_local.py &amp;&amp; cat src/backends/indexing.ts &amp;&amp; cat src/backends/python-utils.ts&#x27;
+Shell (exit 0): /bin/bash -lc &quot;grep -RinE &#x27;mineru_local|MINERU_MODEL|config.*doc-reading|MINERU_API_KEY&#x27; src | head -100 &amp;&amp; sed -n &#x27;1,240p&#x27; src/backends/pdf.ts &amp;&amp; cat src/backends/python/extract_pdf.py&quot;
+Shell (exit 0): /bin/bash -lc &#x27;npm config get prefix &amp;&amp; ls -ld /home/runner/bin /home/runner/.local/bin /home/runner/.config/qmd; ls -la /home/runner/.codex&#x27;
+Shell (exit 0): /bin/bash -lc &quot;cat src/doc-reading-config.ts &amp;&amp; grep -nE &#x27;skill install|case \&quot;skill\&quot;|--full|--format&#x27; docs/cli.md | head -60 &amp;&amp; codex mcp add --help&quot;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+import json, urllib.request
+urls = [&#x27;https://pypi.org/pypi/mineru-vl-utils/json&#x27;,&#x27;https://huggingface.co/api/models/OpenDataLab/MinerU2.5-2509-1.2B?blobs=true&#x27;,&#x27;https://huggingface.co/OpenDataLab/MinerU2.5-2509-1.2B/raw/main/config.json&#x27;]
+for url in urls:
+    try:
+        with urllib.request.urlopen(url, timeout=20) as response:
+            obj = json.load(response)
+Shell (exit 0): /bin/bash -lc &quot;sed -n &#x27;110,180p&#x27; docs/cli.md &amp;&amp; grep -nE &#x27;function.*[sS]kill|case \&quot;skill\&quot;|case \&quot;get\&quot;|case \&quot;mcp\&quot;&#x27; src/cli/qmd.ts &amp;&amp; sed -n &#x27;1,130p&#x27; docs/mcp.md &amp;&amp; lscpu | sed -n &#x27;1,27p&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &quot;sed -n &#x27;2300,2535p&#x27; src/cli/qmd.ts &amp;&amp; sed -n &#x27;2665,2695p&#x27; src/cli/qmd.ts &amp;&amp; sed -n &#x27;2985,3020p&#x27; src/cli/qmd.ts&quot;
+Shell (exit 0): /bin/bash -lc &#x27;npm view bun version --fetch-retries=0 &amp;&amp; npm config get registry&#x27;
+Shell (exit 0): /bin/bash -lc &quot;curl -fsSL --max-time 15 https://huggingface.co/OpenDataLab/MinerU2.5-2509-1.2B/raw/main/README.md | sed -n &#x27;70,185p&#x27; &amp;&amp; curl -fsSL --max-time 15 https://download.pytorch.org/whl/cpu/torch/ | grep -oE &#x27;torch-[&quot;&#x27;^&quot;&lt;&gt;]+cp311[&#x27;&#x27;^&quot;&lt;&gt;]+aarch64.whl&#x27;&quot;&#x27; | tail -18&quot;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+import json, urllib.request
+with urllib.request.urlopen(&#x27;https://pypi.org/pypi/mineru-vl-utils/json&#x27;, timeout=15) as response:
+    results = json.load(response)
+for version, files in results[&#x27;releases&#x27;].items():
+    if files and files[0][&#x27;upload_time&#x27;] &gt;= &#x27;2025-09&#x27;:
+        print(version, files[0][&#x27;upload_time&#x27;])
+PY&quot;
+Shell (exit 2): /bin/bash -lc &#x27;ls -lh /home/runner/.cache/mineru/MinerU2.5-2509-1.2B &amp;&amp; ls -ld /home/runner/src/node_modules /home/runner/src/dist &amp;&amp; cat /sys/fs/cgroup/cpu.max&#x27;
+Shell (exit 0): /bin/bash -lc &quot;grep -n &#x27;function getDocument&#x27; src/cli/qmd.ts &amp;&amp; sed -n &#x27;2895,2928p&#x27; src/cli/qmd.ts &amp;&amp; sed -n &#x27;1,150p&#x27; src/db.ts &amp;&amp; cat scripts/sync-embedded-skills.js | head -100&quot;
+Shell (exit 0): /bin/bash -lc &quot;git log -1 --format=&#x27;%cs %s&#x27; &amp;&amp; git log -1 --format=&#x27;%cs %s&#x27; -- src/backends/python/extract_pdf_local.py &amp;&amp; python3 - &lt;&lt;&#x27;PY&#x27;
+import json, urllib.request
+for version in (&#x27;0.1.22&#x27;,&#x27;0.2.8&#x27;,&#x27;2.0.9&#x27;):
+    with urllib.request.urlopen(f&#x27;https://pypi.org/pypi/mineru-vl-utils/{version}/json&#x27;, timeout=20) as response:
+        meta=json.load(response)
+    print(version, meta[&#x27;info&#x27;][&#x27;requires_
+Shell (exit 0): /bin/bash -lc &#x27;npm install --prefix /home/runner/.local/share/qmd-bun bun &amp;&amp; /home/runner/.local/share/qmd-bun/node_modules/.bin/bun --version &amp;&amp; /home/runner/.local/share/qmd-bun/node_modules/.bin/bun install --frozen-lockfile &amp;&amp; /home/runner/.local/share/qmd-bun/node_modules/.bin/bun run build &amp;&amp; /home/runner/.local/share/qmd-bun/node_modules/.bin/bun link&#x27;
+Shell (exit 0): /bin/bash -lc &quot;du -h /home/runner/.cache/mineru/MinerU2.5-2509-1.2B /home/runner/src/node_modules | tail -8 &amp;&amp; ls -l /home/runner/.cache/mineru/MinerU2.5-2509-1.2B/model.safetensors* &amp;&amp; cat /sys/fs/cgroup/cpu.max &amp;&amp; sed -n &#x27;822,870p&#x27; src/cli/qmd.ts&quot;
+Shell (exit 0): /bin/bash -lc &#x27;ls -l /home/runner/.bun/bin &amp;&amp; ls -l /home/runner/bin &amp;&amp; cat /home/runner/.codex/config.toml &amp;&amp; git status --short&#x27;
+Shell (exit 0): /bin/bash -lc &quot;ps -eo pid,etime,args | grep -E &#x27;curl.*model.safetensors|uv pip install&#x27; | cut -c1-230 &amp;&amp; ls -lh /home/runner/.cache/mineru/MinerU2.5-2509-1.2B &amp;&amp; uv cache size&quot;
+Shell (exit 0): /bin/bash -lc &#x27;/home/runner/src/bin/qmd skill install --global &lt;/dev/null &amp;&amp; cmp /home/runner/src/skills/mineru-document-explorer/SKILL.md /home/runner/.agents/skills/mineru-document-explorer/SKILL.md&#x27;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+import concurrent.futures, json, pathlib, urllib.request
+repo = &#x27;https://huggingface.co/OpenDataLab/MinerU2.5-2509-1.2B&#x27;
+folder = pathlib.Path(&#x27;/home/runner/.cache/mineru/MinerU2.5-2509-1.2B&#x27;)
+folder.mkdir(parents=True, exist_ok=True)
+with urllib.request.urlopen(&#x27;https://huggingface.co/api/models/OpenDataLab/MinerU2.5-2509-1.2B?blobs=true&#x27;, timeout=30) as response:
+
+Shell (exit 0): /bin/bash -lc &quot;sed -n &#x27;870,950p&#x27; src/cli/qmd.ts &amp;&amp; sed -n &#x27;1,160p&#x27; src/mcp/server.ts &amp;&amp; grep -Rin &#x27;getLlama\\|NODE_LLAMA_CPP&#x27; src/llm.ts | head -25&quot;
+Shell (exit 0): /bin/bash -lc &#x27;command -v cmake; command -v g++; command -v ninja; sudo -n true &amp;&amp; apt-cache policy cmake libsqlite3-dev&#x27;
+Shell (exit 0): /bin/bash -lc &quot;ls node_modules/@node-llama-cpp; grep -n &#x27;getLlama&#x27; src/cli/qmd.ts; cat /etc/os-release; df -h /tmp&quot;
+Shell (exit 28): /bin/bash -lc &quot;curl -fsSL --max-time 15 --range 67108864-68157439 -D /tmp/qmd-model-ms-headers -o /tmp/qmd-model-ms-test -w &#x27;HTTP %{http_code}: %{size_download} bytes at %{speed_download} bytes/s\\n&#x27; &#x27;https://modelscope.cn/models/OpenDataLab/MinerU2.5-2509-1.2B/resolve/master/model.safetensors&#x27; &amp;&amp; awk &#x27;tolower(&quot;&#x27;$1)==&quot;content-range:&quot; { print }&#x27;&quot;&#x27; /tmp/qmd-model-ms-headers&quot;
+Shell (exit 28): /bin/bash -lc &quot;curl -fsSL --max-time 15 --range 67108864-68157439 -D /tmp/qmd-model-range-headers -o /tmp/qmd-model-range-test -w &#x27;HTTP %{http_code}: %{size_download} bytes at %{speed_download} bytes/s\\n&#x27; &#x27;https://huggingface.co/OpenDataLab/MinerU2.5-2509-1.2B/resolve/main/model.safetensors?download=true&#x27; &amp;&amp; awk &#x27;tolower(&quot;&#x27;$1)==&quot;content-range:&quot; { print }&#x27;&quot;&#x27; /tmp/qmd-model-range-headers&quot;
+Shell (exit 0): /bin/bash -lc &#x27;mkdir -p /home/runner/.config/qmd &amp;&amp; test ! -e /home/runner/.config/qmd/doc-reading.json &amp;&amp; cat &gt; /home/runner/.config/qmd/doc-reading.json &lt;&lt;&#x27;&quot;&#x27;EOF&#x27;
+{
+  \&quot;docReading\&quot;: {
+    \&quot;providers\&quot;: {
+      \&quot;fullText\&quot;: { \&quot;pdf\&quot;: [\&quot;mineru_local\&quot;] },
+      \&quot;toc\&quot;: { \&quot;pdf\&quot;: [\&quot;native_bookmarks\&quot;] }
+    },
+    \&quot;local\&quot;: {
+      \&quot;model_path\&quot;: \&quot;/home/runner/.cache/mineru/MinerU2.5-250
+Shell (exit 0): /bin/bash -lc &#x27;ls -lh /home/runner/.cache/mineru/MinerU2.5-2509-1.2B/model.safetensors* /tmp/qmd-model-*-test; command -v aria2c; command -v wget&#x27;
+Shell (exit 0): /bin/bash -lc &#x27;test ! -e /home/runner/bin/qmd &amp;&amp; cat &gt; /home/runner/bin/qmd &lt;&lt;&#x27;&quot;&#x27;EOF&#x27;
+#&quot;&#x27;!/bin/sh
+PATH=&quot;/home/runner/.local/share/qmd-python/bin:$PATH&quot;
+export PATH
+export HF_HUB_OFFLINE=1
+exec /home/runner/.bun/bin/qmd &quot;$@&quot;
+EOF
+chmod 755 /home/runner/bin/qmd &amp;&amp; qmd --version &amp;&amp; codex mcp add qmd -- /home/runner/bin/qmd mcp &amp;&amp; codex mcp get qmd&#x27;
+Shell (exit 0): /bin/bash -lc &#x27;npm view @node-llama-cpp/linux-arm64@3.17.1 dist.unpackedSize --fetch-retries=0 &amp;&amp; find node_modules/@node-llama-cpp/linux-arm64 -maxdepth 4 -type f | head -25&#x27;
+Shell (exit 0): /bin/bash -lc &quot;node --input-type=module - &lt;&lt;&#x27;JS&#x27;
+import { Client } from &#x27;/home/runner/src/node_modules/@modelcontextprotocol/sdk/dist/esm/client/index.js&#x27;;
+import { StdioClientTransport } from &#x27;/home/runner/src/node_modules/@modelcontextprotocol/sdk/dist/esm/client/stdio.js&#x27;;
+const client = new Client({ name: &#x27;setup-check&#x27;, version: &#x27;1.0.0&#x27; });
+const transport = new StdioClientTransport({ command:
+Shell (exit 0): /bin/bash -lc &quot;curl -sSIL --max-time 12 --range 67108864-68157439 &#x27;https://huggingface.co/OpenDataLab/MinerU2.5-2509-1.2B/resolve/1aa090b41282e64fadd79c10572221f91ec21924/model.safetensors&#x27; | awk &#x27;tolower(&quot;&#x27;$1) ~ /&#x27;&#x27;^http|&#x27;&#x27;^accept-ranges:|&#x27;&#x27;^content-range:|&#x27;&#x27;^content-length:|&#x27;&#x27;^x-linked-size:/ { print }&#x27;&quot;&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &#x27;/home/runner/src/bin/qmd --version &amp;&amp; /home/runner/src/bin/qmd status&#x27;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+import json, urllib.request
+with urllib.request.urlopen(&#x27;https://pypi.org/pypi/mineru-vl-utils/0.2.6/json&#x27;, timeout=20) as response:
+    meta=json.load(response)
+print(meta[&#x27;info&#x27;][&#x27;requires_dist&#x27;])
+PY&quot;
+Shell (exit 130): /bin/bash -lc &#x27;sudo -n apt-get update &gt; /tmp/qmd-apt-update.log 2&gt;&amp;1 &amp;&amp; sudo -n apt-get install -y cmake &gt; /tmp/qmd-apt-install.log 2&gt;&amp;1 &amp;&amp; cmake --version&#x27;
+Shell (exit 1): /bin/bash -lc &quot;date -u &amp;&amp; ls -lh /home/runner/.cache/mineru/MinerU2.5-2509-1.2B/model.safetensors* &amp;&amp; for file in /tmp/qmd-model-range*-headers /tmp/qmd-model-ms-headers; do awk &#x27;tolower(&quot;&#x27;$1) ~ /&#x27;&#x27;^http|&#x27;&#x27;^accept-ranges:|&#x27;&#x27;^content-range:|&#x27;&#x27;^content-length:|&#x27;&#x27;^x-linked-size:/ { print }&#x27;&quot;&#x27; \&quot;&quot;&#x27;$file&quot;; done; env | cut -d= -f1 | grep -iE &#x27;&quot;&#x27;proxy|index|hugging|hf_&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+import json, struct
+with open(&#x27;/home/runner/.cache/mineru/MinerU2.5-2509-1.2B/model.safetensors.download&#x27;,&#x27;rb&#x27;) as f:
+    size, = struct.unpack(&#x27;&lt;Q&#x27;, f.read(8))
+    opts=json.loads(f.read(size))
+print(len(opts), list(opts)[:12])
+PY
+cat /tmp/qmd-apt-update.log | tail -6&quot;
+Shell (exit 0): /bin/bash -lc &quot;curl -fsSL --max-time 50 --range 67108864-68157439 -D /tmp/qmd-model-range2-headers -o /tmp/qmd-model-range2-test -w &#x27;HTTP %{http_code}: %{size_download} bytes at %{speed_download} bytes/s\\n&#x27; &#x27;https://huggingface.co/OpenDataLab/MinerU2.5-2509-1.2B/resolve/1aa090b41282e64fadd79c10572221f91ec21924/model.safetensors?download=true&#x27; &amp;&amp; awk &#x27;tolower(&quot;&#x27;$1)==&quot;content-range:&quot; { print }&#x27;&quot;&#x27; /
+Shell (exit 0): /bin/bash -lc &quot;find /home/runner/.cache/uv -path &#x27;*hf_xet*&#x27; -o -path &#x27;*huggingface_hub*&#x27; | head -14; git status --short&quot;
+Shell (exit 0): /bin/bash -lc &quot;date -u; ls -lh /home/runner/.cache/mineru/MinerU2.5-2509-1.2B/model.safetensors* /tmp/qmd-model-range*-test; python3 - &lt;&lt;&#x27;PY&#x27;
+from urllib.parse import urlparse, parse_qs
+from pathlib import Path
+for p in Path(&#x27;/tmp&#x27;).glob(&#x27;qmd-model-*-headers&#x27;):
+    print(p.name)
+    for line in p.read_text().splitlines():
+        if line.lower().startswith(&#x27;location:&#x27;):
+            u = urlparse(li
+Shell (exit 0): /bin/bash -lc &quot;curl -fsSL --max-time 50 --range 134217728-135266303 -D /tmp/qmd-model-range3-headers -o /tmp/qmd-model-range3-test -w &#x27;HTTP %{http_code}: %{size_download} bytes at %{speed_download} bytes/s\\n&#x27; &#x27;https://huggingface.co/OpenDataLab/MinerU2.5-2509-1.2B/resolve/1aa090b41282e64fadd79c10572221f91ec21924/model.safetensors&#x27; &amp;&amp; awk &#x27;tolower(&quot;&#x27;$1)==&quot;content-range:&quot; { print }&#x27;&quot;&#x27; /tmp/qmd-mode
+Shell (exit 0): /bin/bash -lc &#x27;uv venv /home/runner/.local/share/qmd-python &amp;&amp; uv pip install --python /home/runner/.local/share/qmd-python/bin/python3 pymupdf python-docx python-pptx huggingface_hub&#x27;
+Shell (exit 1): /bin/bash -lc &quot;uv pip install --python /home/runner/.local/share/qmd-python/bin/python3 --index https://download.pytorch.org/whl/cpu &#x27;torch==2.9.1+cpu&#x27; &#x27;torchvision==0.24.1+cpu&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &quot;ls -la /home/runner/.local/share/qmd-python/lib/python3.11/site-packages | head -20 &amp;&amp; curl -fLsS --max-time 25 &#x27;https://raw.githubusercontent.com/huggingface/transformers/v4.57.6/src/transformers/models/auto/modeling_auto.py&#x27; | grep -n &#x27;qwen2_vl&#x27; &quot;
+Shell (exit 0): /bin/bash -lc &quot;grep -n &#x27;function buildInstructions&#x27; -A 80 src/mcp/server/utils.ts &amp;&amp; sed -n &#x27;960,992p&#x27; src/cli/qmd.ts &amp;&amp; sed -n &#x27;75,115p&#x27; docs/cli.md&quot;
+Shell (exit 0): /bin/bash -lc &quot;/home/runner/.local/share/qmd-python/bin/python3 -c &#x27;import pymupdf, docx, pptx; print(\&quot;Document dependencies import successfully\&quot;)&#x27; &amp;&amp; node --input-type=module - &lt;&lt;&#x27;JS&#x27;
+import {getLocalModelConfig, getProviders} from &#x27;/home/runner/src/dist/doc-reading-config.js&#x27;;
+console.log(getProviders(&#x27;fullText&#x27;, &#x27;pdf&#x27;), getProviders(&#x27;toc&#x27;, &#x27;pdf&#x27;), getLocalModelConfig());
+JS&quot;
+Shell (exit 0): /bin/bash -lc &#x27;du -sh /home/runner/.cache/mineru/.qmd-model-parts &amp;&amp; ls -lh /home/runner/.cache/mineru/MinerU2.5-2509-1.2B/model.safetensors* &amp;&amp; date -u&#x27;
+Shell (exit 0): /bin/bash -lc &quot;sed -n &#x27;988,1025p&#x27; src/cli/qmd.ts &amp;&amp; grep -nE &#x27;async function.*[Cc]ollection|case \&quot;add\&quot;|case \&quot;collection\&quot;&#x27; src/cli/qmd.ts | tail -12 &amp;&amp; sed -n &#x27;1045,1135p&#x27; src/store.ts&quot;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+import json, urllib.request
+for package, version in [(&#x27;torch&#x27;,&#x27;2.9.1&#x27;),(&#x27;torchvision&#x27;,&#x27;0.24.1&#x27;)]:
+    with urllib.request.urlopen(f&#x27;https://pypi.org/pypi/{package}/{version}/json&#x27;, timeout=20) as response:
+        obj=json.load(response)
+    print(package, [(f[&#x27;filename&#x27;],f[&#x27;size&#x27;]) for f in obj[&#x27;urls&#x27;] if &#x27;aarch64&#x27; in f[&#x27;filename&#x27;] and &#x27;cp311&#x27; in f[&#x27;filename&#x27;]], ob
+Shell (exit 0): /bin/bash -lc &quot;grep -n &#x27;qwen2_vl&#x27; /home/runner/src/src/backends/python/extract_pdf_local.py; grep -n &#x27;getPwd\\|process.chdir&#x27; src/cli/qmd.ts | head -30; grep -n &#x27;getConfigPath&#x27; src/collections.ts | head -12; git status --short -- in&quot;
+Shell (exit 130): /bin/bash -lc &quot;uv pip install --python /home/runner/.local/share/qmd-python/bin/python3 --index https://download.pytorch.org/whl/cpu --index-strategy unsafe-best-match &#x27;torch==2.9.1+cpu&#x27; &#x27;torchvision==0.24.1&#x27; &#x27;mineru-vl-utils[transformers]==0.2.6&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &#x27;du -sh /home/runner/.cache/mineru/.qmd-model-* /home/runner/.cache/mineru/MinerU2.5-2509-1.2B &amp;&amp; ls -l /home/runner/.cache/mineru/.qmd-model-parts | head -12&#x27;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+from pathlib import Path
+script = Path(&#x27;/home/runner/src/dist/backends/python/extract_pdf_local.py&#x27;)
+text = script.read_text()
+old = &#x27;from transformers import AutoModel, AutoProcessor&#x27;
+new = &#x27;from transformers import AutoModelForImageTextToText, AutoProcessor&#x27;
+assert text.count(old) == 1
+text = text.replace(old, new)
+old = &#x27;model = AutoModel.from_pretrained(model_pa
+Shell (exit 0): /bin/bash -lc &quot;sed -n &#x27;1436,1534p&#x27; src/cli/qmd.ts &amp;&amp; sed -n &#x27;470,508p&#x27; src/collections.ts &amp;&amp; grep -n &#x27;function register.*get\\|\&quot;get\&quot;&#x27; src/mcp/tools/core.ts | head&quot;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+import io,json,urllib.request,zipfile
+with urllib.request.urlopen(&#x27;https://pypi.org/pypi/mineru-vl-utils/0.2.6/json&#x27;, timeout=20) as response:
+    meta=json.load(response)
+wheel=next(f for f in meta[&#x27;urls&#x27;] if f[&#x27;filename&#x27;].endswith(&#x27;.whl&#x27;))
+with urllib.request.urlopen(wheel[&#x27;url&#x27;], timeout=25) as response:
+    z=zipfile.ZipFile(io.BytesIO(response.read()))
+for n in
+File add: /home/runner/work/TOOL.md
+Shell (exit 0): /bin/bash -lc &quot;date -u; du -sh /home/runner/.cache/mineru/.qmd-model-* /home/runner/.cache/mineru/MinerU2.5-2509-1.2B; find /home/runner/.cache/mineru/.qmd-model-xet -type f -printf &#x27;%s %p\\n&#x27; | head -20; ps -eo pid,etime,pcpu,comm | grep -E &#x27;curl|hf|uv&#x27; | head -35&quot;
+Shell (exit 0): /bin/bash -lc &#x27;date -u &amp;&amp; du -sh /home/runner/.cache/mineru/.qmd-model-* /home/runner/.cache/mineru/MinerU2.5-2509-1.2B /home/runner/.cache/huggingface &amp;&amp; ls -t /home/runner/.cache/huggingface/xet/logs | head -3 &amp;&amp; ls -lh /home/runner/.cache/mineru/.qmd-model-parts | tail -8&#x27;
+Shell (exit 0): /bin/bash -lc &#x27;df -T /home/runner &amp;&amp; ls -a / | head -60 &amp;&amp; ls -la /home/runner/.cache | head -40 &amp;&amp; ls -la /opt&#x27;
+Shell (exit 127): /bin/bash -lc &#x27;ls -la /in /out /mnt /home/runner/.local/share &amp;&amp; ss -s&#x27;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+import json
+from pathlib import Path
+p=next(Path(&#x27;/home/runner/.cache/huggingface/xet/logs&#x27;).glob(&#x27;xet_*.log&#x27;))
+for l in p.read_text().splitlines()[-20:]:
+    try:
+        x=json.loads(l)
+        fields=x.get(&#x27;fields&#x27;,{})
+        print(x.get(&#x27;level&#x27;), str(fields.get(&#x27;message&#x27;,&#x27;&#x27;))[:220], &#x27;status&#x27;,fields.get(&#x27;status&#x27;))
+    except Exception:
+        pass
+PY&quot;
+Shell (exit 35): /bin/bash -lc &quot;curl -fLsS --max-time 45 --range 0-8388607 -o /tmp/qmd-hf-mirror-speed -w &#x27;HTTP %{http_code} at %{speed_download} B/s\\n&#x27; &#x27;https://hf-mirror.com/OpenDataLab/MinerU2.5-2509-1.2B/resolve/main/model.safetensors&#x27;&quot;
+Shell (exit 35): /bin/bash -lc &quot;curl -fLsS --max-time 45 --range 0-8388607 -o /tmp/qmd-ms-model-speed -w &#x27;HTTP %{http_code} at %{speed_download} B/s\\n&#x27; &#x27;https://www.modelscope.cn/models/OpenDataLab/MinerU2.5-2509-1.2B/resolve/master/model.safetensors&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &#x27;date -u; du -sh /home/runner/.cache/mineru/.qmd-model-* /home/runner/.cache/mineru/MinerU2.5-2509-1.2B; command -v tc; cat /proc/net/dev&#x27;
+Shell (exit 0): /bin/bash -lc &quot;grep -n &#x27;def json.*markdown\\|def.*markdown&#x27; /home/runner/.local/share/qmd-python/lib/python3.11/site-packages/mineru_vl_utils/post_process/json2markdown.py 2&gt;/dev/null || true&quot;
+Shell (exit 0): /bin/bash -lc &#x27;ls -la /home /usr/local/share /var/cache | head -50 &amp;&amp; test ! -d /root/.cache/huggingface; date -u&#x27;
+Shell (exit 1): /bin/bash -lc &#x27;HF_XET_HIGH_PERFORMANCE=1 /home/runner/.local/share/qmd-python/bin/hf download OpenDataLab/MinerU2.5-2509-1.2B model.safetensors --revision 1aa090b41282e64fadd79c10572221f91ec21924 --local-dir /home/runner/.cache/mineru/.qmd-model-xet&#x27;
+Shell (exit 0): /bin/bash -lc &quot;date -u; du -sh /home/runner/.cache/mineru/.qmd-model-* /home/runner/.cache/mineru/MinerU2.5-2509-1.2B; find /home/runner/.cache/uv -name &#x27;*torch*&#x27; | head -25; ls -lh /tmp/qmd-ms-model-speed&quot;
+Shell (exit 0): /bin/bash -lc &quot;curl -fLsS --max-time 115 --connect-timeout 35 --range 0-8388607 -o /tmp/qmd-ms-model-speed -w &#x27;HTTP %{http_code} at %{speed_download} B/s\\n&#x27; &#x27;https://modelscope.cn/models/OpenDataLab/MinerU2.5-2509-1.2B/resolve/master/model.safetensors&#x27;&quot;
+Shell (exit 130): /bin/bash -lc &#x27;mkdir -p /home/runner/.cache/mineru/MinerU2.5-2509-1.2B &amp;&amp; curl --fail --location --retry 3 --silent --show-error --output /home/runner/.cache/mineru/MinerU2.5-2509-1.2B/model.safetensors.download https://huggingface.co/OpenDataLab/MinerU2.5-2509-1.2B/resolve/main/model.safetensors &amp;&amp; mv /home/runner/.cache/mineru/MinerU2.5-2509-1.2B/model.safetensors.download /home/runner/.cache/mi
+Shell (exit 130): /bin/bash -lc &quot;mkdir -p /home/runner/.cache/mineru/.qmd-model-parts &amp;&amp; cat &gt; /tmp/qmd-fetch-model.py &lt;&lt;&#x27;PY&#x27;
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+from pathlib import Path
+import shutil
+import subprocess
+
+folder = Path(&#x27;/home/runner/.cache/mineru/MinerU2.5-2509-1.2B&#x27;)
+parts = folder.parent / &#x27;.qmd-model-parts&#x27;
+url = &#x27;https://huggingface.co/OpenDataLab/MinerU2.
+Shell (exit 0): /bin/bash -lc &#x27;date -u; cat /sys/class/net/eth0/speed; du -sh /home/runner/.cache/mineru/.qmd-model-parts; cat /proc/sys/net/ipv4/tcp_congestion_control&#x27;
+Shell (exit 0): /bin/bash -lc &quot;uv pip install --python /home/runner/.local/share/qmd-python/bin/python3 &#x27;torch==2.9.1&#x27; &#x27;torchvision==0.24.1&#x27; &#x27;mineru-vl-utils[transformers]==0.2.6&#x27; &#x27;transformers==4.57.6&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &#x27;git status --short &amp;&amp; git ls-files -z in | xargs -0 sha256sum &amp;&amp; qmd --version &amp;&amp; codex mcp list&#x27;
+Shell (exit 130): /bin/bash -lc &quot;cmp -n 8388608 /tmp/qmd-ms-model-speed /home/runner/.cache/mineru/.qmd-model-parts/0 &amp;&amp; python3 - &lt;&lt;&#x27;PY&#x27;
+from pathlib import Path
+p=Path(&#x27;/tmp/qmd-fetch-model.py&#x27;)
+s=p.read_text()
+a=s.index(&#x27;def fetch(start):&#x27;)
+b=s.index(&#x27;with ThreadPoolExecutor&#x27;,a)
+s=s[:a]+&#x27;&#x27;&#x27;mirror = &#x27;https://modelscope.cn/models/OpenDataLab/MinerU2.5-2509-1.2B/resolve/master/model.safetensors&#x27;
+
+def fetch(start):
+
+Shell (exit 0): /bin/bash -lc &quot;/home/runner/.local/share/qmd-python/bin/python3 - &lt;&lt;&#x27;PY&#x27;
+import json, struct
+from pathlib import Path
+import pymupdf, docx, pptx, torch, torchvision
+from mineru_vl_utils import MinerUClient
+from transformers import AutoConfig, AutoModelForImageTextToText, AutoProcessor
+local = &#x27;/home/runner/.cache/mineru/MinerU2.5-2509-1.2B&#x27;
+config = AutoConfig.from_pretrained(local, local_files_on
+Shell (exit 0): /bin/bash -lc &quot;sed -n &#x27;1,145p&#x27; /home/runner/.local/share/qmd-python/lib/python3.11/site-packages/mineru_vl_utils/vlm_client/transformers_client.py &amp;&amp; sed -n &#x27;215,269p&#x27; /home/runner/.local/share/qmd-python/lib/python3.11/site-packages/mineru_vl_utils/vlm_client/transformers_client.py &amp;&amp; sed -n &#x27;1,100p&#x27; /home/runner/.local/share/qmd-python/lib/python3.11/site-packages/mineru_vl_utils/post_process/js
+Shell (exit 0): /bin/bash -lc &#x27;date -u; du -sh /home/runner/.cache/mineru/.qmd-model-parts; git -C /home/runner/src status --short &amp;&amp; git status --short -- in &amp;&amp; codex login status&#x27;
+Shell (exit 0): /bin/bash -lc &quot;date -u; du -sh /home/runner/.cache/mineru/.qmd-model-parts; find /home/runner/.cache/mineru/.qmd-model-parts -name &#x27;*.segment&#x27; -printf &#x27;%s %f\\n&#x27; | head -12&quot;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+import json,struct
+from pathlib import Path
+paths = [Path(&#x27;/home/runner/.cache/mineru/.qmd-model-parts/0&#x27;), Path(&#x27;/tmp/qmd-ms-model-speed&#x27;)]
+sections=[]
+for p in paths:
+    with p.open(&#x27;rb&#x27;) as f:
+        h,=struct.unpack(&#x27;&lt;Q&#x27;,f.read(8)); meta=json.loads(f.read(h)); meta.pop(&#x27;__metadata__&#x27;,None)
+        sections.append((h,meta,f.read(8_000_000)))
+left,right=sections
+Shell (exit 0): /bin/bash -lc &quot;/home/runner/.local/share/qmd-python/bin/python3 - &lt;&lt;&#x27;PY&#x27;
+import json,struct,torch
+from transformers import AutoConfig, AutoModelForImageTextToText, AutoProcessor
+from mineru_vl_utils import MinerUClient
+p=&#x27;/home/runner/.cache/mineru/MinerU2.5-2509-1.2B&#x27;
+c=AutoConfig.from_pretrained(p, local_files_only=True)
+print(&#x27;top-level max&#x27;,getattr(c,&#x27;max_position_embeddings&#x27;,None),&#x27;text max&#x27;,
+Shell (exit 0): /bin/bash -lc &quot;date -u &amp;&amp; du -sh /home/runner/.cache/mineru/.qmd-model-parts &amp;&amp; /home/runner/.local/share/qmd-python/bin/python3 -c &#x27;import torch; x = torch.rand(16, 16, dtype=torch.bfloat16); assert (x @ x).dtype == torch.bfloat16; print(torch.__version__, \&quot;ARM64 CPU bfloat16 smoke check passed\&quot;)&#x27; &amp;&amp; uv pip check --python /home/runner/.local/share/qmd-python/bin/python3&quot;
+Shell (exit 0): /bin/bash -lc &quot;date -u &amp;&amp; du -sh /home/runner/.cache/mineru/.qmd-model-parts &amp;&amp; find /home/runner/.cache/mineru/.qmd-model-parts -name &#x27;*.segment&#x27; -printf &#x27;%s %f\\n&#x27; | sort -nr | head -5&quot;
+Shell (exit 0): /bin/bash -lc &quot;sed -n &#x27;910,985p&#x27; /home/runner/.local/share/qmd-python/lib/python3.11/site-packages/mineru_vl_utils/mineru_client.py &amp;&amp; cat TOOL.md&quot;
+Shell (exit 0): /bin/bash -lc &quot;/home/runner/.local/share/qmd-python/bin/python3 - &lt;&lt;&#x27;PY&#x27;
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import pymupdf
+
+with tempfile.TemporaryDirectory(dir=&#x27;/home/runner/work&#x27;, prefix=&#x27;.qmd-setup-check.&#x27;) as directory:
+    temp = Path(directory)
+    inputs = temp / &#x27;input&#x27;
+    inputs.mkdir()
+    with pymupdf.open() as pdf:
+        page = pdf.new_page()
+      
+Shell (exit 0): /bin/bash -lc &quot;date -u &amp;&amp; du -sh /home/runner/.cache/mineru/.qmd-model-parts &amp;&amp; grep -R -n -m 1 &#x27;class ExtractResult&#x27; /home/runner/.local/share/qmd-python/lib/python3.11/site-packages/mineru_vl_utils &amp;&amp; git status --short&quot;
+Shell (exit 0): /bin/bash -lc &#x27;cmp /home/runner/src/skills/mineru-document-explorer/references/mcp-setup.md /home/runner/.agents/skills/mineru-document-explorer/references/mcp-setup.md &amp;&amp; git diff --check &amp;&amp; git diff --exit-code -- in&#x27;
+Shell (exit 0): /bin/bash -lc &quot;date -u &amp;&amp; du -sh /home/runner/.cache/mineru/.qmd-model-parts &amp;&amp; find /home/runner/.cache/mineru/.qmd-model-parts -name &#x27;*.ms-segment&#x27; -printf &#x27;%s %f\\n&#x27; | sort -nr &amp;&amp; find /home/runner/.cache/mineru/.qmd-model-parts -name &#x27;*.segment&#x27; -printf &#x27;%s %f\\n&#x27; | sort -nr | head -6&quot;
+Shell (exit 0): /bin/bash -lc &quot;date -u &amp;&amp; du -sh /home/runner/.cache/mineru/.qmd-model-parts &amp;&amp; find /home/runner/.cache/mineru/.qmd-model-parts -type f -printf &#x27;%s %f\\n&#x27; | sort -nr | head -8&quot;
+Shell (exit 0): /bin/bash -lc &quot;cat &gt; /tmp/qmd-verify-local.py &lt;&lt;&#x27;PY&#x27;
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+from io import BytesIO
+
+from PIL import Image, ImageDraw, ImageFont
+import pymupdf
+
+base = Path(&#x27;/home/runner/work&#x27;)
+provider_config = Path(&#x27;/home/runner/.config/qmd/doc-reading.json&#x27;)
+qmd = &#x27;/home/runner/bin/qmd&#x27;
+serif = &#x27;/usr/share/fonts/truetype/dejavu/DejaVuSeri
+Shell (exit 0): /bin/bash -lc &quot;grep -n -A 35 &#x27;section(&#x27; src/backends/shared.ts | head -45 &amp;&amp; sed -n &#x27;1,115p&#x27; /home/runner/.local/share/qmd-python/lib/python3.11/site-packages/mineru_vl_utils/post_process/equation_block.py &amp;&amp; grep -R -n &#x27;try_convert.*html\\|try_convert.*equation\\|otsl_to_html&#x27; /home/runner/.local/share/qmd-python/lib/python3.11/site-packages/mineru_vl_utils | head -20 &amp;&amp; ls /usr/share/fonts/truet
+Shell (exit 0): /bin/bash -lc &quot;date -u; du -sh /home/runner/.cache/mineru/.qmd-model-parts; find /home/runner/.cache/mineru/.qmd-model-parts -maxdepth 1 -type f -printf &#x27;%s %f\\n&#x27; | sort -nr | head -12&quot;
+Shell (exit 0): /bin/bash -lc &quot;date -u; du -sh /home/runner/.cache/mineru/.qmd-model-parts; find /home/runner/.cache/mineru/.qmd-model-parts -type f -printf &#x27;%f\\n&#x27; | awk &#x27;BEGIN{n=0} /&quot;&#x27;^[0-9]+$/{n++} END{print n &quot; completed ranges&quot;}&#x27;&quot;&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &quot;date -u; du -sh /home/runner/.cache/mineru/.qmd-model-parts; find /home/runner/.cache/mineru/.qmd-model-parts -type f -printf &#x27;%f\\n&#x27; | awk &#x27;BEGIN{n=0} /&quot;&#x27;^[0-9]+$/{n++} END{print n &quot; completed ranges&quot;}&#x27;&quot;&#x27;&quot;</pre>
+</main></body></html>

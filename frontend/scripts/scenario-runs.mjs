@@ -158,6 +158,8 @@ function skillCell(repo, r, shown = name(repo, r)) {
 }
 
 function evidenceLink(run, r, [en, zh]) {
+  // One run per tool per agent (the PDF test: Codex and Claude Code): r.sheets is [[file, [en, zh]], ...], one link each.
+  if (r.sheets) return r.sheets.map(([file, [le, lz]]) => `<a href="${esc(run.dir + file)}" target="_blank" rel="noopener" ${biAttrs(le, lz)}>${esc(le)}</a>`).join(" · ");
   return `<a href="${esc(run.dir + r.sheet)}" target="_blank" rel="noopener" ${biAttrs(en, zh)}>${esc(en)}</a>`;
 }
 

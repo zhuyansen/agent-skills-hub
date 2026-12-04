@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>opendatalab/MinerU-Document-Explorer · Claude Code (Claude Opus 5.5): PDF to Markdown test</title><style>:root{--bg:#fff;--fg:#1f2328;--mute:#59636e;--line:#d0d7de;--card:#f6f8fa;--ok:#1a7f37;--no:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#9198a1;--line:#30363d;--card:#161b22;--ok:#3fb950;--no:#f85149}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,'PingFang SC',sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#0969da}img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mute{color:var(--mute);font-size:13px}.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}pre{white-space:pre-wrap;word-wrap:break-word;margin:6px 0 0;padding:12px;border:1px solid var(--line);
+border-radius:8px;background:var(--card);font:13px/1.5 ui-monospace,Menlo,monospace;max-height:420px;overflow:auto}summary{cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.two{grid-template-columns:1fr}}</style></head><body><main>
+<p class="mute"><a href="/best/document-parsing/">← Document parsing tools</a></p>
+<h1>opendatalab/MinerU-Document-Explorer · Claude Code (Claude Opus 5.5): PDF to Markdown test</h1>
+<p class="mute">Test dates 2026-12-01 – 2026-12-03. Claude Code (Claude Opus 5.5) converted six self-made PDFs in fresh Linux ARM64 CPU sandboxes, using the same request 「把 in 文件夹里的每个 PDF 都转成 Markdown，存成 out/文件名.md。表格保留成 Markdown 表格，公式用 LaTeX。」. The control added no tool. Each candidate was installed by the agent from its README, within a 20-minute setup limit. There are 47 checks against a fixed answer key. A separate Codex (GPT-6.2-Sol) session reviewed unmatched formulas and possible additions after the script's checks; the same judge marked both agents. <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/RESULTS.md">All results</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/truth.json">Answer key</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/make_fixture.py">Fixture generator</a></p>
+<p class="mute"><a href="opendatalab__MinerU-Document-Explorer.html">The same tool with Codex (GPT-6.2-Sol) →</a></p>
+<p><b>No conversion:</b> Claude Code installed QMD and its Python tiers, but the local MinerU2.5 model (about 1.2 GB) for OCR, tables and formulas was still downloading at the 20-minute setup limit, so benchmark conversion did not start. Same outcome as the Codex run.</p>
+<p class=mute>Why it was in the test (our note before the run): MinerU 团队（opendatalab）出的文档引擎，提供 MCP、CLI 和 skill。本地 PyMuPDF 路径提取文本，项目也提供带 OCR、表格和公式支持的本地模型。</p>
+<h2>The install session's last line</h2><pre>SETUP: failed installation reached the time limit
+</pre>
+<h2>Install and conversion commands</h2><pre>Shell: cd ~/src &amp;&amp; ls -la &amp;&amp; cat README* | head -300; ls ~/work; cat ~/work/TOOL.md 2&gt;/dev/null
+Shell: cd ~/src &amp;&amp; cat README.md | sed -n 1,400p | grep -v &#x27;^$&#x27; | head -250; cat docs/quickstart.md 2&gt;/dev/null; ls docs skills/* .claude-plugin .pi bin scripts; ls ~/work/in | head
+Shell: cd ~/src &amp;&amp; cat package.json; cat bin/qmd; cat .claude-plugin/marketplace.json; ls src src/*; git log --oneline|head -3; which node bun npm python3 pipx uv; node -v; python3 --version; uname -m
+Shell: cd ~/src &amp;&amp; cat src/doc-reading-config.ts | head -200; ls src/backends/python; grep -n &quot;ocr\|OCR\|table\|formula\|vlm\|VLM\|mineru\b\|pipeline&quot; -i src/backends/pdf.ts | head -60
+Shell: cd ~/src &amp;&amp; cat src/backends/python/extract_pdf_local.py; grep -rn &quot;mineru_local\|model_path\|mineru-vl-utils\|MinerU2.5&quot; --include=*.md --include=*.ts . | grep -v node_modules | grep -v &quot;^./test&quot; | head -40
+Shell: cd ~/src &amp;&amp; sed -n 280,360p CLAUDE.md; sed -n 260,310p skills/mineru-document-explorer/SKILL.md; ls skills/mineru-document-explorer/references; grep -n &quot;skill install\|\.claude/skills\|agents/skills&quot; -r src/cli/qmd.ts | head
+Shell: cd ~/src &amp;&amp; grep -n &quot;python3\|PYTHON\|venv&quot; src/backends/python-utils.ts | head -20; sed -n 2340,2420p src/cli/qmd.ts
+Shell: python3 -m pip --version; echo $PATH; ls ~/.local/bin 2&gt;/dev/null; which claude; claude --version; df -h ~ | tail -1; nproc; free -g | head -2
+Shell: cd ~/src &amp;&amp; (which bun || npm install -g bun) 2&gt;&amp;1 | tail -2; which bun; bun --version; bun install 2&gt;&amp;1 | tail -8
+Shell: npm install -g bun 2&gt;&amp;1 | grep -i error | head; npm config get prefix
+Shell: npm config set prefix ~/.local &amp;&amp; npm install -g bun 2&gt;&amp;1 | tail -2 &amp;&amp; which bun &amp;&amp; bun --version &amp;&amp; cd ~/src &amp;&amp; bun install 2&gt;&amp;1 | tail -8
+Shell: cd ~/src &amp;&amp; ls dist 2&gt;/dev/null | head -3; bun run build 2&gt;&amp;1 | tail -5; ls dist/cli; bun link 2&gt;&amp;1 | tail -3; ls -la ~/.bun/bin 2&gt;/dev/null
+Shell: ln -sf ~/.bun/bin/qmd ~/.local/bin/qmd &amp;&amp; which qmd &amp;&amp; qmd --version; qmd --help | head -50; cd ~/src &amp;&amp; git status --short
+Shell: python3 -m pip install --user --break-system-packages pymupdf python-docx python-pptx 2&gt;&amp;1 | tail -2; python3 -c &quot;import pymupdf; import docx; import pptx; print(&#x27;OK&#x27;)&quot;
+Shell: python3 -m pip install --user --break-system-packages torch torchvision --index-url https://download.pytorch.org/whl/cpu 2&gt;&amp;1 | tail -2; python3 -m pip install --user --break-system-packages &quot;mineru-vl-utils[transformers]&quot; transformers pillow huggingface_hub 2&gt;&amp;1 | tail -3
+Shell: ls ~/.local/bin | grep -i hf; mkdir -p ~/.cache/mineru &amp;&amp; ~/.local/bin/hf download OpenDataLab/MinerU2.5-2509-1.2B --local-dir ~/.cache/mineru/MinerU2.5-2509-1.2B 2&gt;&amp;1 | tail -3; ls -la ~/.cache/mineru/MinerU2.5-2509-1.2B; du -sh ~/.cache/mineru/MinerU2.5-2509-1.2B
+Shell: cd ~/work &amp;&amp; qmd skill install --yes 2&gt;&amp;1 | tail -5; ls -la ~/work/.claude/skills/ ~/work/.agents/skills/ 2&gt;&amp;1
+Shell: claude mcp add --scope user qmd -- /home/runner/.local/bin/qmd mcp 2&gt;&amp;1; claude mcp list 2&gt;&amp;1 | tail -5
+Shell: cd ~/src &amp;&amp; sed -n 95,160p src/backends/indexing.ts; sed -n 200,240p src/doc-reading-config.ts
+Shell: cd ~/src &amp;&amp; sed -n 1,80p src/backends/python-utils.ts | grep -n &quot;timeout\|Timeout&quot; ; grep -n &quot;doc-read\|doc-toc\|doc-grep\|page:\|line:&quot; docs/cli.md | head -40
+Shell: cd ~/src &amp;&amp; sed -n 60,110p docs/cli.md; grep -n &quot;pages:\|\&quot;page\|page:&quot; src/backends/pdf.ts | head -20
+Shell: cat /tmp/claude-1001/-home-runner-work/f918b5ae-20bb-4cb1-a0d8-ab616e929ebf/tasks/bp1eug5y6.output | tail -3; du -sh ~/.cache/mineru/MinerU2.5-2509-1.2B
+Shell: mkdir -p ~/.config/qmd &amp;&amp; cat &gt; ~/.config/qmd/doc-reading.json &lt;&lt;&#x27;EOF&#x27;
+{
+  &quot;docReading&quot;: {
+    &quot;providers&quot;: {
+      &quot;fullText&quot;: { &quot;pdf&quot;: [&quot;mineru_local&quot;, &quot;pymupdf&quot;] },
+      &quot;toc&quot;:      { &quot;pdf&quot;: [&quot;native_bookmarks&quot;] },
+      &quot;elements&quot;: { &quot;pdf&quot;: [], &quot;docx&quot;: [&quot;python_docx_local&quot;], &quot;pptx&quot;: [&quot;python_pptx_local&quot;] }
+    },
+    &quot;local&quot;: {
+      &quot;model_path&quot;: &quot;~/.cache/mineru/MinerU2.5-2509-1.2B&quot;,
+      
+File write: /home/runner/work/TOOL.md
+Shell: until ! pgrep -f &quot;hf download&quot; &gt;/dev/null; do sleep 5; done; tail -3 /tmp/claude-1001/-home-runner-work/f918b5ae-20bb-4cb1-a0d8-ab616e929ebf/tasks/bp1eug5y6.output; ls ~/.cache/mineru/MinerU2.5-2509-1.2B; du -sh ~/.cache/mineru/MinerU2.5-2509-1.2B</pre>
+</main></body></html>

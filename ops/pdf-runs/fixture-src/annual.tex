@@ -1,0 +1,335 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx,array,multirow,multicol,fancyhdr,footmisc}
+\setCJKmainfont{NotoSerifCJK-Regular.ttc}[Path=FONT_DIR/, FontIndex=2, BoldFont=NotoSerifCJK-Bold.ttc, BoldFeatures={FontIndex=2}]
+\setCJKsansfont{NotoSansCJK-Regular.ttc}[Path=FONT_DIR/, FontIndex=2, BoldFont=NotoSansCJK-Bold.ttc, BoldFeatures={FontIndex=2}]
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 青岚储能 · 内部资料}\rhead{\small QL-OPS-2026H1}
+\cfoot{\small 内部资料 · 第 \thepage{} 页}
+\linespread{1.5}\geometry{margin=2.5cm}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}{\LARGE\bfseries 青岚储能 2026 年上半年电站运行报告}\\[0.5em]{\large Qinglan Energy Storage: Site Operations Report, H1 2026}\end{center}
+\vspace{1em}
+
+\section*{第 1 章　华东一站 / East China Site 1}
+华东一站位于江苏盐城，额定功率 100 兆瓦、额定容量 400 兆瓦时，2021 年投运。上半年华东一站累计放电 47,306.4 兆瓦时，充电 55,519.3 兆瓦时，往返效率为 85.2\%。
+
+华东一站 2 月放电最多，为 8,792.4 兆瓦时；6 月最少，为 6,960.4 兆瓦时。第二季度华东一站放电 23,510.9 兆瓦时，比第一季度减少 284.6 兆瓦时。
+
+East China Site 1 was available 97.3 percent of the time on average over the six months. The lowest monthly availability at East China Site 1, 96.7 percent, was recorded in January.
+
+华东一站运维团队上半年共处理告警 612 条，其中需要现场处置的 21 条，平均响应时间 23 分钟。华东一站告警最多的是 4 月，共 157 条，主要是电池簇温差超限。
+
+East China Site 1 replaced 59 battery modules that had fallen below 80 percent of their rated capacity. The 59 modules from East China Site 1 went to a certified recycler within 14 days of removal.
+
+\begin{center}{\bfseries 表 1　华东一站2026 年上半年月度运行数据}\end{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|l|r|r|r|r|r|r|r|}\hline
+\multirow{2}{*}{类别} & \multirow{2}{*}{指标} & \multicolumn{3}{c|}{第一季度} & \multicolumn{3}{c|}{第二季度} & \multirow{2}{*}{上半年} \\ \cline{3-8}
+ & & 1 月 & 2 月 & 3 月 & 4 月 & 5 月 & 6 月 & \\ \hline
+\multirow{2}{*}{电量} & 放电量（兆瓦时） & 7,727.5 & 8,792.4 & 7,275.6 & 8,224.2 & 8,326.3 & 6,960.4 & 47,306.4 \\ \cline{2-9}
+ & 充电量（兆瓦时） & 8,901.8 & 10,417.7 & 8,456.7 & 9,672.0 & 9,840.6 & 8,230.5 & 55,519.3 \\ \hline
+\multirow{2}{*}{效率} & 往返效率 & 86.8\% & 84.4\% & 86.0\% & 85.0\% & 84.6\% & 84.6\% & 85.2\% \\ \cline{2-9}
+ & 可用率 & 96.7\% & 98.3\% & 96.9\% & 97.1\% & 97.2\% & 97.6\% & 97.3\% \\ \hline
+运维 & 告警数（条） & 127 & 46 & 116 & 157 & 52 & 114 & 612 \\ \hline
+\end{tabular}
+\end{center}
+
+华东一站的计划检修共用时 222 小时，全部安排在夜间低谷时段。华东一站的储能变流器平均无故障运行时间为 3781 小时。
+
+华东一站上半年参与电力现货交易 65 天，平均峰谷价差为 0.46 元/千瓦时。华东一站的辅助服务收入为 1636 万元。
+
+往返效率按放电量与充电量之比计算：
+\begin{equation}
+\eta_{\mathrm{RT}} = \frac{E_{\mathrm{dis}}}{E_{\mathrm{ch}}} \times 100\%
+\end{equation}
+
+At East China Site 1, the cell temperature peaked at 37 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at East China Site 1 in the first half of 2026.
+
+华东一站现有运维人员 12 名，实行四班三运转。华东一站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+华东一站的电池簇均衡改造方案已经通过评审，预计在第 3 季度实施。改造完成后，华东一站的簇间电压差目标控制在 10 毫伏以内。
+
+\clearpage
+\section*{第 2 章　华东二站 / East China Site 2}
+华东二站位于浙江湖州，额定功率 60 兆瓦、额定容量 120 兆瓦时，2023 年投运。上半年华东二站累计放电 15,673.5 兆瓦时，充电 18,072.4 兆瓦时，往返效率为 86.7\%。
+
+华东二站 4 月放电最多，为 3,019.8 兆瓦时；6 月最少，为 2,424.5 兆瓦时。第二季度华东二站放电 8,039.8 兆瓦时，比第一季度增加 406.1 兆瓦时。
+
+East China Site 2 was available 96.2 percent of the time on average over the six months. The lowest monthly availability at East China Site 2, 95.2 percent, was recorded in May.
+
+华东二站运维团队上半年共处理告警 523 条，其中需要现场处置的 7 条，平均响应时间 42 分钟。华东二站告警最多的是 4 月，共 155 条，主要是电池簇温差超限。
+
+East China Site 2 replaced 15 battery modules that had fallen below 80 percent of their rated capacity. The 15 modules from East China Site 2 went to a certified recycler within 14 days of removal.
+
+\begin{center}{\bfseries 表 2　华东二站2026 年上半年月度运行数据}\end{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|l|r|r|r|r|r|r|r|}\hline
+\multirow{2}{*}{类别} & \multirow{2}{*}{指标} & \multicolumn{3}{c|}{第一季度} & \multicolumn{3}{c|}{第二季度} & \multirow{2}{*}{上半年} \\ \cline{3-8}
+ & & 1 月 & 2 月 & 3 月 & 4 月 & 5 月 & 6 月 & \\ \hline
+\multirow{2}{*}{电量} & 放电量（兆瓦时） & 2,530.6 & 2,473.2 & 2,629.9 & 3,019.8 & 2,595.5 & 2,424.5 & 15,673.5 \\ \cline{2-9}
+ & 充电量（兆瓦时） & 2,990.1 & 2,781.8 & 3,068.0 & 3,488.6 & 3,007.4 & 2,736.5 & 18,072.4 \\ \hline
+\multirow{2}{*}{效率} & 往返效率 & 84.6\% & 88.9\% & 85.7\% & 86.6\% & 86.3\% & 88.6\% & 86.7\% \\ \cline{2-9}
+ & 可用率 & 96.5\% & 96.4\% & 95.9\% & 97.3\% & 95.2\% & 96.1\% & 96.2\% \\ \hline
+运维 & 告警数（条） & 96 & 64 & 114 & 155 & 48 & 46 & 523 \\ \hline
+\end{tabular}
+\end{center}
+
+华东二站的计划检修共用时 149 小时，全部安排在夜间低谷时段。华东二站的储能变流器平均无故障运行时间为 2872 小时。
+
+华东二站上半年参与电力现货交易 93 天，平均峰谷价差为 0.58 元/千瓦时。华东二站的辅助服务收入为 1522 万元。
+
+可用率按扣除停机时间后的可运行时间计算：
+\begin{equation}
+A = \frac{T_{\mathrm{total}} - T_{\mathrm{down}}}{T_{\mathrm{total}}}
+\end{equation}
+
+At East China Site 2, the cell temperature peaked at 37 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at East China Site 2 in the first half of 2026.
+
+华东二站现有运维人员 11 名，实行四班三运转。华东二站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+华东二站的电池簇均衡改造方案已经通过评审，预计在第 3 季度实施。改造完成后，华东二站的簇间电压差目标控制在 12 毫伏以内。
+
+\clearpage
+\section*{第 3 章　华南站 / South China Site}
+华南站位于广东肇庆，额定功率 120 兆瓦、额定容量 480 兆瓦时，2022 年投运。上半年华南站累计放电 70,829.9 兆瓦时，充电 81,846.4 兆瓦时，往返效率为 86.5\%。
+
+华南站 5 月放电最多，为 13,048.3 兆瓦时；2 月最少，为 10,386.9 兆瓦时。第二季度华南站放电 36,871.7 兆瓦时，比第一季度增加 2,913.5 兆瓦时。
+
+South China Site was available 97.2 percent of the time on average over the six months. The lowest monthly availability at South China Site, 96.0 percent, was recorded in February.
+
+华南站运维团队上半年共处理告警 568 条，其中需要现场处置的 19 条，平均响应时间 42 分钟。华南站告警最多的是 3 月，共 148 条，主要是电池簇温差超限。
+
+South China Site replaced 28 battery modules that had fallen below 80 percent of their rated capacity. The 28 modules from South China Site went to a certified recycler within 14 days of removal.
+
+\begin{center}{\bfseries 表 3　华南站2026 年上半年月度运行数据}\end{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|l|r|r|r|r|r|r|r|}\hline
+\multirow{2}{*}{类别} & \multirow{2}{*}{指标} & \multicolumn{3}{c|}{第一季度} & \multicolumn{3}{c|}{第二季度} & \multirow{2}{*}{上半年} \\ \cline{3-8}
+ & & 1 月 & 2 月 & 3 月 & 4 月 & 5 月 & 6 月 & \\ \hline
+\multirow{2}{*}{电量} & 放电量（兆瓦时） & 11,769.6 & 10,386.9 & 11,801.7 & 12,395.4 & 13,048.3 & 11,428.0 & 70,829.9 \\ \cline{2-9}
+ & 充电量（兆瓦时） & 13,280.7 & 12,154.1 & 13,655.1 & 14,636.1 & 15,356.1 & 12,764.3 & 81,846.4 \\ \hline
+\multirow{2}{*}{效率} & 往返效率 & 88.6\% & 85.5\% & 86.4\% & 84.7\% & 85.0\% & 89.5\% & 86.5\% \\ \cline{2-9}
+ & 可用率 & 98.1\% & 96.0\% & 99.3\% & 96.1\% & 96.6\% & 96.9\% & 97.2\% \\ \hline
+运维 & 告警数（条） & 125 & 121 & 148 & 37 & 47 & 90 & 568 \\ \hline
+\end{tabular}
+\end{center}
+
+华南站的计划检修共用时 401 小时，全部安排在夜间低谷时段。华南站的储能变流器平均无故障运行时间为 4672 小时。
+
+华南站上半年参与电力现货交易 31 天，平均峰谷价差为 0.67 元/千瓦时。华南站的辅助服务收入为 1819 万元。
+
+At South China Site, the cell temperature peaked at 31 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at South China Site in the first half of 2026.
+
+华南站现有运维人员 25 名，实行四班三运转。华南站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+华南站的电池簇均衡改造方案已经通过评审，预计在第 4 季度实施。改造完成后，华南站的簇间电压差目标控制在 11 毫伏以内。
+
+\clearpage
+\section*{附件 1（扫描件）}
+\begin{center}\includegraphics[width=0.92\linewidth,height=0.84\textheight,keepaspectratio]{scan1.jpg}\end{center}
+\clearpage
+\section*{第 4 章　西南站 / Southwest Site}
+西南站位于四川宜宾，额定功率 50 兆瓦、额定容量 100 兆瓦时，2024 年投运。上半年西南站累计放电 13,913.8 兆瓦时，充电 16,078.5 兆瓦时，往返效率为 86.5\%。
+
+西南站 2 月放电最多，为 2,619.9 兆瓦时；6 月最少，为 2,138.8 兆瓦时。第二季度西南站放电 6,744.5 兆瓦时，比第一季度减少 424.8 兆瓦时。
+
+Southwest Site was available 97.2 percent of the time on average over the six months. The lowest monthly availability at Southwest Site, 96.2 percent, was recorded in January.
+
+西南站运维团队上半年共处理告警 566 条，其中需要现场处置的 11 条，平均响应时间 26 分钟。西南站告警最多的是 6 月，共 125 条，主要是电池簇温差超限。
+
+Southwest Site replaced 140 battery modules that had fallen below 80 percent of their rated capacity. The 140 modules from Southwest Site went to a certified recycler within 14 days of removal.
+
+\begin{center}{\bfseries 表 4　西南站2026 年上半年月度运行数据}\end{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|l|r|r|r|r|r|r|r|}\hline
+\multirow{2}{*}{类别} & \multirow{2}{*}{指标} & \multicolumn{3}{c|}{第一季度} & \multicolumn{3}{c|}{第二季度} & \multirow{2}{*}{上半年} \\ \cline{3-8}
+ & & 1 月 & 2 月 & 3 月 & 4 月 & 5 月 & 6 月 & \\ \hline
+\multirow{2}{*}{电量} & 放电量（兆瓦时） & 2,174.0 & 2,619.9 & 2,375.4 & 2,423.6 & 2,182.1 & 2,138.8 & 13,913.8 \\ \cline{2-9}
+ & 充电量（兆瓦时） & 2,504.8 & 3,049.0 & 2,789.3 & 2,828.8 & 2,448.5 & 2,458.1 & 16,078.5 \\ \hline
+\multirow{2}{*}{效率} & 往返效率 & 86.8\% & 85.9\% & 85.2\% & 85.7\% & 89.1\% & 87.0\% & 86.5\% \\ \cline{2-9}
+ & 可用率 & 96.2\% & 97.8\% & 96.4\% & 98.1\% & 96.8\% & 97.9\% & 97.2\% \\ \hline
+运维 & 告警数（条） & 86 & 24 & 92 & 118 & 121 & 125 & 566 \\ \hline
+\end{tabular}
+\end{center}
+
+西南站的计划检修共用时 346 小时，全部安排在夜间低谷时段。西南站的储能变流器平均无故障运行时间为 4341 小时。
+
+西南站上半年参与电力现货交易 33 天，平均峰谷价差为 0.7 元/千瓦时。西南站的辅助服务收入为 775 万元。
+
+电池容量随循环次数的衰减按经验公式估算：
+\begin{equation}
+C(n) = C_0 \left( 1 - \alpha \sqrt{n} \right)
+\end{equation}
+
+At Southwest Site, the cell temperature peaked at 34 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at Southwest Site in the first half of 2026.
+
+西南站现有运维人员 11 名，实行四班三运转。西南站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+西南站的电池簇均衡改造方案已经通过评审，预计在第 4 季度实施。改造完成后，西南站的簇间电压差目标控制在 19 毫伏以内。
+
+\clearpage
+\section*{第 5 章　西北一站 / Northwest Site 1}
+西北一站位于甘肃酒泉，额定功率 200 兆瓦、额定容量 800 兆瓦时，2020 年投运。上半年西北一站累计放电 99,511.0 兆瓦时，充电 114,581.6 兆瓦时，往返效率为 86.8\%。
+
+西北一站 3 月放电最多，为 17,813.8 兆瓦时；1 月最少，为 15,570.7 兆瓦时。第二季度西北一站放电 49,049.4 兆瓦时，比第一季度减少 1,412.2 兆瓦时。
+
+Northwest Site 1 was available 98.4 percent of the time on average over the six months. The lowest monthly availability at Northwest Site 1, 97.1 percent, was recorded in March.
+
+西北一站运维团队上半年共处理告警 557 条，其中需要现场处置的 7 条，平均响应时间 44 分钟。西北一站告警最多的是 2 月，共 132 条，主要是电池簇温差超限。
+
+Northwest Site 1 replaced 82 battery modules that had fallen below 80 percent of their rated capacity. The 82 modules from Northwest Site 1 went to a certified recycler within 14 days of removal.
+
+\begin{center}{\bfseries 表 5　西北一站2026 年上半年月度运行数据}\end{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|l|r|r|r|r|r|r|r|}\hline
+\multirow{2}{*}{类别} & \multirow{2}{*}{指标} & \multicolumn{3}{c|}{第一季度} & \multicolumn{3}{c|}{第二季度} & \multirow{2}{*}{上半年} \\ \cline{3-8}
+ & & 1 月 & 2 月 & 3 月 & 4 月 & 5 月 & 6 月 & \\ \hline
+\multirow{2}{*}{电量} & 放电量（兆瓦时） & 15,570.7 & 17,077.1 & 17,813.8 & 16,593.4 & 15,678.7 & 16,777.3 & 99,511.0 \\ \cline{2-9}
+ & 充电量（兆瓦时） & 17,966.8 & 20,273.3 & 20,155.0 & 18,578.8 & 17,822.6 & 19,785.1 & 114,581.6 \\ \hline
+\multirow{2}{*}{效率} & 往返效率 & 86.7\% & 84.2\% & 88.4\% & 89.3\% & 88.0\% & 84.8\% & 86.8\% \\ \cline{2-9}
+ & 可用率 & 99.7\% & 98.1\% & 97.1\% & 99.0\% & 98.7\% & 97.7\% & 98.4\% \\ \hline
+运维 & 告警数（条） & 58 & 132 & 119 & 71 & 94 & 83 & 557 \\ \hline
+\end{tabular}
+\end{center}
+
+西北一站的计划检修共用时 503 小时，全部安排在夜间低谷时段。西北一站的储能变流器平均无故障运行时间为 4188 小时。
+
+西北一站上半年参与电力现货交易 61 天，平均峰谷价差为 0.56 元/千瓦时。西北一站的辅助服务收入为 1719 万元。
+
+现货市场的套利收益按各时段充放电价差累加：
+\begin{equation}
+R = \sum_{t=1}^{T} \left( p_t^{\mathrm{dis}} P_t^{\mathrm{dis}} - p_t^{\mathrm{ch}} P_t^{\mathrm{ch}} \right) \Delta t
+\end{equation}
+
+At Northwest Site 1, the cell temperature peaked at 32 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at Northwest Site 1 in the first half of 2026.
+
+西北一站现有运维人员 28 名，实行四班三运转。西北一站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+西北一站的电池簇均衡改造方案已经通过评审，预计在第 3 季度实施。改造完成后，西北一站的簇间电压差目标控制在 10 毫伏以内。
+
+\clearpage
+\section*{第 6 章　西北二站 / Northwest Site 2}
+西北二站位于宁夏中卫，额定功率 80 兆瓦、额定容量 160 兆瓦时，2023 年投运。上半年西北二站累计放电 20,393.1 兆瓦时，充电 23,480.6 兆瓦时，往返效率为 86.9\%。
+
+西北二站 6 月放电最多，为 3,669.5 兆瓦时；2 月最少，为 2,918.6 兆瓦时。第二季度西北二站放电 10,821.9 兆瓦时，比第一季度增加 1,250.7 兆瓦时。
+
+Northwest Site 2 was available 97.0 percent of the time on average over the six months. The lowest monthly availability at Northwest Site 2, 95.3 percent, was recorded in January.
+
+西北二站运维团队上半年共处理告警 694 条，其中需要现场处置的 17 条，平均响应时间 41 分钟。西北二站告警最多的是 4 月，共 157 条，主要是电池簇温差超限。
+
+Northwest Site 2 replaced 22 battery modules that had fallen below 80 percent of their rated capacity. The 22 modules from Northwest Site 2 went to a certified recycler within 14 days of removal.
+
+\begin{center}{\bfseries 表 6　西北二站2026 年上半年月度运行数据}\end{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|l|r|r|r|r|r|r|r|}\hline
+\multirow{2}{*}{类别} & \multirow{2}{*}{指标} & \multicolumn{3}{c|}{第一季度} & \multicolumn{3}{c|}{第二季度} & \multirow{2}{*}{上半年} \\ \cline{3-8}
+ & & 1 月 & 2 月 & 3 月 & 4 月 & 5 月 & 6 月 & \\ \hline
+\multirow{2}{*}{电量} & 放电量（兆瓦时） & 3,331.3 & 2,918.6 & 3,321.3 & 3,578.5 & 3,573.9 & 3,669.5 & 20,393.1 \\ \cline{2-9}
+ & 充电量（兆瓦时） & 3,836.2 & 3,392.5 & 3,813.2 & 4,154.2 & 4,060.1 & 4,224.4 & 23,480.6 \\ \hline
+\multirow{2}{*}{效率} & 往返效率 & 86.8\% & 86.0\% & 87.1\% & 86.1\% & 88.0\% & 86.9\% & 86.9\% \\ \cline{2-9}
+ & 可用率 & 95.3\% & 99.1\% & 95.4\% & 98.1\% & 97.5\% & 96.6\% & 97.0\% \\ \hline
+运维 & 告警数（条） & 103 & 147 & 146 & 157 & 29 & 112 & 694 \\ \hline
+\end{tabular}
+\end{center}
+
+西北二站的计划检修共用时 314 小时，全部安排在夜间低谷时段。西北二站的储能变流器平均无故障运行时间为 4626 小时。
+
+西北二站上半年参与电力现货交易 63 天，平均峰谷价差为 0.57 元/千瓦时。西北二站的辅助服务收入为 1071 万元。
+
+At Northwest Site 2, the cell temperature peaked at 39 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at Northwest Site 2 in the first half of 2026.
+
+西北二站现有运维人员 30 名，实行四班三运转。西北二站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+西北二站的电池簇均衡改造方案已经通过评审，预计在第 3 季度实施。改造完成后，西北二站的簇间电压差目标控制在 11 毫伏以内。
+
+\clearpage
+\section*{附件 2（扫描件）}
+\begin{center}\includegraphics[width=0.92\linewidth,height=0.84\textheight,keepaspectratio]{scan2.jpg}\end{center}
+\clearpage
+\section*{第 7 章　华北站 / North China Site}
+华北站位于河北张家口，额定功率 150 兆瓦、额定容量 600 兆瓦时，2021 年投运。上半年华北站累计放电 74,269.8 兆瓦时，充电 85,883.0 兆瓦时，往返效率为 86.5\%。
+
+华北站 2 月放电最多，为 13,890.6 兆瓦时；1 月最少，为 11,114.8 兆瓦时。第二季度华北站放电 37,759.4 兆瓦时，比第一季度增加 1,249.0 兆瓦时。
+
+North China Site was available 97.8 percent of the time on average over the six months. The lowest monthly availability at North China Site, 95.6 percent, was recorded in March.
+
+华北站运维团队上半年共处理告警 545 条，其中需要现场处置的 14 条，平均响应时间 39 分钟。华北站告警最多的是 6 月，共 160 条，主要是电池簇温差超限。
+
+North China Site replaced 94 battery modules that had fallen below 80 percent of their rated capacity. The 94 modules from North China Site went to a certified recycler within 14 days of removal.
+
+\begin{center}{\bfseries 表 7　华北站2026 年上半年月度运行数据}\end{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|l|r|r|r|r|r|r|r|}\hline
+\multirow{2}{*}{类别} & \multirow{2}{*}{指标} & \multicolumn{3}{c|}{第一季度} & \multicolumn{3}{c|}{第二季度} & \multirow{2}{*}{上半年} \\ \cline{3-8}
+ & & 1 月 & 2 月 & 3 月 & 4 月 & 5 月 & 6 月 & \\ \hline
+\multirow{2}{*}{电量} & 放电量（兆瓦时） & 11,114.8 & 13,890.6 & 11,505.0 & 13,543.7 & 12,908.6 & 11,307.1 & 74,269.8 \\ \cline{2-9}
+ & 充电量（兆瓦时） & 12,622.6 & 15,643.0 & 13,465.2 & 15,701.1 & 15,215.4 & 13,235.7 & 85,883.0 \\ \hline
+\multirow{2}{*}{效率} & 往返效率 & 88.1\% & 88.8\% & 85.4\% & 86.3\% & 84.8\% & 85.4\% & 86.5\% \\ \cline{2-9}
+ & 可用率 & 96.4\% & 99.2\% & 95.6\% & 98.5\% & 98.6\% & 98.5\% & 97.8\% \\ \hline
+运维 & 告警数（条） & 20 & 110 & 98 & 45 & 112 & 160 & 545 \\ \hline
+\end{tabular}
+\end{center}
+
+华北站的计划检修共用时 296 小时，全部安排在夜间低谷时段。华北站的储能变流器平均无故障运行时间为 4255 小时。
+
+华北站上半年参与电力现货交易 88 天，平均峰谷价差为 0.72 元/千瓦时。华北站的辅助服务收入为 852 万元。
+
+电池老化速率与温度的关系用阿伦尼乌斯公式描述：
+\begin{equation}
+k = A \exp\left( -\frac{E_a}{R T} \right)
+\end{equation}
+
+At North China Site, the cell temperature peaked at 39 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at North China Site in the first half of 2026.
+
+华北站现有运维人员 21 名，实行四班三运转。华北站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+华北站的电池簇均衡改造方案已经通过评审，预计在第 3 季度实施。改造完成后，华北站的簇间电压差目标控制在 16 毫伏以内。
+
+\clearpage
+\section*{第 8 章　东北站 / Northeast Site}
+东北站位于吉林白城，额定功率 40 兆瓦、额定容量 80 兆瓦时，2025 年投运。上半年东北站累计放电 11,372.2 兆瓦时，充电 13,208.4 兆瓦时，往返效率为 86.1\%。
+
+东北站 6 月放电最多，为 2,201.1 兆瓦时；2 月最少，为 1,676.7 兆瓦时。第二季度东北站放电 5,972.1 兆瓦时，比第一季度增加 572.0 兆瓦时。
+
+Northeast Site was available 97.8 percent of the time on average over the six months. The lowest monthly availability at Northeast Site, 96.2 percent, was recorded in April.
+
+东北站运维团队上半年共处理告警 466 条，其中需要现场处置的 12 条，平均响应时间 48 分钟。东北站告警最多的是 1 月，共 150 条，主要是电池簇温差超限。
+
+Northeast Site replaced 67 battery modules that had fallen below 80 percent of their rated capacity. The 67 modules from Northeast Site went to a certified recycler within 14 days of removal.
+
+\begin{center}{\bfseries 表 8　东北站2026 年上半年月度运行数据}\end{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|l|r|r|r|r|r|r|r|}\hline
+\multirow{2}{*}{类别} & \multirow{2}{*}{指标} & \multicolumn{3}{c|}{第一季度} & \multicolumn{3}{c|}{第二季度} & \multirow{2}{*}{上半年} \\ \cline{3-8}
+ & & 1 月 & 2 月 & 3 月 & 4 月 & 5 月 & 6 月 & \\ \hline
+\multirow{2}{*}{电量} & 放电量（兆瓦时） & 1,773.7 & 1,676.7 & 1,949.7 & 1,851.6 & 1,919.4 & 2,201.1 & 11,372.2 \\ \cline{2-9}
+ & 充电量（兆瓦时） & 2,073.4 & 1,961.3 & 2,238.1 & 2,164.2 & 2,250.2 & 2,521.2 & 13,208.4 \\ \hline
+\multirow{2}{*}{效率} & 往返效率 & 85.5\% & 85.5\% & 87.1\% & 85.6\% & 85.3\% & 87.3\% & 86.1\% \\ \cline{2-9}
+ & 可用率 & 97.0\% & 96.5\% & 98.7\% & 96.2\% & 99.3\% & 99.0\% & 97.8\% \\ \hline
+运维 & 告警数（条） & 150 & 35 & 90 & 48 & 25 & 118 & 466 \\ \hline
+\end{tabular}
+\end{center}
+
+东北站的计划检修共用时 267 小时，全部安排在夜间低谷时段。东北站的储能变流器平均无故障运行时间为 2452 小时。
+
+东北站上半年参与电力现货交易 96 天，平均峰谷价差为 0.49 元/千瓦时。东北站的辅助服务收入为 499 万元。
+
+调度模型中的状态方程写成矩阵形式：
+\begin{equation}
+\mathbf{x}_{t+1} = \begin{pmatrix} 1 & -\Delta t / C_n \\ 0 & 1 \end{pmatrix} \mathbf{x}_t + \begin{pmatrix} \eta \Delta t \\ 0 \end{pmatrix} u_t
+\end{equation}
+
+At Northeast Site, the cell temperature peaked at 31 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at Northeast Site in the first half of 2026.
+
+东北站现有运维人员 31 名，实行四班三运转。东北站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+东北站的电池簇均衡改造方案已经通过评审，预计在第 4 季度实施。改造完成后，东北站的簇间电压差目标控制在 10 毫伏以内。
+
+\clearpage
+\section*{附图　各电站上半年放电量}
+\begin{center}\includegraphics[width=\linewidth]{chart.png}\end{center}
+数据来源：青岚储能调度中心，按并网计量点读数统计。
+\end{document}

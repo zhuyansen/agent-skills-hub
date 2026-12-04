@@ -1,0 +1,38 @@
+{
+ "_aborted": {
+  "claude-control-short-fixture-only": "Preliminary run on the short fixtures before annual.pdf was added.",
+  "claude-anthropics__skills-short-fixture-only": "Preliminary run on the short fixtures before annual.pdf was added.",
+  "claude-xberg-io__xberg-short-fixture-stopped": "Setup or conversion was interrupted when the annual report was added.",
+  "claude-xberg-io__xberg-usage-limit": "Conversion was interrupted by the old agent's usage limit.",
+  "claude-control": "Archived at the model migration. Excluded from the Codex benchmark.",
+  "claude-anthropics__skills": "Archived at the model migration. Excluded from the Codex benchmark.",
+  "claude-xberg-io__xberg": "Archived at the model migration. Excluded from the Codex benchmark.",
+  "claude-login-check": "Archived at the model migration. Excluded from the Codex benchmark.",
+  "codex-chrisryugj__kordoc-usage-limit": "The 2026-12-01 Codex conversion exited on the usage limit before completing its turn. Excluded; rerun in a fresh sandbox.",
+  "codex-opendatalab__MinerU-Document-Explorer-usage-limit": "The 2026-12-02 Codex setup hit the usage limit before conversion began. Excluded; rerun in a fresh sandbox."
+ },
+ "zcaceres__markdownify-mcp": {
+  "note": "Codex called the bundled MarkItDown backend directly, using the documented CLI route from the sandbox setup.",
+  "note_zh": "Codex 按沙箱安装说明，直接用 CLI 调用了项目随附的 MarkItDown 后端。"
+ },
+ "alchaincyf__huashu-md-html": {
+  "note": "Codex ran the skill's local any_to_md.py workflow. The dedicated formula-recognition route requires Azure.",
+  "note_zh": "Codex 执行了 skill 的本地 any_to_md.py 流程。它的专用公式识别路径需要 Azure。"
+ },
+ "opendatalab__MinerU-Document-Explorer": {
+  "not_run": "QMD's local PyMuPDF path worked on a setup sample. The local MinerU model for OCR, tables, and formulas did not finish downloading before the 20-minute setup limit, so benchmark conversion did not start.",
+  "not_run_zh": "QMD 的本地 PyMuPDF 路径已在安装用样本上验证。用于 OCR、表格和公式的本地 MinerU 模型在 20 分钟安装上限内未下载完成，实测转换未启动。"
+ },
+ "libnyx__LT2MD": {
+  "not_run": "LT2MD can render pages locally. Its required visual transcription and independent source-page review had no local backend in this sandbox, so setup stopped before conversion.",
+  "not_run_zh": "LT2MD 可以本地渲染页面，但这次沙箱没有可用于其必需的视觉转录和独立原页复核的本地后端，安装阶段即停止。"
+ },
+ "YOLOW92__pagesift": {
+  "note": "Codex used the local PageSift CLI and checked scans, tables, and formulas against the PDFs.",
+  "note_zh": "Codex 使用本地 PageSift CLI，并对照原 PDF 校正扫描文字、表格和公式。"
+ },
+ "NameetP__pdfmux": {
+  "note": "Codex called the local pdfmux MCP server for each PDF and transcribed formulas directly from the source pages after Docling returned no formula results. Hub safety grade: caution.",
+  "note_zh": "Codex 对每份 PDF 都调用了本地 pdfmux MCP。Docling 未返回公式识别结果，Codex 随后对照原页逐条转写公式。Hub 安全等级为 caution。"
+ }
+}

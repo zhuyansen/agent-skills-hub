@@ -1,0 +1,8 @@
+# PDF benchmark, Claude Code side: the image the Codex runs used (pdfrun:codex, from Dockerfile.pdf)
+# with the Codex CLI swapped for Claude Code. Everything else (Python, poppler, LibreOffice, pipx, uv) is the same.
+FROM pdfrun:codex
+USER root
+RUN npm uninstall -g @openai/codex && npm install -g @anthropic-ai/claude-code@2.1.328 \
+    && rm -rf /home/runner/.codex
+USER runner
+RUN mkdir -m 700 /home/runner/.claude

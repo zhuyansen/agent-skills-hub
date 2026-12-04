@@ -1,0 +1,58 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx,array,multirow,multicol,fancyhdr,footmisc}
+\setCJKmainfont{NotoSerifCJK-Regular.ttc}[Path=FONT_DIR/, FontIndex=2, BoldFont=NotoSerifCJK-Bold.ttc, BoldFeatures={FontIndex=2}]
+\setCJKsansfont{NotoSansCJK-Regular.ttc}[Path=FONT_DIR/, FontIndex=2, BoldFont=NotoSansCJK-Bold.ttc, BoldFeatures={FontIndex=2}]
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
+\usepackage{draftwatermark}
+\SetWatermarkText{样稿 DRAFT}\SetWatermarkLightness{0.86}\SetWatermarkScale{0.85}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 青岚储能 · 内部简报}\rhead{\small Q3 2026 Operations Brief}
+\cfoot{\small 第 \thepage{} 页 / 共 2 页}
+\setlength{\columnsep}{0.9cm}\linespread{1.45}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}{\LARGE\bfseries 青岚储能 2026 年第三季度运营简报}\\[0.5em]{\large Qinglan Energy Storage: Q3 2026 Operations Brief}\end{center}
+\vspace{0.2em}
+\begin{multicols}{2}\raggedright
+\subsection*{一、季度概况 / 1 Overview}
+本季度四座电站合计放电 41.7 吉瓦时，比上季度增加 6.2\%。\footnote{放电量按并网计量点读数统计，不含站内自用电。}其中华东站放电最多，为 15.8 吉瓦时；西北站受 8 月沙尘天气影响，放电量比计划少 0.9 吉瓦时。
+
+从月度看，7 月放电 13.2 吉瓦时，8 月 13.9 吉瓦时，9 月 14.6 吉瓦时，逐月上升。9 月的增长主要来自华南站扩容后多出的放电时段。
+
+Average round-trip efficiency reached 87.3 percent, up from 86.1 percent in the second quarter. The gain came mainly from the new thermal management firmware rolled out at the East China site in July.
+
+可用率方面，四座电站平均可用率为 98.6\%。\footnote{Availability excludes the 72-hour planned outage at the South China site in September.}华南站在 9 月完成了第二阶段扩容，新增储能容量 120 兆瓦时，已于 9 月 26 日并网。
+
+\subsection*{二、安全与运维 / 2 Safety and Maintenance}
+本季度未发生人身伤害事故。运维团队共处理告警 1,284 条，其中需要现场处置的 97 条，平均响应时间 23 分钟，比上季度缩短 5 分钟。
+
+We replaced 312 battery modules that had fallen below 80 percent of their rated capacity. All replaced modules were sent to a certified recycler, and none was stored on site for more than 14 days.
+
+Planned maintenance took 410 hours in total, 9 percent less than the plan, because the inverter inspections at two sites were combined into one visit.
+
+储能变流器的平均无故障运行时间达到 4,620 小时，较去年同期提高 18\%。故障主要集中在华北站的 3 号变流器，已列入第四季度的更换计划。
+
+消防系统年度检测已于 8 月 15 日完成，四座电站全部合格。西北站的两台空调机组存在冷媒泄漏，已在 8 月 22 日更换，费用由供应商承担。
+
+\subsection*{三、市场与收入 / 3 Market and Revenue}
+本季度参与电力现货市场交易 63 天，峰谷价差平均为 0.58 元/千瓦时。辅助服务收入 2,146 万元，占营业收入的 11.7\%。
+
+Revenue from capacity leasing contracts was stable. Two contracts with a combined capacity of 200 megawatt-hours were renewed for three years at unchanged prices.
+
+Ancillary service prices in the East China market fell slightly in September, but higher dispatch volumes kept the revenue from this line close to the plan.
+
+代理购电价格在 9 月下调了 3.5\%，对本季度毛利的影响约为 186 万元。财务部预计第四季度价差会收窄到 0.52 元/千瓦时左右。
+
+\subsection*{四、下季度重点 / 4 Priorities for Q4}
+第四季度将完成西北站电池簇均衡改造，目标是把簇间电压差控制在 15 毫伏以内。同时启动华北站二期的可行性研究，预计 12 月底提交报告。
+
+人员方面，本季度新招聘运维工程师 11 名，其中 4 名派驻西北站。第四季度计划再招 6 名，以覆盖华北站二期的前期工作。
+
+此外，公司将在 11 月举办一次全员安全培训，重点讲解电池热失控的早期征兆和现场处置流程。
+
+We will also publish our first quarterly emissions report, covering the avoided carbon dioxide of all four sites, in January 2027. Questions about this brief can be sent to the operations office; figures in it are unaudited and may change in the annual report.
+
+\end{multicols}
+\end{document}

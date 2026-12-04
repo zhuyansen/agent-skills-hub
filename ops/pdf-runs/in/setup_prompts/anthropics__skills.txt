@@ -1,0 +1,2 @@
+Install only the public PDF Agent Skill at ~/src/skills/pdf. Copy its folder with SKILL.md, scripts and reference files to ~/.agents/skills/pdf so a fresh Codex session in ~/work can discover it. Install the dependencies its skill and reference document give for reading PDFs with text, tables and scanned pages, including Chinese and English OCR if available. Leave the fixtures unchanged and verify installation without converting them. Do not ask questions.
+End with exactly one line, SETUP: done <what you installed and how to invoke it> or SETUP: failed <reason>.

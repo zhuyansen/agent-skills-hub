@@ -1317,19 +1317,22 @@
     "parser"
    ],
    "min_results": 5,
-   "max_results": 10,
+   "max_results": 15,
    "tag_matches": [
     "document"
    ],
    "featured": [
-    "PDFMathTranslate/PDFMathTranslate",
-    "yusufkaraaslan/Skill_Seekers",
-    "joeseesun/qiaomu-anything-to-notebooklm",
-    "chrisryugj/kordoc",
+    "anthropics/skills",
+    "zcaceres/markdownify-mcp",
+    "NameetP/pdfmux",
+    "bruc3van/bruce-doc-converter",
+    "alchaincyf/huashu-md-html",
     "SylphxAI/anymd",
-    "magicyuan876/mineru-tianshu",
-    "opendatalab/MinerU-Document-Explorer",
-    "deusyu/translate-book"
+    "chrisryugj/kordoc",
+    "xberg-io/xberg",
+    "YOLOW92/pagesift",
+    "libnyx/LT2MD",
+    "opendatalab/MinerU-Document-Explorer"
    ]
   },
   "related": [
@@ -1337,7 +1340,166 @@
    "summarization",
    "data-pipeline"
   ],
-  "retired": true
+  "method": {
+   "h2": "How we tested PDF to Markdown",
+   "h2_zh": "PDF 转 Markdown 怎么测",
+   "thesis": "We made the PDFs ourselves, so every word, cell and equation has a known answer; two agents, one judge.",
+   "thesis_zh": "PDF 是我们自己做的，每个字、每个单元格、每个公式都有标准答案；两个代理，同一个评审。",
+   "h3_routes": [
+    "What the PDF contains",
+    "PDF 里有什么"
+   ],
+   "columns": [
+    [
+     "PDF content",
+     "PDF 内容"
+    ],
+    [
+     "Conversion work",
+     "怎么转换"
+    ],
+    [
+     "What we verify",
+     "查什么"
+    ],
+    [
+     "Typical failure",
+     "容易错在哪"
+    ]
+   ],
+   "routes": [
+    {
+     "name": "Text layer",
+     "name_zh": "文字层",
+     "how": "Read the text and reconstruct its layout.",
+     "how_zh": "提取文字，恢复阅读顺序。",
+     "gain": "Paragraphs and footnotes.",
+     "gain_zh": "段落和脚注。",
+     "cost": "Column joins and running headers.",
+     "cost_zh": "跨栏接句与重复页眉。"
+    },
+    {
+     "name": "Tables and equations",
+     "name_zh": "表格和公式",
+     "how": "Read cells and transcribe math in LaTeX.",
+     "how_zh": "按行列读取，公式转成 LaTeX。",
+     "gain": "Values in the right column and equivalent equations.",
+     "gain_zh": "单元格行列正确，公式等价。",
+     "cost": "Merged cells and math symbols.",
+     "cost_zh": "合并单元格和数学符号。"
+    },
+    {
+     "name": "Image-only pages",
+     "name_zh": "纯图片页",
+     "how": "Read rendered page images or use local OCR.",
+     "how_zh": "读渲染图或调用本地 OCR。",
+     "gain": "Text and figures from scans and charts.",
+     "gain_zh": "扫描件的字和图表的数。",
+     "cost": "Skew, noise and lost cell boundaries.",
+     "cost_zh": "倾斜、噪点和模糊的单元格边界。"
+    }
+   ],
+   "gap": "A valid Markdown file can still put a value into the wrong quarter. The table checks look at the value and its position.",
+   "gap_zh": "Markdown 能显示，金额也可能落在错误季度。表格检查同时核对数值和位置。",
+   "h3_next": [
+    "Which tool on these samples",
+    "这套样本各场景怎么选"
+   ],
+   "next_stop": [
+    {
+     "who": "Scanned pages (OCR)",
+     "who_zh": "扫描件 OCR",
+     "pick": "anthropics/skills. Codex 9/9, Claude 9/9 on this category. 3 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 9/9, Claude 9/9 — no tool is needed for this on these samples.",
+     "pick_zh": "anthropics/skills。 本类 Codex 9/9、Claude 9/9。本类有 3 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 9/9、Claude 9/9，这类 PDF 不装工具也够用。"
+    },
+    {
+     "who": "Tables",
+     "who_zh": "表格",
+     "pick": "anthropics/skills. Codex 14/14, Claude 14/14 on this category. 6 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 14/14, Claude 14/14 — no tool is needed for this on these samples.",
+     "pick_zh": "anthropics/skills。 本类 Codex 14/14、Claude 14/14。本类有 6 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 14/14、Claude 14/14，这类 PDF 不装工具也够用。"
+    },
+    {
+     "who": "Formulas",
+     "who_zh": "公式",
+     "pick": "anthropics/skills. Codex 11/11, Claude 11/11 on this category. 6 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 11/11, Claude 11/11 — no tool is needed for this on these samples.",
+     "pick_zh": "anthropics/skills。 本类 Codex 11/11、Claude 11/11。本类有 6 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 11/11、Claude 11/11，这类 PDF 不装工具也够用。"
+    },
+    {
+     "who": "Text and layout",
+     "who_zh": "纯文字与版式",
+     "pick": "anthropics/skills. Codex 10/10, Claude 10/10 on this category. 5 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 10/10, Claude 10/10 — no tool is needed for this on these samples.",
+     "pick_zh": "anthropics/skills。 本类 Codex 10/10、Claude 10/10。本类有 5 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 10/10、Claude 10/10，这类 PDF 不装工具也够用。"
+    }
+   ],
+   "h3_questions": [
+    "Three questions we score",
+    "实测核对三件事"
+   ],
+   "questions": [
+    {
+     "q": "Did the content stay in order and preserve exact values?",
+     "q_zh": "文字有没有错序，数值有没有串列？"
+    },
+    {
+     "q": "Did the converter add any unsupported figures or text?",
+     "q_zh": "有没有加进原文没有的数字或内容？"
+    },
+    {
+     "q": "How long did conversion take in the sandbox?",
+     "q_zh": "沙箱里的转换实际花了多久？"
+    }
+   ],
+   "floor_activity": [
+    "processing PDFs",
+    "解析 PDF 时"
+   ],
+   "findings": [
+    {
+     "item": "No tool beat no tool. The control passed 47/47 with Codex (4.0 min, 0 added) and 47/47 with Claude Code (2.9 min, 0 added). With Codex 8 of 9 tools also passed all 47; with Claude Code 3 of 10 did. The same tool scored far lower under Claude Code than under Codex: YOLOW92/pagesift 47 vs 22; xberg-io/xberg 47 vs 24; chrisryugj/kordoc 47 vs 28; SylphxAI/anymd 47 vs 30; alchaincyf/huashu-md-html 47 vs 36; bruc3van/bruce-doc-converter 45 vs 39. Under the original strict watermark and header rule the control scores 45 (Codex) and 47 (Claude).",
+     "item_zh": "装工具没有比不装更好。对照组 Codex 过 47/47（4.0 分钟，新增 0 项），Claude Code 过 47/47（2.9 分钟，新增 0 项）。Codex 装成的 9 个工具里 8 个也全过；Claude Code 装成的 10 个里 3 个全过。同一个工具换成 Claude Code 分数低很多：YOLOW92/pagesift 47 对 22；xberg-io/xberg 47 对 24；chrisryugj/kordoc 47 对 28；SylphxAI/anymd 47 对 30；alchaincyf/huashu-md-html 47 对 36；bruc3van/bruce-doc-converter 45 对 39。按原来的严格水印、页眉规则，对照组是 Codex 45、Claude 47。",
+     "ours": true
+    }
+   ],
+   "did": [
+    {
+     "item": "We ran 11 PDF-to-Markdown tools and a no-tool control twice, once with Codex (GPT-6.2-Sol) and once with Claude Code (Claude Opus 5.5), in the same fresh Linux ARM64 CPU sandbox. Each agent installed the tool itself from its README (20-minute limit) and got the same one-line request to turn six self-made PDFs into Markdown, with tables kept and formulas in LaTeX. The 47 checks compare the output with the PDFs' known source: a bilingual two-column brief, merged-cell tables, equations, image-only scans, a chart and a 19-page report. A script checks text, order, cells, OCR and exact LaTeX; one Codex (GPT-6.2-Sol) session judged the remaining formulas and anything added, for both agents. Codex set up 9 tools and Claude Code 10.",
+     "item_zh": "11 个 PDF 转 Markdown 工具加一个不装工具的对照，各跑两遍：一遍用 Codex（GPT-6.2-Sol），一遍用 Claude Code（Claude Opus 5.5），都在同一个全新的 Linux ARM64 CPU 沙箱里。代理自己按 README 安装工具（上限 20 分钟），然后收到同一句话：把 6 份自制 PDF 转成 Markdown，表格保留、公式用 LaTeX。47 项检查拿输出和 PDF 的已知原文比：中英双栏、合并单元格表格、公式、纯图片扫描件、图表和一份 19 页年报。脚本查文字、顺序、单元格、OCR 和完全一致的 LaTeX；剩下的公式和新增内容由同一个 Codex (GPT-6.2-Sol) 会话评审，两个代理用同一个评审。Codex 装成 9 个工具，Claude Code 装成 10 个。",
+     "ours": true
+    },
+    {
+     "item": "Category picks: the most checks in that category summed over both agents, among tools both agents could run; ties go to fewer added items, then conversion time. The table is ordered the same way over all 47 checks. The watermark and running-header checks (D4, L3) use the lenient reading adopted after seeing results: one standalone title line at the top passes; repeating or inside a sentence fails.",
+     "item_zh": "按场景：两个代理在该类检查的通过数相加，只比两边都跑成的工具；同分看新增项，再看转换时间。表格按全部 47 项同样排序。水印和页眉两项（D4、L3）用看到结果后定的宽松读法：开头单独一行标题算通过，重复出现或夹在句子里算不通过。",
+     "ours": true
+    }
+   ],
+   "not_done": [
+    {
+     "item": "On these samples Claude Code or Codex with nothing installed already passed every check, so try without a tool first. Each tool ran once per agent on six made-up PDFs with local CPU conversion; the same tool scored very differently under the two agents, so the agent mattered as much as the tool. For three Claude reruns (xberg, anymd, pdfmux) the model and wheel downloads were pre-fetched, because the network was too slow for the 20-minute setup.",
+     "item_zh": "在这套样本上，什么都不装的 Claude Code 或 Codex 已经全过，先别急着装工具。每个工具每个代理只跑一次，样本是 6 份自制 PDF、CPU 本地转换；同一个工具换个代理分数差很多，代理和工具一样影响结果。Claude 一轮里 xberg、anymd、pdfmux 重跑前预先下载了模型和依赖，因为当天网络太慢、20 分钟装不完。",
+     "ours": true
+    },
+    {
+     "item": "The watermark and running-header rule (D4, L3) was made lenient after we saw the results: every Codex row kept one title line at the top, which the strict rule could not tell from a per-page leak. Strict counts are on RESULTS.md and every evidence page.",
+     "item_zh": "水印和页眉规则（D4、L3）是看到结果后才放宽的：Codex 每一行都在开头留了一行标题，严格规则分不出这一行和每页都漏进来的页眉。严格规则下的通过数写在 RESULTS.md 和每个证据页上。",
+     "ours": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "PDF fixtures, checks and full results",
+     "url": "https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/RESULTS.md"
+    }
+   ],
+   "author": {
+    "name": "Jason Zhu",
+    "about": "/about/",
+    "x": "https://x.com/GoSailGlobal",
+    "github": "https://github.com/zhuyansen",
+    "role": "Builds and maintains Agent Skills Hub; tracking open-source agent skills since 2024; author of the Blue Book of Agent Skills 2026.",
+    "role_zh": "Agent Skills Hub 的作者与维护者；2024 年起追踪开源 agent skill；《Agent Skills 蓝皮书 2026》作者。",
+    "reviewed": "2026-12-03"
+   }
+  }
  },
  {
   "slug": "workflow-automation",

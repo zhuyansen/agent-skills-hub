@@ -101,8 +101,8 @@
   },
   "document-parsing": {
     "t": "文档解析",
-    "k": ["文档提取", "PDF 解析"],
-    "d": "解析 PDF、Word、表格,从非结构化文件提取结构化数据的工具。"
+    "k": ["文档提取", "PDF 解析", "AI 读 PDF", "PDF 转 Markdown", "扫描件 OCR"],
+    "d": "解析 PDF、Word 和表格，提取正文、表格与公式，将扫描件转成可编辑文字。"
   },
   "workflow-automation": {
     "t": "工作流自动化",
