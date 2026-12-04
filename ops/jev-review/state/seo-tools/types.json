@@ -5246,5 +5246,21 @@
    "marketing": 0.08
   },
   "kind": "suite"
+ },
+ {
+  "repo": "ankurmans/caldrin-search-oss",
+  "stars": 417,
+  "description": "SEO and AI-visibility platform with an MCP server. Self-host on Cloudflare with your own provider keys.",
+  "scores": {
+   "suite": 0.2,
+   "audit": 0.2,
+   "research": 0.74,
+   "data_mcp": 0.94,
+   "geo": 0.82,
+   "content": 0.12,
+   "links": 0.16,
+   "marketing": 0.1
+  },
+  "kind": "data_mcp"
  }
 ]

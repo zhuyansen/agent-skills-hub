@@ -8546,5 +8546,39 @@
   "days": 621,
   "stars_per_day": 0.09822866344605476,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "ankurmans/caldrin-search-oss",
+  "name": "caldrin-search-oss",
+  "stars": 417,
+  "description": "SEO and AI-visibility platform with an MCP server. Self-host on Cloudflare with your own provider keys.",
+  "topics": [
+   "aeo",
+   "ai-visibility",
+   "cloudflare-workers",
+   "mcp",
+   "rank-tracking",
+   "self-hosted",
+   "seo"
+  ],
+  "created": "2026-11-25",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 4388,
+  "names_model": false,
+  "on_subject": 0.89,
+  "is_software": 0.99,
+  "shows_result": 0.58,
+  "one_command_start": 0.12,
+  "specific_outcome": 0.64,
+  "complete_docs": 0.36,
+  "novel_angle": 0.64,
+  "shareable_output": 0.74,
+  "quality": 0.425,
+  "tier": "低",
+  "hit_prior": 0.6533333333333333,
+  "days": 9,
+  "stars_per_day": 46.333333333333336,
+  "verdict": "low_quality"
  }
 ]

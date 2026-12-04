@@ -3806,5 +3806,19 @@
    "business": 0.05
   },
   "kind": "remote"
+ },
+ {
+  "repo": "RSaied/telegram-bot-serverless",
+  "stars": 5,
+  "description": "A full-featured Telegram bot running entirely on Telegram Serverless (open source)",
+  "scores": {
+   "assistant": 0.03,
+   "remote": 0.08,
+   "framework": 0.22,
+   "utility": 0.08,
+   "fun": 0.93,
+   "business": 0.06
+  },
+  "kind": "fun"
  }
 ]

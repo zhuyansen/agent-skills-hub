@@ -11266,5 +11266,239 @@
    "general": 0.15
   },
   "kind": "shorts"
+ },
+ {
+  "repo": "voyager-so/vork",
+  "stars": 2384,
+  "description": "3D, VFX and motion graphics engine for AI agents. Written in Rust on Vulkan and Metal to render fast on your GPU.",
+  "scores": {
+   "promo": 0.62,
+   "explainer": 0.34,
+   "music": 0.09,
+   "motion": 0.52,
+   "shorts": 0.15,
+   "editing": 0.16,
+   "demo": 0.73,
+   "story": 0.15,
+   "avatar": 0.04,
+   "general": 0.68
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "HeyChengC/vibe-knowledge-film",
+  "stars": 1768,
+  "description": "抖音爆款Vibe知识大赏知识短片skill，深度拆解爆款视频，复刻画风，导演分镜表，自动配音效，一键出片",
+  "scores": {
+   "promo": 0.06,
+   "explainer": 0.97,
+   "music": 0.05,
+   "motion": 0.25,
+   "shorts": 0.81,
+   "editing": 0.06,
+   "demo": 0.2,
+   "story": 0.22,
+   "avatar": 0.03,
+   "general": 0.08
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "HeyChengC/bighead-collage",
+  "stars": 91,
+  "description": "大头拼贴人物短片 Skill：给选题和文案，AI 一键出 9:16 竖屏人物故事视频（Claude Code / Codex）",
+  "scores": {
+   "promo": 0.09,
+   "explainer": 0.63,
+   "music": 0.05,
+   "motion": 0.11,
+   "shorts": 0.95,
+   "editing": 0.06,
+   "demo": 0.16,
+   "story": 0.67,
+   "avatar": 0.11,
+   "general": 0.06
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "iamredmh/rushes",
+  "stars": 6,
+  "description": "Stop describing frames to your AI agent. A free, local review desk for video made with Claude Code, Codex or Cursor: pin a note to the exact frame and your agent fixes it.",
+  "scores": {
+   "promo": 0.5,
+   "explainer": 0.33,
+   "music": 0.13,
+   "motion": 0.09,
+   "shorts": 0.15,
+   "editing": 0.36,
+   "demo": 0.6,
+   "story": 0.43,
+   "avatar": 0.09,
+   "general": 0.21
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "Bajanpunkw/reverse-engineer-video",
+  "stars": 6,
+  "description": "REV — Reverse Engineer Video: a Claude Code skill that recreates a video's visual style in code (three.js → mp4) with your own story",
+  "scores": {
+   "promo": 0.13,
+   "explainer": 0.68,
+   "music": 0.16,
+   "motion": 0.33,
+   "shorts": 0.44,
+   "editing": 0.04,
+   "demo": 0.32,
+   "story": 0.59,
+   "avatar": 0.07,
+   "general": 0.43
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "yigitozbahar/reels-motion-kit",
+  "stars": 6,
+  "description": "🎬 Script → viral vertical video, all in code. AI voiceover, word-synced captions and hand-drawn 2D animation for Reels, TikTok & Shorts with Remotion. Your coding agent (Claude Code, Codex…) writes and draws; one CLI renders. No editor, no stock footage.",
+  "scores": {
+   "promo": 0.11,
+   "explainer": 0.79,
+   "music": 0.05,
+   "motion": 0.3,
+   "shorts": 0.92,
+   "editing": 0.05,
+   "demo": 0.22,
+   "story": 0.78,
+   "avatar": 0.04,
+   "general": 0.14
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "PopostAI/popost",
+  "stars": 6,
+  "description": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Code. Free to run locally.",
+  "scores": {
+   "promo": 0.45,
+   "explainer": 0.34,
+   "music": 0.15,
+   "motion": 0.24,
+   "shorts": 0.83,
+   "editing": 0.32,
+   "demo": 0.58,
+   "story": 0.3,
+   "avatar": 0.37,
+   "general": 0.27
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "gehtalexey/claude-video-studio",
+  "stars": 5,
+  "description": "Three free Claude Code skills for making brand videos in code: big moving words, mock UI, a cartoon character, music and sound. Renders locally with HyperFrames. Wide, square and 4K.",
+  "scores": {
+   "promo": 0.91,
+   "explainer": 0.34,
+   "music": 0.25,
+   "motion": 0.3,
+   "shorts": 0.28,
+   "editing": 0.07,
+   "demo": 0.42,
+   "story": 0.2,
+   "avatar": 0.1,
+   "general": 0.31
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "aisnote/kairoframe",
+  "stars": 5,
+  "description": "KairoFrame: fast native video renderer. HTML / Hyperframes projects, any web page or built site, video clips, pictures and sound to MP4, MOV, WebM, GIF or HLS, with audio effects, HDR and GPU encoding. Claude Code plugin + Windows binaries.",
+  "scores": {
+   "promo": 0.36,
+   "explainer": 0.27,
+   "music": 0.22,
+   "motion": 0.41,
+   "shorts": 0.3,
+   "editing": 0.27,
+   "demo": 0.62,
+   "story": 0.08,
+   "avatar": 0.09,
+   "general": 0.7
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "Safiullah-Rahu/claude-video-skills",
+  "stars": 5,
+  "description": "Claude Code skills that make videos in code: explainers, Instagram-style reels, original series and music videos, with a shared engine for voice-over, music, animation, rendering and QA.",
+  "scores": {
+   "promo": 0.81,
+   "explainer": 0.81,
+   "music": 0.75,
+   "motion": 0.26,
+   "shorts": 0.82,
+   "editing": 0.06,
+   "demo": 0.69,
+   "story": 0.71,
+   "avatar": 0.09,
+   "general": 0.85
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "FenomanSKY/Gainmotion",
+  "stars": 5,
+  "description": "Global numbered collection of code-driven motion-graphics skills, portable video engines, and visual QA playbooks for Claude Code and multi-agent AI workflows.",
+  "scores": {
+   "promo": 0.4,
+   "explainer": 0.26,
+   "music": 0.93,
+   "motion": 0.57,
+   "shorts": 0.66,
+   "editing": 0.09,
+   "demo": 0.52,
+   "story": 0.12,
+   "avatar": 0.05,
+   "general": 0.74
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "z1fex/3D-Cartoon-Style-Animation-Claude-Skill",
+  "stars": 5,
+  "description": "",
+  "scores": {
+   "promo": 0.09,
+   "explainer": 0.96,
+   "music": 0.05,
+   "motion": 0.12,
+   "shorts": 0.89,
+   "editing": 0.05,
+   "demo": 0.24,
+   "story": 0.4,
+   "avatar": 0.13,
+   "general": 0.05
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "Tao-of-Sailing/rea-video-free",
+  "stars": 5,
+  "description": "Agent skill for local video replication and mathematical explainer production using rea-video, ManimCE, and Hypit — no paid video-generation API required",
+  "scores": {
+   "promo": 0.15,
+   "explainer": 0.92,
+   "music": 0.05,
+   "motion": 0.32,
+   "shorts": 0.15,
+   "editing": 0.27,
+   "demo": 0.48,
+   "story": 0.1,
+   "avatar": 0.03,
+   "general": 0.22
+  },
+  "kind": "explainer"
  }
 ]

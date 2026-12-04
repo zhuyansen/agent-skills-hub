@@ -5503,5 +5503,20 @@
    "general": 0.15
   },
   "kind": "business"
+ },
+ {
+  "repo": "raydocs/egolite-jev",
+  "stars": 9,
+  "description": "npx skills add raydocs/ego-verified-actions — bounded ego-lite clicks with checkable SUCCESS_MATCH",
+  "scores": {
+   "replica": 0.05,
+   "agent": 0.91,
+   "devtool": 0.96,
+   "sdk": 0.26,
+   "business": 0.03,
+   "consumer": 0.32,
+   "general": 0.17
+  },
+  "kind": "devtool"
  }
 ]

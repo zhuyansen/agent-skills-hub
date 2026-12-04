@@ -118,7 +118,8 @@
     "wdnmd1265/Audison",
     "minetechnic2012-lang/claude-ops-inspector",
     "mturac/simulacra",
-    "mattzcarey/shippie"
+    "mattzcarey/shippie",
+    "w1ckedxt/cynical-sally"
    ]
   },
   "related": [
@@ -2261,7 +2262,8 @@
     "qwwiwi/codex-cli-telegram-plugin",
     "helderpgoncalves/feedbot",
     "shakhruz/mila-agent",
-    "edwardjones7/keepos"
+    "edwardjones7/keepos",
+    "RSaied/telegram-bot-serverless"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2733,7 +2735,8 @@
     "hyeonsangjeon/AIsketcher",
     "ehmo/mj",
     "Luxvanyu/prompt-craft",
-    "polloaiofficial/skills"
+    "polloaiofficial/skills",
+    "dacnay816y62-hub/cinema-dna-21x9x3"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2918,7 +2921,13 @@
     "chaudharyvivek1/forge3d",
     "zhicwan/manifold3d-mcp",
     "dongliang1993/3d-card-master",
-    "run58669-maker/lowpoly-photo-collage"
+    "run58669-maker/lowpoly-photo-collage",
+    "voyager-so/vork",
+    "Aaryan1524/Visualize",
+    "cth9191/blender-to-web",
+    "EL4CTEO/rust-blender-mcp",
+    "laszapens/Atta",
+    "droppedoutofcontext/claude-3d-character-skill"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4544,7 +4553,9 @@
     "nodemode-dev/formskills",
     "Jerome1337/ccc",
     "SpatariuRares/agent-config-manager",
-    "broomva/skills"
+    "broomva/skills",
+    "SoonIter/skills-package-manager",
+    "soulsteads/soulsteads-agent-skillstore"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -5500,7 +5511,9 @@
     "fengxingxuerong/quaiwei",
     "AntonioCardenas/unmistakable",
     "monologg/humanizer-kr",
-    "ruijayfeng/zh-writing-humanizer"
+    "ruijayfeng/zh-writing-humanizer",
+    "zomss/osdi-paper-audit",
+    "landie3310-bot/Design-master"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6044,7 +6057,8 @@
     "NicoSKOOL/rea-seo",
     "sonnivasquez/gsc-mcp",
     "Ryze-AI-Adgent/ads-seo-cursor-plugin",
-    "oiov/overseas-web-seo"
+    "oiov/overseas-web-seo",
+    "ankurmans/caldrin-search-oss"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -7731,7 +7745,9 @@
     "CBRR38/learningskill-ppt-html",
     "gzimmerdev/consulting-slide-skill",
     "open-deck-org/opendeck",
-    "SoberAming/presentation-director"
+    "SoberAming/presentation-director",
+    "Kianzzz/zhouxing-ip-ppt",
+    "INK-Q/paper-seminar-deck"
    ],
    "featured": [
     "op7418/guizang-ppt-skill",
@@ -9198,7 +9214,8 @@
     "mmornati/system-one-router",
     "OmniJev/Flide",
     "Endgame-Labs/understudy",
-    "logicore-code/TraceCell"
+    "logicore-code/TraceCell",
+    "raydocs/egolite-jev"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -9941,7 +9958,20 @@
     "enraidev/lyricsenrai",
     "kineticvideo/kinetic-skill",
     "reelstyles/reelstyles-free",
-    "aituberapp/ai-video-skill"
+    "aituberapp/ai-video-skill",
+    "voyager-so/vork",
+    "HeyChengC/vibe-knowledge-film",
+    "HeyChengC/bighead-collage",
+    "iamredmh/rushes",
+    "Bajanpunkw/reverse-engineer-video",
+    "yigitozbahar/reels-motion-kit",
+    "PopostAI/popost",
+    "gehtalexey/claude-video-studio",
+    "aisnote/kairoframe",
+    "Safiullah-Rahu/claude-video-skills",
+    "FenomanSKY/Gainmotion",
+    "z1fex/3D-Cartoon-Style-Animation-Claude-Skill",
+    "Tao-of-Sailing/rea-video-free"
    ],
    "sub_skills": [
     {
@@ -10526,7 +10556,9 @@
     "Rylaa/fable5.2-opus5.5-orchestrator",
     "thingineeer/claude-cat",
     "liuyejinghong/Claude-workflow",
-    "M4xSec/claude-code-token-counter"
+    "M4xSec/claude-code-token-counter",
+    "dr-jun/claude-statusline",
+    "sdcenter0/usage-line"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",
@@ -10538,7 +10570,8 @@
     "AwesomeZun/CC-statusline",
     "chiefautism/warm-start",
     "possibilities/claude-code-generic-hooks",
-    "minetechnic2012-lang/claude-ops-inspector"
+    "minetechnic2012-lang/claude-ops-inspector",
+    "awesomezun/claude-statusline"
    ]
   },
   "related": [

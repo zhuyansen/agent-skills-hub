@@ -2910,5 +2910,33 @@
    "general": 0.11
   },
   "kind": "registry"
+ },
+ {
+  "repo": "SoonIter/skills-package-manager",
+  "stars": 5,
+  "description": "A package manager for agent skills — manage, install, and link skills  `npx skills-package-manager`",
+  "scores": {
+   "cli": 0.96,
+   "sync": 0.75,
+   "app": 0.09,
+   "registry": 0.08,
+   "team": 0.16,
+   "general": 0.11
+  },
+  "kind": "cli"
+ },
+ {
+  "repo": "soulsteads/soulsteads-agent-skillstore",
+  "stars": 5,
+  "description": "Review, version, distribute, and roll back AI agent skills. Use a self-hosted registry or keep private local snapshots without one.",
+  "scores": {
+   "cli": 0.9,
+   "sync": 0.51,
+   "app": 0.18,
+   "registry": 0.8,
+   "team": 0.89,
+   "general": 0.1
+  },
+  "kind": "cli"
  }
 ]

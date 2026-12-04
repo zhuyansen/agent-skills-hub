@@ -3678,5 +3678,101 @@
    "gen3d": 0.26
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "voyager-so/vork",
+  "stars": 2384,
+  "description": "3D, VFX and motion graphics engine for AI agents. Written in Rust on Vulkan and Metal to render fast on your GPU.",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.02,
+   "dcc": 0.03,
+   "web3d": 0.03,
+   "gen3d": 0.09
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "Aaryan1524/Visualize",
+  "stars": 246,
+  "description": "An Agent Skill that turns a one-line request into a step-through visual explanation: a figure checked against a running model, a voice that explains it, and a reader who predicts and practises.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.2,
+   "dcc": 0.03,
+   "web3d": 0.92,
+   "gen3d": 0.29
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "cth9191/blender-to-web",
+  "stars": 231,
+  "description": "Two agent skills: build a detailed Blender model from a file of numbers with a team of agents, then take it to a live Three.js web page and keep the look.",
+  "scores": {
+   "blender": 0.71,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.09,
+   "dcc": 0.02,
+   "web3d": 0.54,
+   "gen3d": 0.18
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "EL4CTEO/rust-blender-mcp",
+  "stars": 56,
+  "description": "Blender MCP, in Rust. 20x faster tool calls.",
+  "scores": {
+   "blender": 0.98,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.05,
+   "dcc": 0.01,
+   "web3d": 0.02,
+   "gen3d": 0.08
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "laszapens/Atta",
+  "stars": 53,
+  "description": "Parametric CAD kernel for LLMs: spec-driven geometry, measured facts, three-state verification, Blender-backed delivery",
+  "scores": {
+   "blender": 0.09,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.96,
+   "dcc": 0.05,
+   "web3d": 0.03,
+   "gen3d": 0.19
+  },
+  "kind": "cad"
+ },
+ {
+  "repo": "droppedoutofcontext/claude-3d-character-skill",
+  "stars": 5,
+  "description": "Claude Code skill for stylized 3D game characters from concept art: Blender script or image-to-3D, reviewer loop with numeric fixes, three.js secondary motion. Example: Hoodling.",
+  "scores": {
+   "blender": 0.41,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.03,
+   "dcc": 0.03,
+   "web3d": 0.38,
+   "gen3d": 0.43
+  },
+  "kind": "gen3d"
  }
 ]

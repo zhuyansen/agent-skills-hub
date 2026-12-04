@@ -4562,5 +4562,33 @@
    "rules": 0.89
   },
   "kind": "chinese"
+ },
+ {
+  "repo": "zomss/osdi-paper-audit",
+  "stars": 5,
+  "description": "4-lens OSDI/SOSP systems paper audit Agent Skill (Levin & Redell, Gopen & Swan, OSDI PC reviewer, Humanizer v4) with LaTeX linter",
+  "scores": {
+   "writing": 0.45,
+   "detector": 0.94,
+   "chinese": 0.04,
+   "code": 0.22,
+   "design": 0.1,
+   "rules": 0.36
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "landie3310-bot/Design-master",
+  "stars": 5,
+  "description": "Stop AI slop: 30 curated open-source design skill collections (297 skills) + lean orchestrator & graph.json for Claude Code, Cursor, Codex, Windsurf & Gemini CLI",
+  "scores": {
+   "writing": 0.08,
+   "detector": 0.55,
+   "chinese": 0.02,
+   "code": 0.43,
+   "design": 0.94,
+   "rules": 0.63
+  },
+  "kind": "design"
  }
 ]

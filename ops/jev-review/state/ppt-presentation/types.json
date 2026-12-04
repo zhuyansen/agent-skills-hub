@@ -4226,5 +4226,33 @@
    "general": 0.09
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "Kianzzz/zhouxing-ip-ppt",
+  "stars": 6,
+  "description": "角色参与内容表达的可编辑飞书 PPT Skill：默认插画、自定义 IP、样机截图与关联排版，附实际样页。",
+  "scores": {
+   "image": 0.04,
+   "pptx": 0.58,
+   "html": 0.04,
+   "business": 0.4,
+   "convert": 0.92,
+   "general": 0.22
+  },
+  "kind": "convert"
+ },
+ {
+  "repo": "INK-Q/paper-seminar-deck",
+  "stars": 6,
+  "description": "Agent Skill for building publication-grade academic paper seminar slide decks (.pptx + .pdf) locally with Claude Code (Opus), custom templates, university logos, and 450 DPI equation graphics.",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.96,
+   "html": 0.02,
+   "business": 0.02,
+   "convert": 0.95,
+   "general": 0.11
+  },
+  "kind": "pptx"
  }
 ]

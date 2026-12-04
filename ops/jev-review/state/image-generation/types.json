@@ -3974,5 +3974,19 @@
    "mcp": 0.36
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "dacnay816y62-hub/cinema-dna-21x9x3",
+  "stars": 1621,
+  "description": "梵想美学 CINEMA DNA｜电影感图像生成、分镜与视频生成前期 Skill：AI 导演、影视摄影、胶片滤镜质感与色彩设计。Cinematic image generation, video-generation planning, storyboards, AI director & film look. 中文提示词 + HTML 工作台；实际生成依赖可用图像/视频后端。",
+  "scores": {
+   "gpt_image": 0.04,
+   "nano_banana": 0.03,
+   "open_models": 0.13,
+   "editing": 0.03,
+   "design": 0.05,
+   "mcp": 0.19
+  },
+  "kind": "mcp"
  }
 ]
