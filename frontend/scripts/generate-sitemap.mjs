@@ -33,6 +33,7 @@ import { SUB_SKILL_MANIFEST } from "./sub-skills.mjs";
 import { buildSitemapIndex } from "./sitemap-index.mjs";
 import { MODIFIED_PATH, declaredDateIn } from "./scenario-modified.mjs";
 import { isFeaturedRepo } from "./featured-repos.mjs";
+import { isPinnedTopSkill } from "./pinned-top-skills.mjs";
 import { MIN_CATEGORY_INDEX } from "./shared-utils.mjs";
 import { withoutCloneCampaigns } from "./clone-campaigns.mjs";
 
@@ -62,7 +63,7 @@ function getPriority(stars) {
 /** Unified indexing logic — matches generate-skill-pages.mjs shouldIndex().
  *  Only 50+ star pages get indexed and submitted in sitemap. */
 function shouldIndex(skill) {
-  if (skill.stars >= 50) return true;
+  if (skill.stars >= 50 || isPinnedTopSkill(skill.repo_full_name)) return true;
   return false;
 }
 
@@ -348,8 +349,8 @@ async function main() {
   // template pages. Expected effect: indexing rate 30% → 60-70% within 30 days.
   // 2026-11-10: a page a live guide tested or recommends is indexed under 500 stars too, so it is
   // offered here with them (featured-repos.mjs, shared-utils.mjs isIndexedSkillPage).
-  const topSkills = indexedSkills.filter((s) => s.stars >= 500 || isFeaturedRepo(s.repo_full_name));
-  const midSkills = indexedSkills.filter((s) => s.stars >= 50 && s.stars < 500 && !isFeaturedRepo(s.repo_full_name));
+  const topSkills = indexedSkills.filter((s) => s.stars >= 500 || isFeaturedRepo(s.repo_full_name) || isPinnedTopSkill(s.repo_full_name));
+  const midSkills = indexedSkills.filter((s) => s.stars >= 50 && s.stars < 500 && !isFeaturedRepo(s.repo_full_name) && !isPinnedTopSkill(s.repo_full_name));
 
   // 1. sitemap-static.xml
   const staticEntries = [

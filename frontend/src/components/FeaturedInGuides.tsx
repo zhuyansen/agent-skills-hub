@@ -18,7 +18,7 @@ export function FeaturedInGuides() {
       {guides.map((g, i) => (
         <span key={g.slug}>
           {i > 0 && " · "}
-          <a href={`/best/${g.slug}/`} className="text-indigo-600 dark:text-indigo-400 hover:underline">
+          <a href={`/best/${g.slug}/${zh ? "zh/" : ""}`} className="text-indigo-600 dark:text-indigo-400 hover:underline">
             {zh ? g.titleZh : g.title}
           </a>
         </span>

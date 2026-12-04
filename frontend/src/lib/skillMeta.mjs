@@ -333,3 +333,100 @@ export function skillDescription(repoName, description, installs = [], meta = {}
   }
   return out;
 }
+
+/** Upper display-width budget for differentiated /skill/ SERP titles (~55–68 chars). */
+export const SKILL_TITLE_MAX = 68;
+const GENERIC_REPO_NAMES = new Set([
+  "skills", "skill", "agent-skills", "mcp", "mcp-server", "mcp-servers",
+  "agent", "agents", "tools", "plugins", "prompts", "claude", "codex",
+]);
+const BRAND_SUFFIX = " | Agent Skills Hub";
+
+function resolveGrade(meta) {
+  const raw = typeof meta?.grade === "string" ? meta.grade.toLowerCase() : "";
+  return VALID_GRADES.has(raw) ? raw.toUpperCase() : "";
+}
+
+function resolveScore(meta) {
+  const s = typeof meta?.score === "number" && Number.isFinite(meta.score) && meta.score > 0 ? meta.score : null;
+  if (s !== null) return Math.round(s);
+  const q = typeof meta?.quality === "number" && Number.isFinite(meta.quality) && meta.quality > 0 ? meta.quality : null;
+  return q !== null ? Math.round(q) : null;
+}
+
+function skillLabel(repoFullName, repoName) {
+  const branded = brandedName(repoFullName);
+  if (branded) return branded;
+  const base = repoName || repoFullName.split("/")[1] || repoFullName;
+  return GENERIC_REPO_NAMES.has(base.toLowerCase()) ? titleHead(repoFullName) : base;
+}
+
+function titleCandidates(label, grade, score) {
+  if (grade && score !== null) {
+    return [
+      `${label}: 1-Click Install, ${grade} Audit (${score}/100) & Claude/Cursor Setup`,
+      `${label}: 1-Click Install, ${grade} (${score}/100) & Claude/Cursor Setup`,
+      `${label}: 1-Click Install, ${grade} Audit (${score}/100) & Setup`,
+      `${label}: Install, ${grade} Audit (${score}/100) & Setup`,
+      `${label}: ${grade} Audit (${score}/100) & Install`,
+      `${label}: ${grade} Audit & Install`,
+    ];
+  }
+  if (grade) {
+    return [
+      `${label}: 1-Click Install, ${grade} Audit & Claude/Cursor Setup`,
+      `${label}: 1-Click Install, ${grade} Audit & Setup`,
+      `${label}: ${grade} Security Audit & Install`,
+      `${label}: ${grade} Audit & Install`,
+    ];
+  }
+  return [
+    `${label}: 1-Click Install, Security Check & Claude/Cursor Setup`,
+    `${label}: 1-Click Install, Security Check & Setup`,
+    `${label}: Security Check & Claude/Cursor Setup`,
+    `${label}: Security Check & Install`,
+  ];
+}
+
+/**
+ * Differentiated SERP <title> for live /skill/<owner>/<repo>/ pages (~55–68 chars):
+ * leads with the skill/brand name, followed by 1-click install, verified security
+ * grade/score (or honest Security Check fallback), and Claude/Cursor setup hook.
+ */
+export function skillPageTitle(repoFullName, repoName, _description, meta = {}) {
+  const label = skillLabel(repoFullName, repoName);
+  const candidates = titleCandidates(label, resolveGrade(meta), resolveScore(meta));
+  const picked = candidates.find((c) => displayWidth(c) <= SKILL_TITLE_MAX);
+  if (!picked) return fitName(label, TITLE_MAX_WIDTH);
+  const branded = `${picked}${BRAND_SUFFIX}`;
+  return displayWidth(branded) <= SKILL_TITLE_MAX ? branded : picked;
+}
+
+function descTail(installs) {
+  const install = installs[0] ? ` Install: ${installs[0]}.` : " 1-click install.";
+  return { install, agentsLong: " Works with Claude Code, Cursor, Codex & MCP.", agentsShort: " Claude Code, Cursor & MCP." };
+}
+
+/**
+ * Differentiated SERP meta description for live /skill/<owner>/<repo>/ pages (<=155 chars):
+ * combines verified audit status, concise summary, install command, and supported agents.
+ */
+export function skillPageDescription(repoName, description, installs = [], meta = {}) {
+  const grade = resolveGrade(meta);
+  const score = resolveScore(meta);
+  const status = grade ? (score !== null ? `${grade} audit · ${score}/100` : `${grade} audit`) : "Security check & setup";
+  const prefix = `${repoName} (${status}):`;
+  const { install, agentsLong, agentsShort } = descTail(installs);
+  const clean = cleanDescription(description, repoName);
+  const tail = install.length + agentsLong.length <= 85 ? install + agentsLong : install + agentsShort;
+  const room = DESCRIPTION_LIMIT - prefix.length - tail.length - 2;
+  let mid = "";
+  if (clean && room >= 18) {
+    const fitted = fitClause(clean, room);
+    if (fitted) mid = ` ${fitted.replace(/\.$/, "")}.`;
+  }
+  let out = `${prefix}${mid}${install}`;
+  if (out.length + agentsLong.length <= DESCRIPTION_LIMIT) out += agentsLong;
+  else if (out.length + agentsShort.length <= DESCRIPTION_LIMIT) out += agentsShort;
+  return out.length > DESCRIPTION_LIMIT ? `${cutUnits(out, DESCRIPTION_LIMIT - 1).trim()}…` : out;
+}

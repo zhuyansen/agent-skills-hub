@@ -2,11 +2,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   skillTitle,
+  skillPageTitle,
   fallbackTitle,
   fitClause,
   skillDescription,
+  skillPageDescription,
   displayWidth,
   TITLE_MAX_WIDTH,
+  SKILL_TITLE_MAX,
   DESCRIPTION_LIMIT,
   DESCRIPTION_MIN_WIDTH,
 } from "../src/lib/skillMeta.mjs";
@@ -156,3 +159,46 @@ test("long, CJK, and markup-heavy skill descriptions are sanitized and cleanly b
   assert.ok(dirty.length <= DESCRIPTION_LIMIT, `${dirty.length}: ${dirty}`);
 });
 
+test("skillPageTitle includes 1-click install, verified audit score, and setup hook within budget", () => {
+  const t = skillPageTitle("browser-use/browser-use", "browser-use", "Browser automation", { grade: "safe", quality: 88 });
+  assert.equal(t, "browser-use: 1-Click Install, SAFE (88/100) & Claude/Cursor Setup");
+  assert.ok(displayWidth(t) <= SKILL_TITLE_MAX, t);
+
+  const branded = skillPageTitle("anthropics/skills", "skills", "Public repository", { grade: "safe", quality: 90 });
+  assert.match(branded, /^Anthropic Skills: 1-Click Install, SAFE Audit \(90\/100\) & Setup$/);
+  assert.ok(displayWidth(branded) <= SKILL_TITLE_MAX, branded);
+});
+
+test("skillPageTitle falls back honestly when ungraded and truncates ultra-long names", () => {
+  const ungraded = skillPageTitle("example/my-tool", "my-tool", "Helper", { grade: null, quality: null });
+  assert.match(ungraded, /Security Check/);
+  assert.ok(!/SAFE|CAUTION|UNSAFE|REJECT/.test(ungraded), ungraded);
+  assert.ok(displayWidth(ungraded) <= SKILL_TITLE_MAX, ungraded);
+
+  const repo = "Assemblies-of-putative-SARS-CoV2-spike-encoding-mRNA-sequences-for-vaccines-BNT-162b2-and-mRNA-1273";
+  const longTitle = skillPageTitle(`NAalytics/${repo}`, repo, "mRNA", { grade: "safe", quality: 70 });
+  assert.ok(displayWidth(longTitle) <= TITLE_MAX_WIDTH, longTitle);
+  assert.ok(longTitle.endsWith("…"), longTitle);
+});
+
+test("skillPageDescription includes audit status, install command, and supported agents within 155 chars", () => {
+  const d = skillPageDescription(
+    "browser-use",
+    "Make websites accessible for AI agents",
+    ["pip install browser-use"],
+    { grade: "safe", quality: 88 },
+  );
+  assert.ok(d.length <= DESCRIPTION_LIMIT, `${d.length}: ${d}`);
+  assert.match(d, /SAFE audit · 88\/100/);
+  assert.match(d, /Install: pip install browser-use/);
+  assert.match(d, /Claude Code, Cursor/);
+
+  const longInstall = skillPageDescription(
+    "demo",
+    "Long description here",
+    ["npx some-extremely-long-package-name-for-testing-truncation-safety-across-agents --flag-one --flag-two --flag-three"],
+    { grade: null, quality: null },
+  );
+  assert.ok(longInstall.length <= DESCRIPTION_LIMIT, `${longInstall.length}: ${longInstall}`);
+  assert.match(longInstall, /Security check & setup/);
+});

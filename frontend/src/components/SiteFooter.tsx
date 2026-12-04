@@ -1,17 +1,38 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useI18n } from "../i18n/I18nContext";
 import { HowWeGradeLink } from "./HowWeGradeLink";
+import { isFrozenSpaPath } from "../lib/frozenPages";
+import { FOOTER_COMPARISON_LINKS } from "../data/comparisonLinks.mjs";
 
-// Target pages of the brand questions in the GIGALinks test (ops/geo/questions.json; treated and
-// control groups in ops/geo/experiments.json). Nothing on them changes before the 2027-01-01
-// read-out, so the footer link to the A–Z directory leaves them out until then.
-const FROZEN_UNTIL_2027 = new Set(["/", "/zh/", "/analyzer/", "/how-we-grade/", "/agent-skills-directories/"]);
+const BASE_BEST_TOOLS = [
+  { slug: "claude-video-skills", zh: "Claude Code 做视频", en: "Claude Code Video Skills" },
+  { slug: "typesafe-jev", zh: "TypeSafe Jev", en: "TypeSafe Jev" },
+  { slug: "ppt-presentation", zh: "PPT 制作", en: "PPT Skills" },
+  { slug: "web-scraping", zh: "网页抓取", en: "Web Scraping" },
+  { slug: "mcp-database", zh: "MCP 数据库", en: "MCP Database" },
+  { slug: "code-review", zh: "代码审查", en: "Code Review" },
+  { slug: "claude-code-skills", zh: "Claude 技能", en: "Claude Skills" },
+  { slug: "claude-code-hooks", zh: "Claude Code Hooks", en: "Claude Code Hooks" },
+  { slug: "image-generation", zh: "AI 生图", en: "Image Generation" },
+  { slug: "3d-mcp", zh: "3D 与游戏引擎", en: "Blender & 3D MCP" },
+  { slug: "animation-skills", zh: "动画 Skill", en: "Animation Skills" },
+  { slug: "prompt-engineering", zh: "提示工程", en: "Prompt Engineering" },
+];
+
+const EXTRA_BEST_TOOLS = [
+  { slug: "browser-automation", zh: "浏览器自动化", en: "Browser Automation" },
+  { slug: "cli-tools", zh: "CLI 命令行工具", en: "CLI Tools" },
+  { slug: "refactoring", zh: "代码重构", en: "Refactoring" },
+  { slug: "seo-tools", zh: "SEO 工具", en: "SEO Tools" },
+  { slug: "local-llm", zh: "本地大模型", en: "Local LLM" },
+  { slug: "knowledge-base", zh: "知识库与 RAG", en: "Knowledge Base" },
+];
 
 export function SiteFooter() {
   const { t, lang } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
-  const showBrowse = !FROZEN_UNTIL_2027.has(location.pathname.replace(/\/?$/, "/"));
+  const showBrowse = !isFrozenSpaPath(location.pathname);
 
   const navigateToSection = (id: string) => {
     // Special routes — navigate directly instead of scrolling.
@@ -63,7 +84,7 @@ export function SiteFooter() {
     <footer className="bg-gray-900 dark:bg-gray-950 text-gray-300 mt-12">
       {/* Main footer content */}
       <div className="max-w-[1440px] mx-auto px-4 py-10">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+        <div className={`grid grid-cols-2 ${showBrowse ? "sm:grid-cols-5" : "sm:grid-cols-4"} gap-8`}>
           {/* Brand column */}
           <div className="col-span-2 sm:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-3">
@@ -151,39 +172,60 @@ export function SiteFooter() {
               {lang === "zh" ? "最佳工具" : "Best Tools"}
             </h4>
             <ul className="space-y-2">
-              {[
-                { slug: "claude-video-skills", zh: "Claude Code 做视频", en: "Claude Code Video Skills" },
-                { slug: "typesafe-jev", zh: "TypeSafe Jev", en: "TypeSafe Jev" },
-                { slug: "ppt-presentation", zh: "PPT 制作", en: "PPT Skills" },
-                { slug: "web-scraping", zh: "网页抓取", en: "Web Scraping" },
-                { slug: "mcp-database", zh: "MCP 数据库", en: "MCP Database" },
-                { slug: "code-review", zh: "代码审查", en: "Code Review" },
-                {
-                  slug: "claude-code-skills",
-                  zh: "Claude 技能",
-                  en: "Claude Skills",
-                },
-                { slug: "claude-code-hooks", zh: "Claude Code Hooks", en: "Claude Code Hooks" },
-                { slug: "image-generation", zh: "AI 生图", en: "Image Generation" },
-                { slug: "3d-mcp", zh: "3D 与游戏引擎", en: "Blender & 3D MCP" },
-                { slug: "animation-skills", zh: "动画 Skill", en: "Animation Skills" },
-                {
-                  slug: "prompt-engineering",
-                  zh: "提示工程",
-                  en: "Prompt Engineering",
-                },
-              ].map((s) => (
+              {(showBrowse
+                ? [...EXTRA_BEST_TOOLS, ...BASE_BEST_TOOLS]
+                : BASE_BEST_TOOLS
+              ).map((s) => (
                 <li key={s.slug}>
                   <a
-                    href={`/best/${s.slug}/`}
+                    href={`/best/${s.slug}/${showBrowse && lang === "zh" ? "zh/" : ""}`}
                     className="text-sm text-gray-400 hover:text-white transition-colors"
                   >
                     {lang === "zh" ? s.zh : s.en}
                   </a>
                 </li>
               ))}
+              {showBrowse && (
+                <li>
+                  <a
+                    href={lang === "zh" ? "/best/zh/" : "/best/"}
+                    className="text-sm text-indigo-400 hover:text-indigo-300 transition-colors font-medium"
+                  >
+                    {lang === "zh" ? "全部中文榜单 →" : "All Best Guides →"}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
+
+          {/* Comparisons column — surfaced on unfrozen pages so crawlers reach all /compare/* URLs */}
+          {showBrowse && (
+            <div>
+              <h4 className="text-white text-xs font-semibold uppercase tracking-wider mb-3">
+                {lang === "zh" ? "对比评测" : "Comparisons"}
+              </h4>
+              <ul className="space-y-2">
+                <li>
+                  <a
+                    href="/compare/"
+                    className="text-sm text-indigo-400 hover:text-indigo-300 transition-colors font-medium"
+                  >
+                    {lang === "zh" ? "全部对比评测 →" : "All Comparisons →"}
+                  </a>
+                </li>
+                {FOOTER_COMPARISON_LINKS.map((item) => (
+                  <li key={item.slug}>
+                    <a
+                      href={`/compare/${item.slug}/`}
+                      className="text-sm text-gray-400 hover:text-white transition-colors"
+                    >
+                      {lang === "zh" ? item.labelZh : item.labelEn}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {/* Community column */}
           <div>
