@@ -196,13 +196,14 @@ const SHARED_DESCRIPTION = new Map();
 const skillDescMeta = (skill, installs) => ({
   grade: skill.security_grade,
   quality: skill.quality_score,
+  score: skill.score,
   hasInstall: installs.length > 0,
 });
 // Two pages collide when their meta descriptions would read the same: same display name,
 // grade/quality, and a description that is equal, missing, or only differs past DESCRIPTION_LIMIT.
 const descriptionKey = (skill) => {
   const installs = skill.repo_status === "gone" ? [] : skill.install_commands || [];
-  return skillDescription(
+  return skillPageDescription(
     displayName(skill.repo_full_name || "", skill.repo_name || ""),
     skill.description || "",
     installs,
