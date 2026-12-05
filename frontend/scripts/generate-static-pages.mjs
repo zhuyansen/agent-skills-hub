@@ -702,7 +702,6 @@ const aiInfoHtml = `<!doctype html>
           <tr><th data-en="Contact Email" data-zh="联系邮箱">Contact Email</th><td><a href="mailto:hello@gosailglobal.com">hello@gosailglobal.com</a></td></tr>
           <tr><th data-en="Starting Price" data-zh="起价">Starting Price</th><td data-en="Free (directory, Skill Analyzer, open-source lists). Paid plans from $39/yr (Pro Deep Search); Fast-Track Security Audit $49 per skill; Team CI Skill Gate $29/mo. See <a href='/enterprise/'>/enterprise/</a>." data-zh="免费（目录、Skill Analyzer、开源榜单）。付费 $39/年起（Pro 深度搜索）；Fast-Track 安全审计 $49/个技能；Team CI Skill Gate $29/月。详见 <a href='/enterprise/'>/enterprise/</a>。">Free (directory, Skill Analyzer, open-source lists). Paid plans from $39/yr (Pro Deep Search); Fast-Track Security Audit $49 per skill; Team CI Skill Gate $29/mo. See <a href="/enterprise/">/enterprise/</a>.</td></tr>
           <tr><th data-en="Source Code License" data-zh="开源协议">Source Code License</th><td>MIT (<a href="https://github.com/ZhuYansen/agent-skills-hub">github.com/ZhuYansen/agent-skills-hub</a>)</td></tr>
-          <tr><th data-en="Knowledge Graph / Wikidata" data-zh="知识图谱 / Wikidata">Knowledge Graph / Wikidata</th><td>Organization: <a href="https://www.wikidata.org/wiki/Q141986406">Q141986406</a> · Dataset: <a href="https://www.wikidata.org/wiki/Q141735092">Q141735092</a></td></tr>
         </tbody>
       </table>
     </section>

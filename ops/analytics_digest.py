@@ -467,6 +467,8 @@ def main():
             # so this funnel prints on its own line next to the /enterprise/ one.
             "audit_lead_viewed", "audit_lead_started", "audit_lead_attempt",
             "audit_lead_submitted", "audit_lead_invalid", "audit_lead_failed",
+            # /best/* guide CTA strip (PR #91, 2026-12-03)
+            "best_pro_cta_click", "best_cigate_cta_click", "best_analyzer_cta_click",
             # deep_audit_checkout/mailto retired 2026-07-13 ($49 → Pro upsell)
         }
         # Print the paid funnel as a chain so a drop-off is visible as a shape,

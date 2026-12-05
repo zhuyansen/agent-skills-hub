@@ -249,6 +249,9 @@ def main():
                 'ci_gate_copy_snippet',
                 'org_audit_run',
                 'org_audit_pro_click',
+                'best_pro_cta_click',
+                'best_cigate_cta_click',
+                'best_analyzer_cta_click',
                 'purchase_completed',
                 'b2b_deal_won'
               )
