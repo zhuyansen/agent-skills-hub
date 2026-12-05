@@ -366,6 +366,10 @@ export async function handleMcpRequest(request, url) {
       transport: "streamable-http",
       endpoint: `${SITE_URL}/mcp`,
       serverCard: `${SITE_URL}/.well-known/mcp/server-card.json`,
+      install: {
+        claude_code: `claude mcp add --transport http agentskillshub ${SITE_URL}/mcp`,
+        url: `${SITE_URL}/mcp`,
+      },
       usage: "Send MCP JSON-RPC 2.0 POST requests (initialize, tools/list, tools/call) to this endpoint.",
       tools: MCP_TOOLS.map((t) => ({ name: t.name, title: t.title })),
     };
