@@ -77,17 +77,22 @@ export function getInstallCommands(
 /** How long the button says the command was copied. */
 const COPIED_MS = 2000;
 
-/** Puts text on the clipboard; without clipboard permission, the old way through a selection. */
-async function copyText(text: string): Promise<void> {
+/**
+ * Puts text on the clipboard; without clipboard permission, the old way through a selection.
+ * False when neither worked, so the button does not claim a copy that did not happen.
+ */
+async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
+    return true;
   } catch {
     const textarea = document.createElement("textarea");
     textarea.value = text;
     document.body.appendChild(textarea);
     textarea.select();
-    document.execCommand("copy");
+    const copied = document.execCommand("copy");
     document.body.removeChild(textarea);
+    return copied;
   }
 }
 
@@ -121,8 +126,7 @@ export function InstallCommand({ skill, readmeCommands = [] }: Props) {
   const active = commands[activeIdx];
 
   const handleCopy = async () => {
-    await copyText(active.command);
-    markCopied(true);
+    markCopied(await copyText(active.command));
   };
 
   return (
@@ -171,7 +175,7 @@ export function InstallCommand({ skill, readmeCommands = [] }: Props) {
         <button
           onClick={handleCopy}
           className={`shrink-0 h-8 flex items-center justify-center gap-1 rounded-md hover:bg-gray-700 transition-colors text-gray-400 hover:text-white cursor-pointer ${copied ? "px-2" : "w-8"}`}
-          aria-label={t("detail.copyCommand")}
+          aria-label={copied ? t("detail.copied") : t("detail.copyCommand")}
           title={t("detail.copyCommand")}
         >
           {copied ? (
