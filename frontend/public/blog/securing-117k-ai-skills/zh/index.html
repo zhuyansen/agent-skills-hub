@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>我们给 117,854 个 AI Agent Skill 做了安全评级,结果如下 | Agent Skills Hub</title>
   <meta name="description" content="我们用规则引擎扫了 117,854 个收录的 AI agent skill 和 MCP server。只有 17.7% 火到值得评级;在被评级的里面,每 32 个就有 1 个不安全。风险集中在长尾 —— 还有一个 agent 时代独有的新攻击面。" />
@@ -12,10 +13,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://agentskillshub.top/blog/securing-117k-ai-skills/zh/" />
   <meta property="og:site_name" content="Agent Skills Hub" />
-  <meta property="og:image" content="https://agentskillshub.top/og-image.png" />
+  <meta property="og:image" content="https://agentskillshub.top/blog/securing-117k-ai-skills/cover-zh.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="117,854 个 AI Agent Skills 大规模安全评级实测发现" />
   <meta property="article:published_time" content="2026-06-22" />
   <meta property="article:author" content="Jason Zhu" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://agentskillshub.top/blog/securing-117k-ai-skills/cover-zh.png" />
   <meta name="twitter:title" content="我们给 117,854 个 AI Agent Skill 做了安全评级" />
   <meta name="twitter:description" content="只有 17.7% 被评级。被评级的里每 32 个就有 1 个不安全。风险在长尾。" />
   <meta name="twitter:site" content="@agentskillshub" />
@@ -27,6 +32,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
+  "image": {"@type": "ImageObject", "url": "https://agentskillshub.top/blog/securing-117k-ai-skills/cover-zh.png", "width": 1536, "height": 1024},
   "headline": "我们给 117,854 个 AI Agent Skill 做了安全评级,结果如下",
   "author": {"@type": "Person", "@id": "https://jasonzhu.ai/#person", "name": "Jason Zhu", "url": "https://jasonzhu.ai/en"},
   "publisher": {"@type": "Organization", "@id": "https://agentskillshub.top/#organization", "name": "Agent Skills Hub", "url": "https://agentskillshub.top/"},
@@ -79,6 +85,8 @@
       .article-body p, .article-body ul, .article-body ol { font-size: 16px; }
       .bar-label { flex-basis: 104px; font-size: 12px; }
     }
+    .article-cover { margin: 0 0 36px; border-radius: 14px; overflow: hidden; border: 1px solid var(--bp-border); }
+    .article-cover img { display: block; width: 100%; height: auto; }
   </style>
 </head>
 <body class="bp-body">
@@ -130,6 +138,7 @@
         <span class="article-tag">安全</span>
         <span class="article-tag">数据</span>
       </div>
+    <figure class="article-cover"><img src="/blog/securing-117k-ai-skills/cover-zh.png" alt="117,854 个 AI Agent Skills 大规模安全评级实测发现" width="1536" height="1024" loading="eager" decoding="async" /></figure>
       <!-- Article actions: Google preferred source + Summarize with AI (same pattern as jasonzhu.ai ArticleActions) -->
       <div class="ash-actions">
         <style>
