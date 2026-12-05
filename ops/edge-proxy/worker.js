@@ -21,6 +21,7 @@ import { OFFICIAL_BOT_CIDRS } from "./bot-ranges.js";
 import { handleMcpRequest } from "./mcp.js";
 import { handleSearchRequest } from "./search.js";
 import { hallucinationRedirect } from "./redirects.js";
+import { ensureAgentFrontmatter, FALLBACK_HOME_MARKDOWN, serveEdgeManifestFallback } from "./well-known.js";
 
 // Chrome 149-162 WebMCP Origin Trial token for https://agentskillshub.top (expires 2027-03-29).
 const WEBMCP_ORIGIN_TRIAL_TOKEN = "Av4qNLcb6Jnxq9G/Vb1xVmK1nQboDSeyS/8XmOVwjvBdZnqnCdkfq+o0CugmDVMA5Dm/aodgb738bqyoFm9iiwYAAABSeyJvcmlnaW4iOiJodHRwczovL2FnZW50c2tpbGxzaHViLnRvcDo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwfQ==";
@@ -338,19 +339,25 @@ export function appendVaryAccept(headers) {
 
 async function serveMarkdownHome(request, url) {
   const mdUrl = new URL("/index.md", url.origin);
-  const mdResp = await fetch(mdUrl.toString(), {
-    method: request.method,
-    headers: { "User-Agent": request.headers.get("User-Agent") || "agentskillshub-edge" },
-  });
-  if (!mdResp.ok) return null;
-  const body = request.method === "HEAD" ? null : await mdResp.text();
-  const headers = new Headers(mdResp.headers);
+  let mdResp = null;
+  try {
+    mdResp = await fetch(mdUrl.toString(), {
+      method: request.method,
+      headers: { "User-Agent": "agentskillshub-edge/1.0" },
+    });
+  } catch {
+    mdResp = null;
+  }
+  const rawBody = mdResp && mdResp.ok ? (request.method === "HEAD" ? null : await mdResp.text()) : null;
+  const body = request.method === "HEAD" ? null : ensureAgentFrontmatter(rawBody || FALLBACK_HOME_MARKDOWN);
+  const headers = new Headers(mdResp && mdResp.ok ? mdResp.headers : undefined);
   headers.set("Content-Type", "text/markdown; charset=utf-8");
   headers.set("Link", HOME_LINK_HEADER);
+  headers.set("Cache-Control", "public, max-age=600");
   appendVaryAccept(headers);
   const tokens = estimateTokensHeader(body, headers);
   if (tokens) headers.set("x-markdown-tokens", tokens);
-  return new Response(body, { status: mdResp.status, headers });
+  return new Response(body, { status: 200, headers });
 }
 
 function markdownTwinPath(pathname) {
@@ -367,7 +374,7 @@ async function serveMarkdownTwin(request, url, twinPath) {
   const mdUrl = new URL(twinPath, url.origin);
   const mdResp = await fetch(mdUrl.toString(), {
     method: request.method,
-    headers: { "User-Agent": request.headers.get("User-Agent") || "agentskillshub-edge" },
+    headers: { "User-Agent": "agentskillshub-edge/1.0" },
   });
   if (!mdResp.ok) return null;
   const body = request.method === "HEAD" ? null : await mdResp.text();
@@ -385,7 +392,10 @@ function wellKnownContentType(pathname) {
   if (pathname === "/.well-known/api-catalog") return "application/linkset+json; charset=utf-8";
   if (pathname === "/.well-known/agent-skills/index.json") return "application/json; charset=utf-8";
   if (pathname === "/.well-known/mcp/server-card.json") return "application/json; charset=utf-8";
+  if (pathname === "/.well-known/agent-card.json") return "application/json; charset=utf-8";
+  if (pathname === "/.well-known/ai-catalog.json") return "application/json; charset=utf-8";
   if (pathname === "/openapi.json") return "application/openapi+json; charset=utf-8";
+  if (pathname === "/auth.md") return "text/markdown; charset=utf-8";
   if (pathname.startsWith("/.well-known/agent-skills/") && pathname.endsWith("/SKILL.md")) {
     return "text/markdown; charset=utf-8";
   }
@@ -423,10 +433,16 @@ export async function auditGoneRedirect(url, originResponse) {
   return probe.status === 200 ? Response.redirect(targetUrl, 301) : null;
 }
 
+const STATIC_ASSET_RE = /^\/assets\/|\.(?:js|css|woff2?|png|jpe?g|webp|svg|ico|gif|map)$/i;
+
 export default {
   async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (STATIC_ASSET_RE.test(url.pathname)) {
+      return fetch(request);
+    }
     const response = await handle(request, env, ctx);
-    forwardCrawlerLog(env, ctx, request, new URL(request.url), response);
+    forwardCrawlerLog(env, ctx, request, url, response);
     return response;
   },
 };
@@ -434,6 +450,10 @@ export default {
 async function finalizeNonHome(request, url, originResponse, isRead, twinPath) {
   const moved = isRead ? await auditGoneRedirect(url, originResponse) : null;
   if (moved) return moved;
+  if (isRead && originResponse.status === 404) {
+    const edgeManifest = serveEdgeManifestFallback(url.pathname, request.method);
+    if (edgeManifest) return edgeManifest;
+  }
   let response = withWellKnownHeaders(url.pathname, originResponse);
   if (isRead && response.status === 200 && url.pathname.endsWith(".md") && url.pathname !== "/index.md" && url.pathname !== "/skill.md") {
     const canonicalPath = `${url.pathname.slice(0, -3)}/`;

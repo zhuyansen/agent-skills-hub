@@ -398,7 +398,7 @@ test("prefersMarkdown rejects text/markdown;q=0 and appendVaryAccept handles Acc
 
 test("homepage content negotiation serves Markdown with Vary: Accept, x-markdown-tokens, and full Link header", async () => {
   const origFetch = globalThis.fetch;
-  const mdBody = "---\ntitle: \"Agent Skills Hub\"\n---\n\n# Agent Skills Hub\n";
+  const mdBody = "---\ntitle: \"Agent Skills Hub\"\nagent:\n  endpoint: \"https://agentskillshub.top/.well-known/search?q={query}\"\n---\n\n# Agent Skills Hub\n";
   globalThis.fetch = async (input) => {
     const u = new URL(typeof input === "string" ? input : input.url);
     if (u.pathname === "/index.md") {
