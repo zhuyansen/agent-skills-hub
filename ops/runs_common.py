@@ -28,6 +28,16 @@ def key(repo: str) -> str:
     return repo.replace("/", "__")
 
 
+def short_names(repos: list[str]) -> dict[str, str]:
+    """Each repo's name for a picture's labels: the repo name, or owner/repo when another repo in the same
+    picture has that name in any case (the 3D mosaic had three "blender-skills", the design grid "skills"
+    and "Skills"; 2026-12-05)."""
+    owners: dict[str, set[str]] = {}
+    for repo in repos:
+        owners.setdefault(repo.split("/")[-1].lower(), set()).add(repo.lower())
+    return {repo: repo if len(owners[repo.split("/")[-1].lower()]) > 1 else repo.split("/")[-1] for repo in repos}
+
+
 def shell(title: str, back: tuple[str, str], body: str) -> str:
     """An evidence page: noindex, a link back to the scenario page, then the body."""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

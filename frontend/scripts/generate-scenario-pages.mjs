@@ -23,8 +23,8 @@ import { RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
 import { installCommands } from "./skill-install.mjs";
 import { kindsFor, kindAttrs, kindLabel, kindBarHtml, KIND_SCRIPT, descZh, descEn } from "./scenario-kinds.mjs";
 import { videoHtml, videoLd } from "./scenario-video.mjs";
-import { methodHtml, methodLd, hasMethod } from "./scenario-method.mjs";
-import { runsFor, extraRunsFor, runLineHtml, runsSectionHtml } from "./scenario-runs.mjs";
+import { methodHtml, methodLd, hasMethod, testAuthorHtml } from "./scenario-method.mjs";
+import { runsFor, extraRunsFor, runLineHtml, runsSectionHtml, lastTestDate } from "./scenario-runs.mjs";
 import { explainerHtml } from "./scenario-explainer.mjs";
 import { SUB_SKILL_MANIFEST } from "./sub-skills.mjs";
 import { subSkillPath, subSkillUrl, subSkillInstall } from "../src/lib/subSkillMeta.mjs";
@@ -36,7 +36,7 @@ import { relatedScenarios } from "./scenario-related.mjs";
 import { buildScenarioTitle } from "./scenario-title.mjs";
 import {
   INITIAL_CARDS, splitScenarioCards, serializeOverflowCards,
-  moreCardsButtonHtml, MORE_CARDS_SCRIPT,
+  moreCardsButtonHtml, MORE_CARDS_SCRIPT, cardNamer,
 } from "./scenario-cards.mjs";
 import {
   expandedRelatedScenarios, scenarioComparisonsHtml, resourcesHtml,
@@ -143,7 +143,7 @@ function leadLabel(skills) {
   return (s) => (repeats ? s.repo_full_name : name(s));
 }
 
-const CSS_VERSION = "20261126";
+const CSS_VERSION = "20261205";
 /** Bump when a change to this generator changes what every /best/ page says or links
  *  to, so each page's sitemap lastmod moves with it (scenario-modified.mjs). */
 const TEMPLATE_REV = "2026-11-26";
@@ -647,6 +647,7 @@ function buildScenarioHtml(scenario, skills, assetTags, allScenarios, allSkills 
 
   const run = runsFor(scenario.slug);   // end-to-end test results, when the page has them
   const extraRuns = extraRunsFor(scenario.slug);   // further tests on the page (anti-slop: the interface test)
+  const testedOn = lastTestDate([run, ...extraRuns]);   // "Last reviewed" is never older than this
   const testedCount = run ? Object.keys(run.runs || {}).length : 0;
 
   // Buyer-query aligned <title> ("Best ...") within Google's 60-character budget,
@@ -774,6 +775,7 @@ function buildScenarioHtml(scenario, skills, assetTags, allScenarios, allSkills 
   const twoWeeksAgo = Date.now() - 14 * 24 * 60 * 60 * 1000;
   const scenarioKinds = kindsFor(scenario.slug);
   const cards = [...skills, ...subCards];
+  const shownName = cardNamer(cards);   // owner/repo where two repos on the list share a name
   const { initial: initialCards, overflow: overflowCards } = splitScenarioCards(cards, INITIAL_CARDS);
   const runLinesOf = (s) => [run, ...extraRuns].map((x) => runLineHtml(x, s)).join("");
   const moreCards = overflowCards.length
@@ -782,6 +784,7 @@ function buildScenarioHtml(scenario, skills, assetTags, allScenarios, allSkills 
         scenarioKinds,
         twoWeeksAgo,
         runLines: runLinesOf,
+        nameOf: shownName,
       })
     : [];
   const skillCardsHtml = initialCards.map((s, i) => {
@@ -821,7 +824,7 @@ function buildScenarioHtml(scenario, skills, assetTags, allScenarios, allSkills 
         <div class="bp-sc-head">
           <div>
             <span class="bp-rank ${i < 3 ? "bp-rank--gold" : "bp-rank--gray"} bp-sc-rank">${i + 1}</span>
-            <a class="bp-card-title bp-sc-title" href="${esc(titleUrl)}">${esc(displayName(s.repo_full_name, s.repo_name))}</a>${isNew ? biSpan("NEW", "新", { attrs: 'class="bp-badge-new"' }) : ""}
+            <a class="bp-card-title bp-sc-title" href="${esc(titleUrl)}">${esc(shownName(s))}</a>${isNew ? biSpan("NEW", "新", { attrs: 'class="bp-badge-new"' }) : ""}
             <span class="bp-sc-by" data-en="by ${esc(s.author_name)}" data-zh="作者 ${esc(s.author_name)}">by ${esc(s.author_name)}</span>
           </div>
           <div class="bp-card-meta">
@@ -844,9 +847,11 @@ function buildScenarioHtml(scenario, skills, assetTags, allScenarios, allSkills 
   // language and license are on each skill's page. Next to the kind badge the card's
   // language read "Python MCP Server" (61 times on mcp-database, top of its 3-word list),
   // so cards no longer show it either.
-  const compRows = skills.slice(0, COMPARE_ROWS).map((s) => {
+  const compSkills = skills.slice(0, COMPARE_ROWS);
+  const compName = cardNamer(compSkills);
+  const compRows = compSkills.map((s) => {
     return `<tr>
-          <td><a href="/skill/${esc(s.repo_full_name)}/" style="font-weight:500">${esc(displayName(s.repo_full_name, s.repo_name))}</a></td>
+          <td><a href="/skill/${esc(s.repo_full_name)}/" style="font-weight:500">${esc(compName(s))}</a></td>
           <td style="text-align:right">&#9733; ${starsK(s.stars)}</td>
           <td style="text-align:right">${s.score ? Math.round(s.score) : "\u2014"}</td>
         </tr>`;
@@ -907,7 +912,7 @@ ${itemListLd}
 ${breadcrumbLd}
   </script>
 ${videoLd(scenario)}
-${methodLd(scenario, pageUrl)}
+${methodLd(scenario, pageUrl, testedOn)}
 
   <!-- Static page: no SPA JavaScript, CSS only -->
   <link rel="stylesheet" href="/best-pages.css?v=${CSS_VERSION}" />
@@ -948,8 +953,9 @@ ${methodLd(scenario, pageUrl)}
       ${videoHtml(scenario)}
 
       ${runsSectionHtml(run)}${extraRuns.map(runsSectionHtml).join("")}
+      ${run && !hasMethod(scenario, scenarioKinds) ? testAuthorHtml(testedOn) : ""}
 
-      ${hasMethod(scenario, scenarioKinds) ? methodHtml(scenario, cards, scenarioKinds) : buildAeoSection(scenario, skills, year)}
+      ${hasMethod(scenario, scenarioKinds) ? methodHtml(scenario, cards, scenarioKinds, testedOn) : buildAeoSection(scenario, skills, year)}
 
       ${cautionHtml(scenario)}
 

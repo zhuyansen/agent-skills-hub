@@ -247,3 +247,27 @@ def test_the_token_check_retries_a_dropped_connection(monkeypatch):
     monkeypatch.setattr(pd.time, "sleep", lambda seconds: None)
     response, error = pd._rate_limit("tok")
     assert response.ok and error is None and len(calls) == pd.RETRIES
+
+
+# ── Named rows (--repo) ───────────────────────────────────────────────────────────────
+
+def test_named_rows_are_probed_whatever_the_queue_says():
+    gone = (286589, "lucasito92/delta-executor-pc", 250, ROW.last_synced, CREATED)
+    conn = Conn(rows=[gone])
+    assert pd.fetch_named(conn, ("lucasito92/delta-executor-pc",)) == [pd.Candidate(*gone)]
+    sql, params = conn.log[0]
+    assert "WHERE repo_full_name = ANY(%(names)s)" in flat(sql)
+    assert params == {"names": ["lucasito92/delta-executor-pc"]}
+    assert "last_synced <" not in flat(pd.NAMED_SQL) and "repo_status_checked_at" not in flat(pd.NAMED_SQL)
+
+
+def test_repo_option_takes_the_named_rows_instead_of_the_queue(monkeypatch):
+    conn = Conn(rows=[(286589, "lucasito92/delta-executor-pc", 250, ROW.last_synced, CREATED)])
+    monkeypatch.setattr(pd, "connect", lambda: conn)
+    monkeypatch.setattr(sys, "argv", ["probe_dead_repos.py", "--repo", "lucasito92/delta-executor-pc", "--write"])
+    args = pd.parse_args()
+    assert args.repo == ["lucasito92/delta-executor-pc"] and args.write
+    assert [r.name for r in pd.load_candidates(args)] == ["lucasito92/delta-executor-pc"]
+    assert flat(conn.log[0][0]) == flat(pd.NAMED_SQL) and conn.closed
+    monkeypatch.setattr(sys, "argv", ["probe_dead_repos.py"])
+    assert pd.parse_args().repo == []

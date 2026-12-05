@@ -17,6 +17,11 @@
  * Plain .mjs (types in enterpriseCopy.d.mts) so scripts/generate-static-pages.mjs
  * can pre-render the same copy into the /enterprise/ shell for crawlers.
  */
+import { EARLY_BIRD_OPEN, PRO_LABEL_PRICE, USD_PRICING, zhPrice } from "../lib/pricing.mjs";
+
+// Prices come from pricing.mjs, so the Pro tier follows its early-bird switch (2026-12-05).
+const PRO_UNIT_EN = EARLY_BIRD_OPEN ? `· early supporter (standard ${USD_PRICING.proStandard})` : "· per year";
+const PRO_UNIT_ZH = EARLY_BIRD_OPEN ? `· 早鸟价（标准价 ${zhPrice(USD_PRICING.proStandard)}）` : "· 按年";
 
 const ORGS = [
   "Anthropic",
@@ -207,8 +212,8 @@ export const EN = {
       },
       {
         name: "Pro",
-        price: "$29/yr",
-        unit: "· early supporter (standard $49/yr)",
+        price: PRO_LABEL_PRICE,
+        unit: PRO_UNIT_EN,
         href: "/pro/",
         features: [
           "Everything in Free",
@@ -217,11 +222,11 @@ export const EN = {
           "CLI & MCP API key",
           "Email support",
         ],
-        cta: "Go Pro ($29/yr) →",
+        cta: `Go Pro (${PRO_LABEL_PRICE}) →`,
       },
       {
         name: "Team CI Gate",
-        price: "$49/mo",
+        price: USD_PRICING.ciGate,
         unit: "· 3–20 engineers · self-serve",
         href: "/ci-gate/",
         features: [
@@ -567,8 +572,8 @@ export const ZH = {
       },
       {
         name: "Pro",
-        price: "$29/年",
-        unit: "· 早鸟价（标准价 $49/年）",
+        price: zhPrice(PRO_LABEL_PRICE),
+        unit: PRO_UNIT_ZH,
         href: "/pro/",
         features: [
           "免费版全部功能",
@@ -577,11 +582,11 @@ export const ZH = {
           "CLI & MCP API Key",
           "邮件支持",
         ],
-        cta: "开通 Pro ($29/年) →",
+        cta: `开通 Pro (${zhPrice(PRO_LABEL_PRICE)}) →`,
       },
       {
         name: "团队 CI 门禁",
-        price: "$49/月",
+        price: zhPrice(USD_PRICING.ciGate),
         unit: "· 3–20 人工程团队 · 自助开通",
         href: "/ci-gate/",
         features: [

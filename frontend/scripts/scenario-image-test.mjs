@@ -10,6 +10,8 @@
  * Pictures are lazy-loaded with their size set, so nothing shifts as they arrive.
  */
 import { esc, biAttrs } from "./shared-utils.mjs";
+import { listNames } from "../src/lib/repoBrand.mjs";
+import { withStarLabel } from "./scenario-stars.mjs";
 
 const span = ([en, zh]) => `<span ${biAttrs(en, zh)}>${esc(en)}</span>`;
 const th = ([en, zh]) => `<th ${biAttrs(en, zh)}>${esc(en)}</th>`;
@@ -81,12 +83,13 @@ function imageRow(run, repo, r, shown) {
 // Buttons show one result at a time; rows stay as they are until the script runs.
 const FILTER_SCRIPT = `<script>(function(){var b=document.querySelector(".bp-im-filter");if(!b)return;var rows=document.querySelectorAll(".bp-im-table tbody tr");b.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var f=t.dataset.f;b.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===t))});rows.forEach(function(r){r.hidden=!(f==="all"||r.dataset.g===f||(f==="own"&&r.dataset.look==="own"))})})})();</script>`;
 
-/** The results table with its filter; rows that share a repo name ("gpt-image-2-skill") show the owner too. */
-export function imageTableHtml(run, ran) {
-  const count = {};
-  for (const [repo] of ran) count[repo.split("/")[1]] = (count[repo.split("/")[1]] || 0) + 1;
-  const shown = (repo) => (count[repo.split("/")[1]] > 1 ? repo : repo.split("/")[1]);
-  const head = [run.name_col, ...run.columns].map(th).join("");
+/** The results table with its filter. A repo name another entry of the test shares, in any case, shows the
+ *  owner too: "gpt-image-2-skill" twice, "kiln" in the table and "Kiln" in the not-run list (`all`). */
+export function imageTableHtml(run, ran, all = ran) {
+  const bare = (repo) => repo.split("/")[1];
+  const names = listNames(all.map(([repo]) => [repo, bare(repo)]));
+  const shown = (repo) => names(repo, bare(repo));
+  const head = [withStarLabel(run.name_col), ...run.columns].map(th).join("");
   const body = ran.map(([repo, r]) => imageRow(run, repo, r, shown(repo))).join("");
   return `${filterBar(run, ran)}<div class="bp-table-wrap"><table class="bp-table bp-tr-table bp-im-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>${FILTER_SCRIPT}`;
 }

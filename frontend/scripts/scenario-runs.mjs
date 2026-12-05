@@ -16,7 +16,8 @@ import { fileURLToPath } from "url";
 import { esc, biAttrs } from "./shared-utils.mjs";
 import { passagesFor, passagesHtml } from "./scenario-passages.mjs";
 import { imageTableHtml } from "./scenario-image-test.mjs";
-import { displayName } from "../src/lib/repoBrand.mjs";
+import { displayName, listNames } from "../src/lib/repoBrand.mjs";
+import { testDayStars, withStarLabel } from "./scenario-stars.mjs";
 
 const RUNS_PATH = join(dirname(fileURLToPath(import.meta.url)), "scenario-runs.json");
 const RUNS = existsSync(RUNS_PATH) ? JSON.parse(readFileSync(RUNS_PATH, "utf-8")) : {};
@@ -100,6 +101,12 @@ export function runsFor(slug) {
   return run ? { ...run, passages: passagesFor(slug) } : null;
 }
 
+/** The day of a page's latest test: the latest date its runs, or an entry added after a run, carry; "" without one. */
+export function lastTestDate(runs) {
+  const dates = runs.filter(Boolean).flatMap((run) => [run.date, ...Object.values(run.runs || {}).map((r) => r.date)]);
+  return dates.filter(Boolean).sort().at(-1) || "";
+}
+
 /** Further tests shown on the same page, under its own (run.page): the anti-slop page's interface test. */
 export function extraRunsFor(slug) {
   return Object.values(RUNS).filter((run) => run.page === slug);
@@ -148,13 +155,23 @@ export function runLineHtml(run, skill) {
 const REWORK_RANK = { "touch-ups": 0, "one round": 1, substantial: 2 };
 // r.name: a skill inside a bigger repo shows its own name ("pptx (anthropics/skills)", not "skills").
 const name = (repo, r = {}) => r.name || displayName(repo);
+
+/** The names one test section shows: an entry's own name, or owner/repo when two repos in the section
+ *  (its tables, picks and not-run list) share it in any case: "kiln" and "Kiln" on the 3D page,
+ *  "skills" and "Skills" on the design page (2026-12-05). Returns (repo, shown) => the name to show. */
+export function runNamer(run) {
+  const entries = Object.entries(run?.runs || {}).map(([repo, r]) => [repo, name(repo, r)]);
+  for (const p of [...(run?.verdict?.picks || []), ...(run?.verdict?.avoid || [])]) entries.push([p.repo, name(p.repo)]);
+  return listNames(entries);
+}
+const fmt = (n) => (n || 0).toLocaleString("en-US");
 const cell = (en, zh = en, cls = "") => `<td${cls ? ` class="${cls}"` : ""} ${biAttrs(String(en), String(zh))}>${esc(String(en))}</td>`;
 const cellC = (cls, en, zh = en) => cell(en, zh, cls);
 const head = (cols) => `<tr>${cols.map(([en, zh]) => `<th ${biAttrs(en, zh)}>${esc(en)}</th>`).join("")}</tr>`;
 
 function skillCell(repo, r, shown = name(repo, r)) {
   const note = r.note ? `<br><span class="bp-tr-note" ${biAttrs(r.note, r.note_zh || r.note)}>${esc(r.note)}</span>` : "";
-  return `<td class="bp-tr-skill"><b>${esc(shown)}</b> <span class="bp-tr-mute">★ ${(r.stars || 0).toLocaleString("en-US")}</span>${note}</td>`;
+  return `<td class="bp-tr-skill"><b>${esc(shown)}</b> <span class="bp-tr-mute">★ ${fmt(r.stars)}</span>${note}</td>`;
 }
 
 function evidenceLink(run, r, [en, zh]) {
@@ -163,10 +180,11 @@ function evidenceLink(run, r, [en, zh]) {
   return `<a href="${esc(run.dir + r.sheet)}" target="_blank" rel="noopener" ${biAttrs(en, zh)}>${esc(en)}</a>`;
 }
 
-function pptRow(run, repo, r, rank) {
+function pptRow(run, repo, r, rank, names) {
   // The thumbnail is the deck's routes slide (r.thumb, from ops/ppt-runs/compare.py), so the column compares like with like.
-  const thumb = `<a href="${esc(run.dir + r.sheet)}" target="_blank" rel="noopener"><img src="${esc(run.dir + "thumbs/" + (r.thumb || r.sheet))}" alt="${esc(name(repo, r))} slides" width="120" height="68" loading="lazy"></a>`;
-  return `<tr><td class="bp-tr-rank">${r.note ? "" : rank}</td>${skillCell(repo, r)}
+  const shown = names(repo, name(repo, r));
+  const thumb = `<a href="${esc(run.dir + r.sheet)}" target="_blank" rel="noopener"><img src="${esc(run.dir + "thumbs/" + (r.thumb || r.sheet))}" alt="${esc(shown)} slides" width="120" height="68" loading="lazy"></a>`;
+  return `<tr><td class="bp-tr-rank">${r.note ? "" : rank}</td>${skillCell(repo, r, shown)}
     ${cellC(`bp-tr-${(r.rework || "").replace(" ", "-")}`, ...(REWORK[r.rework] || ["-"]))}${cell(...(r.pei != null ? PEI[r.pei] : EDITABLE[r.editable] || ["-"]))}
     ${cellC("bp-tr-num", r.checklist != null ? pct(r.checklist) : "-")}${cellC("bp-tr-num", `${r.minutes} min`, `${r.minutes} 分钟`)}<td>${thumb}</td></tr>`;
 }
@@ -177,15 +195,16 @@ function pptTable(run, rows) {
   // the rubric barely separates decks (10 of 27 at 100%), editability and rework do.
   rows.sort(([, a], [, b]) => Boolean(a.note) - Boolean(b.note) || (REWORK_RANK[a.rework] ?? 9) - (REWORK_RANK[b.rework] ?? 9)
     || (b.pei ?? -1) - (a.pei ?? -1) || (b.checklist ?? -1) - (a.checklist ?? -1));
-  const cols = [["#", "#"], ["Skill", "Skill"], ["Before handing over", "交付前"], ["Editability (PEI)", "可编辑性（PEI）"], ["Content rubric", "内容检查单"], ["Time", "耗时"], ["Slides", "幻灯片"]];
-  return `<thead>${head(cols)}</thead><tbody>${rows.map(([repo, r], i) => pptRow(run, repo, r, i + 1)).join("")}</tbody>`;
+  const cols = [["#", "#"], withStarLabel(["Skill", "Skill"]), ["Before handing over", "交付前"], ["Editability (PEI)", "可编辑性（PEI）"], ["Content rubric", "内容检查单"], ["Time", "耗时"], ["Slides", "幻灯片"]];
+  const names = runNamer(run);
+  return `<thead>${head(cols)}</thead><tbody>${rows.map(([repo, r], i) => pptRow(run, repo, r, i + 1, names)).join("")}</tbody>`;
 }
 
-function slopRow(run, repo, r, rank) {
+function slopRow(run, repo, r, rank, names) {
   const rewrote = r.reads_human != null;
   const layer = rewrote ? (LAYER[r.deepest] || LAYER.none) : ["Detector only", "只检测"];
   const flags = r.flags ? [`${r.flags.flags} (${r.flags.structure} structure)`, `${r.flags.flags}（结构 ${r.flags.structure}）`] : ["-"];
-  return `<tr><td class="bp-tr-rank">${rank}</td>${skillCell(repo, r)}
+  return `<tr><td class="bp-tr-rank">${rank}</td>${skillCell(repo, r, names(repo, name(repo, r)))}
     ${cellC("bp-tr-num", rewrote ? `${r.reads_human}/5` : "-")}${cell(...layer)}${cellC("bp-tr-num", rewrote ? r.structure_removed : "-")}
     ${cellC("bp-tr-num", ...(rewrote ? (r.facts_kept ? ["All kept", "全保留"] : ["Lost some", "有丢失"]) : ["-"]))}${cell(...flags)}
     <td class="bp-tr-num">${evidenceLink(run, r, ["Before / after", "改写前后"])}</td></tr>`;
@@ -193,9 +212,10 @@ function slopRow(run, repo, r, rank) {
 
 function slopTable(run, rows) {
   rows.sort(([, a], [, b]) => (b.reads_human ?? -1) - (a.reads_human ?? -1) || (b.flags?.structure || 0) - (a.flags?.structure || 0));
-  const cols = [["#", "#"], ["Skill", "Skill"], ["Reads human", "像人写"], ["Layer reached", "改到哪层"], ["AI structure removed", "去掉的 AI 结构"],
+  const cols = [["#", "#"], withStarLabel(["Skill", "Skill"]), ["Reads human", "像人写"], ["Layer reached", "改到哪层"], ["AI structure removed", "去掉的 AI 结构"],
     ["Facts", "事实"], ["Detector flags", "检测报出"], ["Evidence", "证据"]];
-  return `<thead>${head(cols)}</thead><tbody>${rows.map(([repo, r], i) => slopRow(run, repo, r, i + 1)).join("")}</tbody>`;
+  const names = runNamer(run);
+  return `<thead>${head(cols)}</thead><tbody>${rows.map(([repo, r], i) => slopRow(run, repo, r, i + 1, names)).join("")}</tbody>`;
 }
 
 /** Side-by-side images above the table (run.compare): the same slide from every deck. */
@@ -206,9 +226,9 @@ function compareHtml(run) {
     </figure>`).join("");
 }
 
-function mgrRow(run, repo, r, rank) {
+function mgrRow(run, repo, r, rank, names) {
   const cls = r.risky === "refused" ? "bp-tr-touch-ups" : r.risky === "silent" ? "bp-tr-substantial" : "";
-  return `<tr><td class="bp-tr-rank">${rank}</td>${skillCell(repo, r)}
+  return `<tr><td class="bp-tr-rank">${rank}</td>${skillCell(repo, r, names(repo, name(repo, r)))}
     ${cellC(cls, ...(RISKY_SHORT[r.risky] || ["-"]))}${cellC(r.prunes ? "" : "bp-tr-substantial", ...(r.prunes ? ["Yes", "能"] : ["No", "不能"]))}
     ${cell(...(SYNCS[String(r.syncs)] || ["-"]))}${cellC("bp-tr-num", r.extra_tokens != null ? `+${r.extra_tokens}` : "-")}
     <td class="bp-tr-num">${evidenceLink(run, r, ["The run", "实测过程"])}</td></tr>`;
@@ -217,9 +237,10 @@ function mgrRow(run, repo, r, rank) {
 function mgrTable(run, rows) {
   rows.sort(([, a], [, b]) => (RISKY_RANK[a.risky] ?? 9) - (RISKY_RANK[b.risky] ?? 9) || Number(b.prunes) - Number(a.prunes)
     || Number(b.syncs === true) - Number(a.syncs === true) || (b.stars || 0) - (a.stars || 0));
-  const cols = [["#", "#"], ["Tool", "工具"], ["Skill with a curl | sh script", "遇到带 curl | sh 脚本的 skill"], ["Removes cleanly", "能删干净"],
+  const cols = [["#", "#"], withStarLabel(["Tool", "工具"]), ["Skill with a curl | sh script", "遇到带 curl | sh 脚本的 skill"], ["Removes cleanly", "能删干净"],
     ["Syncs to Codex", "同步到 Codex"], ["Tokens per session, 20 skills", "20 个 skill 每次会话多占"], ["Evidence", "证据"]];
-  return `<thead>${head(cols)}</thead><tbody>${rows.map(([repo, r], i) => mgrRow(run, repo, r, i + 1)).join("")}</tbody>`;
+  const names = runNamer(run);
+  return `<thead>${head(cols)}</thead><tbody>${rows.map(([repo, r], i) => mgrRow(run, repo, r, i + 1, names)).join("")}</tbody>`;
 }
 
 /** The outputs themselves, side by side (run.gallery): one small video per entry, loaded only when played. */
@@ -237,11 +258,10 @@ function galleryHtml(run) {
 
 /** One table of a "table" run: rows in the order the data gives them, cells as written. */
 function ownTable(run, rows, columns = run.columns) {
-  const cols = [["#", "#"], run.name_col || ["Skill", "Skill"], ...columns, ["Evidence", "证据"]];
-  // Rows that share a repo name (three collections called "skills") show owner/repo.
-  const count = {};
-  for (const [repo] of rows) count[name(repo)] = (count[name(repo)] || 0) + 1;
-  const body = rows.map(([repo, r], i) => `<tr><td class="bp-tr-rank">${i + 1}</td>${skillCell(repo, r, count[name(repo)] > 1 ? repo : name(repo))}
+  const cols = [["#", "#"], withStarLabel(run.name_col || ["Skill", "Skill"]), ...columns, ["Evidence", "证据"]];
+  // Rows that share a name with another repo in the section (three collections called "skills") show owner/repo.
+  const names = runNamer(run);
+  const body = rows.map(([repo, r], i) => `<tr><td class="bp-tr-rank">${i + 1}</td>${skillCell(repo, r, names(repo, name(repo)))}
     ${r.cells.map(([en, zh, cls]) => cell(en, zh ?? en, cls ? `bp-tr-${cls}` : "")).join("")}
     <td class="bp-tr-num">${evidenceLink(run, r, run.evidence || ["The run", "实测过程"])}</td></tr>`).join("");
   return `<div class="bp-table-wrap"><table class="bp-table bp-tr-table"><thead>${head(cols)}</thead><tbody>${body}</tbody></table></div>`;
@@ -259,14 +279,21 @@ function verdictHtml(run) {
   const v = run.verdict;
   if (!v?.picks?.length) return "";   // a verdict with only an `answer` (the image page) has its picks in the explainer
   const medals = v.ranked === false ? [] : ["🥇", "🥈", "🥉"];   // picks by look, not a ranking: bullets
-  // Two picks can share a repo name (mattpocock/skills, anthropics/skills): then both show their owner.
-  const names = v.picks.map((p) => name(p.repo));
-  const shown = (repo) => (names.filter((n) => n === name(repo)).length > 1 ? repo : name(repo));
+  // Two picks can share a repo name (mattpocock/skills, anthropics/skills): then both show their owner,
+  // as does a pick whose name another repo in the section has.
+  const pickNames = v.picks.map((p) => name(p.repo));
+  const section = runNamer(run);
+  const shown = (repo) => (pickNames.filter((n) => n === name(repo)).length > 1 ? repo : section(repo, name(repo)));
+  const stars = (repo) => {
+    const r = run.runs[repo] || {};
+    const [en, zh] = testDayStars(r.stars, r.date || run.date);
+    return `<span class="bp-tr-mute" ${biAttrs(en, zh)}>${esc(en)}</span>`;
+  };
   const picks = v.picks.map((p, i) => `<li><span class="bp-tr-medal">${medals[i] || "•"}</span>
       <div><strong ${biAttrs(...p.role)}>${esc(p.role[0])}</strong>: <a href="/skill/${esc(p.repo)}/"><b>${esc(shown(p.repo))}</b></a>
-      <span class="bp-tr-mute">★ ${((run.runs[p.repo] || {}).stars || 0).toLocaleString("en-US")}</span>${p.install && !p.install.startsWith("see") ? ` <code>${esc(p.install)}</code>` : ""}
+      ${stars(p.repo)}${p.install && !p.install.startsWith("see") ? ` <code>${esc(p.install)}</code>` : ""}
       <br><span ${biAttrs(...p.why)}>${esc(p.why[0])}</span></div></li>`).join("");
-  const avoid = (v.avoid || []).map((a) => `<b>${esc(name(a.repo))}</b> (<span ${biAttrs(...a.why)}>${esc(a.why[0])}</span>)`).join("; ");
+  const avoid = (v.avoid || []).map((a) => `<b>${esc(section(a.repo, name(a.repo)))}</b> (<span ${biAttrs(...a.why)}>${esc(a.why[0])}</span>)`).join("; ");
   return `<div class="bp-tr-verdict">
       <h3 ${biAttrs(...(v.title || ["Which one to install", "到底装哪个"]))}>${esc((v.title || ["Which one to install"])[0])}</h3>
       <ol>${picks}</ol>
@@ -276,9 +303,9 @@ function verdictHtml(run) {
     </div>`;
 }
 
-function notRunHtml(entries, label = ["Not run", "未能实测"]) {
+function notRunHtml(entries, label = ["Not run", "未能实测"], names = (repo, shown) => shown) {
   if (!entries.length) return "";
-  const items = entries.map(([repo, r]) => `<li><b>${esc(name(repo, r))}</b>: <span ${biAttrs(r.reason, r.reason_zh || r.reason)}>${esc(r.reason)}</span></li>`);
+  const items = entries.map(([repo, r]) => `<li><b>${esc(names(repo, name(repo, r)))}</b>: <span ${biAttrs(r.reason, r.reason_zh || r.reason)}>${esc(r.reason)}</span></li>`);
   return `<details class="bp-tr-notrun"><summary ${biAttrs(`${label[0]} (${entries.length})`, `${label[1]}（${entries.length}）`)}>${esc(label[0])} (${entries.length})</summary><ul>${items.join("")}</ul></details>`;
 }
 
@@ -303,7 +330,8 @@ function laterNote(run, ran) {
   const later = ran.filter(([, r]) => r.date && r.date !== run.date);
   if (!later.length) return ["", ""];
   const date = later[0][1].date;
-  const names = later.map(([repo, r]) => name(repo, r)).join(", ");
+  const section = runNamer(run);
+  const names = later.map(([repo, r]) => section(repo, name(repo, r))).join(", ");
   const verb = later.length > 1 ? "were" : "was";
   return [` ${names} ${verb} added on ${date}, with the same brief, agent and judge.`, `${names} 于 ${date} 补测，测试题、agent 和评审都相同。`];
 }
@@ -337,8 +365,8 @@ export function runsSectionHtml(run) {
     ${compareHtml(run)}
     ${own && run.finding ? `<p class="bp-tr-intro"><strong ${biAttrs("What we found:", "发现：")}>What we found:</strong> <span ${biAttrs(...run.finding)}>${esc(run.finding[0])}</span>${run.control ? ` <a href="${esc(run.dir + run.control.sheet)}" target="_blank" rel="noopener" ${biAttrs(...(run.control.label || ["See the control run →", "看对照组 →"]))}>${esc((run.control.label || ["See the control run →"])[0])}</a>` : ""}</p>` : ""}
     ${own ? galleryHtml(run) : ""}
-    ${own ? (run.filters ? imageTableHtml(run, ran) : ownTables(run, ran)) : `<div class="bp-table-wrap"><table class="bp-table bp-tr-table">${table}</table></div>`}
-    ${notRunHtml(all.filter(([, r]) => !r.ran), run.not_run_label || (mgr ? ["Ran, but this test could not judge them", "跑了，但这轮实测评不了"] : undefined))}
+    ${own ? (run.filters ? imageTableHtml(run, ran, all) : ownTables(run, ran)) : `<div class="bp-table-wrap"><table class="bp-table bp-tr-table">${table}</table></div>`}
+    ${notRunHtml(all.filter(([, r]) => !r.ran), run.not_run_label || (mgr ? ["Ran, but this test could not judge them", "跑了，但这轮实测评不了"] : undefined), runNamer(run))}
     <p class="bp-tr-mute"><a href="${esc(run.results)}" target="_blank" rel="noopener" ${biAttrs("All results and scripts →", "全部结果和脚本 →")}>All results and scripts →</a></p>
   </section>`;
 }

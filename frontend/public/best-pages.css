@@ -647,7 +647,9 @@
 .bp-tr { margin: 32px 0; }
 .bp-tr-intro { color: var(--bp-text-secondary); font-size: 14px; margin: 0 0 12px; }
 .bp-tr-table td, .bp-tr-table th { vertical-align: middle; font-size: 13px; }
-.bp-tr-table th { white-space: nowrap; }
+/* Headers wrap: later tests have long ones ("Risky stopped, prompts skipped (of 8)"), and kept on one line they
+   pushed the hooks table to 1,579px in an 860px column at 1920px (2026-12-05). A table that fits is unchanged. */
+.bp-tr-table th { white-space: normal; }
 .bp-tr-table img { display: block; border-radius: 4px; border: 1px solid var(--bp-border); }
 .bp-tr-skill { min-width: 11em; }
 .bp-tr-num { white-space: nowrap; }

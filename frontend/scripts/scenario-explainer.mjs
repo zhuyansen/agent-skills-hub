@@ -19,7 +19,8 @@
  */
 import { SITE, esc, starsK, biAttrs } from "./shared-utils.mjs";
 import { modelsHtml, baselineHtml, pickFigureHtml } from "./scenario-image-test.mjs";
-import { displayName } from "../src/lib/repoBrand.mjs";
+import { displayName, listNames } from "../src/lib/repoBrand.mjs";
+import { todayStars } from "./scenario-stars.mjs";
 
 const P_STYLE = "color:var(--bp-text-secondary);line-height:1.8;font-size:15px;margin:0 0 12px";
 const H3_STYLE = "font-size:17px;margin:18px 0 6px";
@@ -38,9 +39,13 @@ function whatHtml(w) {
 // A listed repo the page no longer carries (renamed, removed) is skipped, not linked to a 404.
 // `label` overrides the shown name when the repo name alone says nothing (scenario-labs/skills is "skills").
 // With a test run that published pictures (the image page), each pick shows what it drew.
-function itemHtml(item, rank, s, run) {
-  const link = `<a href="${SITE}/skill/${esc(s.repo_full_name)}/" style="color:var(--bp-link);text-decoration:none">${esc(item.label || displayName(s.repo_full_name, s.repo_name))}</a>`;
-  const meta = `<span style="color:var(--bp-text-muted);font-size:13px;font-weight:400"> ★ ${starsK(s.stars)}</span>`;
+// On a tested page the count says it is today's: the test section gives the one from the test day.
+function itemHtml(item, rank, s, run, names) {
+  const shown = names(s.repo_full_name, item.label || displayName(s.repo_full_name, s.repo_name));
+  const link = `<a href="${SITE}/skill/${esc(s.repo_full_name)}/" style="color:var(--bp-link);text-decoration:none">${esc(shown)}</a>`;
+  const k = starsK(s.stars);
+  const [en, zh] = run ? todayStars(k) : [`★ ${k}`, `★ ${k}`];
+  const meta = ` <span style="color:var(--bp-text-muted);font-size:13px;font-weight:400" ${biAttrs(en, zh)}>${esc(en)}</span>`;
   return `<h3 style="${H3_STYLE}">${rank}${link}${meta}</h3>
         ${para(item.line, item.line_zh)}${pickFigureHtml(run, s.repo_full_name)}`;
 }
@@ -49,7 +54,8 @@ function topHtml(t, skills, run) {
   const byRepo = new Map(skills.map((s) => [s.repo_full_name.toLowerCase(), s]));
   // Numbered by position among the picks the page still carries, so a dropped one leaves no gap.
   const kept = t.items.map((item) => [item, byRepo.get(item.repo.toLowerCase())]).filter(([, s]) => s);
-  const items = kept.map(([item, s], i) => itemHtml(item, t.numbered === false ? "" : `${i + 1}. `, s, run));
+  const names = listNames(kept.map(([item, s]) => [s.repo_full_name, item.label || displayName(s.repo_full_name, s.repo_name)]));
+  const items = kept.map(([item, s], i) => itemHtml(item, t.numbered === false ? "" : `${i + 1}. `, s, run, names));
   if (!items.length) return "";
   const note = t.note ? para(t.note, t.note_zh, `${P_STYLE};font-size:13px`) : "";
   return `<section id="top-picks" style="margin:32px 0">

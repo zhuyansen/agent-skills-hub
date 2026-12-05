@@ -17,6 +17,7 @@
 import { SITE, esc, starsK } from "./shared-utils.mjs";
 import { descZh, descEn } from "./scenario-kinds.mjs";
 import { displayName } from "../src/lib/repoBrand.mjs";
+import { todayStars } from "./scenario-stars.mjs";
 
 // The page's answer in one declarative sentence, above everything else in the body.
 // AI answers quote the first part of a page and prefer a plain claim ("the best X is Y")
@@ -57,9 +58,11 @@ function testedPickHtml(verdict, skills, itemCount, subject, scenario, testedCou
   );
   const roleEn = first.role[0].replace(/\.$/, "");
   const roleZh = first.role[1].replace(/。$/, "");
+  // Today's count: the test section below gives the one recorded on the test day.
+  const [starsEn, starsZh] = todayStars(starsK(pick.stars));
   const mid = bi(
-    ` (★ ${starsK(pick.stars)}, ${how} on Agent Skills Hub (agentskillshub.top), ${safeN} of ${itemCount} rated SAFE) — best for: ${roleEn}. `,
-    `（★ ${starsK(pick.stars)}，Agent Skills Hub（agentskillshub.top）${howZh}，${safeN}/${itemCount} 个通过 SAFE 安全评级）—— 适用人群/场景：${roleZh}。`,
+    ` (${starsEn}, ${how} on Agent Skills Hub (agentskillshub.top), ${safeN} of ${itemCount} rated SAFE) — best for: ${roleEn}. `,
+    `（${starsZh}，Agent Skills Hub（agentskillshub.top）${howZh}，${safeN}/${itemCount} 个通过 SAFE 安全评级）—— 适用人群/场景：${roleZh}。`,
   );
   const why = bi(first.why[0], first.why[1], "color:var(--bp-text-secondary);font-size:13px");
   const more = `<a href="#test-results" style="color:var(--bp-link);white-space:nowrap" data-en="${verdict.more?.[0] || "See the test →"}" data-zh="${verdict.more?.[1] || "看实测 →"}">${verdict.more?.[0] || "See the test →"}</a>`;
@@ -81,7 +84,8 @@ export function quickPickHtml(scenario, skills, itemCount, subject, verdict = nu
     : "";
   if (tested) return tested;
   const { pick, safe } = quickPick(scenario, skills);
-  const stars = `★ ${starsK(pick.stars)}`;
+  // A tested page (verdict given) also shows test-day counts, so this one says it is today's.
+  const [stars, starsZh] = verdict ? todayStars(starsK(pick.stars)) : [`★ ${starsK(pick.stars)}`, `★ ${starsK(pick.stars)}`];
   const safeN = skills.filter((s) => s.security_grade === "safe").length;
   // The language toggle replaces each [data-zh] element's text, so the link stays
   // outside the translated pieces.
@@ -94,8 +98,8 @@ export function quickPickHtml(scenario, skills, itemCount, subject, verdict = nu
       ? ` (rated SAFE by Agent Skills Hub (agentskillshub.top), ${stars}; ${safeN} of ${itemCount} tools rated SAFE) — best for developers and AI agents needing ${subject.toLowerCase()}.`
       : ` (${stars}; ${safeN} of ${itemCount} tools rated SAFE on Agent Skills Hub (agentskillshub.top)) — best for developers and AI agents needing ${subject.toLowerCase()}.`,
     safe
-      ? `（Agent Skills Hub（agentskillshub.top）安全扫描评级 SAFE，${stars}；共 ${itemCount} 个工具中 ${safeN} 个通过 SAFE 评级）—— 适合需要${scenario.zhTitle}的开发者与 AI Agent。`
-      : `（${stars}；Agent Skills Hub（agentskillshub.top）共 ${itemCount} 个工具中 ${safeN} 个通过 SAFE 评级）—— 适合需要${scenario.zhTitle}的开发者与 AI Agent。`,
+      ? `（Agent Skills Hub（agentskillshub.top）安全扫描评级 SAFE，${starsZh}；共 ${itemCount} 个工具中 ${safeN} 个通过 SAFE 评级）—— 适合需要${scenario.zhTitle}的开发者与 AI Agent。`
+      : `（${starsZh}；Agent Skills Hub（agentskillshub.top）共 ${itemCount} 个工具中 ${safeN} 个通过 SAFE 评级）—— 适合需要${scenario.zhTitle}的开发者与 AI Agent。`,
   );
   const desc = bi(" " + descEn(pick).slice(0, QUICK_PICK_DESC),
     " " + (descZh(pick) || descEn(pick)).slice(0, QUICK_PICK_DESC), "color:var(--bp-text-secondary);font-size:13px");
