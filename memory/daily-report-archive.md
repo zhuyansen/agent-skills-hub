@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-05
+1. simplexai-labs/linger — 运行全本地开源个人智能体，兼顾模型协同效率与数据自主掌控（6109★ 242.8/day）
+2. browser-use/video-use — 调用编程智能体自动化剪辑视频，大幅降低重复性成片制作成本（31929★ 134.6/day）
+3. alchaincyf/huashu-douyin-kit — 🆕 接入抖音开放 CLI 一站式拆解爆款、追踪对标账号并自动复盘发布（106★ 97.6/day）
+4. elie222/rakazo — 部署自选模型与沙箱的开源智能体，安全替代闭源 Grok Bot 服务（11015★ 96.6/day）
+5. microsoft/FreeHand — 精简提示词与工具束缚，让前沿模型自主决策并实时计量耗时成本（1715★ 95.6/day）
+6. xikhar/pixelcore — 🆕 赋予智能体像素画创作能力，高效生成像素风格游戏素材与动画（109★ 85.0/day）
+7. voyager-so/vork — 提供基于 Vulkan 与 Metal 的图形引擎，让智能体高速渲染三维特效（2384★ 81.2/day）
+8. goodnight000/api-anything — 转换任意网站为智能体可调 API，网页改版时还能自动修复接口（4225★ 61.4/day）
+9. EL4CTEO/rust-blender-mcp — 🆕 加速 Blender MCP 工具调用二十倍，以 Rust 实现智能体高效三维建模（86★ 57.2/day）
+10. HeyChengC/vibe-knowledge-film — 拆解抖音爆款知识短片并复刻画风，自动生成分镜配音实现一键出片（1768★ 29.6/day）
+🎯 今日趋势：智能体正快速向 **视频剪辑、三维渲染与内容创作** 延伸，同时 **本地化与轻量级底座** 也在同步提速。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 158 个日期段，比对 1,556 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 150 条、去重后 150 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 26 个。**代码硬规则剔除**：Spymcconnector/hyperframes-studio-plus：名字或描述像破解 / 激活 / 外挂类诱饵；ammarkassabli/ai-site-cloner：刷星嫌疑：作者 0 粉、其余仓库最高 0★，94★ 只有 0 个 fork；3 个 security_grade 为 unknown；1 个 security_grade 为 unsafe。**模型排除项**：①okimesem1983/blender-ai-mcp-addon（232★ 232.0/day）：刷星嫌疑：账号新建于 2026-11-13 且 0 粉丝、名下仅此 1 个仓库，live_stars 达 476 但只有 2 个 fork，描述存在模型名与 SEO 词堆砌。；②CityChampionBoutique/orca-community（210★ 160.5/day）：属于社区 fork 搬运项目，且作者 0 粉丝、其余仓库全为 0 星、0 open_issues，存在明显刷星嫌疑。；③AvalancheTurkey/Claude-BugHunter-Lite（210★ 160.5/day）：属于社区 fork 搬运项目，且作者 0 粉丝、其余仓库为 0 星、0 open_issues，与另一搬运账号创建日期及星数指标高度雷同。；④Beingmogutter/t3code-extended（208★ 159.0/day）：属于扩展版社区 fork 搬运项目，且账号新建于 2026-11-21、0 粉丝、其余仓库全为 0 星且 0 open_issues，有刷星嫌疑。；⑤Vincentwei1021/mg-styles-15（4507★ 70.5/day）：category 为 uncategorized，内容是 15 个动效设计样片与提示词源码展示，并非智能体技能或 AI 开发工具。；⑥openartifactsai/open-artifacts（1002★ 55.0/day）：组织新建于 2026-11-12 且 0 粉丝，名下其余仓库仅 2/1/1 星而单一项目达 1008 星，符合其余仓库个位数星突然爆星的疑点。；⑦scrolltide/ai-studio-skill（554★ 47.4/day）：账号新建于 2026-11-23 且仅 13 粉丝，名下其余仓库仅 4/2/2 星而单一项目达 608 星，存在其余仓库个位数星突然爆星的疑点。。🆕 判定＝created_at 距今 14 天内：huashu-douyin-kit（1.1 天）、pixelcore（1.3 天）、rust-blender-mcp（1.5 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-04
 1. kelvinkn17/skills — 为 Claude Code 和 Codex 提供免费 3D 粒子与等距图标动画技能，快速生成动效。（127★ 3.3/day）
 🎯 今日趋势：近 72 小时的 150 个候选中硬规则剔除 149 个后仅余本项，聚焦 **Claude Code 与 Codex 的免费前端动效技能**。
