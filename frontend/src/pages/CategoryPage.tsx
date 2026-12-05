@@ -53,7 +53,8 @@ function CategoryView() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const returning = useNavigationType() === "POP";
-  const { data, loading, failed, retry, page, setPage, firstLoad } = useCategoryList(slug);
+  const { data, loading, failed, retry, page, setPage, totalPages, firstLoad } =
+    useCategoryList(slug);
   const { categories } = useStats();
   // The landing row's per-category total is exact as of the last sync; the
   // list's own total is PostgREST's estimate above 1,000 rows.
@@ -196,18 +197,22 @@ function CategoryView() {
             )}
           </>
         ) : failed ? (
-          // A failed request is not an empty category (the page used to say it was).
-          <div className="text-center py-16">
-            <p className="text-gray-500 dark:text-gray-400 mb-4">
-              {t("category.loadError")}
-            </p>
-            <button
-              onClick={retry}
-              className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors cursor-pointer"
-            >
-              {t("category.retry")}
-            </button>
-          </div>
+          // A failed request is not an empty category. The pagination stays, so a page that
+          // keeps failing is not a dead end (changing page adds no history entry to go back to).
+          <>
+            <div className="text-center py-16">
+              <p className="text-gray-500 dark:text-gray-400 mb-4">
+                {t("category.loadError")}
+              </p>
+              <button
+                onClick={retry}
+                className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors cursor-pointer"
+              >
+                {t("category.retry")}
+              </button>
+            </div>
+            <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
+          </>
         ) : (
           <p className="text-center text-gray-400 py-16">
             {t("category.noSkills")}
