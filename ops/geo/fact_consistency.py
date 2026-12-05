@@ -50,8 +50,8 @@ SOURCES: dict[str, tuple[str, str]] = {
     "github_readme": ("https://raw.githubusercontent.com/zhuyansen/agent-skills-hub/main/README.md", "text"),
     "npm_cli": ("https://registry.npmjs.org/%40agentskillshub%2Fcli", "npm"),
     "npm_mcp": ("https://registry.npmjs.org/%40agentskillshub%2Fmcp", "npm"),
-    "wikidata_org": ("https://www.wikidata.org/wiki/Special:EntityData/Q141986406.json", "wikidata"),
-    "wikidata_dataset": ("https://www.wikidata.org/wiki/Special:EntityData/Q141735092.json", "wikidata"),
+    # Retired 2026-12-05: Wikidata deleted Q141986406 (org) and Q141735092 (dataset)
+    # on 2026-12-05T00:32Z for notability (both now return HTTP 404).
     "zenodo_21292799": ("https://zenodo.org/api/records/21292799", "zenodo"),
     # The concept record answers with its newest version; 24387074 was version 1, superseded on 2026-11-21.
     "zenodo_24387073": ("https://zenodo.org/api/records/24387073", "zenodo"),
