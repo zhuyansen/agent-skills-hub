@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { trackEvent } from "../lib/analytics";
+import { failingChunk } from "../lib/errorChunk.mjs";
 
 interface Props {
   children: ReactNode;
@@ -17,12 +18,6 @@ interface State {
 
 const ERROR_FIELD_CHARS = 180;
 
-/** The innermost component of a React component stack ("    at Name (file:line)"), or "". */
-function firstComponent(stack: string | null | undefined): string {
-  const match = /^\s*at (\S+)/m.exec(stack ?? "");
-  return match ? match[1].slice(0, ERROR_FIELD_CHARS) : "";
-}
-
 export class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
@@ -36,10 +31,11 @@ export class ErrorBoundary extends Component<Props, State> {
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error("ErrorBoundary caught:", error, info.componentStack);
     // Until 2026-12-05 this screen reported nothing: about 45 people clicked "Try Again" on it
-    // in 14 days and the only trace was that click. The event says what broke and where.
+    // in 14 days and the only trace was that click. The event says what broke and in which
+    // file of the bundle (lib/errorChunk.mjs).
     trackEvent("app_error", {
       message: `${error.name}: ${error.message}`.slice(0, ERROR_FIELD_CHARS),
-      component: firstComponent(info.componentStack),
+      chunk: failingChunk(error.stack),
       path: window.location.pathname,
       stale_chunk: STALE_CHUNK.test(error.message),
     });
