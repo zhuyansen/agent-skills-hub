@@ -7,6 +7,8 @@
  *
  * Layout: /browse/ lists the letters of both sections with their counts; each letter has pages
  * of at most PAGE_SIZE links at /browse/<section>/<letter>/ and /browse/<section>/<letter>/<n>/.
+ * Every page carries the shared static header and the compact footer, so a visitor who lands
+ * on one can tell which site it is and get to the rest of it.
  * Pure functions here; generate-browse-pages.mjs reads dist/ and writes the files.
  *
  * Test: node --test scripts/browse-pages.test.mjs
@@ -14,7 +16,7 @@
 import { readFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
-import { SITE, analyticsTags, biAttrs, esc } from "./shared-utils.mjs";
+import { SITE, analyticsTags, biAttrs, buildCompactFooter, buildStaticHeader, esc } from "./shared-utils.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const BROWSE_EXPLORER = JSON.parse(
@@ -85,7 +87,6 @@ export function letterCounts(pages) {
 }
 
 const THEME_INIT = `<script>(function(){try{if(localStorage.getItem('theme')!=='light')document.documentElement.classList.add('dark')}catch(e){}})();</script>`;
-const LANG_SCRIPT = `<script>(function(){try{var l=localStorage.getItem('lang')||(navigator.language&&navigator.language.toLowerCase().indexOf('zh')===0?'zh':'en');if(l==='zh'){document.documentElement.lang='zh-CN';document.querySelectorAll('[data-zh]').forEach(function(e){e.textContent=e.getAttribute('data-zh')})}}catch(e){}})();</script>`;
 
 const TONE_BG = {
   rose: ["rgba(244,63,94,.12)", "#e11d48"],
@@ -132,14 +133,14 @@ function iconSvg(name, tone) {
 }
 
 const EXPLORER_CSS = `
-  .bx-wrap{display:grid;grid-template-columns:196px 1fr;gap:14px;margin:20px 0 36px;align-items:stretch}
-  .bx-rail{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:4px}
+  .bx-wrap{display:grid;grid-template-columns:196px minmax(0,1fr);gap:14px;margin:20px 0 36px;align-items:stretch}
+  .bx-rail{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:4px;min-width:0}
   .bx-tab{display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 14px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:600 14px/1.2 inherit;cursor:pointer;text-align:left;transition:background .15s,color .15s,box-shadow .15s}
   .bx-tab:hover{color:var(--fg);background:var(--tab-hover)}
   .bx-tab[aria-selected="true"]{background:var(--card);color:var(--fg);box-shadow:0 2px 8px rgba(15,23,42,.08);border:1px solid var(--border)}
   .bx-tab svg{opacity:.55;flex-shrink:0}
   .bx-tab[aria-selected="true"] svg{opacity:1}
-  .bx-stage{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .bx-stage{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0}
   .bx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .bx-grid[hidden]{display:none}
   .bx-card{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:var(--card);border:1px solid var(--border);text-decoration:none;color:var(--fg);transition:border-color .15s,transform .15s,box-shadow .15s}
@@ -149,13 +150,13 @@ const EXPLORER_CSS = `
   .bx-card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .bx-card-title{font-size:14px;font-weight:650;color:var(--fg);line-height:1.25}
   .bx-badge{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(79,70,229,.12);color:var(--link)}
-  .bx-card-desc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bx-card-desc{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4;overflow-wrap:anywhere}
   .bx-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:4px}
   .bx-sublink{font-size:13px;font-weight:600;color:var(--link);text-decoration:none}
   .bx-sublink:hover{text-decoration:underline}
   .bx-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--cta-bg);color:var(--cta-fg);font-size:13.5px;font-weight:700;text-decoration:none;transition:opacity .15s}
   .bx-cta:hover{opacity:.9}
-  @media (max-width:720px){.bx-wrap{grid-template-columns:1fr}.bx-rail{flex-direction:row;overflow-x:auto}.bx-tab{white-space:nowrap;width:auto}.bx-grid{grid-template-columns:1fr}}
+  @media (max-width:720px){.bx-wrap{grid-template-columns:minmax(0,1fr)}.bx-rail{flex-direction:row;overflow-x:auto;padding:6px}.bx-tab{white-space:nowrap;width:auto;flex:1 0 auto;justify-content:center;padding:9px 8px;font-size:13px}.bx-tab svg{display:none}.bx-grid{grid-template-columns:minmax(0,1fr)}.bx-foot{flex-direction:column-reverse;align-items:stretch;text-align:center}.bx-cta{justify-content:center}}
 `;
 
 const EXPLORER_SCRIPT = `<script>(function(){
@@ -236,15 +237,17 @@ function shell({ title, description, path, prev, next, body, extraStyle = "", ex
   <meta property="og:url" content="${esc(url)}" />
   <meta property="og:site_name" content="Agent Skills Hub" />
 ${analyticsTags()}
+  <link rel="stylesheet" href="/best-pages.css" />
   <style>:root{--bg:#fff;--fg:#1e293b;--muted:#64748b;--subtle:#94a3b8;--link:#4f46e5;--surface:#f4f4f0;--card:#ffffff;--border:#e5e7eb;--tab-hover:rgba(15,23,42,.04);--cta-bg:#4f46e5;--cta-fg:#ffffff}html.dark{--bg:#0a0e1a;--fg:#e2e8f0;--muted:#9ca3af;--subtle:#6b7280;--link:#818cf8;--surface:#111827;--card:#182133;--border:#263147;--tab-hover:rgba(255,255,255,.05);--cta-bg:#6366f1;--cta-fg:#ffffff}body{margin:0;font-family:system-ui,-apple-system,sans-serif;color:var(--fg);background:var(--bg)}${extraStyle}</style>
   ${THEME_INIT}
 </head>
 <body>
-  <div style="max-width:920px;margin:0 auto;padding:32px 20px">
+  ${buildStaticHeader({ active: null, compare: true })}
+  <main style="max-width:920px;margin:0 auto;padding:24px 20px 32px">
 ${body}
-  </div>
+    ${buildCompactFooter()}
+  </main>
   ${extraScript}
-  ${LANG_SCRIPT}
 </body>
 </html>`;
 }
@@ -265,9 +268,9 @@ const linkCount = (pages) => pages.reduce((sum, p) => sum + p.names.length, 0);
 function hubSection(key, pages) {
   const s = SECTIONS[key];
   const rows = [...letterCounts(pages)].map(([letter, count]) =>
-    `<li style="margin:3px 0"><a href="${pagePath(key, letter, 1)}" style="${A}">${letter.toUpperCase()}</a> <span style="color:var(--subtle,#94a3b8)">(${count.toLocaleString("en-US")})</span></li>`);
+    `<li style="margin:3px 0"><a href="${pagePath(key, letter, 1)}" style="${A}">${letter.toUpperCase()}</a> <span style="color:var(--muted,#64748b)">(${count.toLocaleString("en-US")})</span></li>`);
   return `    <section id="${key}" style="margin:28px 0">
-      <h2 style="font-size:20px;margin:0 0 6px">${label(s.en, s.zh)} <span style="color:var(--subtle,#94a3b8);font-weight:400">(${linkCount(pages).toLocaleString("en-US")})</span></h2>
+      <h2 style="font-size:20px;margin:0 0 6px">${label(s.en, s.zh)} <span style="color:var(--muted,#64748b);font-weight:400">(${linkCount(pages).toLocaleString("en-US")})</span></h2>
       <p style="color:var(--muted,#64748b);margin:0 0 10px;font-size:14px" ${biAttrs(s.introEn, s.introZh)}>${esc(s.introEn)}</p>
       <ul style="columns:4 140px;padding-left:18px;margin:0;font-size:15px">
         ${rows.join("\n        ")}
