@@ -81,7 +81,7 @@ export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
   const isExternalBanner = /^https?:\/\//i.test(banner.url);
   const bannerInner = (
     <div className="max-w-[1680px] mx-auto px-4 py-1.5 flex items-center justify-center gap-2 text-xs font-medium text-gray-200">
-      <span className="text-gray-400 hidden sm:inline">
+      <span className="text-gray-400 hidden sm:inline whitespace-nowrap">
         {lang === "zh" ? banner.prefixZh : banner.prefix}
       </span>
       <span className="inline-flex shrink-0 items-center px-1.5 py-0.5 rounded bg-white/10 text-white text-[11px] font-semibold whitespace-nowrap">

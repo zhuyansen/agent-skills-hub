@@ -18,6 +18,7 @@ import { UpgradeCard } from "../components/ProUpgradeCard";
 import { trackEvent } from "../lib/analytics";
 
 import { useProOffer } from "../hooks/useProOffer";
+import { readStored, writeStored } from "../lib/safeStorage.mjs";
 
 const KEY_STORAGE = "pro_key";
 const CATEGORIES = [
@@ -309,7 +310,7 @@ export default function ProPage() {
   const { lang } = useI18n();
   const zh = lang === "zh";
   const [memberKey, setMemberKey] = useState(
-    () => localStorage.getItem(KEY_STORAGE) ?? "",
+    () => readStored(KEY_STORAGE) ?? "",
   );
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -317,17 +318,17 @@ export default function ProPage() {
   const [search, dispatch] = useReducer(reduceSearch, IDLE);
   const { loading, gate, rows, exportable, rowFilters, refusedFilters, nothingFound } = proSearchView(search);
   const [trialUsed, setTrialUsed] = useState(() =>
-    Number(localStorage.getItem(TRIAL_STORAGE) || 0),
+    Number(readStored(TRIAL_STORAGE) || 0),
   );
   const [shareClaimed, setShareClaimed] = useState(
-    () => localStorage.getItem(SHARE_STORAGE) === "1",
+    () => readStored(SHARE_STORAGE) === "1",
   );
   const [shareMsg, setShareMsg] = useState("");
   const [shareOpen, setShareOpen] = useState(false);
 
   const saveKey = (v: string) => {
     setMemberKey(v);
-    localStorage.setItem(KEY_STORAGE, v);
+    writeStored(KEY_STORAGE, v);
   };
 
   const runSearch = useCallback(async () => {
@@ -352,7 +353,7 @@ export default function ProPage() {
     dispatch({ type: "succeeded", rows: data ?? [], filters, exportable: !usingTrial });
     if (!usingTrial) return;
     setTrialUsed(trialUsed + 1);
-    localStorage.setItem(TRIAL_STORAGE, String(trialUsed + 1));
+    writeStored(TRIAL_STORAGE, String(trialUsed + 1));
   }, [memberKey, query, category, grade, trialUsed, shareClaimed]);
 
   // Bonus is credited on copying the share link (the universal action before
@@ -366,7 +367,7 @@ export default function ProPage() {
       return;
     }
     setShareClaimed(true);
-    localStorage.setItem(SHARE_STORAGE, "1");
+    writeStored(SHARE_STORAGE, "1");
     dispatch({ type: "bonus_granted" });
     setShareMsg(
       zh ? "已复制链接 · +3 次已到账 🎉" : "Link copied · +3 added 🎉",

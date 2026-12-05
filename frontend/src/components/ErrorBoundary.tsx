@@ -1,4 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { trackEvent } from "../lib/analytics";
+import { failingChunk } from "../lib/errorChunk.mjs";
 
 interface Props {
   children: ReactNode;
@@ -14,6 +16,8 @@ interface State {
   error: Error | null;
 }
 
+const ERROR_FIELD_CHARS = 180;
+
 export class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
@@ -26,6 +30,15 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error("ErrorBoundary caught:", error, info.componentStack);
+    // Until 2026-12-05 this screen reported nothing: about 45 people clicked "Try Again" on it
+    // in 14 days and the only trace was that click. The event says what broke and in which
+    // file of the bundle (lib/errorChunk.mjs).
+    trackEvent("app_error", {
+      message: `${error.name}: ${error.message}`.slice(0, ERROR_FIELD_CHARS),
+      chunk: failingChunk(error.stack),
+      path: window.location.pathname,
+      stale_chunk: STALE_CHUNK.test(error.message),
+    });
   }
 
   render() {
@@ -52,6 +65,16 @@ export class ErrorBoundary extends Component<Props, State> {
             >
               {staleChunk ? "Reload" : "Try Again"}
             </button>
+            {/* A way out when retrying cannot help: the guides are static pages and need none of this app. */}
+            <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+              <a href="/best/" className="text-blue-600 dark:text-blue-400 hover:underline">
+                Browse the tested guides
+              </a>
+              {" · "}
+              <a href="/" className="text-blue-600 dark:text-blue-400 hover:underline">
+                Home
+              </a>
+            </p>
           </div>
         </div>
       );

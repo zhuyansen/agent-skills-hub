@@ -1,17 +1,21 @@
-import { useEffect, useState, useCallback } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useEffect, useCallback } from "react";
+import { useParams, useNavigate, useLocation, useNavigationType, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { fetchSkills } from "../api/client";
 import { SkillCard } from "../components/SkillCard";
 import { SkeletonCards } from "../components/SkeletonCards";
 import { Pagination } from "../components/Pagination";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
+import { StaticShell } from "../components/StaticShell";
 import { CategoryMonetizationStrip } from "../components/CategoryMonetizationStrip";
 import { useI18n } from "../i18n/I18nContext";
 import { CATEGORY_COPY } from "../data/categoryCopy";
 import { useStats } from "../hooks/useStats";
-import type { PaginatedSkills, Skill } from "../types/skill";
+import { useCategoryList } from "../hooks/useCategoryList";
+import { useScrollMemory } from "../hooks/useScrollMemory";
+import { prerenderedShell } from "../lib/prerenderedMeta";
+import { isSsrShell } from "../lib/ssrShell.mjs";
+import type { Skill } from "../types/skill";
 
 const CATEGORY_LABELS: Record<string, string> = {
   "mcp-server": "MCP Server",
@@ -35,13 +39,22 @@ const CATEGORY_LABELS_ZH: Record<string, string> = {
 
 const ALL_CATEGORIES = Object.keys(CATEGORY_LABELS);
 
+/**
+ * One instance per history entry: a switch to another category starts on page 1 (the page
+ * number used to carry over), and going back finds the page and the rows that entry had.
+ */
 export function CategoryPage() {
+  const { key } = useLocation();
+  return <CategoryView key={key} />;
+}
+
+function CategoryView() {
   const { t, lang } = useI18n();
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const [data, setData] = useState<PaginatedSkills | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [page, setPage] = useState(1);
+  const returning = useNavigationType() === "POP";
+  const { data, loading, failed, retry, page, setPage, totalPages, firstLoad } =
+    useCategoryList(slug);
   const { categories } = useStats();
   // The landing row's per-category total is exact as of the last sync; the
   // list's own total is PostgREST's estimate above 1,000 rows.
@@ -51,25 +64,16 @@ export function CategoryPage() {
   const catLabel =
     labels[slug || ""] || slug || (lang === "zh" ? "AI 工具" : "AI Tool");
 
-  const load = useCallback(() => {
-    if (!slug) return;
-    setLoading(true);
-    fetchSkills({
-      category: slug,
-      sort_by: "stars",
-      sort_order: "desc",
-      page,
-      page_size: 30,
-    })
-      .then(setData)
-      .catch(console.error)
-      .finally(() => setLoading(false));
-  }, [slug, page]);
-
+  // A page opened by a link starts at the top. One the visitor comes back to (Back or
+  // Forward) returns to where they were on it, once its rows are on screen again.
   useEffect(() => {
-    load();
-    window.scrollTo(0, 0);
-  }, [load]);
+    if (!returning) window.scrollTo(0, 0);
+  }, [returning]);
+  useScrollMemory(!loading);
+
+  // Just landed on the pre-rendered page: its static list stays until the live one is here,
+  // and stays if that request fails, where the page used to say the category was empty.
+  const staticPage = firstLoad && !data ? prerenderedShell() : null;
 
   const handleShowDetail = useCallback(
     (skill: Skill) => {
@@ -93,16 +97,31 @@ export function CategoryPage() {
   const heading = copy ? (isZh ? copy.headingZh : copy.heading) : null;
   const intro = copy ? (isZh ? copy.introZh : copy.intro) : null;
 
+  const head = (
+    <Helmet>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <link
+        rel="canonical"
+        href={`https://agentskillshub.top/category/${slug}/`}
+      />
+    </Helmet>
+  );
+
+  // Same wrapper and header as the page below, so the header stays put when it takes over.
+  if (isSsrShell(staticPage)) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        {head}
+        <SiteHeader />
+        <StaticShell html={staticPage} />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
-      <Helmet>
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <link
-          rel="canonical"
-          href={`https://agentskillshub.top/category/${slug}/`}
-        />
-      </Helmet>
+      {head}
 
       <SiteHeader />
 
@@ -113,7 +132,7 @@ export function CategoryPage() {
             {t("common.home")}
           </Link>
           <span className="mx-2">&gt;</span>
-          <span className="text-gray-600">{catLabel}</span>
+          <span className="text-gray-600 dark:text-gray-300">{catLabel}</span>
         </nav>
 
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
@@ -139,7 +158,7 @@ export function CategoryPage() {
             <Link
               key={c}
               to={`/category/${c}/`}
-              className="px-3 py-1 text-sm rounded-full border border-gray-200 text-gray-600 hover:border-indigo-300 hover:text-indigo-600 transition-colors"
+              className="px-3 py-1 text-sm rounded-full border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-indigo-300 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
             >
               {labels[c]}
             </Link>
@@ -176,6 +195,23 @@ export function CategoryPage() {
                 />
               </div>
             )}
+          </>
+        ) : failed ? (
+          // A failed request is not an empty category. The pagination stays, so a page that
+          // keeps failing is not a dead end (changing page adds no history entry to go back to).
+          <>
+            <div className="text-center py-16">
+              <p className="text-gray-500 dark:text-gray-400 mb-4">
+                {t("category.loadError")}
+              </p>
+              <button
+                onClick={retry}
+                className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors cursor-pointer"
+              >
+                {t("category.retry")}
+              </button>
+            </div>
+            <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
           </>
         ) : (
           <p className="text-center text-gray-400 py-16">

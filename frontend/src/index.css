@@ -535,3 +535,113 @@ body {
   color: inherit;
   text-decoration: none;
 }
+
+/* ──────────────────────────────────────────────────────────────────
+   Pre-rendered page shell (src/lib/ssrShell.mjs)
+   What a /skill/ or /category/ page shows until the app has loaded:
+   an empty bar the height of the header, then the static content.
+   Sizes and colors below repeat SiteHeader.tsx; change them together.
+   Lengths are in rem where the header's are, so a visitor whose browser
+   font is larger than 16px gets a placeholder of the same, larger size.
+   Test: node --test scripts/ssr-shell.test.mjs
+   ────────────────────────────────────────────────────────────────── */
+.ssr-page {
+  min-height: 100vh;
+}
+/* The page behind a skill (SkillDetailPage: bg-gray-50 dark:bg-gray-950). */
+.ssr-page--skill {
+  background: var(--color-gray-50);
+}
+.dark .ssr-page--skill {
+  background: var(--color-gray-950);
+}
+
+/* The announcement strip: 0.75rem of padding, a 1px rule, and the taller of its items, a
+   1rem line of text or the badge (an 11px line at 4/3 plus 0.25rem). 31.67px at 16px. */
+.ssr-bar-top {
+  box-sizing: border-box;
+  height: calc(0.75rem + max(1rem, 44px / 3 + 0.25rem) + 1px);
+  background: var(--color-gray-900);
+  border-bottom: 1px solid var(--color-gray-800);
+}
+.dark .ssr-bar-top {
+  background: #0e1426;
+  border-bottom-color: rgb(255 255 255 / 0.08);
+}
+/* The header: 1.25rem of padding around a 2rem row, and a 1px rule (53px at 16px). With a
+   breadcrumb row, 1.5rem and a second rule more (78px), 1.25rem from 40rem wide up (74px). */
+.ssr-bar-main {
+  box-sizing: border-box;
+  height: calc(3.25rem + 1px);
+  background: rgb(255 255 255 / 0.95);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+.dark .ssr-bar-main {
+  background: rgb(11 16 32 / 0.95);
+  border-bottom-color: rgb(255 255 255 / 0.08);
+}
+.ssr-bar--crumb .ssr-bar-main {
+  height: calc(4.75rem + 2px);
+}
+/* The logo and the name where the header puts them. Drawn here, so the page gains no text. */
+.ssr-bar-brand {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 1680px;
+  height: 3.25rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  color: var(--color-gray-900);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+}
+.dark .ssr-bar-brand {
+  color: var(--color-gray-100);
+}
+.ssr-bar-brand::before {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: url("/favicon.svg") center / contain no-repeat;
+}
+.ssr-bar-brand::after {
+  content: "AgentSkillsHub";
+}
+@media (min-width: 40rem) {
+  .ssr-bar--crumb .ssr-bar-main {
+    height: calc(4.5rem + 2px);
+  }
+  .ssr-bar-brand {
+    font-size: 1.25rem;
+  }
+  .ssr-bar-brand::before {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+/* The static content is written in light colors (inline styles, with light fallbacks for
+   its variables). In the dark theme it is shown inverted, and what must keep its own colors
+   (pictures, the dark code block) is inverted a second time. That second pass is exact for
+   grays and for the code block; a picture's strong colors come back duller (pure blue as a
+   dark navy), because the first pass has already clipped them. --border is the one variable
+   of the app's that the content reads, so it gets its light value before the inversion. */
+.dark .ssr-shell {
+  --border: #e2e8f0;
+  filter: invert(1) hue-rotate(180deg);
+}
+.dark .ssr-shell :is(img, video, pre) {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Inside the app (its header is on screen): no placeholder, and the app's wrapper sets the height. */
+.ssr-in-app .ssr-bar {
+  display: none;
+}
+.ssr-in-app .ssr-page {
+  min-height: 0;
+}

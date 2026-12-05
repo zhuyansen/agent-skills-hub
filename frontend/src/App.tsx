@@ -11,6 +11,8 @@ import { Home } from "./pages/Home";
 // extra chunk on all its pages.
 import { SubSkillPage } from "./pages/SubSkillPage";
 import { CompareBar } from "./components/CompareBar";
+import { prerenderedShell } from "./lib/prerenderedMeta";
+import { isSsrShell } from "./lib/ssrShell.mjs";
 
 const SkillDetailPage = lazy(() =>
   import("./pages/SkillDetailPage").then((m) => ({
@@ -83,6 +85,17 @@ const PAGE_FALLBACK = (
   </div>
 );
 
+/**
+ * What is on screen while a route's code loads. On a direct load of a pre-rendered page that
+ * is the page's own static content, exactly as the browser already shows it, so nothing
+ * blinks (lib/ssrShell.mjs); anywhere else it is a spinner.
+ */
+function RouteFallback() {
+  const shell = prerenderedShell();
+  if (isSsrShell(shell)) return <div dangerouslySetInnerHTML={{ __html: shell }} />;
+  return PAGE_FALLBACK;
+}
+
 function App() {
   return (
     <ErrorBoundary>
@@ -90,7 +103,7 @@ function App() {
         <ThemeProvider>
           <I18nProvider>
             <BrowserRouter>
-              <Suspense fallback={PAGE_FALLBACK}>
+              <Suspense fallback={<RouteFallback />}>
                 <Routes>
                   <Route path="/" element={<Home />} />
                   {/* The home page's Chinese twin (scripts/generate-home-zh.mjs). */}
