@@ -139,7 +139,7 @@ export function InstallCommand({ skill, readmeCommands = [] }: Props) {
 
       {/* Command display with copy button */}
       <div className="flex items-center gap-2 bg-gray-900 dark:bg-gray-950 rounded-lg pl-4 pr-2 py-2.5 group">
-        <code className="flex-1 min-w-0 text-sm text-green-400 font-mono whitespace-nowrap overflow-x-auto scrollbar-hide select-all">
+        <code className="flex-1 min-w-0 text-sm text-green-400 font-mono whitespace-nowrap overflow-x-auto select-all">
           {active.command}
         </code>
         <button
