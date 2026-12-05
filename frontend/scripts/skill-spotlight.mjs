@@ -121,6 +121,91 @@ export const SKILL_SPOTLIGHTS = {
       { repo: "xpzouying/xiaohongshu-mcp", label: "xiaohongshu-mcp" },
     ],
   },
+  "deadinternetstudios/100x-engineer-skill": {
+    author: "DeadInternetStudios",
+    bestForEn: "Turning feature prompts into structured, formally verified, production-grade code in Codex and Claude Code.",
+    bestForZh: "在 Codex 与 Claude Code 中将需求提示词转化为经过形式化验证的生产级工程代码。",
+    noteEn: "Created by DeadInternetStudios (a former Cursor engineer) and audited SAFE across our 44 rules. Pairs well with adversarial review workflows when shipping critical backend changes.",
+    noteZh: "由 DeadInternetStudios（前 Cursor 工程师）打造，已通过 44 条安全扫描（SAFE）。适合在交付关键生产代码时与交叉审查工作流搭配使用。",
+    guide: { slug: "claude-code-skills", labelEn: "Compare top Claude Code & Codex engineering skills", labelZh: "对比热门 Claude Code 与 Codex 工程技能" },
+    alternatives: [
+      { repo: "chaseai-yt/claudex-loop", label: "claudex-loop" },
+      { repo: "addyosmani/agent-skills", label: "addyosmani/agent-skills" },
+    ],
+  },
+  "qianyiai/kurocat": {
+    author: "qianyiai",
+    bestForEn: "Adding a free open-source 3D/2D desktop typing cat & AI companion (Bongo Cat style) with MCP support.",
+    bestForZh: "开源免费的 3D/2D 桌面打字猫与 AI 伴侣（Bongo Cat 风格），支持 MCP 扩展。",
+    noteEn: "Built by qianyiai (kurocat.org) and verified SAFE under our 44-rule static audit. Runs locally as a lightweight desktop companion and integrates with coding-agent MCP setups.",
+    noteZh: "由 qianyiai（kurocat.org）开源，已通过 44 条静态安全规则审查（SAFE），支持本地运行并接入 MCP 生态。",
+    guide: { slug: "cli-tools", labelEn: "Explore audited desktop & CLI agent tools", labelZh: "探索通过安全审计的桌面与 CLI Agent 工具" },
+    alternatives: [
+      { repo: "nexu-io/opengame", label: "nexu-io/opengame" },
+      { repo: "modelcontextprotocol/servers", label: "Official MCP Servers" },
+    ],
+  },
+  "heartleo/zlib": {
+    author: "heartleo",
+    bestForEn: "Searching Z-Library from the CLI, downloading books, sending to Kindle or WeRead, and wiring book lookup into coding agents.",
+    bestForZh: "在命令行搜索与下载 Z-Library 书籍、一键推送至 Kindle/微信读书，并作为技能接入 Codex 与 Claude Code。",
+    noteEn: "Maintained by heartleo and security-graded SAFE under our 44 rules. Review local credential storage before configuring account tokens for automated downloads.",
+    noteZh: "由 heartleo 维护，代码已通过 44 条安全规则评级（SAFE）。配置账号凭据前建议先核对本地环境变量与权限设置。",
+    guide: { slug: "knowledge-base", labelEn: "Browse Knowledge Base & Reading agent skills", labelZh: "浏览知识库与阅读类 Agent 技能" },
+    alternatives: [
+      { repo: "obsidianmd/obsidian-skills", label: "Obsidian Official Skills" },
+      { repo: "AgriciDaniel/claude-obsidian", label: "claude-obsidian" },
+    ],
+  },
+  "alexgreensh/anidoodle": {
+    author: "alexgreensh",
+    bestForEn: "Writing deterministic code-driven illustrations, looping animations, interactive web art, launch videos, and scored films in Claude Code.",
+    bestForZh: "在 Claude Code 中用确定性代码生成插画、循环动画、交互式网页艺术与产品发布短片，每次渲染结果完全一致。",
+    noteEn: "Authored by alexgreensh and audited SAFE (44 rules). Unlike generative pixel models, Anidoodle renders identical frames on every run — compare it with Remotion and HyperFrames for product videos.",
+    noteZh: "由 alexgreensh 开源，通过 44 条安全扫描（SAFE）。与像素生成模型不同，Anidoodle 每次渲染逐帧一致，适合与 Remotion、HyperFrames 横向对比选型。",
+    guide: { slug: "animation-skills", labelEn: "Compare Animation & Code-Art skills for Claude", labelZh: "对比 Claude 动画与代码艺术技能" },
+    alternatives: [
+      { repo: "remotion-dev/skills", label: "Remotion Skills" },
+      { repo: "heygen-com/hyperframes", label: "HyperFrames" },
+      { repo: "bangtutorial/bang-motion", label: "bang-motion" },
+    ],
+  },
+  "whitebr1ck/agy-powertools": {
+    author: "WhiteBr1ck",
+    bestForEn: "Upgrading the Antigravity 2.0 UI with Chinese localization, Codex-style compact layout, context/cache monitoring, and session branching.",
+    bestForZh: "为 Antigravity 2.0 增强原生界面：界面汉化、类 Codex 紧凑排版与阶段汇报、上下文/缓存监控、会话分支及本地用量面板。",
+    noteEn: "Developed by WhiteBr1ck and security-graded SAFE across our 44 rules. Ideal for daily Antigravity power users who want tighter token visibility and branchable sessions.",
+    noteZh: "由 WhiteBr1ck 开发，已通过 44 条安全规则评级（SAFE），适合重度 Antigravity 用户查看缓存命中与分支管理。",
+    guide: { slug: "skill-management-tools", labelEn: "See top Agent Skill & IDE power tools", labelZh: "查看热门 Agent Skill 与 IDE 增强工具" },
+    alternatives: [
+      { repo: "DeadInternetStudios/100x-engineer-skill", label: "100x-engineer-skill" },
+      { repo: "anthropics/skills", label: "Anthropic Official Skills" },
+    ],
+  },
+  "nexu-io/opengame": {
+    author: "nexu-io",
+    bestForEn: "Building and shipping Unity and Unreal Engine games with an AI game-dev agent across 20+ coding agents.",
+    bestForZh: "面向 Unity 与 Unreal Engine 的 AI 游戏开发 Agent，兼容 20+ 编程代理。",
+    noteEn: "Published by nexu-io and verified SAFE under our 44-rule audit. Compare it with dedicated Unity, Godot, and Blender MCP servers in our 3D & Game Dev guide.",
+    noteZh: "由 nexu-io 开源，已通过 44 条安全规则扫描（SAFE）。可在 3D 与游戏开发专题榜单中与 Unity、Godot、Blender MCP 横向对比。",
+    guide: { slug: "3d-mcp", labelEn: "Compare 3D, Unity & Game Dev MCP servers", labelZh: "对比 3D、Unity 与游戏开发 MCP 工具" },
+    alternatives: [
+      { repo: "861172923/Unity-Skills", label: "Unity-Skills" },
+      { repo: "qianyiai/KuroCat", label: "KuroCat" },
+    ],
+  },
+  "chaseai-yt/claudex-loop": {
+    author: "chaseai-yt",
+    bestForEn: "Running a four-phase Claude + Codex adversarial plan-hardening, build, and cross-model inspection loop.",
+    bestForZh: "在 Claude Code 与 Codex 之间运行四阶段对抗式方案打磨与交叉代码审查闭环（写代码的模型不负责给自己打分）。",
+    noteEn: "Created by chaseai-yt and security-graded SAFE across our 44 rules. Great for separating implementation from review so the model that wrote the code never grades its own diff.",
+    noteZh: "由 chaseai-yt 打造，通过 44 条安全规则审查（SAFE）。核心思路是让不同模型分工实现与验收，显著降低自说自话的漏测风险。",
+    guide: { slug: "code-review", labelEn: "Compare AI Code Review & verification skills", labelZh: "对比 AI 代码审查与验收技能" },
+    alternatives: [
+      { repo: "DeadInternetStudios/100x-engineer-skill", label: "100x-engineer-skill" },
+      { repo: "addyosmani/agent-skills", label: "addyosmani/agent-skills" },
+    ],
+  },
 };
 
 export function spotlightFor(repoFullName) {

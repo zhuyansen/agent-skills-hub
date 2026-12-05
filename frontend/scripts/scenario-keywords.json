@@ -9063,6 +9063,153 @@
     "role_zh": "Agent Skills Hub 和 awesome-obsidian-ai-skills 合集的作者与维护者；2024 年起追踪开源 agent skill；《Agent Skills 蓝皮书 2026》作者。",
     "reviewed": "2026-10-09"
    }
+  },
+  "explainer": {
+   "what": {
+    "h2": "How do Obsidian MCP servers, skills, and AI plugins work with Claude Code?",
+    "h2_zh": "Obsidian MCP、Agent Skill 与 AI 插件如何接入 Claude Code？",
+    "text": "There are three ways to turn an Obsidian vault into an AI second brain for Claude Code, Codex, or Cursor: (1) Filesystem skills (like obsidianmd/obsidian-skills and AgriciDaniel/claude-obsidian) that teach agents Obsidian's Markdown, Bases, and JSON Canvas formats directly on disk with no running daemon; (2) Obsidian MCP servers (like MarkusPfundstein/mcp-obsidian) that call Obsidian's Local REST API for live search and commands; and (3) Embedded Obsidian plugins (like YishenTu/claudian and logancyang/obsidian-copilot) that place Claude Code or Codex right inside the Obsidian sidebar.",
+    "text_zh": "把 Obsidian 知识库变成 Claude Code、Codex 或 Cursor 的 AI 第二大脑，主要有三条路线：（1）本地文件 Skill（如 obsidianmd/obsidian-skills、AgriciDaniel/claude-obsidian），直接读写本地 Markdown、Bases 与 JSON Canvas，无需常驻服务；（2）Obsidian MCP 服务（如 MarkusPfundstein/mcp-obsidian），通过 Local REST API 插件调用实时检索与命令；（3）内置 Obsidian 插件（如 YishenTu/claudian、logancyang/obsidian-copilot），直接在 Obsidian 侧边栏运行编程代理。"
+   },
+   "comparison": {
+    "h2": "Obsidian Skills vs Obsidian MCP vs Embedded AI Plugins — At-a-Glance Comparison",
+    "h2_zh": "Obsidian Skills vs Obsidian MCP vs 内置 AI 插件核心对比表",
+    "columns": [
+     {
+      "key": "mode",
+      "en": "Integration Mode",
+      "zh": "接入方式"
+     },
+     {
+      "key": "daemon",
+      "en": "Needs Obsidian Open?",
+      "zh": "需开启客户端？"
+     },
+     {
+      "key": "best_for",
+      "en": "Best For",
+      "zh": "最适合场景"
+     },
+     {
+      "key": "safety",
+      "en": "Vault Safety",
+      "zh": "知识库安全边界"
+     }
+    ],
+    "rows": [
+     {
+      "repo": "obsidianmd/obsidian-skills",
+      "label": "Obsidian Official Skills",
+      "mode": "Official SKILL.md pack (Markdown, Bases, JSON Canvas)",
+      "mode_zh": "官方 SKILL.md 规范包（Markdown、Bases、JSON Canvas）",
+      "daemon": "No — direct vault files",
+      "daemon_zh": "不需要（直接读写 Vault 文件）",
+      "best_for": "Safest default for Claude Code & Codex editing vaults natively without breaking Obsidian syntax",
+      "best_for_zh": "Claude Code 与 Codex 编辑 Obsidian 笔记的默认首选，不破坏原生语法",
+      "safety": "Plain local files; keep vault under Git for instant rollback",
+      "safety_zh": "纯本地文件操作，建议用 Git 托管 Vault 随时回滚"
+     },
+     {
+      "repo": "AgriciDaniel/claude-obsidian",
+      "label": "claude-obsidian",
+      "mode": "Self-organizing Claude Code skill workflow",
+      "mode_zh": "自组织 Claude Code 第二大脑工作流",
+      "daemon": "No — direct vault Markdown",
+      "daemon_zh": "不需要（直接操作 Markdown）",
+      "best_for": "Dropping raw links/notes in and letting Claude auto-link, summarize & maintain a wiki-style vault",
+      "best_for_zh": "丢入零散资料后让 Claude 自动整理、建双链并持续维护 Wiki 型知识库",
+      "safety": "Writes across vault folders — scope permissions to one dedicated inbox/wiki folder first",
+      "safety_zh": "会跨目录整理文件，初次使用建议先限定在指定目录试跑"
+     },
+     {
+      "repo": "YishenTu/claudian",
+      "label": "Claudian",
+      "mode": "Embedded Obsidian sidebar plugin",
+      "mode_zh": "Obsidian 内置侧边栏插件",
+      "daemon": "Yes — runs inside Obsidian",
+      "daemon_zh": "需要（在 Obsidian 内运行）",
+      "best_for": "Writers & researchers who want Claude Code / Codex directly beside their notes without terminal switching",
+      "best_for_zh": "不爱切终端的写作者与研究者，直接在笔记旁调用 Claude Code / Codex",
+      "safety": "Runs agent locally with vault context; check tool approval prompts before auto-edits",
+      "safety_zh": "本地调用 Agent，建议开启编辑前确认避免误改长文"
+     },
+     {
+      "repo": "MarkusPfundstein/mcp-obsidian",
+      "label": "mcp-obsidian",
+      "mode": "MCP server via Obsidian Local REST API plugin",
+      "mode_zh": "基于 Local REST API 插件的 MCP 服务",
+      "daemon": "Yes — Obsidian + Local REST API",
+      "daemon_zh": "需要（开启 Obsidian 与 Local REST API）",
+      "best_for": "Claude Desktop & MCP clients needing structured vault search, frontmatter, and tag operations",
+      "best_for_zh": "Claude Desktop 及通用 MCP 客户端做结构化检索、属性与标签读写",
+      "safety": "Protected by Local REST API key on localhost; never expose the port externally",
+      "safety_zh": "依赖本地 REST API 密钥鉴权，切勿将该端口暴露到公网"
+     },
+     {
+      "repo": "eugeniughelbur/obsidian-second-brain",
+      "label": "obsidian-second-brain",
+      "mode": "Cross-agent persistent memory skill (Claude Code, Codex + 6 agents)",
+      "mode_zh": "跨 Agent 持久化记忆技能（支持 Claude Code、Codex 等 8 款工具）",
+      "daemon": "No — plain Markdown vault",
+      "daemon_zh": "不需要（纯 Markdown Vault）",
+      "best_for": "Developers switching across multiple AI coding agents who want shared long-term memory in Obsidian",
+      "best_for_zh": "同时使用多款 AI 编程代理、希望在 Obsidian 中共享长期记忆的开发者",
+      "safety": "Plaintext Markdown memory; audit sensitive project notes before syncing to cloud",
+      "safety_zh": "纯文本 Markdown 记忆，同步云端前注意隔离敏感项目笔记"
+     },
+     {
+      "repo": "logancyang/obsidian-copilot",
+      "label": "Obsidian Copilot",
+      "mode": "In-app Obsidian AI plugin (Claude Code, Codex, OpenCode)",
+      "mode_zh": "Obsidian 应用内多模型 AI 插件",
+      "daemon": "Yes — runs inside Obsidian",
+      "daemon_zh": "需要（在 Obsidian 内运行）",
+      "best_for": "Vault-wide RAG chat, note Q&A, and switching between multiple agent backends inside Obsidian",
+      "best_for_zh": "全库 RAG 问答、笔记对话以及在 Obsidian 内切换多种 Agent 后端",
+      "safety": "Check which notes are indexed into external LLM providers vs local models",
+      "safety_zh": "注意区分哪些笔记发送给云端模型，涉密笔记建议切本地模型"
+     }
+    ],
+    "note": "Every repo above is security-graded SAFE under our 44-rule scanner and refreshed every 8 hours. Back up your Obsidian vault with Git before granting write permissions to any autonomous agent.",
+    "note_zh": "上表全部仓库均通过 44 条安全规则评级（SAFE），星标每 8 小时刷新。给任意自动 Agent 开放写入权限前，建议先用 Git 备份 Obsidian 知识库。"
+   },
+   "top": {
+    "h2": "5 Obsidian AI tools to start with in 2026",
+    "h2_zh": "2026 年先从这 5 个 Obsidian AI 工具开始",
+    "numbered": false,
+    "items": [
+     {
+      "repo": "obsidianmd/obsidian-skills",
+      "label": "Obsidian Official Skills",
+      "line": "Start here if you use Claude Code or Codex in the terminal. Maintained by the Obsidian team so agents respect Wikilinks, Bases, and JSON Canvas without extra daemons.",
+      "line_zh": "终端党（Claude Code / Codex）默认起点，Obsidian 官方维护，原生理解双链、Bases 与 JSON Canvas。"
+     },
+     {
+      "repo": "AgriciDaniel/claude-obsidian",
+      "label": "claude-obsidian",
+      "line": "Best turnkey second-brain workflow for Claude Code: drop articles, transcripts, or rough notes in and let Claude maintain a linked personal wiki.",
+      "line_zh": "开箱即用的 Claude Code 第二大脑工作流，自动归纳零散文章与笔记并维护个人 Wiki。"
+     },
+     {
+      "repo": "YishenTu/claudian",
+      "label": "Claudian",
+      "line": "Best native Obsidian plugin if you prefer collaborating with Claude Code or Codex directly inside the Obsidian workspace.",
+      "line_zh": "想留在 Obsidian 界面里协作时的首选插件，直接把 Claude Code / Codex 嵌入侧边栏。"
+     },
+     {
+      "repo": "MarkusPfundstein/mcp-obsidian",
+      "label": "mcp-obsidian",
+      "line": "Best standard MCP server when connecting Claude Desktop or any MCP client to your live Obsidian vault via Local REST API.",
+      "line_zh": "Claude Desktop 等标准 MCP 客户端接入实时知识库的首选方案。"
+     },
+     {
+      "repo": "eugeniughelbur/obsidian-second-brain",
+      "label": "obsidian-second-brain",
+      "line": "Best cross-agent memory layer if you bounce between Claude Code, Codex, and Cursor and want one plain-Markdown memory vault.",
+      "line_zh": "跨 Claude Code、Codex、Cursor 共享长期记忆的首选纯 Markdown 方案。"
+     }
+    ]
+   }
   }
  },
  {
@@ -11534,6 +11681,153 @@
     "role": "Builds and maintains Agent Skills Hub and its AI reverse engineering list; tracking open-source agent skills since 2024; author of the Blue Book of Agent Skills 2026.",
     "role_zh": "Agent Skills Hub及其 AI 逆向工程合集的作者与维护者；2024 年起追踪开源 agent skill；《Agent Skills 蓝皮书 2026》作者。",
     "reviewed": "2026-10-13"
+   }
+  },
+  "explainer": {
+   "what": {
+    "h2": "What are AI reverse engineering tools (Ghidra MCP, IDA Pro MCP & REA)?",
+    "h2_zh": "什么是 AI 逆向工程工具（Ghidra MCP、IDA Pro MCP 与 REA）？",
+    "text": "AI reverse engineering tools connect coding agents such as Claude Code and Codex directly to disassemblers, decompilers, and debuggers via MCP servers or dedicated skills. Instead of manually copying pseudocode into a chat window, the agent can list functions, rename variables, trace cross-references, and decompile native binaries (Ghidra MCP, IDA Pro MCP, x64dbg MCP), Android APKs (JADX MCP), or packaged Electron/JS apps (REA). Always run binary-analysis MCP servers inside an isolated VM or sandbox before opening untrusted samples.",
+    "text_zh": "AI 逆向工程工具通过 MCP 服务或专用 Skill，将 Claude Code、Codex 等编程代理直接连入反汇编器、反编译器与调试器。无需手动复制伪代码到聊天框，Agent 可直接列出函数、重命名符号、追踪交叉引用，覆盖原生二进制（Ghidra MCP、IDA Pro MCP、x64dbg MCP）、Android APK（JADX MCP）以及打包应用与前端协议（REA）。分析不可信样本前务必在隔离虚拟机或沙箱中运行。"
+   },
+   "comparison": {
+    "h2": "Ghidra MCP vs IDA Pro MCP vs REA vs JADX MCP — At-a-Glance Comparison",
+    "h2_zh": "Ghidra MCP vs IDA Pro MCP vs REA vs JADX MCP 核心对比表",
+    "columns": [
+     {
+      "key": "backend",
+      "en": "Target & Backend",
+      "zh": "底层引擎与目标"
+     },
+     {
+      "key": "cost",
+      "en": "License / Cost",
+      "zh": "授权与成本"
+     },
+     {
+      "key": "best_for",
+      "en": "Best For",
+      "zh": "最适合场景"
+     },
+     {
+      "key": "safety",
+      "en": "Setup & Isolation",
+      "zh": "接入与隔离建议"
+     }
+    ],
+    "rows": [
+     {
+      "repo": "LaurieWired/GhidraMCP",
+      "label": "GhidraMCP",
+      "backend": "Ghidra plugin + MCP bridge (native ELF/PE/Mach-O)",
+      "backend_zh": "Ghidra 插件 + MCP 桥接（原生 ELF/PE/Mach-O）",
+      "cost": "Free & open-source (Apache-2.0)",
+      "cost_zh": "完全免费开源（Apache-2.0）",
+      "best_for": "Default choice for static binary triage, decompilation & symbol renaming in Claude Code / Cursor",
+      "best_for_zh": "静态二进制初筛、反编译与函数批量重命名的默认首选",
+      "safety": "Local bridge; run inside a VM when inspecting untrusted malware",
+      "safety_zh": "本地桥接；分析不可信样本时请在虚拟机内运行"
+     },
+     {
+      "repo": "mrexodia/ida-pro-mcp",
+      "label": "IDA Pro MCP",
+      "backend": "IDA Pro / Hex-Rays MCP server",
+      "backend_zh": "IDA Pro / Hex-Rays 官方生态 MCP 服务",
+      "cost": "Plugin OSS; requires IDA Pro license",
+      "cost_zh": "插件开源；需自备 IDA Pro 授权",
+      "best_for": "Teams already on IDA Pro wanting live Hex-Rays decompilation, struct editing & cross-ref queries",
+      "best_for_zh": "已有 IDA Pro 环境的逆向工程师，实时调用 Hex-Rays 标注结构体与交叉引用",
+      "safety": "Exposes live IDA database mutations — back up .i64 before autonomous runs",
+      "safety_zh": "允许直接修改 IDB 数据库，自动分析前先备份 .i64"
+     },
+     {
+      "repo": "bethington/ghidra-mcp",
+      "label": "ghidra-mcp (200+ tools)",
+      "backend": "Ghidra GUI plugin + headless MCP server",
+      "backend_zh": "Ghidra GUI 插件 + 无头（Headless）MCP 服务",
+      "cost": "Free & open-source",
+      "cost_zh": "完全免费开源",
+      "best_for": "Deep automated binary analysis & headless CI pipelines needing 200+ fine-grained Ghidra tools",
+      "best_for_zh": "需要 200+ 细粒度工具或无头批量分析的自动化逆向流水线",
+      "safety": "Headless mode simplifies container sandboxing and reproducible runs",
+      "safety_zh": "无头模式便于放入容器沙箱，结果更易复现"
+     },
+     {
+      "repo": "morluto/rea",
+      "label": "REA (Reverse Engineer Anything)",
+      "backend": "Multi-target agent skill (native, Electron/JS, firmware, browser)",
+      "backend_zh": "跨目标逆向框架（原生、Electron/JS、固件、浏览器）",
+      "cost": "Free & open-source",
+      "cost_zh": "完全免费开源",
+      "best_for": "End-to-end feature analysis, version diffing & clean-room reconstruction from shipped artifacts",
+      "best_for_zh": "从发行产物做端到端功能拆解、版本对比与白盒重构",
+      "safety": "Evidence-driven workflow; scope targets to authorized binaries only",
+      "safety_zh": "基于运行时证据分析，仅限在授权目标上使用"
+     },
+     {
+      "repo": "zinja-coder/jadx-ai-mcp",
+      "label": "JADX AI MCP",
+      "backend": "JADX Android APK/DEX decompiler MCP plugin",
+      "backend_zh": "JADX Android APK/DEX 反编译 MCP 插件",
+      "cost": "Free & open-source",
+      "cost_zh": "完全免费开源",
+      "best_for": "Mobile security audits, Android APK deobfuscation & API endpoint discovery",
+      "best_for_zh": "Android APK 逆向、反混淆与移动端接口安全审计",
+      "safety": "Read-focused static APK inspection via JADX GUI bridge",
+      "safety_zh": "基于 JADX 静态反编译桥接，风险面小"
+     },
+     {
+      "repo": "duty1g/x64dbg-mcp-server",
+      "label": "x64dbg MCP Server",
+      "backend": "Native Windows x64dbg dynamic debugger MCP",
+      "backend_zh": "Windows 原生 x64dbg 动态调试器 MCP",
+      "cost": "Free & open-source",
+      "cost_zh": "完全免费开源",
+      "best_for": "Dynamic Windows debugging: live breakpoints, register/memory inspection & unpacking",
+      "best_for_zh": "Windows 动态调试：断点控制、寄存器/内存查看与脱壳分析",
+      "safety": "Executes target code live — always isolate inside a disposable Windows VM",
+      "safety_zh": "会真实运行目标程序，必须在一次性 Windows 虚拟机中隔离"
+     }
+    ],
+    "note": "All stars and 44-rule security grades refresh every 8 hours. Reverse engineering tools operate on untrusted binaries — always inspect each repo's full audit page and run inside a VM.",
+    "note_zh": "上表星标与 44 条安全评级每 8 小时自动刷新。逆向工具常面对不可信二进制样本，建议查看完整审计报告并在隔离虚拟机内运行。"
+   },
+   "top": {
+    "h2": "5 AI reverse engineering tools to start with in 2026",
+    "h2_zh": "2026 年先从这 5 个 AI 逆向工程工具开始",
+    "numbered": false,
+    "items": [
+     {
+      "repo": "LaurieWired/GhidraMCP",
+      "label": "GhidraMCP",
+      "line": "Best free starting point for native binary reversing. Connects Ghidra to Claude Code, Cursor, or Codex with zero commercial license required.",
+      "line_zh": "免费原生二进制逆向首选，零商业授权门槛即可将 Ghidra 接入 Claude Code、Cursor 或 Codex。"
+     },
+     {
+      "repo": "mrexodia/ida-pro-mcp",
+      "label": "IDA Pro MCP",
+      "line": "Best for IDA Pro & Hex-Rays users. Lets your agent query pseudocode, rename functions, and annotate types directly inside an active IDA session.",
+      "line_zh": "IDA Pro 与 Hex-Rays 用户首选，可在活跃会话中直接查伪代码、改函数名与标注类型。"
+     },
+     {
+      "repo": "morluto/rea",
+      "label": "REA (Reverse Engineer Anything)",
+      "line": "Best cross-target skill when you need to analyze Electron/JS bundles, packaged apps, firmware, or browser targets alongside native binaries.",
+      "line_zh": "跨目标分析首选，同时覆盖 Electron/JS 打包应用、固件、浏览器与原生二进制。"
+     },
+     {
+      "repo": "zinja-coder/jadx-ai-mcp",
+      "label": "JADX AI MCP",
+      "line": "Best for Android APK reversing. Bridges JADX decompiled Java/Smali directly into Claude for fast mobile audit workflows.",
+      "line_zh": "Android APK 逆向首选，直接把 JADX 反编译的 Java/Smali 喂给 Claude 做安全审计。"
+     },
+     {
+      "repo": "duty1g/x64dbg-mcp-server",
+      "label": "x64dbg MCP Server",
+      "line": "Best for Windows dynamic debugging when static decompilation alone cannot get past packed or obfuscated executables.",
+      "line_zh": "Windows 动态调试首选，面对加壳或强混淆程序时可配合断点与内存转储突破静态瓶颈。"
+     }
+    ]
    }
   }
  },

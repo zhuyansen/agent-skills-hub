@@ -23,6 +23,13 @@ const EXTRA_GUIDES = {
   "trycompai/crm": ["claude-code-skills", "multi-agent"],
   "jakeschincariol/day-trader-skill": ["claude-code-skills"],
   "zju-real/easel": ["content-syndication"],
+  "deadinternetstudios/100x-engineer-skill": ["claude-code-skills", "codex-skills"],
+  "qianyiai/kurocat": ["cli-tools"],
+  "heartleo/zlib": ["knowledge-base"],
+  "alexgreensh/anidoodle": ["animation-skills"],
+  "whitebr1ck/agy-powertools": ["skill-management-tools"],
+  "nexu-io/opengame": ["3d-mcp"],
+  "chaseai-yt/claudex-loop": ["code-review", "claude-code-skills"],
 };
 
 function guideOf(sc, zh) {
