@@ -2938,5 +2938,19 @@
    "general": 0.1
   },
   "kind": "cli"
+ },
+ {
+  "repo": "ilang-ai/autocode",
+  "stars": 109,
+  "description": "You say it. AutoCode ships it. 11 skills across 7 stages from idea or product study to live URL. Native setup for Claude Code, Codex, Antigravity & Cursor, powered by iLang v5.0 judgment.",
+  "scores": {
+   "cli": 0.67,
+   "sync": 0.62,
+   "app": 0.05,
+   "registry": 0.07,
+   "team": 0.11,
+   "general": 0.41
+  },
+  "kind": "cli"
  }
 ]

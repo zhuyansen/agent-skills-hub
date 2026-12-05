@@ -11500,5 +11500,275 @@
    "general": 0.22
   },
   "kind": "explainer"
+ },
+ {
+  "repo": "JamesDimachkie/make-the-film",
+  "stars": 522,
+  "description": "Agent skill for coding agents making short films and motion pieces with synced picture and sound from an open brief",
+  "scores": {
+   "promo": 0.49,
+   "explainer": 0.23,
+   "music": 0.17,
+   "motion": 0.32,
+   "shorts": 0.15,
+   "editing": 0.03,
+   "demo": 0.29,
+   "story": 0.76,
+   "avatar": 0.04,
+   "general": 0.34
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "zahT3/china",
+  "stars": 20,
+  "description": "全网百万人看过的爆款中国宣传片《China》是如何用 Claude Code 制作的？代码、提示词、工作记录和工作流全部开源，可以用自己的 agent 复刻。How 《China》, a viral film seen by over a million people, was made with Claude Code.",
+  "scores": {
+   "promo": 0.28,
+   "explainer": 0.19,
+   "music": 0.2,
+   "motion": 0.21,
+   "shorts": 0.4,
+   "editing": 0.18,
+   "demo": 0.12,
+   "story": 0.22,
+   "avatar": 0.04,
+   "general": 0.08
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "Bruce-7/douyin-science-video",
+  "stars": 16,
+  "description": "把有事实依据的中文知识故事做成可核验、逐笔绘制的抖音白板视频。Codex Skill with a narrated demo.",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.98,
+   "music": 0.03,
+   "motion": 0.35,
+   "shorts": 0.92,
+   "editing": 0.1,
+   "demo": 0.5,
+   "story": 0.13,
+   "avatar": 0.03,
+   "general": 0.07
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "manfye/blender-film-making",
+  "stars": 15,
+  "description": "Claude Code skills that make path-traced, scored animated shorts entirely from Python in headless Blender",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.17,
+   "music": 0.16,
+   "motion": 0.13,
+   "shorts": 0.08,
+   "editing": 0.03,
+   "demo": 0.3,
+   "story": 0.94,
+   "avatar": 0.04,
+   "general": 0.09
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "GTAI-1/vids-mcp",
+  "stars": 9,
+  "description": "Make videos in Google Vids by talking to Claude: AI clips, long continuous shots, talking avatars, voiceovers, music and editing. Free MCP server, runs on your computer. No API key.",
+  "scores": {
+   "promo": 0.16,
+   "explainer": 0.58,
+   "music": 0.13,
+   "motion": 0.13,
+   "shorts": 0.21,
+   "editing": 0.15,
+   "demo": 0.2,
+   "story": 0.13,
+   "avatar": 0.65,
+   "general": 0.07
+  },
+  "kind": "avatar"
+ },
+ {
+  "repo": "addsumtech/topic-to-video",
+  "stars": 6,
+  "description": "One sentence in, a finished film out. A Claude Code / Codex skill that researches a topic, lets you hear the script, designs the film and builds it in code: real type, real data, real 3D (Three.js, Blender). Explainers and launch films with captions, every frame checked. Any language, free voice by default.",
+  "scores": {
+   "promo": 0.62,
+   "explainer": 0.93,
+   "music": 0.11,
+   "motion": 0.09,
+   "shorts": 0.17,
+   "editing": 0.07,
+   "demo": 0.69,
+   "story": 0.09,
+   "avatar": 0.05,
+   "general": 0.49
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "inematds/hyperframes-student-kit",
+  "stars": 5,
+  "description": "Kit de edição de vídeo com IA (Codex e Claude Code) usando HyperFrames e GSAP, em português",
+  "scores": {
+   "promo": 0.48,
+   "explainer": 0.75,
+   "music": 0.08,
+   "motion": 0.51,
+   "shorts": 0.92,
+   "editing": 0.93,
+   "demo": 0.61,
+   "story": 0.17,
+   "avatar": 0.21,
+   "general": 0.7
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "kunguma-vishnu/reanimate",
+  "stars": 5,
+  "description": "Claude Code skill: give it an MP4, screen recording, GIF or link to a motion graphic and it rebuilds it in HyperFrames (HTML + GSAP), then compares the render frame by frame.",
+  "scores": {
+   "promo": 0.11,
+   "explainer": 0.21,
+   "music": 0.05,
+   "motion": 0.77,
+   "shorts": 0.21,
+   "editing": 0.12,
+   "demo": 0.27,
+   "story": 0.16,
+   "avatar": 0.04,
+   "general": 0.08
+  },
+  "kind": "motion"
+ },
+ {
+  "repo": "wzwailr/creating-explainer-videos-skill",
+  "stars": 5,
+  "description": "Executable Agent Skill for turning researched mechanisms into narration-synchronized HTML/SVG/GSAP explainer videos with templates, TTS, FFmpeg rendering, and release QC.",
+  "scores": {
+   "promo": 0.06,
+   "explainer": 0.98,
+   "music": 0.02,
+   "motion": 0.14,
+   "shorts": 0.08,
+   "editing": 0.06,
+   "demo": 0.25,
+   "story": 0.06,
+   "avatar": 0.03,
+   "general": 0.69
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "ryanmhildan/cartoon-3d-shorts",
+  "stars": 5,
+  "description": "Skill Claude Code: Shorts animasi tokoh kartun 2D di dunia 3D (Remotion + three.js), narator Indonesia, caption, musik dan SFX.",
+  "scores": {
+   "promo": 0.06,
+   "explainer": 0.95,
+   "music": 0.06,
+   "motion": 0.16,
+   "shorts": 0.86,
+   "editing": 0.03,
+   "demo": 0.11,
+   "story": 0.77,
+   "avatar": 0.05,
+   "general": 0.06
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "aiwalakapil/awk-studio",
+  "stars": 5,
+  "description": "AI Wala Kapil Studio - Claude Code skills for video creators (AI Creator Masterclass)",
+  "scores": {
+   "promo": 0.27,
+   "explainer": 0.61,
+   "music": 0.08,
+   "motion": 0.26,
+   "shorts": 0.92,
+   "editing": 0.92,
+   "demo": 0.23,
+   "story": 0.25,
+   "avatar": 0.1,
+   "general": 0.68
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "anirdeepm/product-demo-video",
+  "stars": 5,
+  "description": "Claude Code skill: turn a running web app into a polished, on-brand 1080p60 demo video with music and sound.",
+  "scores": {
+   "promo": 0.98,
+   "explainer": 0.16,
+   "music": 0.12,
+   "motion": 0.1,
+   "shorts": 0.12,
+   "editing": 0.43,
+   "demo": 0.97,
+   "story": 0.17,
+   "avatar": 0.03,
+   "general": 0.06
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "ozguryrr-design/map-shorts",
+  "stars": 5,
+  "description": "AI agent skill: turn a narration into a fluid satellite-map animated vertical video (Shorts/Reels) - Python + Cairo + ffmpeg",
+  "scores": {
+   "promo": 0.09,
+   "explainer": 0.87,
+   "music": 0.04,
+   "motion": 0.63,
+   "shorts": 0.89,
+   "editing": 0.05,
+   "demo": 0.18,
+   "story": 0.27,
+   "avatar": 0.03,
+   "general": 0.05
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "BaselAshraf81/celshorts",
+  "stars": 5,
+  "description": "Old hand-inked cartoon shorts, drawn line by line in code by your AI agent. Zero AI images. Claude Code, Cursor, Codex and 70+ agents.",
+  "scores": {
+   "promo": 0.09,
+   "explainer": 0.26,
+   "music": 0.08,
+   "motion": 0.13,
+   "shorts": 0.84,
+   "editing": 0.03,
+   "demo": 0.16,
+   "story": 0.93,
+   "avatar": 0.03,
+   "general": 0.08
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "michaelrubloff/splat-walkthrough",
+  "stars": 30,
+  "description": "Turn a Gaussian splat into video that looks filmed on a phone. A free skill for Claude Code and other AI coding agents, rendering with Remotion, HyperFrames or PlayCanvas.",
+  "scores": {
+   "promo": 0.17,
+   "explainer": 0.41,
+   "music": 0.04,
+   "motion": 0.09,
+   "shorts": 0.18,
+   "editing": 0.05,
+   "demo": 0.32,
+   "story": 0.08,
+   "avatar": 0.04,
+   "general": 0.06
+  },
+  "kind": "general"
  }
 ]

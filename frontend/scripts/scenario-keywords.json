@@ -2737,7 +2737,9 @@
     "ehmo/mj",
     "Luxvanyu/prompt-craft",
     "polloaiofficial/skills",
-    "dacnay816y62-hub/cinema-dna-21x9x3"
+    "dacnay816y62-hub/cinema-dna-21x9x3",
+    "Hikhakk/genmedia-mcp",
+    "ai9app/ai9app-media-agent-skill"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2748,7 +2750,8 @@
     "ilovehugetits/codex-images",
     "Arekejoker/qwen21-nsfw-pose-skill",
     "DenRakEiw/scumble",
-    "webkubor/museav-mcp"
+    "webkubor/museav-mcp",
+    "Hikhakk/higgsfield-mcp-unified"
    ],
    "featured": [
     "helloianneo/ian-xiaohei-illustrations",
@@ -2928,7 +2931,9 @@
     "cth9191/blender-to-web",
     "EL4CTEO/rust-blender-mcp",
     "laszapens/Atta",
-    "droppedoutofcontext/claude-3d-character-skill"
+    "droppedoutofcontext/claude-3d-character-skill",
+    "okimesem1983/blender-ai-mcp-addon",
+    "manfye/blender-film-making"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -3214,7 +3219,8 @@
     "cbrock84/headcount",
     "replicate/skills",
     "explorium-ai/gtm-skills",
-    "jaechang-hits/SciAgent-Skills"
+    "jaechang-hits/SciAgent-Skills",
+    "LegalQuants/lq-skills"
    ]
   },
   "related": [
@@ -4183,7 +4189,8 @@
     "GoogleCloudPlatform/knowledge-compiler",
     "ymcbzrgn/engineering-corpus",
     "Synlabs-ai/synrag",
-    "AndersonBY/open-livex-wiki"
+    "AndersonBY/open-livex-wiki",
+    "appleweiping/VeriWiki"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -4210,7 +4217,8 @@
     "xingranya/GitHub-Stars-AI-Tools",
     "1llu50ry/mcp-reverse",
     "FlowElement-xinliuyuansu/m_flow",
-    "Cashara-io/eunomia"
+    "Cashara-io/eunomia",
+    "appleweiping/WEIPING_WIKI"
    ]
   },
   "related": [
@@ -4556,7 +4564,8 @@
     "SpatariuRares/agent-config-manager",
     "broomva/skills",
     "SoonIter/skills-package-manager",
-    "soulsteads/soulsteads-agent-skillstore"
+    "soulsteads/soulsteads-agent-skillstore",
+    "ilang-ai/autocode"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -5514,7 +5523,8 @@
     "monologg/humanizer-kr",
     "ruijayfeng/zh-writing-humanizer",
     "zomss/osdi-paper-audit",
-    "landie3310-bot/Design-master"
+    "landie3310-bot/Design-master",
+    "makim-414/taster"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6596,7 +6606,8 @@
     "RayVelez27/instalanding.ai",
     "epoko77-ai/design-diversity",
     "mocasus/unprompted",
-    "avivgerz-hue/unslop"
+    "avivgerz-hue/unslop",
+    "makim-414/taster"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -7826,7 +7837,10 @@
     "Kianzzz/zhouxing-ip-ppt",
     "INK-Q/paper-seminar-deck",
     "openai/skills",
-    "nexu-io/codex-slides"
+    "nexu-io/codex-slides",
+    "chenxupeng1990-eng/qifei-proposal-skill",
+    "eduardo-de-bastiani/slideshow-skill",
+    "popokole/powerpoint-ai-pptx-skill"
    ],
    "featured": [
     "openai/skills",
@@ -10215,7 +10229,22 @@
     "FenomanSKY/Gainmotion",
     "z1fex/3D-Cartoon-Style-Animation-Claude-Skill",
     "Tao-of-Sailing/rea-video-free",
-    "openfilm/openfilm"
+    "openfilm/openfilm",
+    "JamesDimachkie/make-the-film",
+    "michaelrubloff/splat-walkthrough",
+    "zahT3/china",
+    "Bruce-7/douyin-science-video",
+    "manfye/blender-film-making",
+    "GTAI-1/vids-mcp",
+    "addsumtech/topic-to-video",
+    "inematds/hyperframes-student-kit",
+    "kunguma-vishnu/reanimate",
+    "wzwailr/creating-explainer-videos-skill",
+    "ryanmhildan/cartoon-3d-shorts",
+    "aiwalakapil/awk-studio",
+    "anirdeepm/product-demo-video",
+    "ozguryrr-design/map-shorts",
+    "BaselAshraf81/celshorts"
    ],
    "sub_skills": [
     {

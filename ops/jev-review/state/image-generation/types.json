@@ -3988,5 +3988,33 @@
    "mcp": 0.19
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "Hikhakk/genmedia-mcp",
+  "stars": 111,
+  "description": "Local-first MCP server for the Higgsfield AI API: 85 typed image & video models (Seedance 2.5, Kling 3.0, Wan 3, Genjutsu, Soul, Cinema Studio), webhooks, cost estimates, Soul ID training. Opt-in web backend for Sora 2, Veo 3, Nano Banana.",
+  "scores": {
+   "gpt_image": 0.01,
+   "nano_banana": 0.02,
+   "open_models": 0.04,
+   "editing": 0.04,
+   "design": 0.03,
+   "mcp": 0.97
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "ai9app/ai9app-media-agent-skill",
+  "stars": 5,
+  "description": "Agent skill for Claude, ChatGPT, etc that lets a browser agent use the AI9app AI Media Agent page to make AI images, videos, avatars and voice. It uses the page's own controls and references, keeps AI Agent Mode off, and asks before spending credits.",
+  "scores": {
+   "gpt_image": 0.04,
+   "nano_banana": 0.03,
+   "open_models": 0.09,
+   "editing": 0.03,
+   "design": 0.03,
+   "mcp": 0.25
+  },
+  "kind": "mcp"
  }
 ]

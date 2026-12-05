@@ -4254,5 +4254,47 @@
    "general": 0.11
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "chenxupeng1990-eng/qifei-proposal-skill",
+  "stars": 118,
+  "description": "QIFEI proposal governance and HTML-first presentation skill",
+  "scores": {
+   "image": 0.32,
+   "pptx": 0.79,
+   "html": 0.93,
+   "business": 0.92,
+   "convert": 0.75,
+   "general": 0.8
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "eduardo-de-bastiani/slideshow-skill",
+  "stars": 12,
+  "description": "An agent skill for building and revising self-contained HTML slide decks for offline presentation.",
+  "scores": {
+   "image": 0.02,
+   "pptx": 0.02,
+   "html": 0.98,
+   "business": 0.41,
+   "convert": 0.58,
+   "general": 0.06
+  },
+  "kind": "html"
+ },
+ {
+  "repo": "popokole/powerpoint-ai-pptx-skill",
+  "stars": 8,
+  "description": "Build editable PowerPoint (PPTX) decks from a visual reference with Claude Code, Codex or a DeepSeek agent. English and Russian examples included.",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.9,
+   "html": 0.02,
+   "business": 0.15,
+   "convert": 0.52,
+   "general": 0.08
+  },
+  "kind": "pptx"
  }
 ]

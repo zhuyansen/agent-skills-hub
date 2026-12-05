@@ -607,6 +607,14 @@
   "type": "image/gif",
   "bytes": 2989829
  },
+ "BaselAshraf81/celshorts": {
+  "repo": "BaselAshraf81/celshorts",
+  "url": "https://raw.githubusercontent.com/BaselAshraf81/celshorts/HEAD/docs/preview.webp",
+  "alt": "celshorts example: The Bell Seller, an 11 second test scene",
+  "score": 1.85,
+  "type": "image/webp",
+  "bytes": 2377400
+ },
  "BayramAnnakov/remotion-video-director": {
   "repo": "BayramAnnakov/remotion-video-director",
   "url": "https://raw.githubusercontent.com/BayramAnnakov/remotion-video-director/HEAD/promo.gif",
@@ -654,6 +662,14 @@
   "score": -0.2,
   "type": "image/png",
   "bytes": 167752
+ },
+ "Bruce-7/douyin-science-video": {
+  "repo": "Bruce-7/douyin-science-video",
+  "url": "https://raw.githubusercontent.com/Bruce-7/douyin-science-video/HEAD/demo/whiteboard-showcase.png",
+  "alt": "淡彩线描展示奉天殿和两方官印，说明北京和南京官署如何区分",
+  "score": -0.5,
+  "type": "image/png",
+  "bytes": 1016360
  },
  "Bubblegunn/ai-slop-linter": {
   "repo": "Bubblegunn/ai-slop-linter",
@@ -2983,6 +2999,14 @@
   "type": "image/png",
   "bytes": 64211
  },
+ "addsumtech/topic-to-video": {
+  "repo": "addsumtech/topic-to-video",
+  "url": "https://raw.githubusercontent.com/addsumtech/topic-to-video/HEAD/docs/assets/how-it-works.jpg",
+  "alt": "One sentence goes in; research, script, voice, design, build, sound and checks r",
+  "score": 1.25,
+  "type": "image/jpeg",
+  "bytes": 358335
+ },
  "adityajha2005/decisionkit": {
   "repo": "adityajha2005/decisionkit",
   "url": "https://raw.githubusercontent.com/adityajha2005/decisionkit/HEAD/docs/media/demo-claude-code.gif",
@@ -3030,6 +3054,14 @@
   "score": -0.6,
   "type": "image/png",
   "bytes": 401073
+ },
+ "aiwalakapil/awk-studio": {
+  "repo": "aiwalakapil/awk-studio",
+  "url": "https://raw.githubusercontent.com/aiwalakapil/awk-studio/HEAD/docs/hero.gif",
+  "alt": "Hindi + English word-highlight captions, then effects: checklist, ₹ counter and ",
+  "score": 0.5,
+  "type": "image/gif",
+  "bytes": 4538836
  },
  "alanhuangyoo/OpenJev": {
   "repo": "alanhuangyoo/OpenJev",
@@ -3230,6 +3262,14 @@
   "score": 2.0,
   "type": "image/jpeg",
   "bytes": 69249
+ },
+ "appleweiping/VeriWiki": {
+  "repo": "appleweiping/VeriWiki",
+  "url": "https://raw.githubusercontent.com/appleweiping/VeriWiki/HEAD/assets/veriwiki-framework.png",
+  "alt": "VeriWiki Framework Architecture",
+  "score": -0.75,
+  "type": "image/png",
+  "bytes": 1138110
  },
  "archlizheng/frontend-slides-editable": {
   "repo": "archlizheng/frontend-slides-editable",
@@ -3718,6 +3758,14 @@
   "score": -0.65,
   "type": "image/png",
   "bytes": 391872
+ },
+ "chenxupeng1990-eng/qifei-proposal-skill": {
+  "repo": "chenxupeng1990-eng/qifei-proposal-skill",
+  "url": "https://raw.githubusercontent.com/chenxupeng1990-eng/qifei-proposal-skill/HEAD/docs/readme-assets/v033/motion-showcase-reel.webp",
+  "alt": "42秒演示：离线 HTML 讲解台、分层动效、3D 展厅与双屏投屏（点击查看完整 1080p 有声 MP4）",
+  "score": 1.55,
+  "type": "image/webp",
+  "bytes": 3912840
  },
  "chenyangji666/html-ppt-skill": {
   "repo": "chenyangji666/html-ppt-skill",
@@ -4350,6 +4398,14 @@
   "score": 1.8,
   "type": "image/webp",
   "bytes": 1355968
+ },
+ "eduardo-de-bastiani/slideshow-skill": {
+  "repo": "eduardo-de-bastiani/slideshow-skill",
+  "url": "https://raw.githubusercontent.com/eduardo-de-bastiani/slideshow-skill/128d968fa1681b363bafdfbc70bc32016a7f3b20/docs/previews/orbit-grid.gif",
+  "alt": "Six slides showing how a satellite reaches a higher circular orbit with two burn",
+  "score": 2.85,
+  "type": "image/gif",
+  "bytes": 238088
  },
  "edwardjones7/keepos": {
   "repo": "edwardjones7/keepos",
@@ -5447,6 +5503,14 @@
   "type": "image/png",
   "bytes": 1900744
  },
+ "ilang-ai/autocode": {
+  "repo": "ilang-ai/autocode",
+  "url": "https://raw.githubusercontent.com/ilang-ai/autocode/HEAD/assets/autocode-banner.png",
+  "alt": "AutoCode · You say it. AutoCode ships it.",
+  "score": -2.55,
+  "type": "image/png",
+  "bytes": 288301
+ },
  "illien-dev/quiron": {
   "repo": "illien-dev/quiron",
   "url": "https://raw.githubusercontent.com/illien-dev/quiron/HEAD/assets/demo/quiron-demo-light.gif",
@@ -5518,6 +5582,14 @@
   "score": 1.95,
   "type": "image/jpeg",
   "bytes": 94096
+ },
+ "inematds/hyperframes-student-kit": {
+  "repo": "inematds/hyperframes-student-kit",
+  "url": "https://raw.githubusercontent.com/inematds/hyperframes-student-kit/HEAD/docs/images/capa-acabou.jpg",
+  "alt": "Acabou. É o fim de uma era: edição complexa, horas de trabalho e softwares tradi",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 262443
  },
  "instruktlabs/kiln": {
   "repo": "instruktlabs/kiln",
@@ -6375,6 +6447,14 @@
   "type": "image/gif",
   "bytes": 4534820
  },
+ "makim-414/taster": {
+  "repo": "makim-414/taster",
+  "url": "https://raw.githubusercontent.com/makim-414/taster/HEAD/apps/web/public/compare/after-780.jpg",
+  "alt": "Acme Ledger after: the same headline, text and actions in a two column hero on a",
+  "score": -2.8,
+  "type": "image/jpeg",
+  "bytes": 30056
+ },
  "malachi-user/whiteboard-video": {
   "repo": "malachi-user/whiteboard-video",
   "url": "https://raw.githubusercontent.com/malachi-user/whiteboard-video/HEAD/docs/media/english.gif",
@@ -6382,6 +6462,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 1724326
+ },
+ "manfye/blender-film-making": {
+  "repo": "manfye/blender-film-making",
+  "url": "https://raw.githubusercontent.com/manfye/blender-film-making/HEAD/docs/media/ember_ring_sun.gif",
+  "alt": "Ember and the Ring Sun",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 1658389
  },
  "manoletre/explainer-video": {
   "repo": "manoletre/explainer-video",
@@ -6494,6 +6582,14 @@
   "score": -2.6,
   "type": "image/png",
   "bytes": 712264
+ },
+ "michaelrubloff/splat-walkthrough": {
+  "repo": "michaelrubloff/splat-walkthrough",
+  "url": "https://raw.githubusercontent.com/michaelrubloff/splat-walkthrough/HEAD/media/graphics-passage.gif",
+  "alt": "Animated posters along a passage",
+  "score": 4.45,
+  "type": "image/gif",
+  "bytes": 2867873
  },
  "miguelcotrinaia/claude-skills-shorts-animados": {
   "repo": "miguelcotrinaia/claude-skills-shorts-animados",
@@ -6911,6 +7007,14 @@
   "type": "image/webp",
   "bytes": 109066
  },
+ "okimesem1983/blender-ai-mcp-addon": {
+  "repo": "okimesem1983/blender-ai-mcp-addon",
+  "url": "https://raw.githubusercontent.com/okimesem1983/blender-ai-mcp-addon/HEAD/docs/images/studio.png",
+  "alt": "AI chat workspace with a live Blender scene preview",
+  "score": 1.8,
+  "type": "image/png",
+  "bytes": 136874
+ },
  "omerbatutandogan/seekwide": {
   "repo": "omerbatutandogan/seekwide",
   "url": "https://raw.githubusercontent.com/omerbatutandogan/seekwide/HEAD/docs/images/report-overview.png",
@@ -7031,6 +7135,14 @@
   "type": "image/gif",
   "bytes": 563227
  },
+ "ozguryrr-design/map-shorts": {
+  "repo": "ozguryrr-design/map-shorts",
+  "url": "https://raw.githubusercontent.com/ozguryrr-design/map-shorts/HEAD/docs/media/macellan_frames.jpg",
+  "alt": "Macellan örnek kareler",
+  "score": 1.8,
+  "type": "image/jpeg",
+  "bytes": 249973
+ },
  "pascalorg/editor": {
   "repo": "pascalorg/editor",
   "url": "https://raw.githubusercontent.com/pascalorg/editor/HEAD/docs/media/next-demo/cutview.gif",
@@ -7126,6 +7238,14 @@
   "score": -0.35,
   "type": "image/png",
   "bytes": 1390837
+ },
+ "popokole/powerpoint-ai-pptx-skill": {
+  "repo": "popokole/powerpoint-ai-pptx-skill",
+  "url": "https://raw.githubusercontent.com/popokole/powerpoint-ai-pptx-skill/HEAD/docs/images/four-styles.jpg",
+  "alt": "Four covers for the same student podcast: music collage, paper zine, purple voxe",
+  "score": -0.5,
+  "type": "image/jpeg",
+  "bytes": 255035
  },
  "pr-pm/prpm": {
   "repo": "pr-pm/prpm",
@@ -7438,6 +7558,14 @@
   "score": 2.95,
   "type": "image/gif",
   "bytes": 5350940
+ },
+ "ryanmhildan/cartoon-3d-shorts": {
+  "repo": "ryanmhildan/cartoon-3d-shorts",
+  "url": "https://raw.githubusercontent.com/ryanmhildan/cartoon-3d-shorts/HEAD/docs/sampul.jpg",
+  "alt": "Frame dari enam video yang dibuat dengan skill ini",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 177661
  },
  "sammyteng/illustration-studio": {
   "repo": "sammyteng/illustration-studio",
@@ -8527,6 +8655,14 @@
   "type": "image/png",
   "bytes": 1526501
  },
+ "wzwailr/creating-explainer-videos-skill": {
+  "repo": "wzwailr/creating-explainer-videos-skill",
+  "url": "https://raw.githubusercontent.com/wzwailr/creating-explainer-videos-skill/main/docs/assets/showcase/s02e17-softmax-explanation.webp",
+  "alt": "Softmax 数值演算的真实生成画面",
+  "score": -0.25,
+  "type": "image/webp",
+  "bytes": 29286
+ },
  "wzyn20051216/solidworks-automation-skill": {
   "repo": "wzyn20051216/solidworks-automation-skill",
   "url": "https://raw.githubusercontent.com/wzyn20051216/solidworks-automation-skill/HEAD/assets/showcase/solidworks-engineering-drawing-demo.gif",
@@ -8718,6 +8854,14 @@
   "score": 1.95,
   "type": "image/png",
   "bytes": 292572
+ },
+ "zahT3/china": {
+  "repo": "zahT3/china",
+  "url": "https://raw.githubusercontent.com/zahT3/china/HEAD/docs/contact-sheet.jpg",
+  "alt": "《China》的 36 个镜头，每个镜头取中间一帧",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 564244
  },
  "zairuilab/consulting-deck": {
   "repo": "zairuilab/consulting-deck",

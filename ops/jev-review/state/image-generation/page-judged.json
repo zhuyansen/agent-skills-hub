@@ -10217,5 +10217,43 @@
   "days": 137,
   "stars_per_day": 11.832116788321168,
   "verdict": "admit"
+ },
+ {
+  "repo": "Hikhakk/genmedia-mcp",
+  "name": "genmedia-mcp",
+  "stars": 111,
+  "description": "Local-first MCP server for the Higgsfield AI API: 85 typed image & video models (Seedance 2.5, Kling 3.0, Wan 3, Genjutsu, Soul, Cinema Studio), webhooks, cost estimates, Soul ID training. Opt-in web backend for Sora 2, Veo 3, Nano Banana.",
+  "topics": [
+   "ai",
+   "claude",
+   "generative-ai",
+   "higgsfield",
+   "image-generation",
+   "mcp",
+   "mcp-server",
+   "model-context-protocol",
+   "python",
+   "text-to-video",
+   "video-generation"
+  ],
+  "created": "2026-04-25",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 10902,
+  "names_model": false,
+  "on_subject": 0.92,
+  "is_software": 0.99,
+  "shows_result": 0.03,
+  "one_command_start": 0.88,
+  "specific_outcome": 0.86,
+  "complete_docs": 0.61,
+  "novel_angle": 0.69,
+  "shareable_output": 0.79,
+  "quality": 0.595,
+  "tier": "中",
+  "hit_prior": 0.5033333333333333,
+  "days": 224,
+  "stars_per_day": 0.4955357142857143,
+  "verdict": "admit"
  }
 ]

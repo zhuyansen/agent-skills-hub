@@ -3176,5 +3176,19 @@
    "review": 0.94
   },
   "kind": "ui"
+ },
+ {
+  "repo": "makim-414/taster",
+  "stars": 5,
+  "description": "Find AI slop in a frontend, swap it for better patterns, or build without it. Skill, MCP and component registry for coding agents.",
+  "scores": {
+   "ui": 0.91,
+   "system": 0.91,
+   "tool_mcp": 0.06,
+   "to_code": 0.33,
+   "graphics": 0.11,
+   "review": 0.95
+  },
+  "kind": "review"
  }
 ]
