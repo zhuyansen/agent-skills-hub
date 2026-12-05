@@ -181,24 +181,28 @@ test("skillPageTitle falls back honestly when ungraded and truncates ultra-long 
   assert.ok(longTitle.endsWith("…"), longTitle);
 });
 
-test("skillPageDescription includes audit status, install command, and supported agents within 155 chars", () => {
-  const d = skillPageDescription(
-    "browser-use",
-    "Make websites accessible for AI agents",
-    ["pip install browser-use"],
+test("skillPageDescription drops raw git clone URLs and preserves a complete summary within 155 chars", () => {
+  const unslop = skillPageDescription(
+    "unslop",
+    "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
+    ["git clone https://github.com/heydamir/unslop.git"],
     { grade: "safe", quality: 88 },
   );
-  assert.ok(d.length <= DESCRIPTION_LIMIT, `${d.length}: ${d}`);
-  assert.match(d, /SAFE audit · 88\/100/);
-  assert.match(d, /Install: pip install browser-use/);
-  assert.match(d, /Claude Code, Cursor/);
+  assert.ok(unslop.length <= DESCRIPTION_LIMIT, `${unslop.length}: ${unslop}`);
+  assert.ok(displayWidth(unslop) <= DESCRIPTION_LIMIT, `${displayWidth(unslop)}: ${unslop}`);
+  assert.match(unslop, /^unslop \(SAFE · 88\/100\): A Claude skill that turns vibecoded, AI-looking UI into a designed interface\./);
+  assert.match(unslop, /1-click install, security audit & alternatives\.$/);
+  assert.ok(!unslop.includes("git clone"), unslop);
+  assert.ok(!unslop.includes("https://"), unslop);
+  assert.ok(!unslop.includes("Install:"), unslop);
 
-  const longInstall = skillPageDescription(
+  const ungraded = skillPageDescription(
     "demo",
-    "Long description here",
+    "Automates repetitive agent workflows across repositories",
     ["npx some-extremely-long-package-name-for-testing-truncation-safety-across-agents --flag-one --flag-two --flag-three"],
     { grade: null, quality: null },
   );
-  assert.ok(longInstall.length <= DESCRIPTION_LIMIT, `${longInstall.length}: ${longInstall}`);
-  assert.match(longInstall, /Security check & setup/);
+  assert.ok(ungraded.length <= DESCRIPTION_LIMIT, `${ungraded.length}: ${ungraded}`);
+  assert.ok(!ungraded.includes("npx "), ungraded);
+  assert.match(ungraded, /1-click install, security check & alternatives\.$/);
 });

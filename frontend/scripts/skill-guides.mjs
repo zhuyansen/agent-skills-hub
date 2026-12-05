@@ -14,10 +14,15 @@ import { esc } from "./shared-utils.mjs";
 // No repo was on more than three guides when this was written; the cap keeps the line short.
 const MAX_GUIDES = 3;
 
-// High-traffic archived/deleted repos linked to their relevant /best/ guide without
-// adding them into the guide's own repo list (keeps frozen /best/ pages untouched).
+// High-traffic repos linked to their relevant /best/ guide so their /skill/ page
+// carries upward guide links without bloating unrelated reviewed guide lists.
 const EXTRA_GUIDES = {
   "bodila51/gtavi-claudecode": ["claude-video-skills"],
+  "ethanplusai/sellbird": ["codex-skills"],
+  "openfilm/openfilm": ["claude-video-skills"],
+  "trycompai/crm": ["claude-code-skills", "multi-agent"],
+  "jakeschincariol/day-trader-skill": ["claude-code-skills"],
+  "zju-real/easel": ["content-syndication"],
 };
 
 function guideOf(sc, zh) {

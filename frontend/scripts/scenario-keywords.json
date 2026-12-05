@@ -1880,7 +1880,8 @@
      }
     ]
    }
-  }
+  },
+  "serp_subject": "Playwright MCP, browser-use & Stagehand"
  },
  {
   "slug": "data-pipeline",
@@ -7208,13 +7209,13 @@
   "slug": "ppt-presentation",
   "title": "PPT Skills for Codex & Claude Code",
   "github_list": "https://github.com/zhuyansen/awesome-codex-ppt-skills",
-  "description": "Best Codex & Claude Code PPT skills, security-graded: ppt-master, codex-ppt-skill, image-to-editable-ppt, guizang HTML decks, McKinsey-style PPTX. Vet before you install.",
+  "description": "Best Codex & Claude Code PPT skills, security-graded: OpenAI official $slides (openai/skills), ppt-master, codex-ppt-skill, image-to-editable-ppt, guizang HTML decks, and PowerPoint skills for Codex. Vet before you install.",
   "explainer": {
    "what": {
     "h2": "What is a PPT skill?",
     "h2_zh": "PPT skill 是什么？",
-    "text": "A PPT skill is an installable package of instructions, templates and scripts (usually a folder with a SKILL.md file) that teaches a coding agent such as Claude Code or Codex to turn a prompt or a document into a slide deck. PPT skills differ most in what they hand you at the end: a native .pptx you can keep editing in PowerPoint, HTML slides you present from a browser, or slides drawn as images whose text cannot be changed.",
-    "text_zh": "PPT skill 是一个可以安装的指令、模板和脚本包（通常是一个带 SKILL.md 的文件夹），让 Claude Code、Codex 这类编程 agent 学会把一句话或一份文档做成幻灯片。不同 PPT skill 最大的区别在于最后交给你什么：能在 PowerPoint 里继续改的原生 .pptx、在浏览器里放映的 HTML 幻灯片，还是整页画成图片、文字改不了的幻灯片。"
+    "text": "A PPT skill is an installable package of instructions, templates and scripts (usually a folder with a SKILL.md file) that teaches a coding agent such as Claude Code or Codex to turn a prompt or a document into a slide deck. PPT skills differ most in what they hand you at the end: a native .pptx you can keep editing in PowerPoint, HTML slides you present from a browser, or slides drawn as images whose text cannot be changed. If you are choosing a PowerPoint skill for Codex, start by deciding between editable native .pptx output (OpenAI's official $slides in openai/skills, hugohe3/ppt-master, qybaihe/codex-ppt) and fast image-based slides (ningzimu/codex-ppt-skill).",
+    "text_zh": "PPT skill 是一个可以安装的指令、模板和脚本包（通常是一个带 SKILL.md 的文件夹），让 Claude Code、Codex 这类编程 agent 学会把一句话或一份文档做成幻灯片。不同 PPT skill 最大的区别在于最后交给你什么：能在 PowerPoint 里继续改的原生 .pptx、在浏览器里放映的 HTML 幻灯片，还是整页画成图片、文字改不了的幻灯片。 如果你在挑 Codex 用的 PowerPoint skill，先按交付格式分流：需要原生可编辑 .pptx 选 OpenAI 官方 $slides（openai/skills）、hugohe3/ppt-master 或 qybaihe/codex-ppt；追求快速出图式幻灯片则看 ningzimu/codex-ppt-skill。"
    },
    "top": {
     "h2": "The 5 best PPT skills in 2026, by our test",
@@ -7248,6 +7249,82 @@
     ],
     "note": "All five were run end to end on 2026-10-07: each built the same 8-10 slide brief in a throwaway sandbox, and we read every result. The full table is in the test results below.",
     "note_zh": "这 5 个都在 2026-10-07 端到端实跑过：每个在用完即删的沙箱里做同一份 8–10 页的测试题，每份结果我们都看过。完整对比见下方的实测结果。"
+   },
+   "comparison": {
+    "h2": "Codex PPT & PowerPoint Skills: OpenAI Official $slides vs codex-ppt-skill vs ppt-master",
+    "h2_zh": "Codex PPT 与 PowerPoint 技能对比：OpenAI 官方 $slides vs codex-ppt-skill vs ppt-master",
+    "columns": [
+     {
+      "key": "output",
+      "en": "Output & Editability",
+      "zh": "输出格式与可编辑性"
+     },
+     {
+      "key": "install",
+      "en": "Codex Install Command",
+      "zh": "Codex 安装方式"
+     },
+     {
+      "key": "verdict",
+      "en": "Benchmark & Best For",
+      "zh": "实测表现与适用场景"
+     }
+    ],
+    "rows": [
+     {
+      "repo": "openai/skills",
+      "label": "OpenAI Official Skills ($slides)",
+      "output": "Native editable .pptx (XML/python-pptx)",
+      "output_zh": "原生可编辑 .pptx（XML / python-pptx）",
+      "install": "npx skills add openai/skills (or ~/.codex/skills/)",
+      "install_zh": "npx skills add openai/skills（或放入 ~/.codex/skills/）",
+      "verdict": "Official baseline PowerPoint skill for Codex; clean editable decks without third-party image pipelines",
+      "verdict_zh": "OpenAI 官方 Codex 技能库基准方案，生成原生可编辑 .pptx，无需额外图像管线"
+     },
+     {
+      "repo": "hugohe3/ppt-master",
+      "label": "ppt-master",
+      "output": "Native editable .pptx (Editability L3)",
+      "output_zh": "原生可编辑 .pptx（L3 级可编辑）",
+      "install": "npx skills add hugohe3/ppt-master",
+      "install_zh": "npx skills add hugohe3/ppt-master",
+      "verdict": "#1 in our 32-skill test: 100% 30-item rubric, touch-ups only, 11.0 min; best for team handoff",
+      "verdict_zh": "32 个技能实测第 1：30 项检查单 100%、仅需小修、11.0 分钟，最适合交付同事二次修改"
+     },
+     {
+      "repo": "ningzimu/codex-ppt-skill",
+      "label": "codex-ppt-skill",
+      "output": "Image-based .pptx (GPT Image 2, L0)",
+      "output_zh": "图片式 .pptx（GPT Image 2，L0 级）",
+      "install": "npx skills add ningzimu/codex-ppt-skill",
+      "install_zh": "npx skills add ningzimu/codex-ppt-skill",
+      "verdict": "4.5 min, 92.7% rubric; visual punch fast, pair with image-to-editable-ppt-skill if text must be edited",
+      "verdict_zh": "4.5 分钟出稿（92.7% 检查单）；视觉冲击强，若需改字建议配 image-to-editable-ppt-skill"
+     },
+     {
+      "repo": "qybaihe/codex-ppt",
+      "label": "qybaihe/codex-ppt",
+      "output": "Native editable .pptx",
+      "output_zh": "原生可编辑 .pptx",
+      "install": "npx skills add qybaihe/codex-ppt",
+      "install_zh": "npx skills add qybaihe/codex-ppt",
+      "verdict": "Lightweight Codex-focused PPT skill (SAFE) for quick structured decks directly inside ~/.codex/skills/",
+      "verdict_zh": "轻量级 Codex PPT 技能（SAFE），放入 ~/.codex/skills/ 即可快速生成结构化演示文稿"
+     },
+     {
+      "repo": "nexu-io/codex-slides",
+      "label": "nexu-io/codex-slides",
+      "output": "Slide deck generator for Codex",
+      "output_zh": "Codex 专用幻灯片生成器",
+      "install": "git clone https://github.com/nexu-io/codex-slides ~/.codex/skills/codex-slides",
+      "install_zh": "git clone https://github.com/nexu-io/codex-slides ~/.codex/skills/codex-slides",
+      "verdict": "Popular community Codex slides skill (1k+ GitHub stars) built for fast deck iteration",
+      "verdict_zh": "社区高星 Codex 幻灯片技能（GitHub 1k+ stars），主打快速多轮迭代",
+      "meta": "★ 1.0k · GitHub"
+     }
+    ],
+    "note": "Need a head-to-head breakdown of OpenAI's official $slides skill vs ningzimu/codex-ppt-skill? See our comparison at /compare/openai-slides-vs-codex-ppt-skill/ or drop any skill folder into ~/.codex/skills/.",
+    "note_zh": "想看 OpenAI 官方 $slides 与 ningzimu/codex-ppt-skill 的逐项拆解？查看 /compare/openai-slides-vs-codex-ppt-skill/；任何 Codex PPT 技能都可直接放入 ~/.codex/skills/ 启用。"
    }
   },
   "video": {
@@ -7747,9 +7824,12 @@
     "open-deck-org/opendeck",
     "SoberAming/presentation-director",
     "Kianzzz/zhouxing-ip-ppt",
-    "INK-Q/paper-seminar-deck"
+    "INK-Q/paper-seminar-deck",
+    "openai/skills",
+    "nexu-io/codex-slides"
    ],
    "featured": [
+    "openai/skills",
     "op7418/guizang-ppt-skill",
     "wuyoscar/GPT-Image2-Skill",
     "NyxTides/ppt-image-first",
@@ -7773,7 +7853,9 @@
     "AI272/speaker",
     "rsrohan99/presenter",
     "crazyykhllc-bit/CyberPPT",
-    "archlizheng/frontend-slides-editable"
+    "archlizheng/frontend-slides-editable",
+    "qybaihe/codex-ppt",
+    "nexu-io/codex-slides"
    ],
    "tag_matches": [
     "ppt",
@@ -7821,6 +7903,12 @@
     "a": "Choose by whether you need to edit the slides afterward. In our 2026-10-07 test of 32 PPT skills (28 ran), hugohe3/ppt-master produced the best native, editable .pptx (editability L3, 100% on our 30-item content rubric, touch-ups only, 11 min). For browser-based HTML decks, zarazhangrui/frontend-slides scored 100% in 6.2 minutes (L1) and op7418/guizang-ppt-skill delivered editorial and Swiss-grid animated HTML slides at L5 (100%, 10.3 min). ningzimu/codex-ppt-skill generates image-based slides with GPT Image 2 in 4.5 minutes (92.7% rubric), but its all-image pages needed substantial rework unless paired with ningzimu/image-to-editable-ppt-skill (which converted them to 2,224 editable characters and 78 icons).",
     "qZh": "2026 年 Codex 做 PPT 最好用的 skill 是哪个？",
     "aZh": "按做完之后还要不要改来选。在我们 2026-10-07 对 32 个 PPT skill（跑成 28 个）的实测里：要交付同事继续改的原生 .pptx，首选 hugohe3/ppt-master（L3 级可编辑、30 项内容检查单 100%、只需小修，11 分钟）；做浏览器放映的 HTML 幻灯片，zarazhangrui/frontend-slides 6.2 分钟拿下 100%（L1），op7418/guizang-ppt-skill 做杂志风和瑞士网格风动效 HTML 达到最高的 L5 级可编辑（100%，10.3 分钟）。ningzimu/codex-ppt-skill 4.5 分钟用 GPT Image 2 出图式 PPT（检查单 92.7%），但整页图片需要大改，通常要配合 ningzimu/image-to-editable-ppt-skill 还原为可编辑对象（实测还原出 2,224 个可编辑字符和 78 个独立图标）。"
+   },
+   {
+    "q": "How do I install a PowerPoint skill for Codex (OpenAI $slides vs codex-ppt-skill)?",
+    "a": "Run npx skills add openai/skills (for OpenAI's official $slides skill and editable native .pptx) or npx skills add ningzimu/codex-ppt-skill (for GPT Image 2 visual decks), or copy any SKILL.md folder directly into ~/.codex/skills/ and restart Codex. For full editable business decks in Codex, hugohe3/ppt-master scored highest in our 32-skill benchmark (L3 editability, 100% rubric).",
+    "qZh": "怎么给 Codex 安装 PowerPoint skill（OpenAI 官方 $slides vs codex-ppt-skill）？",
+    "aZh": "运行 npx skills add openai/skills（安装 OpenAI 官方 $slides 生成原生可编辑 .pptx）或 npx skills add ningzimu/codex-ppt-skill（用 GPT Image 2 生成图片式幻灯片），也可以把任意含 SKILL.md 的技能目录直接放进 ~/.codex/skills/ 并重启 Codex。需要高度可编辑的商务 PPT 时，hugohe3/ppt-master 在我们 32 个技能实测中表现最好（L3 级可编辑、检查单 100%）。"
    }
   ],
   "focus": {
@@ -9262,11 +9350,18 @@
   "title": "Claude Video Editing & Remotion Skills",
   "serp_subject": "Claude Video Editing & Remotion Skills",
   "seo_keyword": "claude video editing skill",
-  "see_also": {
-   "slug": "animation-skills",
-   "en": "Pure UI / motion / Lottie animation skills →",
-   "zh": "纯动效 / Lottie / GSAP 动画 Skill →"
-  },
+  "see_also": [
+   {
+    "slug": "remotion-skills",
+    "en": "🎬 Dedicated Remotion Skills guide →",
+    "zh": "🎬 独立 Remotion Skills 专题榜单 →"
+   },
+   {
+    "slug": "animation-skills",
+    "en": "Pure UI / motion / Lottie animation skills →",
+    "zh": "纯动效 / Lottie / GSAP 动画 Skill →"
+   }
+  ],
   "focus": {
    "id": "remotion-skill",
    "h2": "Remotion Skills for Claude Code and Codex",
@@ -9398,7 +9493,8 @@
     "heygen-com/hyperframes",
     "remotion-dev/skills",
     "Vincentwei1021/video-shotcraft",
-    "op7418/guizang-product-video-skill"
+    "op7418/guizang-product-video-skill",
+    "openfilm/openfilm"
    ],
    "admit_reviewed": [
     "0x68616F4C/auto-popsci",
@@ -9971,7 +10067,8 @@
     "Safiullah-Rahu/claude-video-skills",
     "FenomanSKY/Gainmotion",
     "z1fex/3D-Cartoon-Style-Animation-Claude-Skill",
-    "Tao-of-Sailing/rea-video-free"
+    "Tao-of-Sailing/rea-video-free",
+    "openfilm/openfilm"
    ],
    "sub_skills": [
     {
@@ -10043,6 +10140,7 @@
    "sort": "stars"
   },
   "related": [
+   "remotion-skills",
    "animation-skills",
    "image-generation",
    "ppt-presentation"
@@ -10387,6 +10485,233 @@
     "note_zh": "从本页「剪辑与后期」类里挑：都是安全评级 SAFE、能在 Claude Code 里用、在本页同类活儿里星数最多；各自做什么按它们的 README 写。它们都没参加我们的成片实测（那次是按简报做新片）。"
    }
   }
+ },
+ {
+  "slug": "remotion-skills",
+  "title": "Remotion Skills for Claude Code & Codex",
+  "serp_subject": "Remotion Skills for Claude Code & Codex",
+  "description": "Best Remotion skills & official Claude Code plugin (2026): remotion-dev/skills, remotion-dev/claude-code-plugin (/remotion-best-practices, /remotion-create, /remotion-render), Remocn, and community Remotion video skills — security-graded & benchmarked.",
+  "see_also": [
+   {
+    "slug": "claude-video-skills",
+    "en": "🎥 Editing footage & full Claude video guide →",
+    "zh": "🎥 剪辑现成素材与完整 Claude 视频榜单 →"
+   },
+   {
+    "slug": "animation-skills",
+    "en": "✨ Animation & motion graphics skills →",
+    "zh": "✨ 动画与 Motion Graphics 技能榜单 →"
+   }
+  ],
+  "explainer": {
+   "what": {
+    "h2": "What is a Remotion skill (and the official Claude Code plugin)?",
+    "h2_zh": "什么是 Remotion Skill（以及官方 Claude Code 插件）？",
+    "text": "A Remotion skill teaches Claude Code, Codex, or Cursor how to write clean, deterministic React video compositions in Remotion and render them to MP4 without layout bugs or hallucinated APIs. Remotion maintains two official packages: remotion-dev/skills (installable via npx remotion skills add or npx skills add remotion-dev/skills) and remotion-dev/claude-code-plugin (claude plugin marketplace add remotion-dev/claude-code-plugin), which ships 7 slash sub-skills: /remotion-best-practices, /remotion-create, /remotion-markup, /remotion-studio, /remotion-render, /remotion-maps, and /remotion-elements.",
+    "text_zh": "Remotion skill 让 Claude Code、Codex 或 Cursor 遵循 Remotion 的 React 视频工程规范，稳定写出不乱版、不幻觉 API 的代码视频并渲染成 MP4。Remotion 官方维护两套工具：remotion-dev/skills（用 npx remotion skills add 或 npx skills add remotion-dev/skills 安装）以及 remotion-dev/claude-code-plugin（用 claude plugin marketplace add remotion-dev/claude-code-plugin 安装），内置 7 个官方斜杠子技能：/remotion-best-practices、/remotion-create、/remotion-markup、/remotion-studio、/remotion-render、/remotion-maps 与 /remotion-elements。"
+   },
+   "comparison": {
+    "h2": "Official Remotion Skills vs Claude Code Plugin vs Community Stacks (2026)",
+    "h2_zh": "官方 Remotion Skills、Claude Code 插件与社区方案对比（2026）",
+    "columns": [
+     {
+      "key": "role",
+      "en": "What It Adds",
+      "zh": "核心能力"
+     },
+     {
+      "key": "install",
+      "en": "Install Command",
+      "zh": "安装命令"
+     },
+     {
+      "key": "bench",
+      "en": "Benchmark / Best For",
+      "zh": "实测与适用场景"
+     }
+    ],
+    "rows": [
+     {
+      "repo": "remotion-dev/skills",
+      "label": "Remotion Official Skills",
+      "role": "Official SKILL.md rules for compositions, animations, timing & audio",
+      "role_zh": "官方 SKILL.md 规范：覆盖构图、动画、时间轴与音频",
+      "install": "npx remotion skills add  (or npx skills add remotion-dev/skills)",
+      "install_zh": "npx remotion skills add（或 npx skills add remotion-dev/skills）",
+      "bench": "Tested 2026-10-11: 15s film in 4.5 min, 4/4 tech & 5/5 brief checks, no audio; safest default for Claude Code & Codex",
+      "bench_zh": "2026-10-11 实测：4.5 分钟产出 15 秒成片，4/4 技术检查、5/5 需求达标（无配乐）；Claude Code / Codex 默认首选"
+     },
+     {
+      "repo": "remotion-dev/claude-code-plugin",
+      "label": "Remotion Claude Code Plugin",
+      "role": "7 official slash commands (/remotion-best-practices, -create, -markup, -studio, -render, -maps, -elements)",
+      "role_zh": "7 个官方斜杠命令（/remotion-best-practices、-create、-markup、-studio、-render、-maps、-elements）",
+      "install": "claude plugin marketplace add remotion-dev/claude-code-plugin",
+      "install_zh": "claude plugin marketplace add remotion-dev/claude-code-plugin",
+      "bench": "Best when you want end-to-end Claude Code slash workflows from scaffold to Studio preview and MP4 render",
+      "bench_zh": "适合在 Claude Code 内通过斜杠命令一站完成脚手架、Studio 预览到 MP4 渲染"
+     },
+     {
+      "repo": "Remocn/remocn",
+      "label": "Remocn",
+      "role": "shadcn-style copy-paste Remotion motion components & presets",
+      "role_zh": "shadcn 风格的可复制 Remotion 动效组件库与预设",
+      "install": "npx remocn add <component>",
+      "install_zh": "npx remocn add <component>",
+      "bench": "Best for avoiding generic motion templates by giving Claude reusable animated cards, captions, and transitions",
+      "bench_zh": "为 Claude 提供现成的高颜值动效卡片、字幕和转场组件，避免成片千篇一律"
+     },
+     {
+      "repo": "haidrrrry/claude-remotion-skill",
+      "label": "claude-remotion-skill",
+      "role": "Opinionated Claude Code workflow for product launch & explainer videos",
+      "role_zh": "面向产品发布与解说视频的 Claude Code Remotion 工作流",
+      "install": "npx skills add haidrrrry/claude-remotion-skill",
+      "install_zh": "npx skills add haidrrrry/claude-remotion-skill",
+      "bench": "Popular community motion preset pack (SAFE) for SaaS demos and kinetic typography",
+      "bench_zh": "热门社区动效方案（SAFE），适合 SaaS 产品演示与动态排版视频"
+     },
+     {
+      "repo": "wshuyi/remotion-video-skill",
+      "label": "remotion-video-skill",
+      "role": "End-to-end Remotion video generation skill for explainers & courses",
+      "role_zh": "面向科普讲解与课程的 Remotion 视频生成技能",
+      "install": "npx skills add wshuyi/remotion-video-skill",
+      "install_zh": "npx skills add wshuyi/remotion-video-skill",
+      "bench": "Tested 2026-10-11: fastest Remotion run (3.4 min, 4/4 tech, 5/5 brief, no audio); check CAUTION audit notes before installing",
+      "bench_zh": "2026-10-11 实测最快的 Remotion 技能（3.4 分钟，4/4 技术、5/5 需求，无配乐）；安装前请先查看 CAUTION 审计详情"
+     }
+    ],
+    "note": "Hands-on 15-second film timings come from our 2026-10-11 Claude Code sandbox benchmark (full 16-skill video comparison on /best/claude-video-skills/#test-results).",
+    "note_zh": "15 秒成片耗时数据来自我们 2026-10-11 的 Claude Code 沙箱端到端实测（完整 16 个视频技能对比见 /best/claude-video-skills/#test-results）。"
+   },
+   "top": {
+    "h2": "4 Remotion skills to start with in 2026",
+    "h2_zh": "2026 年先从这 4 个 Remotion Skill 开始",
+    "numbered": false,
+    "items": [
+     {
+      "repo": "remotion-dev/skills",
+      "label": "Remotion Official Skills",
+      "line": "Start here for both Claude Code and Codex. Maintained by the Remotion team, graded SAFE, and produced a clean 15-second film in 4.5 minutes in our sandbox test.",
+      "line_zh": "Claude Code 和 Codex 的默认起点。Remotion 官方维护、安全评级 SAFE，沙箱实测 4.5 分钟稳定输出 15 秒成片。"
+     },
+     {
+      "repo": "remotion-dev/claude-code-plugin",
+      "label": "Remotion Claude Code Plugin",
+      "line": "Install this if you live in Claude Code and want dedicated slash commands (/remotion-best-practices, /remotion-create, /remotion-markup, /remotion-studio, /remotion-render, /remotion-maps, /remotion-elements).",
+      "line_zh": "深度使用 Claude Code 时加装官方插件，直接解锁 7 个专用斜杠命令（覆盖创建、预览、地图、元素与渲染）。"
+     },
+     {
+      "repo": "Remocn/remocn",
+      "label": "Remocn",
+      "line": "Pair with the official skill when you want polished, reusable motion UI components instead of asking the model to hand-code every spring curve from scratch.",
+      "line_zh": "配合官方 skill 使用，直接复用高质量动效组件，省去让模型从零手写弹簧曲线的返工。"
+     },
+     {
+      "repo": "haidrrrry/claude-remotion-skill",
+      "label": "claude-remotion-skill",
+      "line": "Best community starter for SaaS launch videos and motion-graphics explainers, audited SAFE across our 44 rules.",
+      "line_zh": "社区高星 SaaS 发布与动态图形解说模板，已通过 44 条安全规则扫描（SAFE）。"
+     }
+    ],
+    "note": "Need to edit recorded footage (trim silences, captions, cuts) or compare Remotion against HyperFrames and OpenMotion? Jump to /best/claude-video-skills/ or /compare/hyperframes-vs-remotion/.",
+    "note_zh": "如果是剪辑现成录屏/实拍素材，或想对比 Remotion、HyperFrames 与 OpenMotion，请查看 /best/claude-video-skills/ 或 /compare/hyperframes-vs-remotion/。"
+   }
+  },
+  "focus": {
+   "id": "install-remotion-skills",
+   "h2": "Quick Install: Official Remotion Skill & Claude Code Plugin",
+   "h2_zh": "快速安装：官方 Remotion Skill 与 Claude Code 插件",
+   "paragraphs": [
+    "For any agent (Claude Code, Codex, Cursor, Windsurf), install the official Remotion ruleset with npx remotion skills add or npx skills add remotion-dev/skills.",
+    "In Claude Code, you can also add the full official plugin marketplace via claude plugin marketplace add remotion-dev/claude-code-plugin to unlock all 7 slash sub-skills: /remotion-best-practices, /remotion-create, /remotion-markup, /remotion-studio, /remotion-render, /remotion-maps, and /remotion-elements."
+   ],
+   "paragraphs_zh": [
+    "在任意 Agent（Claude Code、Codex、Cursor、Windsurf）中，运行 npx remotion skills add 或 npx skills add remotion-dev/skills 即可安装官方 Remotion 规则集。",
+    "如果你使用 Claude Code，还可以运行 claude plugin marketplace add remotion-dev/claude-code-plugin 安装完整官方插件，解锁全部 7 个斜杠子技能：/remotion-best-practices、/remotion-create、/remotion-markup、/remotion-studio、/remotion-render、/remotion-maps 与 /remotion-elements。"
+   ],
+   "command": "npx remotion skills add",
+   "source": {
+    "url": "/skill/remotion-dev/skills/",
+    "label": "remotion-dev/skills: security audit, install commands & test result →",
+    "label_zh": "remotion-dev/skills：安全审计、安装命令与实测结果 →"
+   }
+  },
+  "match": {
+   "categories": [],
+   "primary_keywords": [
+    "remotion",
+    "remotion skill",
+    "remotion-best-practices",
+    "remotion-create",
+    "remotion-render",
+    "remotion-studio",
+    "remotion-maps",
+    "remotion-elements",
+    "remocn",
+    "claude-remotion"
+   ],
+   "secondary_keywords": [
+    "react video",
+    "programmatic video",
+    "motion graphics",
+    "claude-code-plugin",
+    "explainer video",
+    "mp4 render"
+   ],
+   "topic_matches": [
+    "remotion"
+   ],
+   "exclude_keywords": [
+    "awesome-",
+    "curated list",
+    "downloader",
+    "subtitle",
+    "transcript"
+   ],
+   "min_results": 5,
+   "max_results": 40,
+   "sort": "stars",
+   "featured": [
+    "remotion-dev/skills",
+    "remotion-dev/claude-code-plugin",
+    "Remocn/remocn",
+    "haidrrrry/claude-remotion-skill",
+    "wshuyi/remotion-video-skill",
+    "Cuongyd196/remotion-cuongit-template",
+    "remotion-dev/remotion"
+   ],
+   "tag_matches": [
+    "remotion"
+   ]
+  },
+  "related": [
+   "claude-video-skills",
+   "animation-skills",
+   "claude-motion-alternatives",
+   "claude-code-skills"
+  ],
+  "extra_faq": [
+   {
+    "q": "How do I install the official Remotion skill in Claude Code or Codex?",
+    "a": "Run npx remotion skills add (or npx skills add remotion-dev/skills) inside your project to install the official Remotion SKILL.md rules for Claude Code, Codex, and Cursor. In Claude Code, you can also install the official plugin with claude plugin marketplace add remotion-dev/claude-code-plugin to get all 7 /remotion-* slash commands.",
+    "qZh": "如何在 Claude Code 或 Codex 中安装官方 Remotion skill？",
+    "aZh": "在项目根目录运行 npx remotion skills add（或 npx skills add remotion-dev/skills），即可为 Claude Code、Codex 和 Cursor 安装官方 Remotion SKILL.md 规则。在 Claude Code 中还可运行 claude plugin marketplace add remotion-dev/claude-code-plugin 安装完整官方插件，获得全部 7 个 /remotion-* 斜杠命令。"
+   },
+   {
+    "q": "What is the difference between remotion-dev/skills and remotion-dev/claude-code-plugin?",
+    "a": "remotion-dev/skills is the cross-agent SKILL.md package that works in Claude Code, Codex, Cursor, and other coding agents. remotion-dev/claude-code-plugin wraps those best practices into a Claude Code marketplace plugin with 7 dedicated slash sub-skills (/remotion-best-practices, /remotion-create, /remotion-markup, /remotion-studio, /remotion-render, /remotion-maps, and /remotion-elements).",
+    "qZh": "remotion-dev/skills 和 remotion-dev/claude-code-plugin 有什么区别？",
+    "aZh": "remotion-dev/skills 是跨 Agent 通用的 SKILL.md 规则包，支持 Claude Code、Codex、Cursor 等多种工具；remotion-dev/claude-code-plugin 是面向 Claude Code 的官方插件，内置 7 个专用斜杠子技能（/remotion-best-practices、/remotion-create、/remotion-markup、/remotion-studio、/remotion-render、/remotion-maps、/remotion-elements）。"
+   },
+   {
+    "q": "Remotion skills vs HyperFrames vs OpenMotion — which should I use?",
+    "a": "Pick Remotion skills when you want React + TypeScript compositions, reusable component libraries (like Remocn), and deterministic CI rendering. Pick HyperFrames when you prefer plain HTML/CSS timelines or want to overlay animations onto live speaker footage. Pick OpenMotion for a Claude-first motion graphics workflow. See /compare/hyperframes-vs-remotion/ and /compare/openmotion-vs-remotion/ for side-by-side numbers.",
+    "qZh": "Remotion skill、HyperFrames 和 OpenMotion 该怎么选？",
+    "aZh": "熟悉 React + TypeScript、需要复用组件库（如 Remocn）和稳定 CI 渲染时选 Remotion skill；偏好纯 HTML/CSS 时间轴或给真人出镜视频加动效浮层选 HyperFrames；想用 Claude 原生动态图形工作流可看 OpenMotion。详细对比见 /compare/hyperframes-vs-remotion/ 与 /compare/openmotion-vs-remotion/。"
+   }
+  ]
  },
  {
   "slug": "claude-code-hooks",

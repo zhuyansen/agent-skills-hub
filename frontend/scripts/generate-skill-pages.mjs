@@ -25,6 +25,7 @@
 import { installCommands, installSectionHtml } from "./skill-install.mjs";
 import { skillPageRule } from "./skill-page-rule.mjs";
 import { testedEntries, testedHtml, testedMeta } from "./skill-tested.mjs";
+import { spotlightHtml } from "./skill-spotlight.mjs";
 import { guidesHtml, guidesIndex, guidesMeta } from "./skill-guides.mjs";
 import { catalogCounts, homeCountTexts, stampCatalogCounts, stampHomeCounts } from "./home-counts.mjs";
 import { homeListsHtml, stampHomeLists } from "./home-lists.mjs";
@@ -633,6 +634,7 @@ ${breadcrumbLd}
       ${installSectionHtml(repo_name, installs, hasAudit ? auditUrl : null, lang)}
       ${verdictBlock}
       ${testedHtml(tested, lang)}
+      ${isGone ? "" : spotlightHtml(repo_full_name, lang)}
       <!--sub-skills: generate-sub-skill-pages.mjs puts this repository's skill list here-->
 
       <!-- Topics -->

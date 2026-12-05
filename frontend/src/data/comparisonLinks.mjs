@@ -114,7 +114,7 @@ export const COMPARISON_LINKS = [
     labelEn: "OpenMotion vs Remotion",
     labelZh: "OpenMotion vs Remotion 对比",
     categories: ["claude-skill", "ai-skill"],
-    guideSlugs: ["claude-motion-alternatives", "animation-skills", "claude-video-skills"],
+    guideSlugs: ["claude-motion-alternatives", "animation-skills", "claude-video-skills", "remotion-skills"],
   },
   {
     slug: "hyperframes-vs-remotion",
@@ -123,7 +123,16 @@ export const COMPARISON_LINKS = [
     labelEn: "HyperFrames vs Remotion",
     labelZh: "HyperFrames vs Remotion 对比",
     categories: ["claude-skill", "ai-skill"],
-    guideSlugs: ["claude-motion-alternatives", "animation-skills", "claude-video-skills"],
+    guideSlugs: ["claude-motion-alternatives", "animation-skills", "claude-video-skills", "remotion-skills"],
+  },
+  {
+    slug: "openai-slides-vs-codex-ppt-skill",
+    a: "openai/skills",
+    b: "ningzimu/codex-ppt-skill",
+    labelEn: "OpenAI $slides vs codex-ppt-skill",
+    labelZh: "OpenAI 官方 $slides vs codex-ppt-skill 对比",
+    categories: ["codex-skill", "ai-skill"],
+    guideSlugs: ["ppt-presentation", "codex-skills"],
   },
 ];
 

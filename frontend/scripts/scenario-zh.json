@@ -630,5 +630,18 @@
             "openmotion"
         ],
         "d": "不开 Team 套餐也能用的 Claude Motion 开源平替：OpenMotion、HyperFrames、Remotion 及配套 agent skill，用代码把文字、图表和图片做成 MP4，每个都附安全评级。"
-    }
+    },
+  "remotion-skills": {
+    "t": "Claude Code 与 Codex Remotion Skills",
+    "k": [
+      "Remotion",
+      "Remotion skill",
+      "Claude Code Remotion",
+      "Codex Remotion",
+      "Remotion 插件",
+      "React 视频",
+      "Remocn"
+    ],
+    "d": "Claude Code 与 Codex 最佳 Remotion Skills 与官方插件（2026）：remotion-dev/skills、remotion-dev/claude-code-plugin（7 个 /remotion-* 子技能）、Remocn 与社区动效技能，逐个完成安全评级与实测。"
+  }
 }

@@ -676,7 +676,8 @@
    "znyupup/ai-video-editing-skill": "editing",
    "znyupup/knowledge-explainer-skill": "explainer",
    "zoglmk/codex-video-pipeline": "shorts",
-   "EverMind-AI/Raven/skills/git-story-film": "explainer"
+   "EverMind-AI/Raven/skills/git-story-film": "explainer",
+   "openfilm/openfilm": "general"
   }
  },
  "ppt-presentation": {
@@ -1005,7 +1006,9 @@
    "zl190/md-slides": "convert",
    "zouchenzhen/thesis-defense-pptx-skill": "pptx",
    "zsc58/ustc-ppt-template": "pptx",
-   "anthropics/skills/skills/pptx": "pptx"
+   "anthropics/skills/skills/pptx": "pptx",
+   "openai/skills": "pptx",
+   "nexu-io/codex-slides": "pptx"
   }
  },
  "typesafe-jev": {
