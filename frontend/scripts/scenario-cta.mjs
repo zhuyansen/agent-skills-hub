@@ -11,7 +11,7 @@
  * scenario-zh-page.mjs's zhTwin() and the runtime language toggle translate it cleanly.
  */
 import { esc, biAttrs } from "./shared-utils.mjs";
-import { USD_PRICING, zhPrice } from "../src/lib/pricing.mjs";
+import { PRO_LABEL_PRICE, USD_PRICING, zhPrice } from "../src/lib/pricing.mjs";
 
 export const SECURITY_CI_SLUGS = new Set([
   "code-review",
@@ -63,8 +63,8 @@ export function scenarioCtaHtml(scenario, { itemCount = 0, safeN = 0, flaggedN =
     const ciZh = "在 CI 中拦截高危 Skill";
     const scanEn = "Scan Any Repo Free";
     const scanZh = "免费扫描任意仓库";
-    const proEn = `Pro Deep Search (${USD_PRICING.proEarly})`;
-    const proZh = `Pro 深度筛选 (${zhPrice(USD_PRICING.proEarly)})`;
+    const proEn = `Pro Deep Search (${PRO_LABEL_PRICE})`;
+    const proZh = `Pro 深度筛选 (${zhPrice(PRO_LABEL_PRICE)})`;
 
     return `<aside class="bp-intent-cta bp-intent-cta--security" aria-label="Security CI &amp; Pro tools">
         <div class="bp-intent-cta-body">
@@ -85,27 +85,29 @@ export function scenarioCtaHtml(scenario, { itemCount = 0, safeN = 0, flaggedN =
     const titleZh = "团队或客户汇报要上线 AI PPT Skill？";
     const copyEn =
       itemCount > 0
-        ? `Get a one-time ${USD_PRICING.fastTrack} Fast-Track Security Audit (48h verdict, expense-ready invoice, no subscription) or unlock Pro Deep Search (${USD_PRICING.proEarly}) to filter all ${itemCount} PPT skills by editability & safety.`
-        : `Get a one-time ${USD_PRICING.fastTrack} Fast-Track Security Audit (48h verdict, expense-ready invoice, no subscription) or unlock Pro Deep Search (${USD_PRICING.proEarly}) to filter PPT skills by editability & safety.`;
+        ? `Get a one-time ${USD_PRICING.fastTrack} Fast-Track Security Review (48h verdict, expense-ready invoice, no subscription) or unlock Pro Deep Search (${PRO_LABEL_PRICE}) to filter all ${itemCount} PPT skills by editability & safety.`
+        : `Get a one-time ${USD_PRICING.fastTrack} Fast-Track Security Review (48h verdict, expense-ready invoice, no subscription) or unlock Pro Deep Search (${PRO_LABEL_PRICE}) to filter PPT skills by editability & safety.`;
     const copyZh =
       itemCount > 0
-        ? `支持一次性 ${USD_PRICING.fastTrack} Fast-Track 深度安全审计（48h 出报告、支持公司报销、零月费绑定），或解锁 Pro 深度筛选（${zhPrice(USD_PRICING.proEarly)}）按可编辑度与安全规则筛全榜 ${itemCount} 个 PPT Skill。`
-        : `支持一次性 ${USD_PRICING.fastTrack} Fast-Track 深度安全审计（48h 出报告、支持公司报销、零月费绑定），或解锁 Pro 深度筛选（${zhPrice(USD_PRICING.proEarly)}）。`;
+        ? `支持一次性 ${USD_PRICING.fastTrack} Fast-Track 加急安全初审（48h 出报告、支持公司报销、零月费绑定），或解锁 Pro 深度筛选（${zhPrice(PRO_LABEL_PRICE)}）按可编辑度与安全规则筛全榜 ${itemCount} 个 PPT Skill。`
+        : `支持一次性 ${USD_PRICING.fastTrack} Fast-Track 加急安全初审（48h 出报告、支持公司报销、零月费绑定），或解锁 Pro 深度筛选（${zhPrice(PRO_LABEL_PRICE)}）。`;
 
-    const teamEn = `One-Time Team Audit (${USD_PRICING.fastTrack})`;
-    const teamZh = `一次性团队审计 (${USD_PRICING.fastTrack})`;
-    const proEn = `Pro Deep Search (${USD_PRICING.proEarly})`;
-    const proZh = `Pro 深度筛选 (${zhPrice(USD_PRICING.proEarly)})`;
+    // The $19 Fast-Track is sold on /submit/ (#fasttrack opens that lane); the button said "One-Time Team
+    // Audit" and went to /enterprise/, which sells no such thing (2026-12-05). data-cta stays for the readouts.
+    const teamEn = `Fast-Track Security Review (${USD_PRICING.fastTrack})`;
+    const teamZh = `加急安全初审 (${USD_PRICING.fastTrack})`;
+    const proEn = `Pro Deep Search (${PRO_LABEL_PRICE})`;
+    const proZh = `Pro 深度筛选 (${zhPrice(PRO_LABEL_PRICE)})`;
     const scanEn = "Scan Any Repo Free";
     const scanZh = "免费扫描任意仓库";
 
-    return `<aside class="bp-intent-cta bp-intent-cta--team" aria-label="One-time Team Security Audit &amp; Pro tools" data-safe-count="${safeN}">
+    return `<aside class="bp-intent-cta bp-intent-cta--team" aria-label="Fast-Track security review &amp; Pro tools" data-safe-count="${safeN}">
         <div class="bp-intent-cta-body">
           <strong class="bp-intent-cta-title" ${biAttrs(titleEn, titleZh)}>${esc(titleEn)}</strong>
           <p class="bp-intent-cta-copy" ${biAttrs(copyEn, copyZh)}>${esc(copyEn)}</p>
         </div>
         <div class="bp-intent-cta-actions">
-          <a class="bp-intent-btn bp-intent-btn--primary" href="/enterprise/?from=${from}" data-cta="best_ppt_team_cta_click" data-scenario="${slugEsc}" ${biAttrs(teamEn, teamZh)}>${esc(teamEn)}</a>
+          <a class="bp-intent-btn bp-intent-btn--primary" href="/submit/?from=${from}#fasttrack" data-cta="best_ppt_team_cta_click" data-scenario="${slugEsc}" ${biAttrs(teamEn, teamZh)}>${esc(teamEn)}</a>
           <a class="bp-intent-btn bp-intent-btn--secondary" href="/pro/?from=${from}" data-cta="best_pro_cta_click" data-scenario="${slugEsc}" ${biAttrs(proEn, proZh)}>${esc(proEn)}</a>
           <a class="bp-intent-link" href="/analyzer/?from=${from}" data-cta="best_analyzer_cta_click" data-scenario="${slugEsc}" ${biAttrs(scanEn, scanZh)}>${esc(scanEn)}</a>
         </div>

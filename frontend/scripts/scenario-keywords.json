@@ -7288,8 +7288,8 @@
       "output_zh": "原生可编辑 .pptx（L3 级可编辑）",
       "install": "npx skills add hugohe3/ppt-master",
       "install_zh": "npx skills add hugohe3/ppt-master",
-      "verdict": "#1 in our 32-skill test: 100% 30-item rubric, touch-ups only, 11.0 min; best for team handoff",
-      "verdict_zh": "32 个技能实测第 1：30 项检查单 100%、仅需小修、11.0 分钟，最适合交付同事二次修改"
+      "verdict": "Top native .pptx in our 32-skill test (#2 overall, after guizang-ppt-skill's HTML deck): 100% 30-item rubric, touch-ups only, 11.0 min; best for team handoff",
+      "verdict_zh": "32 个技能实测中原生 .pptx 第 1（总排名第 2，第 1 是 guizang-ppt-skill 的 HTML 幻灯片）：30 项检查单 100%、仅需小修、11.0 分钟，最适合交付同事二次修改"
      },
      {
       "repo": "ningzimu/codex-ppt-skill",
@@ -7906,9 +7906,9 @@
    },
    {
     "q": "How do I install a PowerPoint skill for Codex (OpenAI $slides vs codex-ppt-skill)?",
-    "a": "Run npx skills add openai/skills (for OpenAI's official $slides skill and editable native .pptx) or npx skills add ningzimu/codex-ppt-skill (for GPT Image 2 visual decks), or copy any SKILL.md folder directly into ~/.codex/skills/ and restart Codex. For full editable business decks in Codex, hugohe3/ppt-master scored highest in our 32-skill benchmark (L3 editability, 100% rubric).",
+    "a": "Run npx skills add openai/skills (for OpenAI's official $slides skill and editable native .pptx) or npx skills add ningzimu/codex-ppt-skill (for GPT Image 2 visual decks), or copy any SKILL.md folder directly into ~/.codex/skills/ and restart Codex. For full editable business decks in Codex, hugohe3/ppt-master was the top native .pptx in our 32-skill benchmark (L3 editability, 100% rubric).",
     "qZh": "怎么给 Codex 安装 PowerPoint skill（OpenAI 官方 $slides vs codex-ppt-skill）？",
-    "aZh": "运行 npx skills add openai/skills（安装 OpenAI 官方 $slides 生成原生可编辑 .pptx）或 npx skills add ningzimu/codex-ppt-skill（用 GPT Image 2 生成图片式幻灯片），也可以把任意含 SKILL.md 的技能目录直接放进 ~/.codex/skills/ 并重启 Codex。需要高度可编辑的商务 PPT 时，hugohe3/ppt-master 在我们 32 个技能实测中表现最好（L3 级可编辑、检查单 100%）。"
+    "aZh": "运行 npx skills add openai/skills（安装 OpenAI 官方 $slides 生成原生可编辑 .pptx）或 npx skills add ningzimu/codex-ppt-skill（用 GPT Image 2 生成图片式幻灯片），也可以把任意含 SKILL.md 的技能目录直接放进 ~/.codex/skills/ 并重启 Codex。需要高度可编辑的商务 PPT 时，hugohe3/ppt-master 是我们 32 个技能实测中排名最高的原生 .pptx（L3 级可编辑、检查单 100%）。"
    }
   ],
   "focus": {
@@ -9102,8 +9102,8 @@
       "label": "Obsidian Official Skills",
       "mode": "Official SKILL.md pack (Markdown, Bases, JSON Canvas)",
       "mode_zh": "官方 SKILL.md 规范包（Markdown、Bases、JSON Canvas）",
-      "daemon": "No — direct vault files",
-      "daemon_zh": "不需要（直接读写 Vault 文件）",
+      "daemon": "No to write notes; its one vault-reading skill drives the Obsidian app",
+      "daemon_zh": "写笔记不需要；其中唯一读库的 skill 要驱动 Obsidian 应用",
       "best_for": "Safest default for Claude Code & Codex editing vaults natively without breaking Obsidian syntax",
       "best_for_zh": "Claude Code 与 Codex 编辑 Obsidian 笔记的默认首选，不破坏原生语法",
       "safety": "Plain local files; keep vault under Git for instant rollback",
@@ -9179,34 +9179,34 @@
     "numbered": false,
     "items": [
      {
-      "repo": "obsidianmd/obsidian-skills",
-      "label": "Obsidian Official Skills",
-      "line": "Start here if you use Claude Code or Codex in the terminal. Maintained by the Obsidian team so agents respect Wikilinks, Bases, and JSON Canvas without extra daemons.",
-      "line_zh": "终端党（Claude Code / Codex）默认起点，Obsidian 官方维护，原生理解双链、Bases 与 JSON Canvas。"
+      "repo": "bitbonsai/mcpvault",
+      "label": "mcpvault",
+      "line": "Start here for an MCP server. It reads the vault folder itself, so Obsidian does not have to be open, and in our test it answered all 15 questions through its own tools, for about twice the tokens of plain file tools.",
+      "line_zh": "要接 MCP 服务就从它开始。它自己读库文件夹，不用开着 Obsidian；实测 15 道题全部通过它自己的工具答对，token 约为普通文件工具的两倍。"
      },
      {
       "repo": "AgriciDaniel/claude-obsidian",
       "label": "claude-obsidian",
-      "line": "Best turnkey second-brain workflow for Claude Code: drop articles, transcripts, or rough notes in and let Claude maintain a linked personal wiki.",
-      "line_zh": "开箱即用的 Claude Code 第二大脑工作流，自动归纳零散文章与笔记并维护个人 Wiki。"
-     },
-     {
-      "repo": "YishenTu/claudian",
-      "label": "Claudian",
-      "line": "Best native Obsidian plugin if you prefer collaborating with Claude Code or Codex directly inside the Obsidian workspace.",
-      "line_zh": "想留在 Obsidian 界面里协作时的首选插件，直接把 Claude Code / Codex 嵌入侧边栏。"
-     },
-     {
-      "repo": "MarkusPfundstein/mcp-obsidian",
-      "label": "mcp-obsidian",
-      "line": "Best standard MCP server when connecting Claude Desktop or any MCP client to your live Obsidian vault via Local REST API.",
-      "line_zh": "Claude Desktop 等标准 MCP 客户端接入实时知识库的首选方案。"
+      "line": "Best turnkey second-brain workflow for Claude Code: drop articles, transcripts, or rough notes in and let Claude maintain a linked personal wiki. The cheapest tool in our test (15 of 15 right, 1.7 times the tokens of plain file tools); install it for the workflow, not for recall.",
+      "line_zh": "开箱即用的 Claude Code 第二大脑工作流，自动归纳零散文章与笔记并维护个人 Wiki。实测跑成的工具里最省（15 题全对，token 是普通文件工具的 1.7 倍）；装它是为了记笔记的流程，不是为了检索。"
      },
      {
       "repo": "eugeniughelbur/obsidian-second-brain",
       "label": "obsidian-second-brain",
-      "line": "Best cross-agent memory layer if you bounce between Claude Code, Codex, and Cursor and want one plain-Markdown memory vault.",
-      "line_zh": "跨 Claude Code、Codex、Cursor 共享长期记忆的首选纯 Markdown 方案。"
+      "line": "Best cross-agent memory layer if you bounce between Claude Code, Codex, and Cursor and want one plain-Markdown memory vault. 15 of 15 right in our test, at 1.9 times the tokens of plain file tools.",
+      "line_zh": "跨 Claude Code、Codex、Cursor 共享长期记忆的首选纯 Markdown 方案。实测 15 题全对，token 是普通文件工具的 1.9 倍。"
+     },
+     {
+      "repo": "YishenTu/claudian",
+      "label": "Claudian",
+      "line": "Best native Obsidian plugin if you prefer collaborating with Claude Code or Codex directly inside the Obsidian workspace; as a plugin it runs with the app open. Not part of our test.",
+      "line_zh": "想留在 Obsidian 界面里协作时的首选插件，直接把 Claude Code / Codex 嵌入侧边栏；作为插件，它要开着 Obsidian 用。未参加我们的实测。"
+     },
+     {
+      "repo": "obsidianmd/obsidian-skills",
+      "label": "Obsidian Official Skills",
+      "line": "For writing notes in Obsidian's own formats: the Obsidian team's skills teach an agent Wikilinks, Bases, and JSON Canvas. Our test could not run it on vault questions: its only skill that reads a vault drives the Obsidian app.",
+      "line_zh": "用来按 Obsidian 自己的格式写笔记：Obsidian 官方的 skill 教 agent 写双链、Bases 与 JSON Canvas。我们的实测没能用它回答知识库问题：其中唯一读库的 skill 要驱动 Obsidian 应用。"
      }
     ]
    }

@@ -14,6 +14,16 @@ export const USD_PRICING = Object.freeze({
   sponsorMonthly: "$69/mo",
 });
 
+/**
+ * The early-bird switch for the short Pro labels ("Pro Deep Search ($29/yr)" on /best/, "Go Pro ($29/yr)" on
+ * /enterprise/). Static pages are built without the live order count, so they cannot see the first 100 sell
+ * out: when pro_early_bird_status reports sold_out, set this to false and deploy, and every label built from
+ * PRO_LABEL_PRICE shows the standard price (ops/pro-membership-security.md, "Early-bird end"). /pro/ and the
+ * Pro board read the live status themselves (useProOffer).
+ */
+export const EARLY_BIRD_OPEN = true;
+export const PRO_LABEL_PRICE = EARLY_BIRD_OPEN ? USD_PRICING.proEarly : USD_PRICING.proStandard;
+
 /** "$29/yr" -> "$29/年", "$49/mo" -> "$49/月": the same price in Chinese copy. */
 export function zhPrice(price) {
   return price.replace("/yr", "/年").replace("/mo", "/月");

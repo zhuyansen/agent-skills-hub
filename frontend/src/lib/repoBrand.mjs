@@ -109,3 +109,21 @@ export function displayName(repoFullName, repoName) {
   if (repoName && repoName.toLowerCase() !== repo.toLowerCase()) return repoName;
   return brandedName(repoFullName) || repoName || repo;
 }
+
+/**
+ * The names one list shows, so that no two repos in it look the same (2026-12-05). A name that
+ * two different repos in the list share, in any case, is shown as owner/repo for both: the 3D
+ * test listed instruktlabs/kiln as "kiln" and codeofaxel/Kiln as "Kiln", the design test had
+ * emilkowalski/skills and MengTo/Skills, the Claude skills page two "awesome-claude-skills".
+ * `entries` are [repoFullName, shownName] for everything the list shows; returns
+ * (repoFullName, shownName) => the name to show.
+ */
+export function listNames(entries) {
+  const repos = new Map();   // lowercased shown name -> the lowercased repos showing it
+  for (const [full, shown] of entries) {
+    const key = String(shown || "").toLowerCase();
+    if (!repos.has(key)) repos.set(key, new Set());
+    repos.get(key).add(String(full || "").toLowerCase());
+  }
+  return (full, shown) => ((repos.get(String(shown || "").toLowerCase())?.size || 0) > 1 ? full : shown);
+}

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { scenarioCtaHtml, isSecurityCiScenario, SECURITY_CI_SLUGS } from "./scenario-cta.mjs";
 import { zhTwin } from "./scenario-zh-page.mjs";
-import { USD_PRICING, zhPrice } from "../src/lib/pricing.mjs";
+import { PRO_LABEL_PRICE, USD_PRICING, zhPrice } from "../src/lib/pricing.mjs";
 
 const re = (text) => new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
 
@@ -112,19 +112,20 @@ test("general scenarios render /pro/ primary and /analyzer/ secondary CTAs with 
   assert.match(cleanHtml, /href="\/analyzer\/\?from=best-image-generation"/);
 });
 
-test("ppt-presentation renders one-time Team Audit (Fast-Track price) primary, /pro/ secondary, and /analyzer/ tertiary CTAs", () => {
+test("ppt-presentation renders the Fast-Track review (bought on /submit/) primary, /pro/ secondary, and /analyzer/ tertiary CTAs", () => {
   const html = scenarioCtaHtml(
     { slug: "ppt-presentation" },
     { itemCount: 259, safeN: 259, flaggedN: 0 },
   );
   assert.match(html, /class="bp-intent-cta bp-intent-cta--team"/);
   assert.match(html, /Rolling out AI PPT skills for a team or client decks\?/);
-  assert.match(html, re(`one-time ${USD_PRICING.fastTrack} Fast-Track Security Audit`));
-  assert.match(html, re(`One-Time Team Audit (${USD_PRICING.fastTrack})`));
-  assert.match(html, re(`Pro Deep Search (${USD_PRICING.proEarly})`));
+  assert.match(html, re(`one-time ${USD_PRICING.fastTrack} Fast-Track Security Review`));
+  assert.match(html, re(`Fast-Track Security Review (${USD_PRICING.fastTrack})`));
+  assert.doesNotMatch(html, /Team Audit|\/enterprise\//, "the $19 Fast-Track is sold on /submit/, not /enterprise/");
+  assert.match(html, re(`Pro Deep Search (${PRO_LABEL_PRICE})`));
   assert.match(
     html,
-    /href="\/enterprise\/\?from=best-ppt-presentation"[^>]*data-cta="best_ppt_team_cta_click"[^>]*data-scenario="ppt-presentation"/,
+    /href="\/submit\/\?from=best-ppt-presentation#fasttrack"[^>]*data-cta="best_ppt_team_cta_click"[^>]*data-scenario="ppt-presentation"/,
   );
   assert.match(
     html,
@@ -156,7 +157,7 @@ test("zhTwin translates both security and general CTAs cleanly into Chinese with
     /triggered security flags/i,
     /Audit all \d+ tools/i,
     /Rolling out AI PPT/i,
-    /One-Time Team Audit/i,
+    /Fast-Track Security Review/i,
   ];
 
   for (const { slug, counts } of cases) {
@@ -178,11 +179,11 @@ test("zhTwin translates both security and general CTAs cleanly into Chinese with
       assert.match(twin, /data-cta="best_cigate_cta_click"/);
       assert.match(text, /在 CI 中拦截高危 Skill/);
       assert.match(text, /免费扫描任意仓库/);
-      assert.match(text, re(`Pro 深度筛选 (${zhPrice(USD_PRICING.proEarly)})`));
+      assert.match(text, re(`Pro 深度筛选 (${zhPrice(PRO_LABEL_PRICE)})`));
     } else if (slug === "ppt-presentation") {
       assert.match(twin, /data-cta="best_ppt_team_cta_click"/);
-      assert.match(text, re(`一次性团队审计 (${USD_PRICING.fastTrack})`));
-      assert.match(text, re(`Pro 深度筛选 (${zhPrice(USD_PRICING.proEarly)})`));
+      assert.match(text, re(`加急安全初审 (${USD_PRICING.fastTrack})`));
+      assert.match(text, re(`Pro 深度筛选 (${zhPrice(PRO_LABEL_PRICE)})`));
       assert.match(text, /免费扫描任意仓库/);
     } else {
       assert.match(text, /解锁 Pro 深度筛选/);

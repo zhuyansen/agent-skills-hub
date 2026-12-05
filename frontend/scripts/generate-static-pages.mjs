@@ -21,6 +21,7 @@ import { EN as ENTERPRISE } from "../src/data/enterpriseCopy.mjs";
 import { PRO_PRICE_TEXT, USD_PRICING, zhPrice } from "../src/lib/pricing.mjs";
 import { sameAsJson } from "./ash-org-ld.mjs";
 import { ASH_STANDARD, COMPANY_STANDARD, PERSON_STANDARD } from "./standard-descriptions.mjs";
+import { sectionRedirects } from "./section-redirects.mjs";
 
 const DIST = "dist";
 const SITE = "https://agentskillshub.top";
@@ -310,6 +311,8 @@ const REDIRECTS = [
   { path: "docs", to: "/how-we-grade/" },
   { path: "skills", to: "/" },
   { path: "directories", to: "/agent-skills-directories/" },
+  // Tests shown as a section of another /best/ page: /best/anti-slop-ui/ -> /best/anti-slop/#test-results-ui.
+  ...sectionRedirects(),
 ];
 
 for (const r of REDIRECTS) {
@@ -318,7 +321,7 @@ for (const r of REDIRECTS) {
 <head>
 <meta charset="utf-8" />
 <title>Redirecting… — AgentSkillsHub</title>
-<link rel="canonical" href="https://agentskillshub.top${r.to}" />
+<link rel="canonical" href="https://agentskillshub.top${r.to.split("#")[0]}" />
 <meta http-equiv="refresh" content="0; url=${r.to}" />
 <meta name="robots" content="noindex,follow" />
 <script>location.replace(${JSON.stringify(r.to)});</script>

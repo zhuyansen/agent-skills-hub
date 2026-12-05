@@ -4,6 +4,7 @@ import { useI18n } from "../i18n/I18nContext";
 import { useQuickSearch } from "../hooks/useQuickSearch";
 import { trackEvent } from "../lib/analytics";
 import { catalogTotal, readCatalogCounts } from "../lib/catalogCounts";
+import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../lib/howWeGradeMeta.mjs";
 import type { Skill, Stats } from "../types/skill";
 
 interface Guide {
@@ -392,13 +393,15 @@ export function HeroSection({ stats, onSearch }: Props) {
                   ? "全量 skill 目录刷新一次"
                   : "refresh on the entire skill catalog",
               },
+              // Was "$10K+ saved per incident", which nothing on the site backs (removed 2026-12-05).
+              // The rule count is checkable: /how-we-grade/ lists every rule.
               {
-                value: "$10K+",
-                href: "/enterprise/",
-                hard: false,
+                value: String(RULE_COUNT),
+                href: HOW_WE_GRADE_PATH,
+                hard: true, // static page — bypass React Router
                 label: isZh
-                  ? "部署前审计每次事故省下"
-                  : "saved per incident with pre-deploy audit",
+                  ? "条公开安全规则，每个评级都按它们打"
+                  : "published security rules behind every grade",
               },
             ].map((s) => {
               const cls =

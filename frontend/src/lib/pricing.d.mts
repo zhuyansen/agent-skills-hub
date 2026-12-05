@@ -10,4 +10,6 @@ export interface UsdPricing {
 
 export declare const USD_PRICING: UsdPricing;
 export declare function zhPrice(price: string): string;
+export declare const EARLY_BIRD_OPEN: boolean;
+export declare const PRO_LABEL_PRICE: string;
 export declare const PRO_PRICE_TEXT: Readonly<{ en: string; zh: string }>;
