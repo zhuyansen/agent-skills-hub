@@ -15,11 +15,12 @@ Both keep a project off the homepage's Trending rails.
 2026-12-05: the Trending rail ("New this week") showed rickhayashi296/codex-executor-luau (617
 stars) and fuseairflow57/codex-executor (469), "Luau script hub, auto-farm configuration, ESP
 visual module", graded Safe: 0 forks, one push, an MIT license, and 100+ stars put them in trust
-tier 4; by the time it was looked at, GitHub had removed both. Of the 10 rails entries that day, 5 matched one of these checks. Dry run over the whole
-catalog that day (293,983 rows): the game check names 58 repos and leaves 5 security tools alone
-(anti-cheat engines, FiveM audit skills, a Roblox anti-exploit guide); the popularity check names
-48, nearly all Windows-installer lures, Roblox executors and token-abuse tools copied under
-throwaway accounts. 87 repos in all.
+tier 4; by the time anyone looked, GitHub had removed both. Of the 10 rail entries that day, 5
+matched one of these checks. Dry run over the whole catalog that day (293,983 rows): the game check
+names 56 repos (33 of them graded Safe until then) and leaves 5 security tools alone (anti-cheat
+engines, FiveM audit skills, a Roblox anti-exploit guide); the popularity check names 47, nearly
+all Windows-installer lures, Roblox executors and token-abuse tools under throwaway accounts.
+84 repos in all; of 22 hits looked up on GitHub, 14 had already been deleted by GitHub.
 
 frontend/src/lib/projectSignals.mjs applies the same checks in the browser (the rails, /analyzer/);
 tests/test_project_signals.py checks the two agree.
