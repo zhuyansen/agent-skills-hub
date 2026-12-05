@@ -1,3 +1,5 @@
+// First, so it runs before any other module reads storage (see lib/safeStorage.mjs).
+import "./lib/installStorageFallback";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";

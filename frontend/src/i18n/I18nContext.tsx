@@ -7,6 +7,7 @@ import {
 } from "react";
 import { translations, type Lang, type TransKey } from "./translations";
 import { isZhHomePath } from "../lib/homeMeta.mjs";
+import { readStored, writeStored } from "../lib/safeStorage.mjs";
 
 interface I18nCtx {
   lang: Lang;
@@ -25,7 +26,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     // browser's language. Clarity data (2026-07-04): the 中文 toggle was the
     // single most-clicked element on the homepage (5.9% of all clicks) —
     // Chinese visitors shouldn't have to hunt for it.
-    const saved = localStorage.getItem("lang") as Lang | null;
+    // Guarded: this runs while rendering, and a blocked localStorage throws (lib/safeStorage.mjs).
+    const saved = readStored("lang");
     if (saved === "zh" || saved === "en") return saved;
     return navigator.language?.toLowerCase().startsWith("zh") ? "zh" : "en";
   });
@@ -39,7 +41,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const switchLang = (l: Lang) => {
     setLang(l);
-    localStorage.setItem("lang", l);
+    writeStored("lang", l);
     document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
   };
 

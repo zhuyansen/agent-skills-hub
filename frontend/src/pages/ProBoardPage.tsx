@@ -7,6 +7,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { useI18n } from "../i18n/I18nContext";
 import { useProOffer } from "../hooks/useProOffer";
 import { zhPrice } from "../lib/pricing.mjs";
+import { readStored, writeStored } from "../lib/safeStorage.mjs";
 
 const KEY_STORAGE = "pro_key";
 
@@ -37,7 +38,7 @@ export default function ProBoardPage() {
   const { price: proPrice } = useProOffer();   // the live price: the early bird ends after 100 orders
   const zh = lang === "zh";
   const [memberKey, setMemberKey] = useState(
-    () => localStorage.getItem(KEY_STORAGE) ?? "",
+    () => readStored(KEY_STORAGE) ?? "",
   );
   const [rows, setRows] = useState<BoardRow[]>([]);
   const [repo, setRepo] = useState("");
@@ -47,7 +48,7 @@ export default function ProBoardPage() {
 
   const saveKey = (v: string) => {
     setMemberKey(v);
-    localStorage.setItem(KEY_STORAGE, v);
+    writeStored(KEY_STORAGE, v);
   };
 
   const loadBoard = useCallback(async () => {
