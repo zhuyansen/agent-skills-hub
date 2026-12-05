@@ -84,10 +84,10 @@ export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
       <span className="text-gray-400 hidden sm:inline">
         {lang === "zh" ? banner.prefixZh : banner.prefix}
       </span>
-      <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-white/10 text-white text-[11px] font-semibold">
+      <span className="inline-flex shrink-0 items-center px-1.5 py-0.5 rounded bg-white/10 text-white text-[11px] font-semibold whitespace-nowrap">
         {lang === "zh" ? banner.badgeZh : banner.badge}
       </span>
-      <span className="truncate text-gray-200">
+      <span className="min-w-0 truncate text-gray-200">
         {lang === "zh" ? banner.taglineZh : banner.tagline}
       </span>
       <span aria-hidden="true" className="text-gray-400 shrink-0">→</span>
