@@ -1,5 +1,5 @@
-import { useEffect, useReducer, type Dispatch } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useLayoutEffect, useReducer, useRef, type Dispatch } from "react";
+import { useNavigate, useNavigationType } from "react-router-dom";
 import { fetchSkillBySlug, fetchSkillDetail } from "../api/client";
 import { fetchSkillRedirect } from "../api/skillRedirects";
 import {
@@ -45,13 +45,22 @@ export function useSkillPage(id?: string, owner?: string, repo?: string): State 
   const key = owner && repo ? `${owner}/${repo}` : (id ?? "");
   const [state, dispatch] = useReducer(reduce, key, loadingSkillPage);
   const navigate = useNavigate();
+  // How the visitor got here, read when the skill changes (not a reason to load it again).
+  const returning = useNavigationType() === "POP";
+  const returningNow = useRef(returning);
+  useLayoutEffect(() => {
+    returningNow.current = returning;
+  }, [returning]);
   const page = skillPageFor(state, key);
   const movedToName = page.kind === "redirecting" ? page.to : null;
 
   useEffect(() => {
     if (!key) return;
     dispatch({ type: "requested", key });
-    window.scrollTo(0, 0);
+    // A link to another skill opens it at the top. A direct load or a return (Back, Forward,
+    // reload) keeps the position: the static page is readable before this runs, and a
+    // visitor already reading it was pulled back to the top.
+    if (!returningNow.current) window.scrollTo(0, 0);
     void load(key, dispatch);
   }, [key]);
 
