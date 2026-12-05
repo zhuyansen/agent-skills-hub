@@ -121,7 +121,7 @@ export function resetMcpCacheForTests() {
   cacheExpiresAt = 0;
 }
 
-async function loadCatalog(origin) {
+export async function loadCatalog(origin) {
   const now = Date.now();
   if (cachedSkills && now < cacheExpiresAt) return cachedSkills;
   const indexUrl = `${origin}/search-index.json`;
@@ -148,14 +148,14 @@ function normalizeRepo(raw) {
     .toLowerCase();
 }
 
-function matchesMinGrade(grade, minGrade) {
+export function matchesMinGrade(grade, minGrade) {
   if (!minGrade) return true;
   const actual = GRADE_RANK[(grade ?? "unknown").toLowerCase()] ?? 2;
   const required = GRADE_RANK[minGrade.toLowerCase()] ?? 0;
   return actual >= required;
 }
 
-function scoreEntry(item, tokens) {
+export function scoreEntry(item, tokens) {
   const haystack = `${item.f} ${item.n} ${item.d ?? ""} ${(item.t ?? []).join(" ")}`.toLowerCase();
   let hits = 0;
   for (const token of tokens) {
@@ -165,7 +165,7 @@ function scoreEntry(item, tokens) {
   return hits * 1000 + Math.log10(Math.max(item.s || 0, 1) + 1) * 50 + (item.q ?? 0);
 }
 
-function formatSkillSummary(item) {
+export function formatSkillSummary(item) {
   return {
     repo: item.f,
     name: item.n,

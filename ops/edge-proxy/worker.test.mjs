@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { resetMcpCacheForTests } from "./mcp.js";
 import worker, {
   prefersMarkdown,
+  appendVaryAccept,
   classifyAiCrawler,
   classifyAiReferral,
   isIpv4InCidrs,
@@ -381,4 +382,240 @@ test("a relay that throws never breaks the response", async () => {
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+test("prefersMarkdown rejects text/markdown;q=0 and appendVaryAccept handles Accept-Encoding", () => {
+  assert.equal(prefersMarkdown("text/markdown;q=0"), false);
+  assert.equal(prefersMarkdown("text/markdown;q=0, text/html"), false);
+  assert.equal(prefersMarkdown("text/html, text/markdown"), true);
+
+  const headers = new Headers({ Vary: "Accept-Encoding" });
+  appendVaryAccept(headers);
+  assert.equal(headers.get("Vary"), "Accept-Encoding, Accept");
+  appendVaryAccept(headers);
+  assert.equal(headers.get("Vary"), "Accept-Encoding, Accept");
+});
+
+test("homepage content negotiation serves Markdown with Vary: Accept, x-markdown-tokens, and full Link header", async () => {
+  const origFetch = globalThis.fetch;
+  const mdBody = "---\ntitle: \"Agent Skills Hub\"\n---\n\n# Agent Skills Hub\n";
+  globalThis.fetch = async (input) => {
+    const u = new URL(typeof input === "string" ? input : input.url);
+    if (u.pathname === "/index.md") {
+      return new Response(mdBody, {
+        status: 200,
+        headers: { "Content-Type": "text/plain", Vary: "Accept-Encoding" },
+      });
+    }
+    return new Response("<html><body>Home</body></html>", {
+      status: 200,
+      headers: { "Content-Type": "text/html; charset=utf-8", Vary: "Accept-Encoding" },
+    });
+  };
+  try {
+    const mdResp = await worker.fetch(
+      new Request("https://agentskillshub.top/", { headers: { Accept: "text/markdown" } }),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal(mdResp.status, 200);
+    assert.equal(mdResp.headers.get("Content-Type"), "text/markdown; charset=utf-8");
+    assert.equal(mdResp.headers.get("Vary"), "Accept-Encoding, Accept");
+    assert.equal(mdResp.headers.get("x-markdown-tokens"), String(Math.ceil(mdBody.length / 4)));
+    const link = mdResp.headers.get("Link") || "";
+    assert.match(link, /rel="api-catalog"/);
+    assert.match(link, /rel="agent-skills"/);
+    assert.match(link, /rel="describedby"/);
+    assert.match(link, /rel="alternate"/);
+    assert.match(link, /rel="service-desc"/);
+    assert.equal(await mdResp.text(), mdBody);
+
+    const htmlResp = await worker.fetch(
+      new Request("https://agentskillshub.top/", {
+        headers: { Accept: "text/html,application/xhtml+xml,*/*;q=0.8" },
+      }),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal(htmlResp.status, 200);
+    assert.match(htmlResp.headers.get("Content-Type") || "", /^text\/html/);
+    assert.equal(htmlResp.headers.get("Vary"), "Accept-Encoding, Accept");
+    assert.match(htmlResp.headers.get("Link") || "", /rel="api-catalog"/);
+
+    const q0Resp = await worker.fetch(
+      new Request("https://agentskillshub.top/", {
+        headers: { Accept: "text/markdown;q=0, text/html" },
+      }),
+      {},
+      { waitUntil() {} },
+    );
+    assert.match(q0Resp.headers.get("Content-Type") || "", /^text\/html/);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("supported subpages negotiate Markdown twins when Accept: text/markdown is sent", async () => {
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (input) => {
+    const u = new URL(typeof input === "string" ? input : input.url);
+    if (u.pathname === "/best/code-review.md") {
+      return new Response("# Best Code Review Skills\n", {
+        status: 200,
+        headers: { "Content-Type": "text/plain", Vary: "Accept-Encoding" },
+      });
+    }
+    return new Response("<html>code review</html>", {
+      status: 200,
+      headers: { "Content-Type": "text/html; charset=utf-8", Vary: "Accept-Encoding" },
+    });
+  };
+  try {
+    const mdResp = await worker.fetch(
+      new Request("https://agentskillshub.top/best/code-review/", { headers: { Accept: "text/markdown" } }),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal(mdResp.status, 200);
+    assert.equal(mdResp.headers.get("Content-Type"), "text/markdown; charset=utf-8");
+    assert.equal(mdResp.headers.get("Vary"), "Accept-Encoding, Accept");
+    assert.ok(Number(mdResp.headers.get("x-markdown-tokens")) > 0);
+    assert.match(await mdResp.text(), /^# Best Code Review Skills/);
+
+    const htmlResp = await worker.fetch(
+      new Request("https://agentskillshub.top/best/code-review/", { headers: { Accept: "text/html" } }),
+      {},
+      { waitUntil() {} },
+    );
+    assert.match(htmlResp.headers.get("Content-Type") || "", /^text\/html/);
+    assert.equal(htmlResp.headers.get("Vary"), "Accept-Encoding, Accept");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("/.well-known/search serves Search for Agents Markdown via GET, HEAD, and QUERY", async () => {
+  resetMcpCacheForTests();
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (input) => {
+    const u = new URL(typeof input === "string" ? input : input.url);
+    if (u.pathname === "/search-index.json") {
+      return new Response(
+        JSON.stringify({
+          skills: [
+            { f: "anthropics/claude-code", n: "Claude Code", c: "claude-skill", s: 50000, q: 96, g: "safe", d: "Official CLI" },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    }
+    return new Response("not found", { status: 404 });
+  };
+  try {
+    const getResp = await worker.fetch(
+      new Request("https://agentskillshub.top/.well-known/search?q=claude"),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal(getResp.status, 200);
+    assert.equal(getResp.headers.get("Content-Type"), "text/markdown; charset=utf-8");
+    assert.equal(getResp.headers.get("Accept-Query"), "q");
+    assert.ok(Number(getResp.headers.get("x-markdown-tokens")) > 0);
+    const body = await getResp.text();
+    assert.ok(body.startsWith('# Search results for: "claude"'));
+    assert.match(body, /anthropics\/claude-code/);
+
+    const queryResp = await worker.fetch(
+      new Request("https://agentskillshub.top/.well-known/search", {
+        method: "QUERY",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ q: "claude" }),
+      }),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal(queryResp.status, 200);
+    assert.equal(queryResp.headers.get("Accept-Query"), "q");
+    assert.ok((await queryResp.text()).startsWith('# Search results for: "claude"'));
+
+    const headResp = await worker.fetch(
+      new Request("https://agentskillshub.top/.well-known/search", { method: "HEAD" }),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal(headResp.status, 200);
+    assert.equal(headResp.headers.get("Accept-Query"), "q");
+
+    const badResp = await worker.fetch(
+      new Request("https://agentskillshub.top/.well-known/search"),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal(badResp.status, 400);
+    assert.equal(badResp.headers.get("Accept-Query"), "q");
+
+    const postResp = await worker.fetch(
+      new Request("https://agentskillshub.top/.well-known/search", { method: "POST" }),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal(postResp.status, 405);
+  } finally {
+    globalThis.fetch = origFetch;
+    resetMcpCacheForTests();
+  }
+});
+
+test("/.well-known/api-catalog and agent-skills get exact MIME types even from octet-stream origin", async () => {
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response('{"linkset":[]}', { status: 200, headers: { "Content-Type": "application/octet-stream" } });
+  try {
+    const catalogResp = await worker.fetch(
+      new Request("https://agentskillshub.top/.well-known/api-catalog"),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal(catalogResp.status, 200);
+    assert.equal(catalogResp.headers.get("Content-Type"), "application/linkset+json; charset=utf-8");
+
+    const skillsResp = await worker.fetch(
+      new Request("https://agentskillshub.top/.well-known/agent-skills/index.json"),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal(skillsResp.headers.get("Content-Type"), "application/json; charset=utf-8");
+
+    const skillMdResp = await worker.fetch(
+      new Request("https://agentskillshub.top/.well-known/agent-skills/search-skills/SKILL.md"),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal(skillMdResp.headers.get("Content-Type"), "text/markdown; charset=utf-8");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test("AI 404 hallucination redirects answer 301 without shadowing /mcp", async () => {
+  const checks = [
+    ["/pricing", "/enterprise/"],
+    ["/pricing/", "/enterprise/"],
+    ["/top", "/best/"],
+    ["/leaderboard/", "/best/"],
+    ["/rankings", "/best/"],
+    ["/trending", "/daily/"],
+    ["/submit-skill", "/submit/"],
+    ["/about-us/", "/about/"],
+    ["/mcp-servers", "/category/mcp-server/"],
+    ["/security", "/how-we-grade/"],
+    ["/directories", "/agent-skills-directories/"],
+  ];
+  for (const [from, to] of checks) {
+    const resp = await worker.fetch(new Request(`https://agentskillshub.top${from}`), {}, { waitUntil() {} });
+    assert.equal(resp.status, 301, from);
+    assert.equal(resp.headers.get("Location"), `https://agentskillshub.top${to}`, from);
+  }
+  const mcpResp = await worker.fetch(new Request("https://agentskillshub.top/mcp"), {}, { waitUntil() {} });
+  assert.equal(mcpResp.status, 200);
 });

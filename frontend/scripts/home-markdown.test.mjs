@@ -16,9 +16,13 @@ test("buildHomeMarkdown includes counts, MCP card, and legal links", () => {
     indexCount: 51825,
     generatedDate: "2026-11-19",
   });
+  assert.match(md, /^---\n/);
+  assert.match(md, /endpoint: "https:\/\/agentskillshub\.top\/\.well-known\/search\?q=\{query\}"/);
   assert.match(md, /^# Agent Skills Hub/m);
   assert.match(md, /270,000\+/);
   assert.match(md, /\/\.well-known\/mcp\/server-card\.json/);
+  assert.match(md, /\/\.well-known\/agent-skills\/index\.json/);
+  assert.match(md, /\/\.well-known\/api-catalog/);
   assert.match(md, /\/contact\//);
   assert.match(md, /\/terms\//);
 });

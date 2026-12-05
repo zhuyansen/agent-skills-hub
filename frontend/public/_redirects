@@ -1,5 +1,37 @@
 # Cloudflare Pages redirects
 # Static files are served first, then these rules apply
 
+# AI 404 hallucination 301 redirects (verified non-existent routes; never shadow /mcp or real pages)
+/pricing         /enterprise/                  301
+/pricing/        /enterprise/                  301
+/top             /best/                        301
+/top/            /best/                        301
+/leaderboard     /best/                        301
+/leaderboard/    /best/                        301
+/rankings        /best/                        301
+/rankings/       /best/                        301
+/trending        /daily/                       301
+/trending/       /daily/                       301
+/submit-skill    /submit/                      301
+/submit-skill/   /submit/                      301
+/about-us        /about/                       301
+/about-us/       /about/                       301
+/mcp-servers     /category/mcp-server/         301
+/mcp-servers/    /category/mcp-server/         301
+/claude-skills   /category/claude-skill/       301
+/claude-skills/  /category/claude-skill/       301
+/codex-skills    /category/codex-skill/        301
+/codex-skills/   /category/codex-skill/        301
+/security        /how-we-grade/                301
+/security/       /how-we-grade/                301
+/methodology     /how-we-grade/                301
+/methodology/    /how-we-grade/                301
+/docs            /how-we-grade/                301
+/docs/           /how-we-grade/                301
+/skills          /                             301
+/skills/         /                             301
+/directories     /agent-skills-directories/    301
+/directories/    /agent-skills-directories/    301
+
 # SPA fallback for all non-static paths
 /*    /index.html   200

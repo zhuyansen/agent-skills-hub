@@ -21,6 +21,7 @@ import { homeCounts, llmsRules, skillMdRules, stampRules, stampServerCard } from
 import { stampHomeCounts } from "./home-counts.mjs";
 import { buildLlmsFull, htmlToText } from "./llms-full.mjs";
 import { buildHomeMarkdown, stampHomeCanonical } from "./home-markdown.mjs";
+import { verifyAgentSkillsIndex } from "./agent-skills-discovery.mjs";
 
 const SITE = "https://agentskillshub.top";
 const DIST = "dist";
@@ -169,3 +170,6 @@ const homeMd = buildHomeMarkdown({
 });
 writeFileSync(join(DIST, "index.md"), homeMd);
 console.log(`index.html canonical stamped; index.md written (${(homeMd.length / 1024).toFixed(1)} KB)`);
+
+const verifiedSkills = verifyAgentSkillsIndex(DIST);
+console.log(`agent-skills v0.2.0 verified: ${verifiedSkills.length} skills match SHA-256 digests`);
