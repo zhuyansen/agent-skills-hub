@@ -159,14 +159,23 @@ test("long, CJK, and markup-heavy skill descriptions are sanitized and cleanly b
   assert.ok(dirty.length <= DESCRIPTION_LIMIT, `${dirty.length}: ${dirty}`);
 });
 
-test("skillPageTitle includes 1-click install, verified audit score, and setup hook within budget", () => {
+test("skillPageTitle includes 1-click install, the audit grade, a named score, and setup within budget", () => {
   const t = skillPageTitle("browser-use/browser-use", "browser-use", "Browser automation", { grade: "safe", quality: 88 });
-  assert.equal(t, "browser-use: 1-Click Install, SAFE (88/100) & Claude/Cursor Setup");
+  assert.equal(t, "browser-use: 1-Click Install, SAFE Audit, Quality 88/100 & Setup");
   assert.ok(displayWidth(t) <= SKILL_TITLE_MAX, t);
 
   const branded = skillPageTitle("anthropics/skills", "skills", "Public repository", { grade: "safe", quality: 90 });
-  assert.match(branded, /^Anthropic Skills: 1-Click Install, SAFE Audit \(90\/100\) & Setup$/);
+  assert.match(branded, /^Anthropic Skills: Install, SAFE Audit, Quality 90\/100 & Setup$/);
   assert.ok(displayWidth(branded) <= SKILL_TITLE_MAX, branded);
+});
+
+test("the ranking Score is labelled Score, never read as an audit result (2026-12-05)", () => {
+  const meta = { grade: "safe", quality: 68.3, score: 92.4 };
+  const t = skillPageTitle("heydamir/unslop", "unslop", "UI", meta);
+  assert.equal(t, "unslop: 1-Click Install, SAFE Audit, Score 92/100 & Setup");
+  assert.doesNotMatch(t, /Audit \(\d+\/100\)|SAFE \(\d+\/100\)/);
+  const d = skillPageDescription("unslop", "A Claude skill that turns vibecoded UI into a designed interface", [], meta);
+  assert.match(d, /^unslop \(SAFE · Score 92\):/);
 });
 
 test("skillPageTitle falls back honestly when ungraded and truncates ultra-long names", () => {
@@ -190,7 +199,7 @@ test("skillPageDescription drops raw git clone URLs and preserves a complete sum
   );
   assert.ok(unslop.length <= DESCRIPTION_LIMIT, `${unslop.length}: ${unslop}`);
   assert.ok(displayWidth(unslop) <= DESCRIPTION_LIMIT, `${displayWidth(unslop)}: ${unslop}`);
-  assert.match(unslop, /^unslop \(SAFE · 88\/100\): A Claude skill that turns vibecoded, AI-looking UI into a designed interface\./);
+  assert.match(unslop, /^unslop \(SAFE · Quality 88\): A Claude skill that turns vibecoded, AI-looking UI into a designed interface\./);
   assert.match(unslop, /1-click install, security audit & alternatives\.$/);
   assert.ok(!unslop.includes("git clone"), unslop);
   assert.ok(!unslop.includes("https://"), unslop);

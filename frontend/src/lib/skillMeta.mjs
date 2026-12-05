@@ -347,11 +347,16 @@ function resolveGrade(meta) {
   return VALID_GRADES.has(raw) ? raw.toUpperCase() : "";
 }
 
+const positive = (n) => typeof n === "number" && Number.isFinite(n) && n > 0;
+
+/**
+ * The number a title or snippet shows, named for what it is: the composite ranking Score, else
+ * the Quality Score. Never put to the audit: its verdict is the grade alone, and until 2026-12-05
+ * titles read "SAFE Audit (92/100)" with the ranking Score as the 92.
+ */
 function resolveScore(meta) {
-  const s = typeof meta?.score === "number" && Number.isFinite(meta.score) && meta.score > 0 ? meta.score : null;
-  if (s !== null) return Math.round(s);
-  const q = typeof meta?.quality === "number" && Number.isFinite(meta.quality) && meta.quality > 0 ? meta.quality : null;
-  return q !== null ? Math.round(q) : null;
+  if (positive(meta?.score)) return { name: "Score", value: Math.round(meta.score) };
+  return positive(meta?.quality) ? { name: "Quality", value: Math.round(meta.quality) } : null;
 }
 
 function skillLabel(repoFullName, repoName) {
@@ -364,11 +369,10 @@ function skillLabel(repoFullName, repoName) {
 function titleCandidates(label, grade, score) {
   if (grade && score !== null) {
     return [
-      `${label}: 1-Click Install, ${grade} Audit (${score}/100) & Claude/Cursor Setup`,
-      `${label}: 1-Click Install, ${grade} (${score}/100) & Claude/Cursor Setup`,
-      `${label}: 1-Click Install, ${grade} Audit (${score}/100) & Setup`,
-      `${label}: Install, ${grade} Audit (${score}/100) & Setup`,
-      `${label}: ${grade} Audit (${score}/100) & Install`,
+      `${label}: 1-Click Install, ${grade} Audit, ${score} & Claude/Cursor Setup`,
+      `${label}: 1-Click Install, ${grade} Audit, ${score} & Setup`,
+      `${label}: Install, ${grade} Audit, ${score} & Setup`,
+      `${label}: ${grade} Audit, ${score} & Install`,
       `${label}: ${grade} Audit & Install`,
     ];
   }
@@ -395,7 +399,8 @@ function titleCandidates(label, grade, score) {
  */
 export function skillPageTitle(repoFullName, repoName, _description, meta = {}) {
   const label = skillLabel(repoFullName, repoName);
-  const candidates = titleCandidates(label, resolveGrade(meta), resolveScore(meta));
+  const score = resolveScore(meta);
+  const candidates = titleCandidates(label, resolveGrade(meta), score && `${score.name} ${score.value}/100`);
   const picked = candidates.find((c) => displayWidth(c) <= SKILL_TITLE_MAX);
   if (!picked) return fitName(label, TITLE_MAX_WIDTH);
   const branded = `${picked}${BRAND_SUFFIX}`;
@@ -419,7 +424,7 @@ function descTail(grade) {
 export function skillPageDescription(repoName, description, _installs = [], meta = {}) {
   const grade = resolveGrade(meta);
   const score = resolveScore(meta);
-  const status = grade ? (score !== null ? `${grade} · ${score}/100` : grade) : "";
+  const status = grade ? (score !== null ? `${grade} · ${score.name} ${score.value}` : grade) : "";
   const prefix = status ? `${repoName} (${status}):` : `${repoName}:`;
   const { full, short } = descTail(grade);
   const clean = cleanDescription(description, repoName);
