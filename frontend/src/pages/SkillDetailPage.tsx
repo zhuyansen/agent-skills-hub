@@ -268,8 +268,9 @@ export function SkillDetailPage() {
               </div>
               <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">
                 {displayName(detail.repo_full_name, detail.repo_name)}
-                <span className="text-base font-normal text-gray-400 dark:text-gray-500 ml-2">
-                  — {detail.category} by {detail.author_name}
+                <span className="block sm:inline text-base font-normal text-gray-400 dark:text-gray-500 sm:ml-2">
+                  <span className="hidden sm:inline">— </span>
+                  {detail.category} by {detail.author_name}
                 </span>
               </h1>
               {detail.description && (
@@ -279,7 +280,7 @@ export function SkillDetailPage() {
               )}
 
               {/* Metadata badges */}
-              <div className="flex flex-wrap gap-2 mb-4">
+              <div className="flex flex-wrap items-center gap-2 mb-4">
                 <span className="px-2.5 py-1 text-xs rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800">
                   {detail.category}
                 </span>
