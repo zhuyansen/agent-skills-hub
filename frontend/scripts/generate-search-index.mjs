@@ -217,7 +217,7 @@ function toRow(r) {
     c: r.category || "uncategorized",
     p: normPlatforms(r.platforms),
     t: normTags(r.tags),
-    q: r.quality_score ?? 0,
+    q: Math.round((r.quality_score ?? 0) * 10) / 10, // stored with ~13 decimals; agents and the CLI print it
     g: r.security_grade || "unknown",
     k: r.estimated_tokens ?? 0,
     o: r.is_official ? 1 : 0,

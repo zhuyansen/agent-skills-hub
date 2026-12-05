@@ -1,7 +1,7 @@
 import { useI18n } from "../i18n/I18nContext";
 import type { Skill } from "../types/skill";
 import { isNew, timeAgo } from "../utils/time";
-import { getTier } from "./ScoreBadge";
+import { getQualityTier } from "./ScoreBadge";
 import { ScoreBadge } from "./ScoreBadge";
 import { OfficialBadge } from "./OfficialBadge";
 import { SecurityBadge } from "./SecurityBadge";
@@ -98,7 +98,7 @@ export function SkillTable({
                     {Math.round(skill.quality_score)}
                   </span>
                   <span className="text-[9px] font-bold text-gray-400 dark:text-gray-500">
-                    {getTier(skill.quality_score)}
+                    {getQualityTier(skill.quality_score)}
                   </span>
                 </div>
               </td>

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { resetMcpCacheForTests } from "./mcp.js";
+import { readFileSync } from "node:fs";
+import { MCP_TOOLS, resetMcpCacheForTests } from "./mcp.js";
 import worker, {
   prefersMarkdown,
   appendVaryAccept,
@@ -618,4 +619,51 @@ test("AI 404 hallucination redirects answer 301 without shadowing /mcp", async (
   }
   const mcpResp = await worker.fetch(new Request("https://agentskillshub.top/mcp"), {}, { waitUntil() {} });
   assert.equal(mcpResp.status, 200);
+});
+
+test("the MCP server card lists exactly the tools and capabilities the remote server serves", async () => {
+  // 2026-12-05: the card listed pro_search, which only the local stdio package has, plus resources
+  // and prompts capabilities the endpoint answers "Method not found" for.
+  const card = JSON.parse(readFileSync(new URL("../../frontend/public/.well-known/mcp/server-card.json", import.meta.url), "utf8"));
+  assert.deepEqual(card.tools, MCP_TOOLS);
+  const init = await worker.fetch(
+    new Request("https://agentskillshub.top/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18" } }),
+    }),
+    {},
+    { waitUntil() {} },
+  );
+  const { result } = await init.json();
+  assert.deepEqual(card.capabilities, result.capabilities);
+  assert.deepEqual(card.serverInfo, result.serverInfo);
+  assert.equal(card.protocolVersion, result.protocolVersion);
+});
+
+test("search results and audit_skill print whole-number quality scores", async () => {
+  resetMcpCacheForTests();
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(
+    JSON.stringify({ skills: [{ f: "Graphify-Labs/graphify", n: "graphify", c: "mcp-server", s: 156837, q: 68.3334755067487, g: "safe", d: "PDFs to a graph" }] }),
+    { status: 200, headers: { "Content-Type": "application/json" } },
+  );
+  try {
+    const body = await (await worker.fetch(new Request("https://agentskillshub.top/.well-known/search?q=graphify"), {}, { waitUntil() {} })).text();
+    assert.match(body, /Quality: `68\/100`/);
+    assert.doesNotMatch(body, /68\.33/);
+    const audit = await worker.fetch(
+      new Request("https://agentskillshub.top/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "audit_skill", arguments: { repo: "Graphify-Labs/graphify" } } }),
+      }),
+      {},
+      { waitUntil() {} },
+    );
+    assert.equal((await audit.json()).result.structuredContent.quality_score, 68);
+  } finally {
+    globalThis.fetch = origFetch;
+    resetMcpCacheForTests();
+  }
 });

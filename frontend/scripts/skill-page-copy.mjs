@@ -78,6 +78,9 @@ const FLAG_NAMES = {
   data_exfiltration: ["data exfiltration", "数据外泄"],
   write_etc: ["writes to /etc", "写入 /etc"],
   shell_rc_inject: ["injects into shell rc", "注入 shell 配置文件"],
+  // The two project checks (backend/app/services/project_signals.py), read from the repo's metadata.
+  game_cheat_tool: ["presents itself as a game cheat or exploit tool", "自称游戏外挂或作弊工具"],
+  popularity_anomaly: ["100+ stars, no forks, nothing pushed after day two", "100+ 星却没有 fork，创建两天后再无推送"],
 };
 
 export function flagName(flag, lang) {

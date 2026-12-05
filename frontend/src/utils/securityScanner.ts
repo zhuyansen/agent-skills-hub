@@ -8,6 +8,7 @@
  * sync. Keep the pattern lists, trust lists and grading here in step with it,
  * or /analyzer/ will contradict the grade printed on the same repo's page.
  */
+import { GAME_CHEAT_FLAG, POPULARITY_FLAG, projectFlags, type ProjectFacts } from "../lib/projectSignals.mjs";
 
 export interface FlagDetail {
   name: string;
@@ -282,7 +283,12 @@ const HIGH_NAMES = new Set([...HIGH_PATTERNS, ...PIPE_PATTERNS, PAGES_DOWNLOAD].
 const MED_NAMES = new Set([...MED_PATTERNS, ...AGENT_MED_PATTERNS, ...SECRET_PATTERNS, FENCED_DOWNLOAD].map(p => p[1]));
 
 // All patterns indexed by flag name for description lookup
-const ALL_PATTERNS = [...REJECT_PATTERNS, ...HIGH_PATTERNS, ...PIPE_PATTERNS, ...MED_PATTERNS, ...AGENT_MED_PATTERNS, ...SECRET_PATTERNS, FENCED_DOWNLOAD, PAGES_DOWNLOAD, FILE_HOST];
+// The two project checks (backend project_signals.py): read from the repo's metadata, not a pattern.
+const PROJECT_CHECKS: PatternDef[] = [
+  [/(?!)/, GAME_CHEAT_FLAG, "medium", "Presents itself as a game cheat or exploit tool (a game script executor or script hub, an aimbot, ESP, a mod menu); these are a common way to spread malware"],
+  [/(?!)/, POPULARITY_FLAG, "low", "100+ stars but no forks, and nothing pushed after its first two days: the stars may be bought"],
+];
+const ALL_PATTERNS = [...REJECT_PATTERNS, ...HIGH_PATTERNS, ...PIPE_PATTERNS, ...MED_PATTERNS, ...AGENT_MED_PATTERNS, ...SECRET_PATTERNS, FENCED_DOWNLOAD, PAGES_DOWNLOAD, FILE_HOST, ...PROJECT_CHECKS];
 const DESC_MAP = new Map(ALL_PATTERNS.map(([, name, sev, desc]) => [name, { severity: sev, description: desc }]));
 
 export interface ScanContext {
@@ -290,6 +296,8 @@ export interface ScanContext {
   repoFullName?: string;
   /** Project homepage — its site is a trusted install source. */
   homepage?: string;
+  /** The repo's metadata, for the two project checks (game cheat, bought-looking popularity). */
+  project?: ProjectFacts;
 }
 
 function isInCodeBlock(text: string, pos: number): boolean {
@@ -560,7 +568,8 @@ function secretFlags(original: string): string[] {
 }
 
 /**
- * Scan README content for security issues.
+ * Scan README content for security issues, then apply the project checks when the context carries
+ * the repo's metadata: a game cheat is never Safe, and bought-looking popularity is flagged.
  */
 export function scanReadme(
   readme: string,
@@ -568,6 +577,21 @@ export function scanReadme(
   stars: number,
   license: string | null,
   context: ScanContext = {},
+): ScanResult {
+  const verdict = readmeVerdict(readme, author, stars, license, context);
+  const extra = verdict.grade === "unknown" || !context.project ? [] : projectFlags(context.project);
+  if (extra.length === 0) return verdict;
+  const grade = extra.includes(GAME_CHEAT_FLAG) && verdict.grade === "safe" ? "caution" : verdict.grade;
+  return _buildResult(grade, [...verdict.flags, ...extra], verdict.trustTier);
+}
+
+/** The README rules and the trust tier alone. */
+function readmeVerdict(
+  readme: string,
+  author: string,
+  stars: number,
+  license: string | null,
+  context: ScanContext,
 ): ScanResult {
   const flags: string[] = [];
   const original = readme.slice(0, 15000);
@@ -728,6 +752,8 @@ export async function fetchGitHubRepo(fullName: string): Promise<{
   repoUrl: string;
   homepage: string;
   readme: string;
+  /** What the project checks read; a fallback built without GitHub leaves them out. */
+  project?: ProjectFacts;
 }> {
   const [repoResp, readmeResp] = await Promise.all([
     fetch(`https://api.github.com/repos/${fullName}`, {
@@ -757,5 +783,14 @@ export async function fetchGitHubRepo(fullName: string): Promise<{
     repoUrl: repo.html_url || `https://github.com/${fullName}`,
     homepage: repo.homepage || "",
     readme,
+    project: {
+      repo_name: repo.name || fullName.split("/")[1],
+      description: repo.description || "",
+      topics: Array.isArray(repo.topics) ? repo.topics : [],
+      stars: repo.stargazers_count || 0,
+      forks: typeof repo.forks_count === "number" ? repo.forks_count : null,
+      created_at: repo.created_at || null,
+      pushed_at: repo.pushed_at || null,
+    },
   };
 }

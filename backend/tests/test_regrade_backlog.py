@@ -94,6 +94,14 @@ def test_an_interrupted_regrade_resumes_where_it_stopped(catalog, monkeypatch):
     assert grade_refresh.full_scan_reason(catalog) is None
 
 
+def test_the_backlog_regrades_the_newest_rows_first(catalog, monkeypatch):
+    # 2026-12-05: the repos on the Trending rails are the newest; in id order they were regraded last.
+    _add(catalog, range(1, 2001))
+    _interrupted(catalog, monkeypatch, rows=500)
+    done = {s.id for s in _on_current_rules(catalog)}
+    assert done == set(range(1501, 2001))
+
+
 def test_new_repos_get_graded_ahead_of_the_backlog(catalog, monkeypatch):
     _add(catalog, range(1, 2001))
     _add(catalog, range(5001, 5101), graded=False)  # this sync's new repos: the highest ids

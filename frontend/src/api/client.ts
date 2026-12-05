@@ -15,6 +15,7 @@ import { supabase } from "../lib/supabase";
 import { trackEvent } from "../lib/analytics";
 import { trackSearch } from "../lib/searchLog";
 import { correctTerm, githubRepoFromInput } from "../lib/searchAssist.mjs";
+import { railSafe } from "../lib/projectSignals.mjs";
 import SEARCH_ASSIST from "../data/search-assist.json";
 import {
   sbFetchSkills,
@@ -137,14 +138,24 @@ export async function fetchCategories(): Promise<CategoryCount[]> {
   return request<CategoryCount[]>("/api/categories");
 }
 
+// The homepage rails (Trending, New this week, the charts and lists under them) never show a game
+// cheat, popularity that looks bought, or a repo GitHub no longer serves (src/lib/projectSignals.mjs).
+// The sync curates the cached lists the same way; this covers a cache written before it did.
+// RAIL_POOL: rows fetched per row shown, so a list stays full after the filter.
+const RAIL_POOL = 2;
+
 export async function fetchTrending(limit = 10): Promise<Skill[]> {
-  if (USE_SUPABASE) return sbFetchTrending(limit);
-  return request<Skill[]>(`/api/trending?limit=${limit}`);
+  const rows = USE_SUPABASE
+    ? await sbFetchTrending(limit * RAIL_POOL)
+    : await request<Skill[]>(`/api/trending?limit=${limit * RAIL_POOL}`);
+  return railSafe(rows).slice(0, limit);
 }
 
 export async function fetchRising(days = 7, limit = 10): Promise<Skill[]> {
-  if (USE_SUPABASE) return sbFetchRising(days, limit);
-  return request<Skill[]>(`/api/rising?days=${days}&limit=${limit}`);
+  const rows = USE_SUPABASE
+    ? await sbFetchRising(days, limit * RAIL_POOL)
+    : await request<Skill[]>(`/api/rising?days=${days}&limit=${limit * RAIL_POOL}`);
+  return railSafe(rows).slice(0, limit);
 }
 
 export async function fetchTrendingWeeks(): Promise<
@@ -160,11 +171,13 @@ export async function fetchTrendingWeeks(): Promise<
 export async function fetchTrendingHistory(
   weekStart: string,
 ): Promise<import("../types/skill").WeeklyTrendingEntry[]> {
-  if (USE_SUPABASE) return sbFetchTrendingHistory(weekStart);
-  return request<import("../types/skill").WeeklyTrendingEntry[]>(
-    `/api/trending/history?week_start=${weekStart}`,
-    { cache: "no-store" },
-  );
+  const rows = USE_SUPABASE
+    ? await sbFetchTrendingHistory(weekStart)
+    : await request<import("../types/skill").WeeklyTrendingEntry[]>(
+        `/api/trending/history?week_start=${weekStart}`,
+        { cache: "no-store" },
+      );
+  return railSafe(rows); // snapshots carry no forks or dates: the game check alone applies
 }
 
 export async function fetchTopRated(limit = 10): Promise<Skill[]> {
@@ -183,9 +196,10 @@ export async function fetchRecentlyUpdated(limit = 10): Promise<Skill[]> {
 }
 
 export async function fetchNewThisWeek(limit = 10): Promise<Skill[]> {
-  if (USE_SUPABASE) return sbFetchNewThisWeek(limit);
-  // Fallback: use rising endpoint
-  return request<Skill[]>(`/api/rising?days=7&limit=${limit}`);
+  const rows = USE_SUPABASE
+    ? await sbFetchNewThisWeek(limit * RAIL_POOL)
+    : await request<Skill[]>(`/api/rising?days=7&limit=${limit * RAIL_POOL}`); // fallback: the rising endpoint
+  return railSafe(rows).slice(0, limit);
 }
 
 export async function fetchQuickSearch(
@@ -282,11 +296,16 @@ export async function fetchOrgBuilders(): Promise<
 // ═══ Landing Page Bundle (single-request for all overview data) ═══
 
 export async function fetchLandingData(): Promise<LandingData> {
-  if (USE_SUPABASE) {
-    // Single RPC call replaces 7+ individual requests
-    return sbFetchLandingData();
-  }
-  return request<LandingData>("/api/landing");
+  // Single RPC call replaces 7+ individual requests
+  const data = USE_SUPABASE ? await sbFetchLandingData() : await request<LandingData>("/api/landing");
+  return {
+    ...data,
+    trending: railSafe(data.trending),
+    rising: railSafe(data.rising),
+    top_rated: railSafe(data.top_rated),
+    hall_of_fame: railSafe(data.hall_of_fame),
+    recently_updated: railSafe(data.recently_updated),
+  };
 }
 
 // ═══ Security Analyzer (always uses backend API) ═══
