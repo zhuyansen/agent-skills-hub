@@ -139,6 +139,10 @@
   {
    "date": "2026-12-01",
    "note": "实体（不是实验，没有对照组，冻结页 0 变更，check_frozen.py 无违规）：a506fd14。本人英文标准简介去掉中文名，改成「Jason Zhu (Yansen Zhu) is a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs, and the founder of Agent Skills Hub and GoSailGlobal LLC.」，页面上只有 /about/ 英文的本人介绍一句跟着变（中文那句、JSON-LD 的 alternateName 不动）。首页 JSON-LD 里的同一句在分支 entity/gigalinks-frozen-fixes 上同步改，2027-01-02 合并。同日只改仓库、不改页面：冻结页守卫名单加 HomepageSponsorRails.tsx 和 42 个只给首页用的文件（c901d54f）；notebooks/ 加 130K 数据集的 Colab 复现 notebook、README 加数据集一节（529c4460），都不进 frontend/dist。"
+  },
+  {
+   "date": "2026-12-05",
+   "note": "冻结页改动（[frozen-ok]，Jason 12-05 同意：页面上的价格和触达数不实，赞助刊例和赞助邮件马上要发）：分支 fix/prices-and-reach。价格统一读 frontend/src/lib/pricing.mjs（checkout.ts 的 USD_PRICING 搬过去再导出）：Pro 前 100 单 $29/年、之后 $49/年，Fast-Track $19（原价 $49），Team CI $49/月。① 首页 /（frontend/index.html 开头那段）付费方案一句从 Pro $39/yr、Fast-Track $49、Team CI $29/mo、paid plans from $39/yr 改成上面的价，/index.md 同步；② /best/ 场景页 CTA 条（scenario-cta.mjs，中英文）：11 个安全类场景（含处理组 best-code-review、best-secret-detection，对照组 best-cli-tools）的 Pro 链接 $39/yr 改 $29/yr，best-ppt-presentation（对照组）的 $49 Fast-Track、$39/yr 改 $19、$29/yr；只改价格文字，链接、data-cta、位置不变。非冻结页同批：/about/、/ai-info/ 的价格（去掉已停用的 ¥365/年），/submit/ 的「20K+ monthly developers / 月均 2 万+」换成有日期的 GA 数（全站 28 天 29,610 人、首页 4,444 人，11-07 至 12-05，已剔除机器流量），赞助权益里的「$49 value」改成 $19。JSON-LD、meta、标题没动。读数时算作变量（只是价格数字，影响应很小）。"
   }
  ]
 }

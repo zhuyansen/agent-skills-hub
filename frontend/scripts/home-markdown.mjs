@@ -2,6 +2,7 @@
  * Build-time helpers for homepage canonical stamping and the Markdown homepage
  * representation (dist/index.md) served to agents that request text/markdown.
  */
+import { PRO_PRICE_TEXT, USD_PRICING } from "../src/lib/pricing.mjs";
 
 const CANONICAL_RE = /<link\s+rel="canonical"/i;
 
@@ -73,7 +74,7 @@ export function buildHomeMarkdown({ site, counts, indexCount, generatedDate }) {
     `- [Daily New Skills](${site}/daily/) — Top 10 new AI agent skills daily by star velocity`,
     `- Security Audits — Per-repository "is X safe to install?" pages at \`${site}/audit/<owner>/<repo>/\`, for graded repositories with 500+ stars and flagged ones with 50+ (there is no index page)`,
     `- [Compare Tools](${site}/compare/) — Head-to-head skill and MCP server comparisons`,
-    `- [Enterprise & Pro](${site}/enterprise/) — Pro Deep Search ($39/yr), Fast-Track Audit ($49), CI Skill Gate ($29/mo)`,
+    `- [Enterprise & Pro](${site}/enterprise/) — Pro Deep Search (${PRO_PRICE_TEXT.en}), Fast-Track Audit (${USD_PRICING.fastTrack}, was ${USD_PRICING.fastTrackOriginal}), CI Skill Gate (${USD_PRICING.ciGate})`,
     "",
     "## Open Dataset & Research",
     "",
