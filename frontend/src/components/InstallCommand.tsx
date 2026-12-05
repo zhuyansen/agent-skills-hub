@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import { retargetKind, retargetedSlug, rewriteMirrorCommand } from "../lib/goneRepo.mjs";
+import { distinctLabels } from "../lib/installLabels.mjs";
 import type { Skill } from "../types/skill";
 
 interface Props {
@@ -70,7 +71,7 @@ export function getInstallCommands(
   if (!taken("Git Clone")) {
     options.push({ label: "Git Clone", command: `git clone https://github.com/${name}.git` });
   }
-  return options.map((o, i) => ({ ...o, primary: i === 0 }));
+  return distinctLabels(options).map((o, i) => ({ ...o, primary: i === 0 }));
 }
 
 export function InstallCommand({ skill, readmeCommands = [] }: Props) {
@@ -119,12 +120,12 @@ export function InstallCommand({ skill, readmeCommands = [] }: Props) {
       )}
       {/* Tab selector for multiple install methods */}
       {commands.length > 1 && (
-        <div className="flex items-center gap-1 mb-2">
+        <div className="flex flex-wrap items-center gap-1 mb-2">
           {commands.map((cmd, i) => (
             <button
               key={cmd.label}
               onClick={() => setActiveIdx(i)}
-              className={`px-2.5 py-1 text-xs rounded-md transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 text-xs rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                 i === activeIdx
                   ? "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-medium"
                   : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
@@ -138,7 +139,7 @@ export function InstallCommand({ skill, readmeCommands = [] }: Props) {
 
       {/* Command display with copy button */}
       <div className="flex items-center gap-2 bg-gray-900 dark:bg-gray-950 rounded-lg pl-4 pr-2 py-2.5 group">
-        <code className="flex-1 text-sm text-green-400 font-mono truncate select-all">
+        <code className="flex-1 min-w-0 text-sm text-green-400 font-mono whitespace-nowrap overflow-x-auto scrollbar-hide select-all">
           {active.command}
         </code>
         <button
