@@ -18,7 +18,7 @@ import os
 import sys
 
 from sqlalchemy import create_engine, event
-from sqlalchemy.orm import Session, load_only, sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.models.skill import Skill
 from app.services import grade_refresh, project_signals, security_scanner
@@ -41,20 +41,24 @@ def session() -> Session:
 
 
 def matching_ids(db: Session) -> list[int]:
-    """Rows on the old rules where a project check matches, read a page of metadata at a time."""
+    """Rows on the old rules where a project check matches, read a page of metadata at a time.
+
+    Plain column rows, not ORM objects: the rollback that ends each page's read transaction would
+    expire loaded objects, and touching one again re-reads the whole row, README included."""
     ids: list[int] = []
     cursor = 0
     while True:
         page = (
-            db.query(Skill).options(load_only(*META))
+            db.query(*META)
             .filter(Skill.scanner_version == OLD_RULES, Skill.id > cursor, *grade_refresh._has_readme())
             .order_by(Skill.id).limit(PAGE).all()
         )
-        db.rollback()  # one short read transaction per page
         if not page:
+            db.rollback()
             return ids
-        ids += [skill.id for skill in page if project_signals.project_flags(skill)]
+        ids += [row.id for row in page if project_signals.project_flags(row)]
         cursor = page[-1].id
+        db.rollback()  # one short read transaction per page
 
 
 def regrade(db: Session, ids: list[int]) -> tuple[list[dict], list[str]]:
@@ -62,7 +66,11 @@ def regrade(db: Session, ids: list[int]) -> tuple[list[dict], list[str]]:
     scanner = security_scanner.SecurityScanner()
     rows, changes = [], []
     for skill in db.query(Skill).filter(Skill.id.in_(ids)).order_by(Skill.id):
-        grade, flags = scanner.scan_single(skill)
+        try:
+            grade, flags = scanner.scan_single(skill)
+        except Exception as exc:  # noqa: BLE001 - as grade_refresh._graded: one README must not stop the rest
+            changes.append(f"{skill.id} {skill.repo_full_name}: skipped, the scanner raised {exc!r:.120}")
+            continue
         before = json.loads(skill.security_flags or "[]")
         if grade != skill.security_grade or flags != before:
             added = [f for f in flags if f not in before]
