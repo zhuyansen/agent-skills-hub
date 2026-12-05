@@ -31,6 +31,8 @@ import { BadgeEmbed } from "../components/BadgeEmbed";
 import { FavoriteButton } from "../components/FavoriteButton";
 import { ShareButtons } from "../components/ShareButtons";
 import { SiteHeader } from "../components/SiteHeader";
+import { StaticShell } from "../components/StaticShell";
+import { isSsrShell } from "../lib/ssrShell.mjs";
 import { SiteFooter } from "../components/SiteFooter";
 import { ComboRecommendation } from "../components/ComboRecommendation";
 import { RelatedSkills } from "../components/RelatedSkills";
@@ -42,6 +44,20 @@ import {
   getVerifiedCreator,
   isVerifiedCreator,
 } from "../data/verifiedCreators";
+
+/**
+ * The pre-rendered page's content under the app's header, on the page's own background, so
+ * the header and the content stay where they are when the live page replaces this.
+ */
+function StaticPage({ shell, label }: { shell: string; label: string }) {
+  if (!isSsrShell(shell)) return <div dangerouslySetInnerHTML={{ __html: shell }} />;
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+      <SiteHeader breadcrumb={[{ label }]} />
+      <StaticShell html={shell} />
+    </div>
+  );
+}
 
 export function SkillDetailPage() {
   const { lang, t } = useI18n();
@@ -86,7 +102,7 @@ export function SkillDetailPage() {
             </Helmet>
           )}
           <div className="fixed top-0 left-0 right-0 h-0.5 bg-indigo-500/70 animate-pulse z-50" />
-          <div dangerouslySetInnerHTML={{ __html: shell }} />
+          <StaticPage shell={shell} label={repo ?? "..."} />
         </>
       );
     }
@@ -119,7 +135,7 @@ export function SkillDetailPage() {
               <meta name="description" content={description} />
             </Helmet>
           )}
-          <div dangerouslySetInnerHTML={{ __html: shell }} />
+          <StaticPage shell={shell} label={repo ?? "..."} />
         </>
       );
     }

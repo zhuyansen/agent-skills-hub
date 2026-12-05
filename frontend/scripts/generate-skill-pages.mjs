@@ -36,6 +36,7 @@ import { categoryMonetizationHtml } from "./category-partners.mjs";
 import { skillPageTitle, skillPageDescription, headingClause, brandedHeading, fallbackTitle, TITLE_FALLBACK, DESCRIPTION_LIMIT } from "../src/lib/skillMeta.mjs";
 import { comparisonsForRepo, comparisonsForCategory } from "../src/data/comparisonLinks.mjs";
 import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
+import { SHELL_CLOSE, THEME_SCRIPT, shellOpen } from "../src/lib/ssrShell.mjs";
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -593,13 +594,14 @@ ${breadcrumbLd}
 
   <link rel="preconnect" href="https://vknzzecmzsfmohglpfgm.supabase.co" />
   <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
+  ${THEME_SCRIPT}
   ${scriptTags.join("\n  ")}
   ${linkTags.join("\n  ")}
 </head>
 <body>
   <div id="root">
     <!-- Static SEO content — replaced by React on hydration -->
-    <div style="max-width:800px;margin:40px auto;font-family:system-ui,-apple-system,sans-serif;padding:0 20px;color:#1e293b">
+    ${shellOpen("skill")}
       <!-- Breadcrumb -->
       <nav style="font-size:13px;color:#64748b;margin-bottom:16px">
         <a href="/" style="color:#4f46e5;text-decoration:none">${c.home}</a>
@@ -706,7 +708,7 @@ ${breadcrumbLd}
         <a href="/category/${esc(category)}/" style="display:inline-block;padding:8px 20px;background:#f0f0ff;color:#4f46e5;border-radius:8px;text-decoration:none;font-size:14px">${c.browseCat(catText)}</a>
       </div>
       ${browseFooter([c.browseAll, c.browseAudits])}
-    </div>
+    ${SHELL_CLOSE}
   </div>
   <noscript>
     <p style="text-align:center;padding:20px">${c.noscript}</p>
@@ -835,12 +837,13 @@ ${breadcrumbLd}
   </script>
 
   <link rel="preconnect" href="https://vknzzecmzsfmohglpfgm.supabase.co" />
+  ${THEME_SCRIPT}
   ${scriptTags.join("\n  ")}
   ${linkTags.join("\n  ")}
 </head>
 <body>
   <div id="root">
-    <div style="max-width:900px;margin:40px auto;font-family:system-ui,-apple-system,sans-serif;padding:0 20px;color:#1e293b">
+    ${shellOpen("category")}
       <nav style="font-size:13px;color:#64748b;margin-bottom:16px">
         <a href="/" style="color:#4f46e5;text-decoration:none">Home</a>
         <span style="margin:0 6px">&gt;</span>
@@ -891,7 +894,7 @@ ${breadcrumbLd}
         <a href="/" style="display:inline-block;padding:10px 24px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-size:14px">Explore All Skills on Agent Skills Hub</a>
       </div>
       ${browseFooter(["Every skill page, A–Z", "Every security audit, A–Z"])}
-    </div>
+    ${SHELL_CLOSE}
   </div>
   <noscript>
     <p style="text-align:center;padding:20px">Enable JavaScript for the full interactive experience.</p>
