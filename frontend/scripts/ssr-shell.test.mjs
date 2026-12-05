@@ -43,17 +43,18 @@ test("the static content has no top margin to collapse through <body>", () => {
   for (const kind of ["skill", "category"]) {
     const html = shellOpen(kind);
     assert.match(html, /margin:0 auto;/, kind);
-    assert.doesNotMatch(html, /margin:\d+px/, kind);
+    assert.doesNotMatch(html, /margin:[1-9]/, kind);
   }
 });
 
 test("each page type sits in the column of the app's page", () => {
   // <main className="max-w-4xl mx-auto px-4 py-6"> and "max-w-6xl mx-auto px-4 py-8":
-  // 56rem and 72rem wide, 16px at the sides, 24px and 32px above.
+  // 56rem and 72rem wide, 1rem at the sides, 1.5rem and 2rem above. In rem, as Tailwind's
+  // are: in px the column was 108px off for a visitor whose browser font is 20px.
   assert.match(read("../src/pages/SkillDetailPage.tsx"), /<main className="max-w-4xl mx-auto px-4 py-6">/);
   assert.match(read("../src/pages/CategoryPage.tsx"), /<main className="max-w-6xl mx-auto px-4 py-8">/);
-  assert.match(shellOpen("skill"), /max-width:896px;margin:0 auto;padding:24px 16px 40px;/);
-  assert.match(shellOpen("category"), /max-width:1152px;margin:0 auto;padding:32px 16px 40px;/);
+  assert.match(shellOpen("skill"), /max-width:56rem;margin:0 auto;padding:1\.5rem 1rem 2\.5rem;/);
+  assert.match(shellOpen("category"), /max-width:72rem;margin:0 auto;padding:2rem 1rem 2\.5rem;/);
 });
 
 test("the header placeholder is taller where the app's header has a breadcrumb row", () => {
@@ -105,14 +106,51 @@ test("every class the markup uses is styled in index.css", () => {
   assert.match(css, /\.ssr-in-app \.ssr-bar \{\s*display: none;/);
 });
 
-test("the placeholder is as tall as the header (measured 2026-12-05)", () => {
-  // SiteHeader.tsx at 320–1920px: strip 31.66px; header 53px, with a breadcrumb row 78px
-  // below 640px and 74px from 640px up.
+/** rem lengths of Tailwind's spacing scale (0.25rem a step), as the header's classes use them. */
+const REM = { "py-0.5": 0.25, "py-1.5": 0.75, "py-2.5": 1.25, "h-8": 2, "mb-2": 0.5, "pb-2": 0.5, "-mb-3": -0.75, "-mb-4": -1 };
+
+test("the placeholder's heights are the header's, from the classes the header has now", () => {
+  // If this fails, SiteHeader.tsx changed its spacing: work the new heights out the same way
+  // and change the placeholder in index.css with it.
+  const header = read("../src/components/SiteHeader.tsx");
   const css = read("../src/index.css");
-  assert.match(css, /\.ssr-bar-top \{\s*box-sizing: border-box;\s*height: calc\(44px \/ 3 \+ 17px\);/);
-  assert.match(css, /\.ssr-bar-main \{\s*box-sizing: border-box;\s*height: 53px;/);
-  assert.match(css, /\.ssr-bar--crumb \.ssr-bar-main \{\s*height: 78px;/);
-  assert.match(css, /@media \(min-width: 640px\) \{\s*\.ssr-bar--crumb \.ssr-bar-main \{\s*height: 74px;/);
+  for (const classes of [
+    "max-w-[1680px] mx-auto px-4 py-1.5 flex items-center justify-center gap-2 text-xs", // the strip
+    "px-1.5 py-0.5 rounded bg-white/10 text-white text-[11px]",                           // its badge
+    "max-w-[1680px] mx-auto px-4 py-2.5",                                                 // the header
+    "w-8 h-8 items-center justify-center",                                                // its tallest items
+    '? "mb-2" : ""',                                                                      // gap above the breadcrumb row
+    "text-sm -mb-3 sm:-mb-4 pb-2 border-b",                                               // the breadcrumb row
+    "text-lg sm:text-xl font-bold",                                                       // the name
+    "w-6 h-6 sm:w-7 sm:h-7 shrink-0",                                                     // the logo
+  ]) {
+    assert.ok(header.includes(classes), `SiteHeader.tsx no longer has "${classes}"`);
+  }
+  // Strip: padding, the taller of a text-xs line (1rem) and the badge (11px at 4/3 plus its padding), a rule.
+  assert.ok(css.includes(`height: calc(${REM["py-1.5"]}rem + max(1rem, 44px / 3 + ${REM["py-0.5"]}rem) + 1px);`));
+  // Header: padding, the row, a rule.
+  const plain = REM["py-2.5"] + REM["h-8"];
+  assert.ok(css.includes(`.ssr-bar-main {\n  box-sizing: border-box;\n  height: calc(${plain}rem + 1px);`));
+  // With a breadcrumb row: the gap, a text-sm line (1.25rem), its padding and its own rule, pulled up by its negative margin.
+  const crumb = (pull) => plain + REM["mb-2"] + 1.25 + REM["pb-2"] + REM[pull];
+  assert.ok(css.includes(`.ssr-bar--crumb .ssr-bar-main {\n  height: calc(${crumb("-mb-3")}rem + 2px);`));
+  assert.ok(css.includes(`@media (min-width: 40rem) {\n  .ssr-bar--crumb .ssr-bar-main {\n    height: calc(${crumb("-mb-4")}rem + 2px);`));
+  // The name sits in the row: the same height, the header's side padding.
+  assert.ok(css.includes(`height: ${plain}rem;\n  margin: 0 auto;\n  padding: 0 1rem;`));
+});
+
+test("the placeholder and the column are not sized in px", () => {
+  // Measured 2026-12-05 at 16px: strip 31.66px, header 53px, 78px / 74px with a breadcrumb
+  // row, the same as the header at 320–1920px. In px they were 18px short at a 20px font.
+  const css = read("../src/index.css");
+  const rules = css.slice(css.indexOf("Pre-rendered page shell"));
+  const sized = [...rules.matchAll(/^\s*(?:height|width|padding|gap|font-size|line-height): ([^;]+);/gm)].map((m) => m[1]);
+  assert.ok(sized.length >= 10);
+  for (const value of sized) {
+    const px = value.replace(/44px \/ 3/, "").replace(/\+ [12]px\)/, ")").match(/\d+px/);
+    assert.equal(px, null, `"${value}" is sized in px`);
+  }
+  assert.doesNotMatch(shellOpen("skill") + shellOpen("category"), /\d+px/);
 });
 
 test("the generator writes both page types through this module", () => {

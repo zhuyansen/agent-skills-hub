@@ -32,14 +32,15 @@ export const THEME_SCRIPT =
 
 /**
  * Per page type: whether the app's header has a breadcrumb row there (it is taller), and the
- * column of the app's page (<main> in SkillDetailPage.tsx and CategoryPage.tsx).
+ * column of the app's page (<main> in SkillDetailPage.tsx and CategoryPage.tsx), in rem as
+ * that one is: "max-w-4xl px-4 py-6" and "max-w-6xl px-4 py-8".
  */
 const KINDS = {
-  skill: { crumb: true, maxWidth: 896, padTop: 24 },
-  category: { crumb: false, maxWidth: 1152, padTop: 32 },
+  skill: { crumb: true, maxWidth: 56, padTop: 1.5 },
+  category: { crumb: false, maxWidth: 72, padTop: 2 },
 };
-const PAD_SIDE = 16;
-const PAD_BOTTOM = 40;
+const PAD_SIDE = 1;
+const PAD_BOTTOM = 2.5;
 
 function kindOf(kind) {
   const found = KINDS[kind];
@@ -61,7 +62,7 @@ function barHtml(crumb) {
 export function shellOpen(kind) {
   const { crumb, maxWidth, padTop } = kindOf(kind);
   const column =
-    `max-width:${maxWidth}px;margin:0 auto;padding:${padTop}px ${PAD_SIDE}px ${PAD_BOTTOM}px;` +
+    `max-width:${maxWidth}rem;margin:0 auto;padding:${padTop}rem ${PAD_SIDE}rem ${PAD_BOTTOM}rem;` +
     "font-family:system-ui,-apple-system,sans-serif;color:#1e293b";
   return `<div class="ssr-page ssr-page--${kind}">${barHtml(crumb)}<div class="${SHELL_CLASS}" style="${column}">`;
 }
