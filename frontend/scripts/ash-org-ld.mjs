@@ -11,6 +11,9 @@
  *
  * Smithery was on the list until 2026-11-30: its listing page answers 404 (the site moved to /servers/ and no
  * longer carries this entry), so it came off both copies.
+ *
+ * Wikidata Q141986406 was deleted on 2026-12-05T00:32Z for notability (HTTP 404), so it comes off both copies
+ * when the GIGALinks freeze lifts on 2027-01-02.
  */
 export const ASH_ORG_SAME_AS = Object.freeze([
   "https://github.com/zhuyansen/agent-skills-hub",
@@ -20,7 +23,6 @@ export const ASH_ORG_SAME_AS = Object.freeze([
   "https://glama.ai/mcp/servers/zhuyansen/agentskillshub-mcp",
   "https://alternativeto.net/software/agent-skills-hub/",
   "https://www.crunchbase.com/organization/agent-skills-hub",
-  "https://www.wikidata.org/wiki/Q141986406",
 ]);
 
 /** The list as a JSON array for a hand-written JSON-LD block, its lines indented to sit under a key at `indent` spaces. */
