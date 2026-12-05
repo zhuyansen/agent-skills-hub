@@ -16,7 +16,9 @@ When a README'd row carries a different, non-null scanner_version (the rules
 changed), the sync then works through the re-grade backlog: rows graded under
 other rules, newest first (highest ids; in id order until 2026-12-05), until the
 deadline the sync hands in. A row written carries RULES_FINGERPRINT and leaves the
-backlog, so the next sync goes on where this one stopped. The full pass this replaced started over at id 0: from
+backlog, so the next sync goes on where this one stopped. Stamps EQUIVALENT_RULES lists for the current
+rules count as current: a change that provably leaves most grades alone re-grades only the rows it can
+change (2026-12-05). The full pass this replaced started over at id 0: from
 2026-10-22 it needed longer than a sync had left, was cut six times in a row,
 and never graded the newest repos (the highest ids). SCAN_FULL=1 re-grades every
 README'd row, to the end. Never-stamped rows are incremental work, not a reason
@@ -67,6 +69,21 @@ def fingerprint(*paths: Path) -> str:
 # a change to either changes a grade.
 RULES_FINGERPRINT = fingerprint(Path(security_scanner.__file__), Path(project_signals.__file__))
 
+# Earlier rules whose grades the current rules keep on every row they cannot grade differently, keyed
+# by the current fingerprint: the next change to the rules ends the equivalence by itself, and the
+# backlog then re-grades every row as before. Rows stamped with an equivalent fingerprint are current.
+# 55852f1f45cf21f3 (#123, 2026-12-05) added the project checks after the README rules and left those as
+# they were, so under 458b29711635d6fe (the rules from 2026-11-21) only a row a project check matches
+# grades differently; regrade_project_signals.py grades those. Re-stamping the other ~141,700 rows
+# rewrote each one (a non-HOT update re-inserts every README word into the 987 MB full-text index),
+# and the sync of 2026-12-05 08:00 UTC hit the 120 s statement timeout on the first batch.
+EQUIVALENT_RULES: dict[str, tuple[str, ...]] = {"55852f1f45cf21f3": ("458b29711635d6fe",)}
+
+
+def current_rules() -> tuple[str, ...]:
+    """The stamps that count as graded under the current rules."""
+    return (RULES_FINGERPRINT, *EQUIVALENT_RULES.get(RULES_FINGERPRINT, ()))
+
 _TABLE = Skill.__table__
 # Grading is not a sync. Writing last_synced explicitly stops the ORM's
 # onupdate=now() from firing: a bumped last_synced hides the row from the
@@ -98,7 +115,7 @@ def full_scan_reason(db: Session | None) -> str | None:
     stale = (
         db.query(Skill.id)
         .filter(*_has_readme())
-        .filter(Skill.scanner_version.isnot(None), Skill.scanner_version != RULES_FINGERPRINT)
+        .filter(Skill.scanner_version.isnot(None), Skill.scanner_version.notin_(current_rules()))
         .limit(1)
         .first()
     )
@@ -116,7 +133,7 @@ def _inputs_changed_since_graded():
 
 def _graded_under_other_rules():
     # NULL too: a row graded before stamps existed was graded under rules we no longer have.
-    return or_(Skill.scanner_version.is_(None), Skill.scanner_version != RULES_FINGERPRINT)
+    return or_(Skill.scanner_version.is_(None), Skill.scanner_version.notin_(current_rules()))
 
 
 def _past(deadline: float | None) -> bool:

@@ -159,3 +159,37 @@ def test_past_is_the_monotonic_clock_and_none_never_passes():
     now = time.monotonic()
     assert not grade_refresh._past(None)
     assert grade_refresh._past(now - 1) and not grade_refresh._past(now + 60)
+
+
+def test_rows_on_rules_the_current_rules_keep_are_not_rewritten(catalog, monkeypatch):
+    # 2026-12-05: #123 added project checks and left the README rules as they were. Re-stamping the
+    # ~141,700 rows graded under the old rules rewrote each of them, and the first batch timed out.
+    _add(catalog, range(1, 2001))
+    monkeypatch.setattr(grade_refresh, "EQUIVALENT_RULES", {grade_refresh.RULES_FINGERPRINT: (OLD_RULES,)})
+    assert grade_refresh.full_scan_reason(catalog) is None
+    assert grade_refresh.refresh_grades(catalog, batch_size=BATCH)["scanned"] == 0
+    assert _on_current_rules(catalog).count() == 0  # nothing re-stamped
+
+
+def test_rows_whose_inputs_moved_are_still_graded_under_equivalent_rules(catalog, monkeypatch):
+    _add(catalog, range(1, 11))
+    monkeypatch.setattr(grade_refresh, "EQUIVALENT_RULES", {grade_refresh.RULES_FINGERPRINT: (OLD_RULES,)})
+    catalog.get(Skill, 7).readme_fetched_at = datetime.now(timezone.utc) + timedelta(hours=1)
+    catalog.commit()
+    assert grade_refresh.refresh_grades(catalog, batch_size=BATCH)["scanned"] == 1
+    assert {s.id for s in _on_current_rules(catalog)} == {7}
+
+
+def test_an_equivalence_for_other_rules_does_not_apply(catalog, monkeypatch):
+    # Keyed by the fingerprint it was checked against: once the rules change again, every row on
+    # older rules is re-graded, as before.
+    _add(catalog, range(1, 1001))
+    monkeypatch.setattr(grade_refresh, "EQUIVALENT_RULES", {"f" * grade_refresh.FINGERPRINT_CHARS: (OLD_RULES,)})
+    assert grade_refresh.full_scan_reason(catalog) == "rules fingerprint changed"
+    assert grade_refresh.refresh_grades(catalog, batch_size=BATCH)["scanned"] == 1000
+
+
+def test_the_shipped_equivalence_names_the_rules_it_was_checked_against():
+    # 458b29711635d6fe -> 55852f1f45cf21f3 is the #123 change: README rules as they were, project
+    # checks added. If the rules change again this entry stops applying (see the test above).
+    assert grade_refresh.EQUIVALENT_RULES == {"55852f1f45cf21f3": ("458b29711635d6fe",)}
