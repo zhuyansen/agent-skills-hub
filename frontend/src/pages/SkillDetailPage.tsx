@@ -297,9 +297,15 @@ export function SkillDetailPage() {
 
               {/* Metadata badges */}
               <div className="flex flex-wrap items-center gap-2 mb-4">
-                <span className="px-2.5 py-1 text-xs rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800">
-                  {detail.category}
-                </span>
+                {/* A link: visitors click this badge to see the category (it did nothing). */}
+                {detail.category && (
+                  <Link
+                    to={`/category/${detail.category}/`}
+                    className="px-2.5 py-1 text-xs rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800 hover:border-indigo-300 dark:hover:border-indigo-600 transition-colors"
+                  >
+                    {detail.category}
+                  </Link>
+                )}
                 <ProjectTypeBadge type={detail.project_type} />
                 {detail.language && (
                   <span className="px-2.5 py-1 text-xs rounded-full bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-700">
