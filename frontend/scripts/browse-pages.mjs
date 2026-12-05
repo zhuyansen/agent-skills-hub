@@ -156,7 +156,7 @@ const EXPLORER_CSS = `
   .bx-sublink:hover{text-decoration:underline}
   .bx-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--cta-bg);color:var(--cta-fg);font-size:13.5px;font-weight:700;text-decoration:none;transition:opacity .15s}
   .bx-cta:hover{opacity:.9}
-  @media (max-width:720px){.bx-wrap{grid-template-columns:minmax(0,1fr)}.bx-rail{flex-direction:row;overflow-x:auto;padding:6px}.bx-tab{white-space:nowrap;width:auto;flex:1 0 auto;justify-content:center;padding:9px 8px;font-size:13px}.bx-tab svg{display:none}.bx-grid{grid-template-columns:minmax(0,1fr)}.bx-foot{flex-direction:column-reverse;align-items:stretch;text-align:center}.bx-cta{justify-content:center}}
+  @media (max-width:720px){.bx-wrap{grid-template-columns:minmax(0,1fr)}.bx-rail{flex-direction:row;overflow-x:auto;padding:6px}.bx-tab{white-space:nowrap;width:auto;flex:1 0 auto;justify-content:center;padding:9px 8px;font-size:13px}.bx-tab svg{display:none}.bx-grid{grid-template-columns:minmax(0,1fr)}.bx-foot{flex-direction:column;align-items:stretch;text-align:center}.bx-cta{justify-content:center}}
 `;
 
 const EXPLORER_SCRIPT = `<script>(function(){
