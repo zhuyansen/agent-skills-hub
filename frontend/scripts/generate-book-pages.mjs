@@ -188,6 +188,11 @@ function customizeHtml(baseHtml, { title, description, canonical, ogImage, noscr
   if (!baseHtml.includes('rel="canonical"')) {
     baseHtml = baseHtml.replace("</head>", '<link rel="canonical" href="__CANONICAL__" />\n</head>');
   }
+  // Google Discover requires max-image-preview:large to unlock large-card CTR;
+  // inject here for /book/ chapters without touching frozen frontend/index.html.
+  if (!baseHtml.includes('max-image-preview:large')) {
+    baseHtml = baseHtml.replace("</head>", '  <meta name="robots" content="index, follow, max-image-preview:large" />\n</head>');
+  }
   let html = baseHtml
     // Book content is Chinese-only; index.html's <html lang="en"> mislabels
     // every chapter for crawlers and screen readers. (The SPA re-syncs lang to
