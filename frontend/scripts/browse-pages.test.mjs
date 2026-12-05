@@ -63,3 +63,18 @@ test("names are escaped in links and text", () => {
   assert.ok(html.includes("a/&quot;x&lt;y"));
   assert.ok(!html.includes('a/"x<y'));
 });
+
+test("the /browse/ hub renders the 4-tab explorer (use-case, role, output, agent) with all panels in static HTML", () => {
+  const html = hubHtml({ skills: paginate("skills", ["a/1"]), audits: paginate("audits", ["b/1"]) });
+  for (const id of ["use-case", "role", "output", "agent"]) {
+    assert.ok(html.includes(`data-tab="${id}"`), `tab button ${id}`);
+    assert.ok(html.includes(`data-panel="${id}"`), `tab panel ${id}`);
+  }
+  assert.ok(html.includes('href="/for/content-creator/"'));
+  assert.ok(html.includes('href="/for/designer/"'));
+  assert.ok(html.includes('href="/for/researcher/"'));
+  assert.ok(html.includes('href="/for/indie-hacker/"'));
+  assert.ok(html.includes('href="/best/claude-video-skills/"'));
+  assert.ok(!html.includes("/assets/"), "no SPA bundle on /browse/");
+});
+

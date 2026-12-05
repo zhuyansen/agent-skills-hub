@@ -1,0 +1,398 @@
+{
+  "tabs": [
+    {
+      "id": "use-case",
+      "labelEn": "By use case",
+      "labelZh": "按场景",
+      "items": [
+        {
+          "id": "video-remotion",
+          "titleEn": "Video & Remotion",
+          "titleZh": "视频剪辑与 Remotion",
+          "descEn": "Edit footage, captions & React video pipelines",
+          "descZh": "剪辑成片、字幕与 Remotion 视频流",
+          "href": "/best/claude-video-skills/",
+          "icon": "video",
+          "tone": "rose",
+          "isStatic": true
+        },
+        {
+          "id": "ppt-slides",
+          "titleEn": "Slide Decks & PPT",
+          "titleZh": "PPT 与演示文稿",
+          "descEn": "Generate editable PPTX & HTML slide decks",
+          "descZh": "一键生成可编辑 PPTX 与 HTML 幻灯片",
+          "href": "/best/ppt-presentation/",
+          "icon": "slides",
+          "tone": "amber",
+          "isStatic": true
+        },
+        {
+          "id": "browser-auto",
+          "titleEn": "Browser Automation",
+          "titleZh": "浏览器自动化",
+          "descEn": "Playwright MCP, browser-use & Stagehand",
+          "descZh": "Playwright MCP、browser-use 与 Stagehand",
+          "href": "/best/browser-automation/",
+          "icon": "browser",
+          "tone": "sky",
+          "isStatic": true
+        },
+        {
+          "id": "reverse-eng",
+          "titleEn": "Reverse Engineering",
+          "titleZh": "AI 逆向工程",
+          "descEn": "Ghidra, IDA Pro, JADX & x64dbg MCP servers",
+          "descZh": "Ghidra、IDA Pro、JADX 与 x64dbg MCP",
+          "href": "/best/ai-reverse-engineering/",
+          "icon": "shield",
+          "tone": "violet",
+          "isStatic": true
+        },
+        {
+          "id": "obsidian-brain",
+          "titleEn": "Obsidian & Second Brain",
+          "titleZh": "Obsidian 第二大脑",
+          "descEn": "Vault plugins, Markdown MCP & knowledge notes",
+          "descZh": "知识库插件、Markdown MCP 与笔记同步",
+          "href": "/best/obsidian-second-brain/",
+          "icon": "book",
+          "tone": "indigo",
+          "isStatic": true
+        },
+        {
+          "id": "code-review",
+          "titleEn": "Code Review & Refactor",
+          "titleZh": "代码审查与重构",
+          "descEn": "Automated PR reviews, security & refactoring",
+          "descZh": "自动化 PR 审查、安全检查与重构",
+          "href": "/best/code-review/",
+          "icon": "code",
+          "tone": "emerald",
+          "isStatic": true
+        },
+        {
+          "id": "anti-slop",
+          "titleEn": "Anti-Slop Writing & UI",
+          "titleZh": "去 AI 味写作与设计",
+          "descEn": "Humanizer, Unslop & taste-driven frontend skills",
+          "descZh": "Humanizer、Unslop 与审美级前端技能",
+          "href": "/best/anti-slop/",
+          "icon": "sparkle",
+          "tone": "teal",
+          "isStatic": true
+        },
+        {
+          "id": "seo-growth",
+          "titleEn": "SEO & Content Growth",
+          "titleZh": "SEO 与内容增长",
+          "descEn": "Technical SEO audits, schema & multi-channel reach",
+          "descZh": "技术 SEO 体检、结构化数据与全网分发",
+          "href": "/best/seo-tools/",
+          "icon": "chart",
+          "tone": "orange",
+          "isStatic": true
+        }
+      ]
+    },
+    {
+      "id": "role",
+      "labelEn": "By role",
+      "labelZh": "按角色",
+      "items": [
+        {
+          "id": "content-creator",
+          "titleEn": "Content creator",
+          "titleZh": "内容创作者",
+          "descEn": "Copy, illustrations, Remotion video & PPT stack",
+          "descZh": "文案去 AI 味、配图、视频与 PPT 全流程套装",
+          "href": "/for/content-creator/",
+          "icon": "creator",
+          "tone": "emerald",
+          "badgeEn": "Stack",
+          "badgeZh": "套装",
+          "isStatic": true
+        },
+        {
+          "id": "indie-hacker",
+          "titleEn": "Founder & indie hacker",
+          "titleZh": "创业者 / 独立开发者",
+          "descEn": "Ship MVP, polish UI, run SEO & launch decks",
+          "descZh": "快速开发、UI 精修、SEO 与发布宣发套装",
+          "href": "/for/indie-hacker/",
+          "icon": "founder",
+          "tone": "amber",
+          "badgeEn": "Stack",
+          "badgeZh": "套装",
+          "isStatic": true
+        },
+        {
+          "id": "designer",
+          "titleEn": "Frontend & UI designer",
+          "titleZh": "前端与 UI 设计师",
+          "descEn": "Art direction, Figma MCP, GSAP motion & QA",
+          "descZh": "审美规范、Figma MCP、GSAP 动效与视觉 QA",
+          "href": "/for/designer/",
+          "icon": "designer",
+          "tone": "rose",
+          "badgeEn": "Stack",
+          "badgeZh": "套装",
+          "isStatic": true
+        },
+        {
+          "id": "researcher",
+          "titleEn": "Researcher",
+          "titleZh": "研究者 / 知识工作者",
+          "descEn": "Summarize media, parse PDFs & build Obsidian vaults",
+          "descZh": "音视频摘要、PDF 解析与 Obsidian 知识库套装",
+          "href": "/for/researcher/",
+          "icon": "researcher",
+          "tone": "teal",
+          "badgeEn": "Stack",
+          "badgeZh": "套装",
+          "isStatic": true
+        },
+        {
+          "id": "security-engineer",
+          "titleEn": "Security & reverse eng",
+          "titleZh": "安全与逆向工程师",
+          "descEn": "Ghidra, IDA Pro & binary analysis MCP stack",
+          "descZh": "Ghidra、IDA Pro 与二进制逆向 MCP 工具链",
+          "href": "/best/ai-reverse-engineering/",
+          "icon": "shield",
+          "tone": "violet",
+          "isStatic": true
+        },
+        {
+          "id": "software-engineer",
+          "titleEn": "Software engineer",
+          "titleZh": "软件工程师",
+          "descEn": "PR reviews, refactoring & CLI automation",
+          "descZh": "PR 审查、代码重构与终端 CLI 自动化",
+          "href": "/best/code-review/",
+          "icon": "code",
+          "tone": "sky",
+          "isStatic": true
+        },
+        {
+          "id": "marketer",
+          "titleEn": "Growth marketer",
+          "titleZh": "增长与 SEO 运营",
+          "descEn": "SEO MCP servers, keyword audits & syndication",
+          "descZh": "SEO MCP、关键词体检与社媒多平台分发",
+          "href": "/best/seo-tools/",
+          "icon": "megaphone",
+          "tone": "orange",
+          "isStatic": true
+        },
+        {
+          "id": "agent-builder",
+          "titleEn": "AI & agent builder",
+          "titleZh": "AI Agent 开发者",
+          "descEn": "Multi-agent orchestration, hooks & local LLMs",
+          "descZh": "多 Agent 编排、Hooks 与本地模型工具",
+          "href": "/best/multi-agent/",
+          "icon": "cpu",
+          "tone": "indigo",
+          "isStatic": true
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "labelEn": "By output",
+      "labelZh": "按交付物",
+      "items": [
+        {
+          "id": "out-video",
+          "titleEn": "Edited videos",
+          "titleZh": "剪辑成片",
+          "descEn": "HyperFrames, subtitles & AI video workflows",
+          "descZh": "HyperFrames、字幕与 AI 视频剪辑流",
+          "href": "/best/claude-video-skills/",
+          "icon": "video",
+          "tone": "rose",
+          "isStatic": true
+        },
+        {
+          "id": "out-remotion",
+          "titleEn": "Remotion motion videos",
+          "titleZh": "Remotion 代码视频",
+          "descEn": "Official Remotion skills, transitions & templates",
+          "descZh": "官方 Remotion 技能、转场与动画组件库",
+          "href": "/best/remotion-skills/",
+          "icon": "film",
+          "tone": "violet",
+          "isStatic": true
+        },
+        {
+          "id": "out-ppt",
+          "titleEn": "PPT & slide decks",
+          "titleZh": "PPT 与演示文稿",
+          "descEn": "Codex & Claude Code deck generators tested live",
+          "descZh": "Codex 与 Claude Code 实测 PPT 生成技能",
+          "href": "/best/ppt-presentation/",
+          "icon": "slides",
+          "tone": "amber",
+          "isStatic": true
+        },
+        {
+          "id": "out-animation",
+          "titleEn": "Animations & SVG motion",
+          "titleZh": "动效与 SVG 动画",
+          "descEn": "GSAP, Lottie, sprite sheets & interactive motion",
+          "descZh": "GSAP、Lottie、精灵图与交互动效",
+          "href": "/best/animation-skills/",
+          "icon": "sparkle",
+          "tone": "sky",
+          "isStatic": true
+        },
+        {
+          "id": "out-images",
+          "titleEn": "Editorial & AI images",
+          "titleZh": "配图与视觉素材",
+          "descEn": "Illustrations, logos, print art & image skills",
+          "descZh": "文章配图、Logo、版画风与生图技能",
+          "href": "/best/image-generation/",
+          "icon": "image",
+          "tone": "orange",
+          "isStatic": true
+        },
+        {
+          "id": "out-3d",
+          "titleEn": "3D scenes & game assets",
+          "titleZh": "3D 场景与游戏资产",
+          "descEn": "Blender, Unity & Godot MCP integrations",
+          "descZh": "Blender、Unity 与 Godot MCP 3D 技能",
+          "href": "/best/3d-mcp/",
+          "icon": "cube",
+          "tone": "indigo",
+          "isStatic": true
+        },
+        {
+          "id": "out-copy",
+          "titleEn": "Human-grade copy & UI",
+          "titleZh": "去 AI 味文案与界面",
+          "descEn": "Strip AI clichés from prose and landing pages",
+          "descZh": "消除文章与页面里的 AI 腔和模板感",
+          "href": "/best/anti-slop/",
+          "icon": "pen",
+          "tone": "teal",
+          "isStatic": true
+        },
+        {
+          "id": "out-vault",
+          "titleEn": "Markdown & knowledge notes",
+          "titleZh": "Markdown 与知识库笔记",
+          "descEn": "PDF-to-Markdown, Obsidian & LLM wiki pipelines",
+          "descZh": "PDF 转 Markdown、Obsidian 与 LLM Wiki",
+          "href": "/best/obsidian-second-brain/",
+          "icon": "book",
+          "tone": "emerald",
+          "isStatic": true
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "labelEn": "By agent",
+      "labelZh": "按 Agent",
+      "items": [
+        {
+          "id": "agent-claude-code",
+          "titleEn": "Claude Code",
+          "titleZh": "Claude Code 技能",
+          "descEn": "Top curated SKILL.md packs for Claude Code",
+          "descZh": "精选高分 Claude Code SKILL.md 技能集",
+          "href": "/best/claude-code-skills/",
+          "icon": "terminal",
+          "tone": "amber",
+          "categorySlug": "claude-skill",
+          "isStatic": true
+        },
+        {
+          "id": "agent-codex",
+          "titleEn": "OpenAI Codex / OpenClaw",
+          "titleZh": "OpenAI Codex / OpenClaw",
+          "descEn": "Verified skills for Codex CLI & OpenClaw",
+          "descZh": "适配 Codex CLI 与 OpenClaw 的实测技能",
+          "href": "/best/codex-skills/",
+          "icon": "bolt",
+          "tone": "emerald",
+          "categorySlug": "codex-skill",
+          "isStatic": true
+        },
+        {
+          "id": "agent-mcp",
+          "titleEn": "MCP Server",
+          "titleZh": "MCP 服务器",
+          "descEn": "Model Context Protocol servers across all IDEs",
+          "descZh": "跨 IDE 通用的 Model Context Protocol 服务",
+          "href": "/category/mcp-server/",
+          "icon": "plug",
+          "tone": "indigo",
+          "categorySlug": "mcp-server",
+          "isStatic": false
+        },
+        {
+          "id": "agent-tool",
+          "titleEn": "Agent Tool",
+          "titleZh": "Agent 工具",
+          "descEn": "CLI utilities, browser runners & toolkits",
+          "descZh": "命令行工具、浏览器驱动与通用工具集",
+          "href": "/category/agent-tool/",
+          "icon": "wrench",
+          "tone": "sky",
+          "categorySlug": "agent-tool",
+          "isStatic": false
+        },
+        {
+          "id": "agent-hooks",
+          "titleEn": "Claude Code Hooks",
+          "titleZh": "Claude Code Hooks 与子代理",
+          "descEn": "Guardrails, subagents & statusline extensions",
+          "descZh": "安全护栏、子代理编排与状态栏扩展",
+          "href": "/best/claude-code-hooks/",
+          "icon": "layers",
+          "tone": "violet",
+          "isStatic": true
+        },
+        {
+          "id": "agent-local-llm",
+          "titleEn": "Local LLM & Ollama",
+          "titleZh": "本地大模型与 Ollama",
+          "descEn": "Offline & privacy-first local agent tooling",
+          "descZh": "离线与隐私优先的本地 Agent 工具链",
+          "href": "/best/local-llm/",
+          "icon": "cpu",
+          "tone": "teal",
+          "isStatic": true
+        },
+        {
+          "id": "agent-ai-skill",
+          "titleEn": "AI Skill",
+          "titleZh": "AI Skill 通用技能",
+          "descEn": "Cross-agent reusable prompt & tool skills",
+          "descZh": "跨平台复用的通用提示词与工具技能",
+          "href": "/category/ai-skill/",
+          "icon": "sparkle",
+          "tone": "rose",
+          "categorySlug": "ai-skill",
+          "isStatic": false
+        },
+        {
+          "id": "agent-llm-plugin",
+          "titleEn": "LLM Plugin",
+          "titleZh": "LLM 插件",
+          "descEn": "IDE, editor & chat client plugin packages",
+          "descZh": "编辑器与对话客户端插件扩展",
+          "href": "/category/llm-plugin/",
+          "icon": "grid",
+          "tone": "orange",
+          "categorySlug": "llm-plugin",
+          "isStatic": false
+        }
+      ]
+    }
+  ]
+}

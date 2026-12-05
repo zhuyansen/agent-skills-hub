@@ -477,6 +477,30 @@ async function main() {
     );
     const scenarioSlugs = readdirSync("dist/best");
     const modified = readModified();
+    const roleEntries = [];
+    if (existsSync("dist/for/index.html")) {
+      const roleDate = (path) => {
+        try {
+          const html = readFileSync(`dist${path}index.html`, "utf-8");
+          const m = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"/);
+          return m ? m[1] : null;
+        } catch {
+          return null;
+        }
+      };
+      roleEntries.push(`  <url>
+    <loc>${SITE}/for/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>${lastmodLine(roleDate("/for/"))}
+  </url>`);
+      for (const slug of readdirSync("dist/for").filter((s) => !s.includes(".") && existsSync(`dist/for/${s}/index.html`))) {
+        roleEntries.push(`  <url>
+    <loc>${SITE}/for/${slug}/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>${lastmodLine(roleDate(`/for/${slug}/`))}
+  </url>`);
+      }
+    }
     // Files (index.html, modified.json, dotfiles) sit next to the page directories.
     const scenarioEntries = [
       ...bestHubEntries(today),
@@ -484,11 +508,12 @@ async function main() {
         .filter((slug) => !slug.includes(".") && slug !== "zh"
                           && !retiredSlugs.has(slug) && !isRedirectStub(`/best/${slug}/`))
         .flatMap((slug) => scenarioEntriesFor(slug, today, modified)),
+      ...roleEntries,
     ];
     writeFileSync("dist/sitemap-scenarios.xml", wrapUrlsetI18n(scenarioEntries));
     hubEntries.push(...scenarioEntries);
     scenarioCount = scenarioEntries.length;
-    console.log(`sitemap-scenarios.xml: ${scenarioCount} URLs`);
+    console.log(`sitemap-scenarios.xml: ${scenarioCount} URLs (incl. ${roleEntries.length} /for/ role stacks)`);
   } catch {
     console.log("sitemap-scenarios.xml: skipped (no dist/best/ directory)");
   }
