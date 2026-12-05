@@ -402,31 +402,39 @@ export function skillPageTitle(repoFullName, repoName, _description, meta = {}) 
   return displayWidth(branded) <= SKILL_TITLE_MAX ? branded : picked;
 }
 
-function descTail(installs) {
-  const install = installs[0] ? ` Install: ${installs[0]}.` : " 1-click install.";
-  return { install, agentsLong: " Works with Claude Code, Cursor, Codex & MCP.", agentsShort: " Claude Code, Cursor & MCP." };
+function descTail(grade) {
+  return {
+    full: grade
+      ? " 1-click install, security audit & alternatives."
+      : " 1-click install, security check & alternatives.",
+    short: grade ? " Setup, audit & alternatives." : " Setup & alternatives.",
+  };
 }
 
 /**
  * Differentiated SERP meta description for live /skill/<owner>/<repo>/ pages (<=155 chars):
- * combines verified audit status, concise summary, install command, and supported agents.
+ * pairs verified audit status with a complete one-sentence summary (80+ chars of room) and
+ * a concise 1-click install, security audit & alternatives CTA — never leaking raw git URLs.
  */
-export function skillPageDescription(repoName, description, installs = [], meta = {}) {
+export function skillPageDescription(repoName, description, _installs = [], meta = {}) {
   const grade = resolveGrade(meta);
   const score = resolveScore(meta);
-  const status = grade ? (score !== null ? `${grade} audit · ${score}/100` : `${grade} audit`) : "Security check & setup";
-  const prefix = `${repoName} (${status}):`;
-  const { install, agentsLong, agentsShort } = descTail(installs);
+  const status = grade ? (score !== null ? `${grade} · ${score}/100` : grade) : "";
+  const prefix = status ? `${repoName} (${status}):` : `${repoName}:`;
+  const { full, short } = descTail(grade);
   const clean = cleanDescription(description, repoName);
-  const tail = install.length + agentsLong.length <= 85 ? install + agentsLong : install + agentsShort;
-  const room = DESCRIPTION_LIMIT - prefix.length - tail.length - 2;
+
+  const pickTail = DESCRIPTION_LIMIT - displayWidth(prefix) - displayWidth(full) >= 48 ? full : short;
+  const room = DESCRIPTION_LIMIT - displayWidth(prefix) - displayWidth(pickTail) - 2;
   let mid = "";
   if (clean && room >= 18) {
     const fitted = fitClause(clean, room);
     if (fitted) mid = ` ${fitted.replace(/\.$/, "")}.`;
   }
-  let out = `${prefix}${mid}${install}`;
-  if (out.length + agentsLong.length <= DESCRIPTION_LIMIT) out += agentsLong;
-  else if (out.length + agentsShort.length <= DESCRIPTION_LIMIT) out += agentsShort;
-  return out.length > DESCRIPTION_LIMIT ? `${cutUnits(out, DESCRIPTION_LIMIT - 1).trim()}…` : out;
+  let out = `${prefix}${mid}${pickTail}`;
+  if (displayWidth(out) < DESCRIPTION_MIN_WIDTH) {
+    const agents = " Works with Claude Code, Cursor & Codex.";
+    if (fitsDesc(`${out}${agents}`)) out += agents;
+  }
+  return fitsDesc(out) ? out : trimDescription(out, DESCRIPTION_LIMIT);
 }

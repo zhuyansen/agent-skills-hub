@@ -937,7 +937,7 @@ ${methodLd(scenario, pageUrl)}
           <a class="bp-stat-chip" href="#kind-cards" style="text-decoration:none" data-zh="🔍 浏览 ${itemCount} 个${esc(scenario.zhTitle)}${/工具$/.test(scenario.zhTitle || "") ? "" : "工具"}" data-en="🔍 Browse ${itemCount} ${esc(descSubject)}">🔍 Browse ${itemCount} ${esc(descSubject)}</a>
           <span class="bp-stat-chip" data-zh="⭐ 共 ${starsK(totalStars)} stars" data-en="⭐ ${starsK(totalStars)} total stars">⭐ ${starsK(totalStars)} total stars</span>
           <span class="bp-stat-chip" data-zh="🔄 每 8 小时自动刷新" data-en="🔄 Refreshed every 8h">🔄 Refreshed every 8h</span>
-          ${scenario.see_also ? `<a class="bp-stat-chip" href="/best/${esc(scenario.see_also.slug)}/" style="text-decoration:none;color:var(--bp-link);border-color:var(--bp-border-accent)" data-zh="${esc(scenario.see_also.zh)}" data-en="${esc(scenario.see_also.en)}">${esc(scenario.see_also.en)}</a>` : ""}
+          ${(Array.isArray(scenario.see_also) ? scenario.see_also : scenario.see_also ? [scenario.see_also] : []).map((sa) => `<a class="bp-stat-chip" href="/best/${esc(sa.slug)}/" style="text-decoration:none;color:var(--bp-link);border-color:var(--bp-border-accent)" data-zh="${esc(sa.zh)}" data-en="${esc(sa.en)}">${esc(sa.en)}</a>`).join("\n          ")}
         </div>` : ""}
       </div>
 

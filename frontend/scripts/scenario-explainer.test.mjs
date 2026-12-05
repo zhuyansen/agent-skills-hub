@@ -53,3 +53,37 @@ test("zhTwin translates browser-automation comparison table cleanly into Chinese
   assert.match(visible, /无障碍树驱动的官方 MCP 服务/);
   assert.doesNotMatch(visible, /Accessibility-tree MCP server/);
 });
+
+test("ppt-presentation explainer renders Codex PPT comparison table including OpenAI $slides and non-DB nexu-io/codex-slides fallback", () => {
+  const pptScenario = scenarios.find((s) => s.slug === "ppt-presentation");
+  const skills = [
+    { repo_full_name: "openai/skills", repo_name: "skills", stars: 29177, security_grade: "safe" },
+    { repo_full_name: "hugohe3/ppt-master", repo_name: "ppt-master", stars: 82399, security_grade: "safe" },
+    { repo_full_name: "ningzimu/codex-ppt-skill", repo_name: "codex-ppt-skill", stars: 8182, security_grade: "safe" },
+    { repo_full_name: "qybaihe/codex-ppt", repo_name: "codex-ppt", stars: 57, security_grade: "safe" },
+  ];
+  const html = explainerHtml(pptScenario, skills);
+  assert.match(html, /Codex PPT &amp; PowerPoint Skills: OpenAI Official \$slides vs codex-ppt-skill vs ppt-master/);
+  assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/openai\/skills\/"/);
+  assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/ningzimu\/codex-ppt-skill\/"/);
+  assert.match(html, /nexu-io\/codex-slides/);
+  assert.match(html, /★ 1\.0k · GitHub/);
+});
+
+test("remotion-skills explainer renders official plugin, 7 sub-skills, and comparison table", () => {
+  const remotionScenario = scenarios.find((s) => s.slug === "remotion-skills");
+  assert.ok(remotionScenario, "remotion-skills scenario must exist");
+  const skills = [
+    { repo_full_name: "remotion-dev/skills", repo_name: "skills", stars: 8762, security_grade: "safe" },
+    { repo_full_name: "remotion-dev/claude-code-plugin", repo_name: "claude-code-plugin", stars: 114, security_grade: "safe" },
+    { repo_full_name: "Remocn/remocn", repo_name: "remocn", stars: 2095, security_grade: "safe" },
+    { repo_full_name: "haidrrrry/claude-remotion-skill", repo_name: "claude-remotion-skill", stars: 1405, security_grade: "safe" },
+    { repo_full_name: "wshuyi/remotion-video-skill", repo_name: "remotion-video-skill", stars: 492, security_grade: "caution" },
+  ];
+  const html = explainerHtml(remotionScenario, skills);
+  assert.match(html, /\/remotion-best-practices/);
+  assert.match(html, /\/remotion-elements/);
+  assert.match(html, /npx remotion skills add/);
+  assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/remotion-dev\/skills\/"/);
+  assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/remotion-dev\/claude-code-plugin\/"/);
+});

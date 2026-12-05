@@ -11,5 +11,6 @@
   {"a": "langchain-ai/deepagents", "b": "microsoft/autogen", "slug": "deepagents-vs-autogen", "keywords": ["deepagents vs autogen", "ai agent framework comparison"]},
   {"a": "nexu-io/openmotion", "b": "heygen-com/hyperframes", "nameA": "OpenMotion", "nameB": "HyperFrames", "slug": "openmotion-vs-hyperframes", "keywords": ["openmotion vs hyperframes", "claude motion alternative"]},
   {"a": "nexu-io/openmotion", "b": "remotion-dev/remotion", "nameA": "OpenMotion", "nameB": "Remotion", "slug": "openmotion-vs-remotion", "keywords": ["openmotion vs remotion", "claude motion alternative"]},
-  {"a": "heygen-com/hyperframes", "b": "remotion-dev/remotion", "nameA": "HyperFrames", "nameB": "Remotion", "slug": "hyperframes-vs-remotion", "keywords": ["hyperframes vs remotion", "html video framework comparison"]}
+  {"a": "heygen-com/hyperframes", "b": "remotion-dev/remotion", "nameA": "HyperFrames", "nameB": "Remotion", "slug": "hyperframes-vs-remotion", "keywords": ["hyperframes vs remotion", "html video framework comparison"]},
+  {"a": "openai/skills", "b": "ningzimu/codex-ppt-skill", "nameA": "OpenAI Official Skills ($slides)", "nameB": "codex-ppt-skill", "slug": "openai-slides-vs-codex-ppt-skill", "keywords": ["codex ppt skill", "openai slides vs codex-ppt-skill", "powerpoint skill for codex"]}
 ]
