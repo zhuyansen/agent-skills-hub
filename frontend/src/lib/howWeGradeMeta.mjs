@@ -14,8 +14,10 @@ export const HOW_WE_GRADE_URL = `https://agentskillshub.top${HOW_WE_GRADE_PATH}`
 /** Anchor of the section that explains each grade; the badge links there. */
 export const GRADES_ANCHOR = "the-grades";
 /**
- * Distinct flags the scanner can raise (backend security_scanner.py: 3 reject, 22 high,
- * 19 medium). Every "N rules" on the site reads this; change it with the scanner.
+ * Distinct README rules the scanner applies (backend security_scanner.py: 3 reject, 22 high,
+ * 19 medium). Every "N rules" on the site reads this; change it with the scanner. The two
+ * project checks (project_signals.py, 2026-12-05) read metadata, not the README, and are
+ * described apart on the page ("Two checks on the project itself"), not counted here.
  */
 export const RULE_COUNT = 44;
 
@@ -26,7 +28,7 @@ export const HOW_WE_GRADE_PUBLISHED = "2026-10-22";
  * and used as the Article dateModified, which the sitemap reads as lastmod: bump it
  * whenever the text changes, never on a rebuild.
  */
-export const HOW_WE_GRADE_UPDATED = "2026-11-21";
+export const HOW_WE_GRADE_UPDATED = "2026-12-05";
 
 export const HOW_WE_GRADE_META = {
   en: {

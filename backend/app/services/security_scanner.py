@@ -19,6 +19,7 @@ from urllib.parse import ParseResult, urlparse
 
 
 from app.models.skill import Skill
+from app.services import project_signals
 
 logger = logging.getLogger(__name__)
 
@@ -871,14 +872,22 @@ class SecurityScanner:
     """Rule-based security scanner with SlowMist-inspired patterns and trust hierarchy."""
 
     def _scan(self, skill: Skill) -> tuple[str, list[str]]:
-        """Scan a single skill and return (grade, flags)."""
-        flags: list[str] = []
+        """Scan a single skill and return (grade, flags): the README rules, then the project checks."""
         readme = (skill.readme_content or "")[:15000]
         if not readme:
             # Nothing to grade is not "nothing found". refresh_grades never sends
             # an empty README here, but the admin preview and the /api scan path
             # did, and received "safe".
             return "unknown", []
+        grade, flags = self._readme_grade(skill, readme)
+        found = project_signals.project_flags(skill)
+        if project_signals.GAME_CHEAT_FLAG in found and grade == "safe":
+            grade = "caution"  # a game cheat is never Safe, whatever its README says
+        return grade, flags + found
+
+    def _readme_grade(self, skill: Skill, readme: str) -> tuple[str, list[str]]:
+        """Grade and flags from the README rules and the trust tier."""
+        flags: list[str] = []
         readme_lower = readme.lower()
         trust_tier = _get_trust_tier(skill)
 
@@ -987,6 +996,10 @@ class SecurityScanner:
             return PAGES_DOWNLOAD_DESC
         if flag_name == FILE_HOST_FLAG:
             return FILE_HOST_DESC
+        if flag_name == project_signals.GAME_CHEAT_FLAG:
+            return project_signals.GAME_CHEAT_DESC
+        if flag_name == project_signals.POPULARITY_FLAG:
+            return project_signals.POPULARITY_DESC
         for patterns in [HIGH_RISK_PATTERNS, PIPE_TO_SHELL_PATTERNS, MEDIUM_RISK_PATTERNS,
                          AGENT_MEDIUM_PATTERNS, SECRET_PATTERNS, REJECT_PATTERNS]:
             for _pat, name, desc in patterns:
@@ -1001,8 +1014,8 @@ class SecurityScanner:
             return "critical"
         if flag_name in HIGH_RISK_FLAG_NAMES:
             return "high"
-        if flag_name in MEDIUM_RISK_FLAG_NAMES:
-            return "medium"
+        if flag_name in MEDIUM_RISK_FLAG_NAMES or flag_name == project_signals.GAME_CHEAT_FLAG:
+            return "medium"  # the game check makes a project Caution, as medium findings do
         return "low"
 
     @staticmethod

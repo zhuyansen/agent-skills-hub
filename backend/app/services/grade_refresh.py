@@ -2,9 +2,9 @@
 
 The rules live in security_scanner.py; this module decides which rows to grade
 and stores the result. The split is what makes RULES_FINGERPRINT honest: it
-hashes security_scanner.py, so any change to how a README is graded — a pattern,
-a helper, the trust tiers — changes it and forces a full re-grade, while edits
-here do not.
+hashes security_scanner.py and project_signals.py, so any change to how a project
+is graded — a pattern, a helper, the trust tiers, a project check — changes it and
+forces a full re-grade, while edits here do not.
 
 Every sync grades the rows whose inputs moved since they were graded: never
 graded, a README fetched after the last grade, or stars/license/homepage changed
@@ -14,9 +14,9 @@ all of them.
 
 When a README'd row carries a different, non-null scanner_version (the rules
 changed), the sync then works through the re-grade backlog: rows graded under
-other rules, in id order, until the deadline the sync hands in. A row written
-carries RULES_FINGERPRINT and leaves the backlog, so the next sync goes on where
-this one stopped. The full pass this replaced started over at id 0: from
+other rules, newest first (highest ids; in id order until 2026-12-05), until the
+deadline the sync hands in. A row written carries RULES_FINGERPRINT and leaves the
+backlog, so the next sync goes on where this one stopped. The full pass this replaced started over at id 0: from
 2026-10-22 it needed longer than a sync had left, was cut six times in a row,
 and never graded the newest repos (the highest ids). SCAN_FULL=1 re-grades every
 README'd row, to the end. Never-stamped rows are incremental work, not a reason
@@ -39,7 +39,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.models.skill import Skill
-from app.services import security_scanner
+from app.services import project_signals, security_scanner
 
 logger = logging.getLogger(__name__)
 
@@ -56,11 +56,16 @@ FAILED_NAMED = 20
 FAILED_REASON_CHARS = 120
 
 
-def fingerprint(path: Path) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:FINGERPRINT_CHARS]
+def fingerprint(*paths: Path) -> str:
+    digest = hashlib.sha256()
+    for path in paths:
+        digest.update(Path(path).read_bytes())
+    return digest.hexdigest()[:FINGERPRINT_CHARS]
 
 
-RULES_FINGERPRINT = fingerprint(Path(security_scanner.__file__))
+# The README rules and the project checks they apply (project_signals.py, since 2026-12-05):
+# a change to either changes a grade.
+RULES_FINGERPRINT = fingerprint(Path(security_scanner.__file__), Path(project_signals.__file__))
 
 _TABLE = Skill.__table__
 # Grading is not a sync. Writing last_synced explicitly stops the ORM's
@@ -150,28 +155,40 @@ def _note_failed(stats: dict, skill: Skill, exc: Exception) -> None:
         logger.warning("Scanner raised on id %d (%s), skipped: %r", skill.id, skill.repo_full_name, exc)
 
 
+def _window(cursor: int, newest_first: bool):
+    """The ids past `cursor` in walking order, ID_WINDOW of them at most: the bounds, where the
+    window ends, and the order to read it in."""
+    if newest_first:
+        end = cursor - ID_WINDOW
+        return (Skill.id < cursor, Skill.id >= end), end, Skill.id.desc()
+    end = cursor + ID_WINDOW
+    return (Skill.id > cursor, Skill.id <= end), end, Skill.id.asc()
+
+
 def _grade_readme_rows(
     db: Session, where: ColumnElement[bool], stats: dict, batch_size: int, deadline: float | None,
+    newest_first: bool = False,
 ) -> int | None:
-    """Grade the README'd rows matching `where`, in id order, ID_WINDOW ids per query at most.
+    """Grade the README'd rows matching `where`, in id order (or newest first), ID_WINDOW ids per
+    query at most.
 
-    Returns None once every id was looked at, or the last id done when the deadline stopped
-    it. A row written leaves both the changed-inputs and the other-rules filter, so a pass
-    the deadline stopped loses nothing: the next sync selects what is left.
+    Returns None once every id was looked at, or the id it stopped at when the deadline came.
+    A row written leaves both the changed-inputs and the other-rules filter, so a pass the
+    deadline stopped loses nothing: the next sync selects what is left.
     """
     scanner = security_scanner.SecurityScanner()
-    last_id, top = 0, db.query(func.max(Skill.id)).scalar() or 0
-    while last_id < top:
+    top = db.query(func.max(Skill.id)).scalar() or 0
+    cursor = top + 1 if newest_first else 0
+    while (cursor > 0) if newest_first else (cursor < top):
         if _past(deadline):
-            return last_id
-        window_end = last_id + ID_WINDOW
+            return cursor
+        bounds, window_end, order = _window(cursor, newest_first)
         batch = (
             db.query(Skill).filter(*_has_readme()).filter(where)
-            .filter(Skill.id > last_id, Skill.id <= window_end)
-            .order_by(Skill.id.asc()).limit(batch_size).all()
+            .filter(*bounds).order_by(order).limit(batch_size).all()
         )
         rows = [row for row in (_graded(scanner, skill, stats) for skill in batch) if row]
-        last_id = batch[-1].id if len(batch) == batch_size else window_end  # a short batch ends the window
+        cursor = batch[-1].id if len(batch) == batch_size else window_end  # a short batch ends the window
         if rows:
             db.execute(_WRITE_GRADE, rows)
             db.commit()
@@ -188,15 +205,20 @@ def _grade_changed(db: Session, stats: dict, batch_size: int, deadline: float | 
 
 
 def _regrade_backlog(db: Session, stats: dict, batch_size: int, deadline: float | None) -> None:
+    # Newest first (2026-12-05): the newest repos are the ones on the homepage's Trending rails and
+    # where abuse campaigns land. In id order a rules change reached them last, about a week of
+    # syncs after the oldest rows, which a change almost never regrades differently.
     before = stats["scanned"]
-    stopped_after = _grade_readme_rows(db, _graded_under_other_rules(), stats, batch_size, deadline)
+    stopped_at = _grade_readme_rows(db, _graded_under_other_rules(), stats, batch_size, deadline,
+                                    newest_first=True)
     graded = stats["scanned"] - before
-    if stopped_after is None:
+    if stopped_at is None:
         logger.info("Re-grade backlog: %d rows this run, none left", graded)
     else:
         logger.info(
-            "Re-grade backlog: %d rows this run, stopped at the deadline after id %d; the next sync goes on from there",
-            graded, stopped_after,
+            "Re-grade backlog (newest first): %d rows this run, stopped at the deadline below id %d; "
+            "the next sync goes on from there",
+            graded, stopped_at,
         )
 
 

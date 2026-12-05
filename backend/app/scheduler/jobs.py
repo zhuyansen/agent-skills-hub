@@ -945,6 +945,7 @@ async def sync_all_skills(sync_log_id: Optional[int] = None, incremental: bool =
             except Exception as exc:  # noqa: BLE001
                 db.rollback()
                 logger.warning("Cache refresh %s() failed (non-fatal): %s", fn, exc)
+        _curate_landing_rails(db)
 
         # Re-fetch sync_log — DB session may have been refreshed during
         # scoring/composability phases, detaching the old ORM object.
@@ -985,6 +986,20 @@ async def sync_all_skills(sync_log_id: Optional[int] = None, incremental: bool =
         db.close()
 
 
+def _curate_landing_rails(db: "Session") -> None:
+    """Take game cheats, bought-looking popularity, deleted repos and batch launches off the
+    homepage's Trending rails (app/services/landing_rails.py). Non-fatal, like the refresh before
+    it: the homepage filters the same rows out in the browser."""
+    try:
+        from app.services.landing_rails import curate
+        stats = curate(db)
+        db.commit()
+        logger.info("Landing rails curated: %s", stats)
+    except Exception as exc:  # noqa: BLE001
+        db.rollback()
+        logger.warning("Landing rails curation failed (non-fatal): %s", exc)
+
+
 def maybe_take_weekly_snapshot(db: "Session") -> None:
     """Update the weekly trending snapshot on every sync.
 
@@ -1019,6 +1034,9 @@ def maybe_take_weekly_snapshot(db: "Session") -> None:
             .filter(Skill.created_at.isnot(None))
             .all()
         )
+        # The Trending page's history: no game cheats, bought-looking popularity or deleted repos.
+        from app.services.project_signals import excluded_from_rails
+        candidates = [s for s in candidates if not excluded_from_rails(s)]
 
         def star_velocity(skill: Skill) -> float:
             created = skill.created_at

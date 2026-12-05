@@ -5,7 +5,9 @@
  * On subsequent loads, if `lastSyncAt` from the server changed, cache is refreshed.
  */
 
-const PREFIX = "ash_v6_";
+// v7 (2026-12-05): drops homepage rails cached before the rails left out game cheats and
+// bought-looking popularity (src/lib/projectSignals.mjs); a cached copy outlived the deploy.
+const PREFIX = "ash_v7_";
 
 interface CacheEntry<T> {
   data: T;

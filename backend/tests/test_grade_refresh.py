@@ -15,9 +15,19 @@ def test_fingerprint_is_the_rules_file(tmp_path: Path):
     assert grade_refresh.fingerprint(f) != first
 
 
-def test_the_live_fingerprint_hashes_the_scanner_not_the_bookkeeping():
+def test_the_fingerprint_covers_every_file_it_is_given(tmp_path: Path):
+    rules, checks = tmp_path / "rules.py", tmp_path / "checks.py"
+    rules.write_text("PATTERN = 'a'\n")
+    checks.write_text("TERMS = ('x',)\n")
+    first = grade_refresh.fingerprint(rules, checks)
+    checks.write_text("TERMS = ('x', 'y')\n")
+    assert grade_refresh.fingerprint(rules, checks) != first
+
+
+def test_the_live_fingerprint_hashes_the_rules_and_project_checks_not_the_bookkeeping():
     scanner_file = Path(grade_refresh.security_scanner.__file__)
-    assert grade_refresh.RULES_FINGERPRINT == grade_refresh.fingerprint(scanner_file)
+    checks_file = Path(grade_refresh.project_signals.__file__)
+    assert grade_refresh.RULES_FINGERPRINT == grade_refresh.fingerprint(scanner_file, checks_file)
 
 
 def test_scan_full_env_forces_a_full_pass(monkeypatch):

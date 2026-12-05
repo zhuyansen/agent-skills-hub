@@ -8,7 +8,8 @@
  * Every claim was checked (2026-10-21/22) against backend/app/services/security_scanner.py
  * (rules, tiers, the grade table, what is not counted), grade_refresh.py (when grades are
  * redone), quality_analyzer.py (the weights in the scoring code; the class docstring's are
- * stale), scorer.py (ranking weights) and src/lib/gradeState.ts (why a repo has no grade).
+ * stale), scorer.py (ranking weights) and src/lib/gradeState.ts (why a repo has no grade);
+ * the project checks (2026-12-05) against project_signals.py and landing_rails.py.
  * Change a number here only after changing it there.
  *
  * Text is `[english, chinese]`, or one string when both languages read the same (grade
@@ -47,12 +48,12 @@ const GRADES = {
   rows: [
     [
       ["**Safe**", "**Safe**\n安全"],
-      ["None of the rules below matched, or only minor ones in a well-established project.", "下面的规则一条都没命中，或者在很成熟的项目里只命中了轻微的规则。"],
+      ["None of the rules below matched, or only minor ones in a well-established project, and the project is not a game cheat.", "下面的规则一条都没命中，或者在很成熟的项目里只命中了轻微的规则，而且项目不是游戏外挂。"],
       ["Install as you would any open-source tool: still read what it asks for.", "像安装任何开源工具一样安装，但仍要看清它要你做什么。"],
     ],
     [
       ["**Caution**", "**Caution**\n注意"],
-      ["The README asks for something risky: elevated rights, persistence, credentials, opaque downloads. Or a serious pattern turned up in a project whose track record keeps it from Unsafe.", "README 要求做有风险的事：提升权限、常驻后台、提供凭证、下载来源不透明的文件。或者查到了严重的模式，但项目的资历让它没有被评为 Unsafe。"],
+      ["The README asks for something risky: elevated rights, persistence, credentials, opaque downloads. Or a serious pattern turned up in a project whose track record keeps it from Unsafe. Or the project is a game cheat or exploit tool.", "README 要求做有风险的事：提升权限、常驻后台、提供凭证、下载来源不透明的文件。或者查到了严重的模式，但项目的资历让它没有被评为 Unsafe。或者项目是游戏外挂或作弊工具。"],
       ["Read the flagged lines before installing, and run it somewhere it cannot reach your keys.", "安装前先读被标记的那几行，并在碰不到你密钥的环境里运行。"],
     ],
     [
@@ -154,8 +155,9 @@ const SECTIONS = [
       { type: "ul", items: [
         ["**The README**, its first 15,000 characters, as GitHub serves it.", "**README**：GitHub 返回的 README 的前 15,000 个字符。"],
         ["**The project's standing**: owner, stars, license and homepage.", "**项目本身的情况**：所有者、星数、许可证和主页。"],
+        ["**What the project says it is, and how its popularity looks**: its name, description and topics; its stars, forks, and when it was created and last pushed. Two checks read these ([below](#project-checks)).", "**项目自称是什么、人气看起来怎样**：名称、简介和话题标签；星数、fork 数、创建时间和最后一次推送时间。有两项检查读这些（[见下文](#project-checks)）。"],
       ] },
-      { type: "p", text: ["We do **not** run the code, and we do not read the repository's other files. A grade describes what the README tells you, or your agent, to do.", "我们**不**运行代码，也不读仓库里的其他文件。评级描述的是 README 让你（或你的 agent）去做什么。"] },
+      { type: "p", text: ["We do **not** run the code, and we do not read the repository's other files. A grade describes what the README tells you, or your agent, to do, and what the project says it is.", "我们**不**运行代码，也不读仓库里的其他文件。评级描述的是 README 让你（或你的 agent）去做什么，以及项目自称是什么。"] },
       { type: "p", text: [`How other directories check skills, and what each one reads: [${COMPARED_COUNT} directories compared](${DIRECTORIES_PATH}).`, `其他目录怎么检查 skill、各自读什么：见[${COMPARED_COUNT} 个目录对比](${DIRECTORIES_PATH})。`] },
       { type: "p", text: ["Grades refresh during the catalog sync, every 8 hours. A repository is graded again when its README, stars, license or homepage change. When we change the rules, the whole catalog is graded again, and every grade is stored with the version of the rules that produced it.", "评级随目录同步刷新，每 8 小时一次。仓库的 README、星数、许可证或主页有变化，就会重新评级。规则一改，整个目录都会重新评级；每个评级都和产生它的那一版规则一起保存。"] },
     ],
@@ -175,6 +177,18 @@ const SECTIONS = [
       { type: "ul", items: HIGH_RISK },
       { type: "h3", text: ["Medium risk (19)", "中风险（19 条）"] },
       { type: "ul", items: MEDIUM_RISK },
+    ],
+  },
+  {
+    id: "project-checks",
+    title: ["Two checks on the project itself", "针对项目本身的两项检查"],
+    blocks: [
+      { type: "p", text: ["Besides the README rules, two checks read the repository's own metadata. Added on 5 December 2026, after two Roblox \"executor\" repositories with hundreds of stars, no forks and a single push were graded Safe and shown on the homepage.", "除了 README 规则，还有两项检查读仓库自己的元数据。2026 年 12 月 5 日加入：此前两个 Roblox “executor” 仓库有几百颗星、零 fork、只推送过一次，却被评为 Safe 并出现在首页。"] },
+      { type: "ul", items: [
+        ["*Game cheats and exploit tools.* The name, description or topics present the project as a game cheat: a Roblox \"executor\", script hub or injector, an aimbot, ESP, a mod menu, a Kahoot or Blooket hack. These are a common way to spread malware. Such a project is never graded Safe: at best Caution, worse if the README rules find more. Words like executor, exploit or ESP count only next to a game title, and anti-cheat, audit and detection tools are left alone.", "**游戏外挂和作弊工具。**名称、简介或话题标签把项目说成游戏外挂：Roblox 的 “executor”、脚本中心（script hub）或注入器、自瞄（aimbot）、透视（ESP）、修改菜单（mod menu）、Kahoot 或 Blooket 作弊。这类东西常被用来传播恶意软件。这样的项目永远不会被评为 Safe：最好也是 Caution，README 规则查到更多问题时更差。executor、exploit、ESP 这类词只在和游戏名一起出现时才算，反作弊、审计和检测工具不受影响。"],
+        ["*Popularity that looks bought.* 100 stars or more, no forks, and nothing pushed after the first two days, from an author with fewer than 50 followers. The project is flagged; the grade does not change.", "**看起来是买来的人气。**100 颗星及以上、零 fork、创建两天后再没有推送过，而且作者的关注者不到 50 人。项目会被标记，评级不变。"],
+      ] },
+      { type: "p", text: ["Either one keeps a project off the homepage's Trending lists ([how lists are ordered](#how-lists-are-ordered)).", "命中任何一项，项目都不会出现在首页的趋势列表里（[列表怎么排序](#how-lists-are-ordered)）。"] },
     ],
   },
   {
@@ -210,7 +224,7 @@ const SECTIONS = [
         ["**It reads the README, not the code.** A script that does something the README never mentions is not caught.", "**它读的是 README，不是代码。**脚本做了 README 里从没提过的事，查不出来。"],
         CODE_BLOCKS.limit,
         ["**Rules miss what they were not written for,** and still flag some honest projects. If you think a grade is wrong, open an issue (link below) with the skill's page.", "**规则会漏掉它们没覆盖到的情况，**也仍会误标一些正当的项目。如果你觉得某个评级错了，请附上这个 skill 的页面开一个 issue（链接见下文）。"],
-        ["**Track record softens grades.** A popular, licensed project gets the benefit of the doubt. Popularity is not proof: stars can be bought, and projects change hands.", "**资历会让评级变宽松。**热门、有许可证的项目，存疑时会从宽判定。但热门不是证明：星可以买，项目也会易手。"],
+        ["**Track record softens grades.** A popular, licensed project gets the benefit of the doubt. Popularity is not proof: stars can be bought, and projects change hands. The popularity check catches one shape of bought stars, not all of them.", "**资历会让评级变宽松。**热门、有许可证的项目，存疑时会从宽判定。但热门不是证明：星可以买，项目也会易手。人气检查只能抓到买星的一种样子，抓不全。"],
         ["**A grade is not an audit.** For anything that will run on your machine with your keys, read what it runs.", "**评级不是审计。**任何要在你的机器上、拿着你的密钥运行的东西，都要读一读它到底运行什么。"],
       ] },
     ],
@@ -229,6 +243,7 @@ const SECTIONS = [
     title: ["How lists are ordered", "列表怎么排序"],
     blocks: [
       { type: "p", text: ["Rankings use a separate score that blends adoption, upkeep and quality: stars (15%), forks (8%), the author's followers (6%), resolved issues (10%), commits (8%), recency (11%), the quality score above (25%), recent star momentum (7%), size (5%) and a bonus for specialised domains (5%). Star, fork and follower counts are log-scaled, so a few huge projects cannot crowd out the rest.", "排名用的是另一个分数，综合了采用度、维护情况和质量：星数（15%）、fork 数（8%）、作者的关注者数（6%）、已解决的 issue（10%）、提交数（8%）、最近更新（11%）、上面的质量分（25%）、近期涨星势头（7%）、体量（5%），以及细分领域加分（5%）。星数、fork 数和关注者数都取对数，少数超大项目因此挤不掉其他项目。"] },
+      { type: "p", text: ["The homepage's Trending and New this week lists leave out game cheats, popularity that looks bought ([the two checks](#project-checks)), repositories GitHub no longer serves, and batch launches: three or more accounts creating repositories minutes apart that drew nearly the same number of stars.", "首页的趋势和本周新增列表会排除游戏外挂、看起来是买来的人气（[那两项检查](#project-checks)）、GitHub 上已经不存在的仓库，以及批量上线的仓库：三个及以上账号在几分钟内各建一个仓库，而且得到的星数几乎一样。"] },
     ],
   },
   {

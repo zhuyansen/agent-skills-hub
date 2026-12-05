@@ -71,3 +71,19 @@ test("index.html carries the marker inside the home copy", () => {
   const at = html.indexOf(HOME_LISTS_MARKER);
   assert.ok(start < at && at < end, "marker sits between the SHELL-CONTENT markers");
 });
+
+test("game cheats and bought-looking popularity stay off the home lists", () => {
+  const html = homeListsHtml([
+    skill("rickhayashi296/codex-executor-luau", {
+      description: "Codex Executor — Luau script hub, auto-farm configuration, ESP visual module",
+      topics: '["roblox-executor"]', star_momentum: 9, forks: 0,
+    }),
+    skill("SaiFuller/windsurf-editor-win64", {
+      star_momentum: 8, stars: 900, forks: 0, created_at: "2026-11-30T02:40:34", last_commit_at: "2026-11-30T02:40:57",
+    }),
+    skill("mocasus/unprompted", { star_momentum: 1, forks: 19 }),
+  ]);
+  assert.ok(html.includes("mocasus/unprompted"));
+  assert.ok(!html.includes("codex-executor-luau"));
+  assert.ok(!html.includes("windsurf-editor-win64"));
+});
