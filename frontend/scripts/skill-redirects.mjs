@@ -71,6 +71,23 @@ export function stubsToWrite(redirects, hasPage) {
   return redirects.filter(([from, to]) => from.toLowerCase() !== to.toLowerCase() && !hasPage(from));
 }
 
+/**
+ * Lowercase redirect stubs for mixed-case /skill/<Owner>/<Repo>/ pages on case-sensitive
+ * hosts (GitHub Pages Linux). Skips names already lowercase or where `hasPage(lower)` is
+ * already true (which also makes local macOS case-insensitive builds a safe no-op).
+ */
+export function lowercaseStubs(canonicalNames, hasPage) {
+  const seen = new Set();
+  const out = [];
+  for (const name of canonicalNames) {
+    const lower = name.toLowerCase();
+    if (lower === name || seen.has(lower) || hasPage(lower)) continue;
+    seen.add(lower);
+    out.push([lower, name]);
+  }
+  return out;
+}
+
 /** The page at an old /skill/ URL (or /audit/, `section`): an instant meta refresh (Google reads
  *  it as a permanent redirect), a canonical pointing the same way, and a script for visitors.
  *  Unlike the other redirect pages (generate-static-pages.mjs) it has no robots noindex: the

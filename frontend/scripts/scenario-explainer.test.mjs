@@ -87,3 +87,37 @@ test("remotion-skills explainer renders official plugin, 7 sub-skills, and compa
   assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/remotion-dev\/skills\/"/);
   assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/remotion-dev\/claude-code-plugin\/"/);
 });
+
+test("ai-reverse-engineering explainer renders Ghidra MCP vs IDA Pro MCP vs REA comparison table", () => {
+  const reScenario = scenarios.find((s) => s.slug === "ai-reverse-engineering");
+  const skills = [
+    { repo_full_name: "LaurieWired/GhidraMCP", repo_name: "GhidraMCP", stars: 12159, security_grade: "safe" },
+    { repo_full_name: "mrexodia/ida-pro-mcp", repo_name: "ida-pro-mcp", stars: 13679, security_grade: "safe" },
+    { repo_full_name: "bethington/ghidra-mcp", repo_name: "ghidra-mcp", stars: 6428, security_grade: "safe" },
+    { repo_full_name: "morluto/rea", repo_name: "rea", stars: 489557, security_grade: "safe" },
+    { repo_full_name: "zinja-coder/jadx-ai-mcp", repo_name: "jadx-ai-mcp", stars: 3053, security_grade: "safe" },
+    { repo_full_name: "duty1g/x64dbg-mcp-server", repo_name: "x64dbg-mcp-server", stars: 2870, security_grade: "safe" },
+  ];
+  const html = explainerHtml(reScenario, skills);
+  assert.match(html, /Ghidra MCP vs IDA Pro MCP vs REA vs JADX MCP/);
+  assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/LaurieWired\/GhidraMCP\/"/);
+  assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/mrexodia\/ida-pro-mcp\/"/);
+  assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/morluto\/rea\/"/);
+});
+
+test("obsidian-second-brain explainer renders Obsidian Skills vs MCP vs Plugins comparison table", () => {
+  const obsScenario = scenarios.find((s) => s.slug === "obsidian-second-brain");
+  const skills = [
+    { repo_full_name: "obsidianmd/obsidian-skills", repo_name: "obsidian-skills", stars: 54013, security_grade: "safe" },
+    { repo_full_name: "AgriciDaniel/claude-obsidian", repo_name: "claude-obsidian", stars: 16935, security_grade: "safe" },
+    { repo_full_name: "YishenTu/claudian", repo_name: "claudian", stars: 16175, security_grade: "safe" },
+    { repo_full_name: "MarkusPfundstein/mcp-obsidian", repo_name: "mcp-obsidian", stars: 4551, security_grade: "safe" },
+    { repo_full_name: "eugeniughelbur/obsidian-second-brain", repo_name: "obsidian-second-brain", stars: 5564, security_grade: "safe" },
+    { repo_full_name: "logancyang/obsidian-copilot", repo_name: "obsidian-copilot", stars: 8037, security_grade: "safe" },
+  ];
+  const html = explainerHtml(obsScenario, skills);
+  assert.match(html, /Obsidian Skills vs Obsidian MCP vs Embedded AI Plugins/);
+  assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/obsidianmd\/obsidian-skills\/"/);
+  assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/MarkusPfundstein\/mcp-obsidian\/"/);
+  assert.match(html, /href="https:\/\/agentskillshub\.top\/skill\/YishenTu\/claudian\/"/);
+});

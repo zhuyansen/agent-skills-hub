@@ -7,7 +7,7 @@
 import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import {
-  fetchSkillRedirects, stubsToWrite, redirectStubHtml, renameMap, renameNames, staleMarkers, curatedJson,
+  fetchSkillRedirects, stubsToWrite, lowercaseStubs, redirectStubHtml, renameMap, renameNames, staleMarkers, curatedJson,
 } from "./skill-redirects.mjs";
 
 const realFetch = globalThis.fetch;
@@ -20,6 +20,22 @@ test("an old name gets a page unless only its case changed or it has a page of i
     ["reused/name", "elsewhere/name"]];
   assert.deepEqual(stubsToWrite(redirects, (name) => name === "reused/name"),
     [["affaan-m/everything-claude-code", "affaan-m/ECC"]]);
+});
+
+test("lowercaseStubs emits lowercase redirects only for mixed-case repos without an existing lowercase page", () => {
+  const names = [
+    "qianyiai/KuroCat",
+    "DeadInternetStudios/100x-engineer-skill",
+    "heartleo/zlib",
+    "WhiteBr1ck/agy-powertools",
+  ];
+  assert.deepEqual(
+    lowercaseStubs(names, (n) => n === "whitebr1ck/agy-powertools"),
+    [
+      ["qianyiai/kurocat", "qianyiai/KuroCat"],
+      ["deadinternetstudios/100x-engineer-skill", "DeadInternetStudios/100x-engineer-skill"],
+    ],
+  );
 });
 
 test("the redirect page points at the new URL three ways and does not ask for noindex", () => {
