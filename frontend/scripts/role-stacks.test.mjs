@@ -150,3 +150,18 @@ test("role pages keep the readable-in-both-themes rules they were fixed with", (
   assert.ok(!/class="rs-pill[^"]*" style="[^"]*color:#/.test(html), "the tone pill must not hardcode its text colour inline");
   assert.match(html, /\.rs-hub-meta\{[^}]*color:var\(--bp-text-secondary\)/);
 });
+
+test("the tone pill's colour-mix rules are gated, so an older browser keeps the plain pill", () => {
+  const html = rolePageHtml(ROLE_STACKS[0]);
+  const gated = html.match(/@supports \(color:color-mix\(in srgb,red 50%,blue\)\)\{([\s\S]*?)\n  \}/);
+  assert.ok(gated, "color-mix() must sit inside @supports");
+  const outside = html.replace(gated[0], "");
+  assert.ok(!/color-mix\(/.test(outside), "no color-mix() outside the @supports block");
+});
+
+test("no element is nested inside a bilingual node, where the language swap would delete it", () => {
+  for (const html of [roleHubHtml(), ...ROLE_STACKS.map((r) => rolePageHtml(r))]) {
+    const nested = [...html.matchAll(/<(\w+)[^>]*\sdata-en="[^"]*"[^>]*>([^]*?)<\/\1>/g)].filter((m) => /<\w/.test(m[2]));
+    assert.deepEqual(nested.map((m) => m[0].slice(0, 80)), []);
+  }
+});

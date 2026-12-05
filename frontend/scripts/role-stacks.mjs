@@ -80,13 +80,14 @@ const ROLE_EXTRA_CSS = `<style>
   .rs-hero{position:relative;padding:30px 28px 26px;border-radius:16px;border:1px solid var(--bp-border);background:var(--bp-card-bg);margin:16px 0 28px;overflow:hidden}
   html.dark .rs-hero{background:linear-gradient(180deg,rgba(126,128,245,.07) 0%,var(--bp-card-bg) 72%)}
   .rs-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;background:var(--bp-badge-purple-bg);color:var(--bp-badge-purple-text);border:1px solid var(--bp-border-accent);margin-bottom:14px}
-  .rs-pill--tone{background:color-mix(in srgb,var(--rs-tone) 9%,transparent);border-color:color-mix(in srgb,var(--rs-tone) 32%,transparent);color:color-mix(in srgb,var(--rs-tone) 55%,#000)}
-  html.dark .rs-pill--tone{color:color-mix(in srgb,var(--rs-tone) 80%,#fff)}
+  @supports (color:color-mix(in srgb,red 50%,blue)){
+    .rs-pill--tone{background:color-mix(in srgb,var(--rs-tone) 9%,transparent);border-color:color-mix(in srgb,var(--rs-tone) 32%,transparent);color:color-mix(in srgb,var(--rs-tone) 55%,#000)}
+    html.dark .rs-pill--tone{color:color-mix(in srgb,var(--rs-tone) 80%,#fff)}
+  }
   .rs-hero-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
   .rs-hero-top .rs-pill{margin:0;min-width:0}
   .rs-hero h1{font-size:clamp(26px,3.6vw,34px);line-height:1.2;letter-spacing:-0.02em;margin:0 0 12px;color:var(--bp-text)}
   .rs-hero p{font-size:15.5px;line-height:1.65;color:var(--bp-text-secondary);margin:0;max-width:740px}
-  .rs-hero code,.rs-inline-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;padding:2px 6px;border-radius:6px;background:var(--bp-bg-alt);border:1px solid var(--bp-border);color:var(--bp-text)}
   .rs-section-title{font-size:19px;font-weight:700;letter-spacing:-0.01em;color:var(--bp-text);margin:0 0 14px}
   .rs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 28px}
   .rs-hub-card{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:22px;border-radius:16px;border:1px solid var(--bp-border);background:var(--bp-card-bg);text-decoration:none;color:var(--bp-text);transition:border-color .16s,transform .16s,box-shadow .16s}
@@ -315,7 +316,7 @@ ${analyticsTags()}
 
     <section aria-labelledby="install-heading" style="margin-top:28px">
       <h2 id="install-heading" class="rs-section-title" ${biAttrs("Install the Full Stack in 30 Seconds", "30 秒一键安装整套技能")}>Install the Full Stack in 30 Seconds</h2>
-      <p style="font-size:14px;color:var(--bp-text-secondary);margin:0 0 12px" ${biAttrs("Clone all 5 SAFE-graded skills into ~/.claude/skills/ (also works with Codex CLI & OpenClaw):", "将全部 5 个 SAFE 评级技能克隆到 ~/.claude/skills/（同样兼容 Codex CLI 与 OpenClaw）：")}>Clone all 5 SAFE-graded skills into <code class="rs-inline-code">~/.claude/skills/</code> (also works with Codex CLI &amp; OpenClaw):</p>
+      <p style="font-size:14px;color:var(--bp-text-secondary);margin:0 0 12px" ${biAttrs("Clone all 5 SAFE-graded skills into ~/.claude/skills/ (also works with Codex CLI & OpenClaw):", "将全部 5 个 SAFE 评级技能克隆到 ~/.claude/skills/（同样兼容 Codex CLI 与 OpenClaw）：")}>Clone all 5 SAFE-graded skills into ~/.claude/skills/ (also works with Codex CLI &amp; OpenClaw):</p>
       <div class="rs-code-box">
         <button type="button" class="rs-copy-btn" data-copy-target="stack-install-cmd" ${biAttrs("Copy", "复制")}>Copy</button>
         <pre id="stack-install-cmd" style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(snippet)}</pre>
@@ -446,7 +447,7 @@ ${analyticsTags()}
     <section class="rs-hero">
       <div class="rs-pill" ${biAttrs("Role Starter Packs · Zero Overlap", "角色一键套装 · 职责不重叠")}>Role Starter Packs · Zero Overlap</div>
       <h1 ${biAttrs(titleEn, titleZh)}>${esc(titleEn)}</h1>
-      <p ${biAttrs("Each stack pairs 5 complementary, SAFE-audited skills across an end-to-end workflow — with a single copyable install block and links into our full /best/ benchmarks.", "每个套装把 5 个互补且通过 SAFE 安全审计的技能串成端到端工作流，附带一键安装命令，并直通对应 /best/ 深度评测榜。")}>Each stack pairs 5 complementary, SAFE-audited skills across an end-to-end workflow — with a single copyable install block and links into our full <code>/best/</code> benchmarks.</p>
+      <p ${biAttrs("Each stack pairs 5 complementary, SAFE-audited skills across an end-to-end workflow — with a single copyable install block and links into our full /best/ benchmarks.", "每个套装把 5 个互补且通过 SAFE 安全审计的技能串成端到端工作流，附带一键安装命令，并直通对应 /best/ 深度评测榜。")}>Each stack pairs 5 complementary, SAFE-audited skills across an end-to-end workflow — with a single copyable install block and links into our full /best/ benchmarks.</p>
     </section>
 
     <div class="rs-grid">
