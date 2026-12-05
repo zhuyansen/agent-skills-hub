@@ -21,6 +21,10 @@ import { useStats } from "../hooks/useStats";
 import { HomepageSponsorRail } from "../components/HomepageSponsorRails";
 import { LEFT_SPONSORS, RIGHT_SPONSORS, TOTAL_SPONSOR_SLOTS } from "../data/sponsors";
 
+// Reach as dated figures anyone can check (GA export of 2026-12-05, ops/ga/out/, bots excluded). They replaced
+// an undated monthly-developers claim that no export backed. Update both counts and the dates together.
+const VISITORS_28D = { site: "29,610", home: "4,444", en: "Nov 7 – Dec 5, 2026", zh: "2026 年 11 月 7 日至 12 月 5 日" } as const;
+
 const WEB_URL_RE = /^https?:\/\/[^\s/$.?#].[^\s]*$/i;
 
 function normalizeWebUrl(raw: string): string | null {
@@ -531,13 +535,13 @@ export function SubmitPage() {
             </h2>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
               {isZh
-                ? "面向真实 AI Agent / Claude Code / MCP 开发者检索与安全选型流量，每 8 小时全量同步。"
-                : "High-intent Claude Code, Codex, and MCP developers vetting tools before install — refreshed every 8 hours."}
+                ? `面向真实 AI Agent / Claude Code / MCP 开发者检索与安全选型流量，每 8 小时全量同步。访客数来自 Google Analytics，已剔除机器流量，统计 ${VISITORS_28D.zh}。`
+                : `High-intent Claude Code, Codex, and MCP developers vetting tools before install — refreshed every 8 hours. Visitors: Google Analytics, bots excluded, ${VISITORS_28D.en}.`}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { value: catalogTotal(stats?.total_skills).toLocaleString("en-US"), label: isZh ? "已索引工具" : "Skills Indexed" },
-                { value: "20K+", label: isZh ? "月活开发者" : "Monthly Developers" },
+                { value: VISITORS_28D.site, label: isZh ? "28 天访客" : "Visitors in 28 Days" },
                 { value: String(RULE_COUNT), label: isZh ? "静态安全规则" : "Security Rules" },
                 { value: "8h", label: isZh ? "同步刷新周期" : "Refresh Cadence" },
               ].map((stat) => (
@@ -597,8 +601,8 @@ export function SubmitPage() {
                 </div>
                 <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
                   {isZh
-                    ? "桌面端首页左右两侧常驻品牌卡片（参考 TrustMRR 样式），直接触达月均 2 万+ AI Agent / Claude Code / MCP 开发者；与安全评级及自然榜单完全隔离。"
-                    : "Sticky desktop sponsor cards on the left & right rails of the AgentSkillsHub homepage (TrustMRR-style), reaching 20K+ monthly AI agent, Claude Code, and MCP developers with full editorial separation."}
+                    ? `桌面端首页左右两侧常驻品牌卡片（参考 TrustMRR 样式），与安全评级及自然榜单完全隔离。侧栏只在桌面端首页显示：${VISITORS_28D.zh}这 28 天，首页访客 ${VISITORS_28D.home} 人，全站 ${VISITORS_28D.site} 人（Google Analytics，已剔除机器流量）。`
+                    : `Sticky desktop sponsor cards on the left & right rails of the AgentSkillsHub homepage (TrustMRR-style), with full editorial separation. Homepage rail (desktop only): in 28 days (${VISITORS_28D.en}) the homepage had ${VISITORS_28D.home} visitors and the whole site ${VISITORS_28D.site} (Google Analytics, bots excluded).`}
                 </p>
 
                 {/* Sponsor Rights List */}
@@ -623,8 +627,8 @@ export function SubmitPage() {
                     <span className="text-indigo-500 font-bold">✓</span>
                     <span>
                       {isZh
-                        ? "赠送 1 次开源项目 Fast-Track 48h 优先安全初审（价值 $49）"
-                        : "Includes 1× Fast-Track 48h security review if your tool is open-source ($49 value)"}
+                        ? `赠送 1 次开源项目 Fast-Track 48h 优先安全初审（价值 ${USD_PRICING.fastTrack}）`
+                        : `Includes 1× Fast-Track 48h security review if your tool is open-source (${USD_PRICING.fastTrack} value)`}
                     </span>
                   </li>
                   <li className="flex items-start gap-2 rounded-lg bg-gray-50 dark:bg-gray-950/60 p-2.5 border border-gray-100 dark:border-gray-800">

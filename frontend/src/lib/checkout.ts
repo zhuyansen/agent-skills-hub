@@ -8,14 +8,8 @@
  * via `submitEnterpriseLead` so purchase intent is never dropped.
  */
 
-export const USD_PRICING = {
-  proEarly: "$29/yr",
-  proStandard: "$49/yr",
-  fastTrack: "$19",
-  fastTrackOriginal: "$49",
-  ciGate: "$49/mo",
-  sponsorMonthly: "$69/mo",
-} as const;
+// The prices live in pricing.mjs so the static-page generators state the same ones.
+export { USD_PRICING } from "./pricing.mjs";
 
 export const CHECKOUT_LINKS = {
   proStandard: (import.meta.env.VITE_STRIPE_PRO_STANDARD_PAYMENT_LINK || "").trim(),
