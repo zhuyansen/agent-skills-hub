@@ -43,3 +43,30 @@ Nothing deploys this Worker automatically. After review: `cd ops/edge-proxy && n
 - It only sees requests on this Worker's routes (`wrangler.toml`): `/`, `/best/*`, `/audit/*`, `/how-we-grade*`, `/ai-info*`, `/llms*`, `/sitemap*`, `/mcp`. `/skill/*`, `/blog/*` and the rest go straight to GitHub Pages and are not logged.
 - Off unless both Worker secrets are set: `npx wrangler secret put GEO_DRAIN_URL` (the relay function's URL) and `npx wrangler secret put GEO_DRAIN_SECRET` (the relay's `EDGE_DRAIN_SECRET`). Neither value belongs in this repository.
 - To stop it: `npx wrangler secret delete GEO_DRAIN_URL`.
+
+## Request limit and the route's fail mode (2026-12-05)
+
+Since #118 the Worker runs on `agentskillshub.top/*`, so every request to the site invokes it, static files included. Two settings decide what happens when requests run out, and neither is in this folder.
+
+- **Plan.** The account is on Workers Paid since 2026-12-05: $5 a month, 10 million requests a month included, $0.30 per further million. On Workers Free the limit is 100,000 requests a day for the whole account, which `agentskillshub-posthog-proxy` shares. The first full day with the wildcard route used that up at 15:12 UTC (about 160,000 requests a day).
+- **Fail mode.** The route is set to fail open: at a request limit, requests bypass the Worker and go straight to GitHub Pages. The pages stay up and only the Worker's own work stops (Link header, Markdown, the 301s, `/mcp`, telemetry). Fail closed, the default, answers Cloudflare Error 1027 (HTTP 429) on every URL the route matches. On 2026-12-05 that was the whole site, robots.txt and the sitemaps included, from 15:12 to 20:01 UTC; PostHog recorded nothing in that time either.
+
+The fail mode is not in `wrangler.toml`, and whether `wrangler deploy` keeps it has not been tested. After every deploy, and after any change to the routes, read it back and set it again if it says `false`:
+
+```bash
+# an API token with Workers Routes: Edit on the zone
+curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/workers/routes"   # want "request_limit_fail_open": true
+
+curl -s -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+  "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/workers/routes/$ROUTE_ID" \
+  -d '{"pattern":"agentskillshub.top/*","script":"agentskillshub-edge-proxy","request_limit_fail_open":true}'
+```
+
+Cloudflare's limits page says the route's settings in the dashboard have the same switch (Workers & Pages → the Worker → Settings → Domains & Routes).
+
+To look at the site without the Worker, while it is failing or to keep a bulk check out of its request count, ask GitHub Pages directly. It holds a valid certificate for the domain:
+
+```bash
+curl -sI --resolve agentskillshub.top:443:185.199.108.153 https://agentskillshub.top/
+```
