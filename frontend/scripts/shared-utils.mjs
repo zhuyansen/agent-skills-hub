@@ -158,6 +158,24 @@ export function buildStaticHeader({ active = null, compare = false, x = false } 
   ${PREFS_SCRIPT}`;
 }
 
+/** Compact footer for standalone static pages (/for/, /browse/): section links and the
+ *  operator line. It reads the --bp-* tokens, so the page must link best-pages.css. */
+export function buildCompactFooter(year = new Date().getFullYear()) {
+  const link = (href, en, zh) => `<a href="${href}" style="color:var(--bp-text-secondary);text-decoration:none" ${biAttrs(en, zh)}>${en}</a>`;
+  return `<footer style="margin-top:48px;padding:24px 0;border-top:1px solid var(--bp-border);text-align:center;font-size:13px;color:var(--bp-text-secondary)">
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:8px">
+        ${link("/browse/", "Browse Explorer", "多维探索")}
+        ${link("/for/", "Role Stacks", "角色套装")}
+        ${link("/best/", "Best Tools", "最佳工具")}
+        ${link("/compare/", "Comparisons", "对比")}
+        ${link("/how-we-grade/", "Security Grading", "安全评级")}
+        ${link("/about/", "About", "关于")}
+        <a href="https://github.com/ZhuYansen/agent-skills-hub" style="color:var(--bp-text-secondary);text-decoration:none">GitHub</a>
+      </div>
+      <p style="margin:0">&copy; ${year} Agent Skills Hub, operated by GoSailGlobal LLC. Open-source project.</p>
+    </footer>`;
+}
+
 export function formatDate(iso) {
   if (!iso) return "";
   return iso.split("T")[0];

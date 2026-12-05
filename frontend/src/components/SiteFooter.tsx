@@ -312,31 +312,31 @@ export function SiteFooter() {
 
       {/* Trust links bar */}
       <div className="border-t border-gray-800">
-        <div className="max-w-[1440px] mx-auto px-4 py-3 flex flex-wrap items-center justify-center gap-4 text-xs text-gray-500">
+        <div className="max-w-[1440px] mx-auto px-4 py-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-gray-500">
           <a href="/about/" className="hover:text-white transition-colors">
             {lang === "zh" ? "关于我们" : "About"}
           </a>
-          <span className="text-gray-700">·</span>
+          <span className="hidden sm:inline text-gray-700">·</span>
           <a href="/ai-info/" className="hover:text-white transition-colors">
             {lang === "zh" ? "AI 事实页" : "AI Info"}
           </a>
-          <span className="text-gray-700">·</span>
+          <span className="hidden sm:inline text-gray-700">·</span>
           {showBrowse && (
             <>
               <a href="/browse/" className="hover:text-white transition-colors">
                 {lang === "zh" ? "全部页面（A–Z）" : "All pages A–Z"}
               </a>
-              <span className="text-gray-700">·</span>
+              <span className="hidden sm:inline text-gray-700">·</span>
             </>
           )}
           <HowWeGradeLink className="hover:text-white transition-colors" />
-          <span className="text-gray-700">·</span>
+          <span className="hidden sm:inline text-gray-700">·</span>
           {__STATS_LIVE__ && (
             <>
               <a href="/stats/" className="hover:text-white transition-colors">
                 {lang === "zh" ? "生态数据月报" : "State of Agent Skills"}
               </a>
-              <span className="text-gray-700">·</span>
+              <span className="hidden sm:inline text-gray-700">·</span>
             </>
           )}
           <a
@@ -345,32 +345,32 @@ export function SiteFooter() {
           >
             {lang === "zh" ? "Verified Creator" : "Verified Creator"}
           </a>
-          <span className="text-gray-700">·</span>
+          <span className="hidden sm:inline text-gray-700">·</span>
           <a
             href="/enterprise/"
             className="hover:text-blue-400 transition-colors"
           >
             {lang === "zh" ? "企业版" : "For Business"}
           </a>
-          <span className="text-gray-700">·</span>
+          <span className="hidden sm:inline text-gray-700">·</span>
           <a
             href="/ci-gate/"
             className="hover:text-indigo-400 transition-colors"
           >
             {lang === "zh" ? "CI 安全门禁" : "CI Skill Gate"}
           </a>
-          <span className="text-gray-700">·</span>
+          <span className="hidden sm:inline text-gray-700">·</span>
           <a
             href="/contact/"
             className="hover:text-white transition-colors"
           >
             {lang === "zh" ? "联系我们" : "Contact"}
           </a>
-          <span className="text-gray-700">·</span>
+          <span className="hidden sm:inline text-gray-700">·</span>
           <a href="/privacy/" className="hover:text-white transition-colors">
             {lang === "zh" ? "隐私政策" : "Privacy Policy"}
           </a>
-          <span className="text-gray-700">·</span>
+          <span className="hidden sm:inline text-gray-700">·</span>
           <a href="/terms/" className="hover:text-white transition-colors">
             {lang === "zh" ? "服务条款" : "Terms of Service"}
           </a>
@@ -380,13 +380,13 @@ export function SiteFooter() {
       {/* Bottom bar */}
       <div className="border-t border-gray-800">
         <div className="max-w-[1440px] mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
-          <span>
+          <span className="text-center sm:text-left">
             &copy; {new Date().getFullYear()} AgentSkillsHub
             {lang === "zh"
               ? "，由 GoSailGlobal LLC 运营。保留所有权利。"
               : ", operated by GoSailGlobal LLC. All rights reserved."}
           </span>
-          <span className="flex items-center gap-3">
+          <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 max-w-full">
             {/* Directory-listing badges (reciprocal verification links). */}
             <a
               href="https://turbo0.com/item/agentskillshub"
@@ -400,7 +400,7 @@ export function SiteFooter() {
                 loading="lazy"
               />
             </a>
-            <span className="text-gray-600">·</span>
+            <span className="hidden sm:inline text-gray-600">·</span>
             {/* Stripe Climate: 0.5% of revenue → carbon removal. Trust signal
                 only — the badge iframe link is rel=nofollow, no SEO intent. */}
             <iframe
@@ -411,19 +411,19 @@ export function SiteFooter() {
               loading="lazy"
               className="border-0 max-w-full"
             />
-            <span className="text-gray-600">·</span>
+            <span className="hidden sm:inline text-gray-600">·</span>
             {/* The pulsing dot reads as interactive — Clarity's top homepage
                 dead-click cluster was this footer bar. Give the click a
                 destination: "auto-updated" → what's new today. */}
             <a
               href="/daily/"
-              className="flex items-center gap-1.5 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 whitespace-nowrap hover:text-white transition-colors"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
               {t("footer.autoUpdated")}
             </a>
-            <span className="text-gray-600">·</span>
-            <span>
+            <span className="hidden sm:inline text-gray-600">·</span>
+            <span className="whitespace-nowrap">
               by{" "}
               <a
                 href="https://x.com/GoSailGlobal"
