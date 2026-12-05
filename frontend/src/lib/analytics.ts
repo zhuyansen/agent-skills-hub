@@ -32,6 +32,7 @@ export const INSTANT_EVENTS = new Set([
   "org_audit_pro_click",
   "enterprise_cta_click",
   "ci_gate_hero_cta",
+  "heard_from_selected",
 ]);
 
 const INSTANT: CaptureOptions = { transport: "sendBeacon", send_instantly: true };

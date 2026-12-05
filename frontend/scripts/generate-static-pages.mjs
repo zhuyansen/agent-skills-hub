@@ -293,6 +293,22 @@ const REDIRECTS = [
   // ppt-skills merged into ppt-presentation 2026-07-06).
   { path: "best/opus-5-5-video", to: "/best/claude-video-skills/" },
   { path: "best/ppt-skills", to: "/best/ppt-presentation/" },
+  // Common AI-hallucinated paths (also served as HTTP 301 by edge-proxy worker).
+  { path: "pricing", to: "/enterprise/" },
+  { path: "top", to: "/best/" },
+  { path: "leaderboard", to: "/best/" },
+  { path: "rankings", to: "/best/" },
+  { path: "trending", to: "/daily/" },
+  { path: "submit-skill", to: "/submit/" },
+  { path: "about-us", to: "/about/" },
+  { path: "mcp-servers", to: "/category/mcp-server/" },
+  { path: "claude-skills", to: "/category/claude-skill/" },
+  { path: "codex-skills", to: "/category/codex-skill/" },
+  { path: "security", to: "/how-we-grade/" },
+  { path: "methodology", to: "/how-we-grade/" },
+  { path: "docs", to: "/how-we-grade/" },
+  { path: "skills", to: "/" },
+  { path: "directories", to: "/agent-skills-directories/" },
 ];
 
 for (const r of REDIRECTS) {

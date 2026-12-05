@@ -1,0 +1,237 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Agent Skills Hub Public API",
+    "version": "1.0.0",
+    "description": "Read-only discovery, search, security-audit, and MCP endpoints for Agent Skills Hub (agentskillshub.top), a security-graded directory of open-source AI agent skills, Claude Skills, Codex skills, and MCP servers.",
+    "contact": {
+      "name": "Agent Skills Hub (GoSailGlobal LLC)",
+      "url": "https://agentskillshub.top/contact/",
+      "email": "hello@gosailglobal.com"
+    },
+    "license": {
+      "name": "CC BY 4.0 (Catalog Metadata)",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://agentskillshub.top",
+      "description": "Production edge & static catalog"
+    }
+  ],
+  "paths": {
+    "/.well-known/search": {
+      "get": {
+        "operationId": "searchForAgents",
+        "summary": "Search indexed AI agent skills and MCP servers (Markdown response)",
+        "description": "Search for Agents endpoint returning ranked Markdown excerpts with security grades, quality scores, and install audit commands. Also supports the HTTP QUERY method (RFC 10008).",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Keywords or natural-language search query.",
+            "schema": { "type": "string", "minLength": 1 }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Optional category filter.",
+            "schema": {
+              "type": "string",
+              "enum": ["mcp-server", "claude-skill", "codex-skill", "agent-tool", "ai-skill", "llm-plugin"]
+            }
+          },
+          {
+            "name": "min_security",
+            "in": "query",
+            "required": false,
+            "description": "Minimum acceptable security grade.",
+            "schema": { "type": "string", "enum": ["safe", "caution", "unaudited", "unsafe"] }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of results (1-25, default 10).",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 25, "default": 10 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked search results in Markdown starting with `# Search results for: \"<query>\"`.",
+            "headers": {
+              "Accept-Query": {
+                "description": "Advertises supported query parameter for Search for Agents.",
+                "schema": { "type": "string", "example": "q" }
+              },
+              "x-markdown-tokens": {
+                "description": "Estimated token count for the returned Markdown document.",
+                "schema": { "type": "string" }
+              }
+            },
+            "content": {
+              "text/markdown": {
+                "schema": { "type": "string" }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or empty query parameter."
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "get": {
+        "operationId": "getMcpInfo",
+        "summary": "Remote MCP server metadata",
+        "description": "Returns transport metadata, protocol version, and available tool names for the stateless Streamable HTTP MCP server.",
+        "responses": {
+          "200": {
+            "description": "MCP server discovery metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": { "type": "string" },
+                    "title": { "type": "string" },
+                    "version": { "type": "string" },
+                    "protocolVersion": { "type": "string" },
+                    "transport": { "type": "string", "enum": ["streamable-http"] },
+                    "endpoint": { "type": "string", "format": "uri" },
+                    "serverCard": { "type": "string", "format": "uri" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "invokeMcpJsonRpc",
+        "summary": "Invoke MCP Streamable HTTP JSON-RPC 2.0",
+        "description": "Stateless MCP JSON-RPC 2.0 endpoint supporting `initialize`, `ping`, `tools/list`, and `tools/call` (`search_skills`, `audit_skill`, `get_skill_install`). No authentication required.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["jsonrpc", "method"],
+                "properties": {
+                  "jsonrpc": { "type": "string", "const": "2.0" },
+                  "id": { "type": ["string", "integer", "null"] },
+                  "method": { "type": "string", "enum": ["initialize", "ping", "tools/list", "tools/call"] },
+                  "params": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 result or error payload.",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search-index-meta.json": {
+      "get": {
+        "operationId": "getSearchIndexMeta",
+        "summary": "Static catalog freshness metadata",
+        "description": "Lightweight probe returning catalog schema version, generation timestamp, skill count, and minimum star threshold.",
+        "responses": {
+          "200": {
+            "description": "Catalog metadata snapshot.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "v": { "type": "integer" },
+                    "generated_at": { "type": "string", "format": "date-time" },
+                    "count": { "type": "integer" },
+                    "min_stars": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search-index.json": {
+      "get": {
+        "operationId": "getSearchIndex",
+        "summary": "Download full searchable catalog index",
+        "description": "Static CDN JSON index of indexed repositories with >= 5 GitHub stars, including category, stars, quality score, and rule-based security grade.",
+        "responses": {
+          "200": {
+            "description": "Searchable skill catalog array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "skills": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "f": { "type": "string", "description": "GitHub full name (owner/repo)" },
+                          "n": { "type": "string", "description": "Display name" },
+                          "c": { "type": "string", "description": "Category slug" },
+                          "s": { "type": "integer", "description": "GitHub stars" },
+                          "q": { "type": ["number", "null"], "description": "Quality score (0-100)" },
+                          "g": { "type": "string", "description": "Security grade (safe, caution, unsafe, reject, unaudited)" },
+                          "d": { "type": "string", "description": "Short description" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/mcp/server-card.json": {
+      "get": {
+        "operationId": "getMcpServerCard",
+        "summary": "MCP Server Card discovery document",
+        "responses": {
+          "200": {
+            "description": "Machine-readable MCP Server Card.",
+            "content": {
+              "application/json": { "schema": { "type": "object" } }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/agent-skills/index.json": {
+      "get": {
+        "operationId": "getAgentSkillsIndex",
+        "summary": "Agent Skills Discovery v0.2.0 manifest",
+        "responses": {
+          "200": {
+            "description": "List of site skills with SHA-256 artifact digests.",
+            "content": {
+              "application/json": { "schema": { "type": "object" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

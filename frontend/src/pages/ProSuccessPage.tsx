@@ -4,6 +4,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { useI18n } from "../i18n/I18nContext";
 import { trackEvent } from "../lib/analytics";
+import { HeardFromPrompt } from "../components/HeardFromPrompt";
 import { CLAIM_SESSION_STORAGE, isSessionId, KEY_STORAGE, NOTE_STORAGE, pollClaim } from "../lib/keyClaim";
 
 // Where Stripe sends a Pro or CI Gate buyer after paying (payment link "after payment"
@@ -130,6 +131,7 @@ export default function ProSuccessPage() {
       <main className="max-w-2xl mx-auto px-4 py-12">
         <h1 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">{zh ? "感谢支持 Agent Skills Hub" : "Thank you for supporting Agent Skills Hub"}</h1>
         {view.state === "ready" ? <Ready k={view.key} cigate={view.cigate} zh={zh} /> : <Message state={view.state} zh={zh} />}
+        <HeardFromPrompt surface="pro_success" zh={zh} />
       </main>
       <SiteFooter />
     </div>

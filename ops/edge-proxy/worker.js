@@ -19,6 +19,8 @@
 
 import { OFFICIAL_BOT_CIDRS } from "./bot-ranges.js";
 import { handleMcpRequest } from "./mcp.js";
+import { handleSearchRequest } from "./search.js";
+import { hallucinationRedirect } from "./redirects.js";
 
 // Chrome 149-162 WebMCP Origin Trial token for https://agentskillshub.top (expires 2027-03-29).
 const WEBMCP_ORIGIN_TRIAL_TOKEN = "Av4qNLcb6Jnxq9G/Vb1xVmK1nQboDSeyS/8XmOVwjvBdZnqnCdkfq+o0CugmDVMA5Dm/aodgb738bqyoFm9iiwYAAABSeyJvcmlnaW4iOiJodHRwczovL2FnZW50c2tpbGxzaHViLnRvcDo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwfQ==";
@@ -26,6 +28,8 @@ const WEBMCP_ORIGIN_TRIAL_TOKEN = "Av4qNLcb6Jnxq9G/Vb1xVmK1nQboDSeyS/8XmOVwjvBdZ
 const HOME_LINK_HEADER = [
   '</llms.txt>; rel="describedby"; type="text/plain"',
   '</index.md>; rel="alternate"; type="text/markdown"',
+  '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+  '</.well-known/agent-skills/index.json>; rel="agent-skills"; type="application/json"',
   '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
 ].join(", ");
 
@@ -310,17 +314,24 @@ function estimateTokens(markdown) {
   return String(Math.max(1, Math.ceil(markdown.length / 4)));
 }
 
+function estimateTokensHeader(body, headers) {
+  if (body !== null) return estimateTokens(body);
+  const len = Number(headers.get("Content-Length"));
+  return Number.isFinite(len) && len > 0 ? String(Math.max(1, Math.ceil(len / 4))) : null;
+}
+
 function isHomepagePath(pathname) {
   return pathname === "/" || pathname === "/index.html";
 }
 
-function appendVaryAccept(headers) {
+export function appendVaryAccept(headers) {
   const existing = headers.get("Vary");
   if (!existing) {
     headers.set("Vary", "Accept");
     return;
   }
-  if (!existing.toLowerCase().includes("accept")) {
+  const tokens = existing.split(",").map((token) => token.trim().toLowerCase());
+  if (!tokens.includes("accept")) {
     headers.set("Vary", `${existing}, Accept`);
   }
 }
@@ -337,8 +348,57 @@ async function serveMarkdownHome(request, url) {
   headers.set("Content-Type", "text/markdown; charset=utf-8");
   headers.set("Link", HOME_LINK_HEADER);
   appendVaryAccept(headers);
-  if (body !== null) headers.set("x-markdown-tokens", estimateTokens(body));
+  const tokens = estimateTokensHeader(body, headers);
+  if (tokens) headers.set("x-markdown-tokens", tokens);
   return new Response(body, { status: mdResp.status, headers });
+}
+
+function markdownTwinPath(pathname) {
+  if (pathname.endsWith(".md") || pathname.startsWith("/.well-known/") || pathname.startsWith("/audit/")) return null;
+  const clean = pathname.replace(/\/+$/, "");
+  if (!clean) return null;
+  if (clean === "/how-we-grade" || clean === "/ai-info" || clean === "/best" || clean.startsWith("/best/")) {
+    return `${clean}.md`;
+  }
+  return null;
+}
+
+async function serveMarkdownTwin(request, url, twinPath) {
+  const mdUrl = new URL(twinPath, url.origin);
+  const mdResp = await fetch(mdUrl.toString(), {
+    method: request.method,
+    headers: { "User-Agent": request.headers.get("User-Agent") || "agentskillshub-edge" },
+  });
+  if (!mdResp.ok) return null;
+  const body = request.method === "HEAD" ? null : await mdResp.text();
+  const headers = new Headers(mdResp.headers);
+  const canonicalPath = `${twinPath.slice(0, -3)}/`;
+  headers.set("Content-Type", "text/markdown; charset=utf-8");
+  headers.set("Link", `<${url.origin}${canonicalPath}>; rel="canonical"`);
+  appendVaryAccept(headers);
+  const tokens = estimateTokensHeader(body, headers);
+  if (tokens) headers.set("x-markdown-tokens", tokens);
+  return new Response(body, { status: mdResp.status, headers });
+}
+
+function wellKnownContentType(pathname) {
+  if (pathname === "/.well-known/api-catalog") return "application/linkset+json; charset=utf-8";
+  if (pathname === "/.well-known/agent-skills/index.json") return "application/json; charset=utf-8";
+  if (pathname === "/.well-known/mcp/server-card.json") return "application/json; charset=utf-8";
+  if (pathname === "/openapi.json") return "application/openapi+json; charset=utf-8";
+  if (pathname.startsWith("/.well-known/agent-skills/") && pathname.endsWith("/SKILL.md")) {
+    return "text/markdown; charset=utf-8";
+  }
+  return null;
+}
+
+function withWellKnownHeaders(pathname, response) {
+  const contentType = wellKnownContentType(pathname);
+  if (!contentType || response.status !== 200) return response;
+  const headers = new Headers(response.headers);
+  headers.set("Content-Type", contentType);
+  headers.set("Access-Control-Allow-Origin", "*");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
 /** /skill/<owner>/<repo>/ for an /audit/<owner>/<repo>/ path, else null. */
@@ -371,33 +431,60 @@ export default {
   },
 };
 
+async function finalizeNonHome(request, url, originResponse, isRead, twinPath) {
+  const moved = isRead ? await auditGoneRedirect(url, originResponse) : null;
+  if (moved) return moved;
+  let response = withWellKnownHeaders(url.pathname, originResponse);
+  if (isRead && response.status === 200 && url.pathname.endsWith(".md") && url.pathname !== "/index.md" && url.pathname !== "/skill.md") {
+    const canonicalPath = `${url.pathname.slice(0, -3)}/`;
+    const body = request.method === "HEAD" ? null : await response.text();
+    const headers = new Headers(response.headers);
+    headers.set("Content-Type", "text/markdown; charset=utf-8");
+    headers.set("Link", `<${url.origin}${canonicalPath}>; rel="canonical"`);
+    const tokens = estimateTokensHeader(body, headers);
+    if (tokens) headers.set("x-markdown-tokens", tokens);
+    return new Response(body, { status: 200, headers });
+  }
+  if (twinPath && response.status === 200) {
+    const headers = new Headers(response.headers);
+    appendVaryAccept(headers);
+    response = new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  }
+  return response;
+}
+
 async function handle(request, env, ctx) {
   const url = new URL(request.url);
   if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
     return handleMcpRequest(request, url);
   }
+  if (url.pathname === "/.well-known/search" || url.pathname === "/.well-known/search/") {
+    return handleSearchRequest(request, url);
+  }
   const isRead = request.method === "GET" || request.method === "HEAD";
-  if (isRead && isHomepagePath(url.pathname) && prefersMarkdown(request.headers.get("Accept"))) {
+  const redirectResp = isRead ? hallucinationRedirect(url) : null;
+  if (redirectResp) return redirectResp;
+
+  const wantsMarkdown = isRead && prefersMarkdown(request.headers.get("Accept"));
+  if (wantsMarkdown && isHomepagePath(url.pathname)) {
     const mdResponse = await serveMarkdownHome(request, url);
     if (mdResponse) {
       scheduleTelemetry(env, ctx, request, url, mdResponse);
       return mdResponse;
     }
   }
+  const twinPath = markdownTwinPath(url.pathname);
+  if (wantsMarkdown && twinPath) {
+    const twinResp = await serveMarkdownTwin(request, url, twinPath);
+    if (twinResp) {
+      scheduleTelemetry(env, ctx, request, url, twinResp);
+      return twinResp;
+    }
+  }
 
   const originResponse = await fetch(request);
   if (!isHomepagePath(url.pathname)) {
-    const moved = isRead ? await auditGoneRedirect(url, originResponse) : null;
-    let response = moved || originResponse;
-    if (isRead && !moved && response.status === 200 && url.pathname.endsWith(".md") && url.pathname !== "/index.md" && url.pathname !== "/skill.md") {
-      const canonicalPath = `${url.pathname.slice(0, -3)}/`;
-      const body = request.method === "HEAD" ? null : await response.text();
-      const headers = new Headers(response.headers);
-      headers.set("Content-Type", "text/markdown; charset=utf-8");
-      headers.set("Link", `<${url.origin}${canonicalPath}>; rel="canonical"`);
-      if (body !== null) headers.set("x-markdown-tokens", estimateTokens(body));
-      response = new Response(body, { status: 200, headers });
-    }
+    const response = await finalizeNonHome(request, url, originResponse, isRead, twinPath);
     scheduleTelemetry(env, ctx, request, url, response);
     return response;
   }

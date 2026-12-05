@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "search-skills",
+      "type": "skill-md",
+      "description": "Search AgentSkillsHub's security-graded directory of open-source AI agent skills, Claude Skills, Codex skills, and MCP servers with category, star, quality, and security-grade filters.",
+      "url": "/.well-known/agent-skills/search-skills/SKILL.md",
+      "digest": "sha256:6cc2916493823ee26850e1eaf80c137f6b4dab6676199370b17ed2fdc0a36391"
+    },
+    {
+      "name": "audit-skill",
+      "type": "skill-md",
+      "description": "Check the rule-based security grade (safe, caution, unsafe, reject, unaudited) and quality score of any GitHub AI agent skill or MCP server before installing it.",
+      "url": "/.well-known/agent-skills/audit-skill/SKILL.md",
+      "digest": "sha256:fd645289196f7a7657e359478849f50a1820ad6439364edd123b812592802589"
+    },
+    {
+      "name": "install-skill",
+      "type": "skill-md",
+      "description": "Retrieve pre-install security verification commands and safe install instructions for an indexed AI agent skill or MCP server on AgentSkillsHub.",
+      "url": "/.well-known/agent-skills/install-skill/SKILL.md",
+      "digest": "sha256:4cdd3637a92f263499dcc039b25f2bf9075d9e60c4074f490f23936321942839"
+    }
+  ]
+}

@@ -9,7 +9,10 @@ Directory of 267,000+ open-source AI agent skills, Claude Skills, and MCP server
 - [ai-info](https://agentskillshub.top/ai-info/): signed, machine-readable company & platform facts (entity BRICKAI / GoSailGlobal LLC, catalog & security-grading scale, 44 published rules, Zenodo DOI `10.5281/zenodo.21292799`, key update dates)
 - [skill.md](https://agentskillshub.top/skill.md): teaches an agent to search, audit, and install skills with the security grade checked BEFORE installing
 - [llms-full.txt](https://agentskillshub.top/llms-full.txt): the full text of every scenario guide, comparison, category, blog post and key page in one file, as a non-JS crawler reads it
-- [index.md](https://agentskillshub.top/index.md): low-token Markdown homepage overview
+- [index.md](https://agentskillshub.top/index.md): low-token Markdown homepage overview (also served on `/` via `Accept: text/markdown`)
+- [Search for Agents](https://agentskillshub.top/.well-known/search?q=mcp): Markdown search API (`GET` / `QUERY` with `?q=<query>`, `Accept-Query: q`)
+- [Agent Skills Discovery v0.2.0](https://agentskillshub.top/.well-known/agent-skills/index.json): SHA-256 verified site skills (`search-skills`, `audit-skill`, `install-skill`)
+- [RFC 9727 API Catalog](https://agentskillshub.top/.well-known/api-catalog) & [OpenAPI 3.1 spec](https://agentskillshub.top/openapi.json): machine-readable catalog of public read-only API & MCP endpoints
 - [Remote Streamable HTTP MCP](https://agentskillshub.top/mcp) ([discovery card](https://agentskillshub.top/.well-known/mcp/server-card.json)): zero-install JSON-RPC MCP endpoint (`claude mcp add --transport http agentskillshub https://agentskillshub.top/mcp`) — tools: `search_skills`, `audit_skill`, `get_skill_install`
 - Local MCP server: `npx -y @agentskillshub/mcp` — tools: search_skills, audit_skill, get_skill_install
 - CLI: `npx @agentskillshub/cli search <query>` — static CDN index, works offline after first run
