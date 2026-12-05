@@ -1,6 +1,7 @@
 import { useI18n } from "../i18n/I18nContext";
 import type { CategoryCount, SkillsQueryParams } from "../types/skill";
-import { getScoreColor } from "./ScoreBadge";
+import { getTierBadgeColor } from "./ScoreBadge";
+import { QUALITY_TIERS, TIER_LETTERS, tierRange } from "../lib/scoreTiers.mjs";
 
 interface Props {
   params: SkillsQueryParams;
@@ -8,8 +9,6 @@ interface Props {
   categories: CategoryCount[];
 }
 
-const TIERS = ["S", "A", "B", "C", "D"] as const;
-const TIER_SCORES = [80, 65, 50, 35, 0]; // minimum score for each tier
 const STAR_PRESETS = [
   { label: "100+", value: 100 },
   { label: "500+", value: 500 },
@@ -45,7 +44,9 @@ export function FilterSidebar({ params, onUpdate, categories }: Props) {
           {t("filter.qualityGrade")}
         </h4>
         <div className="space-y-1">
-          {TIERS.map((tier, i) => (
+          {/* Quality Score tiers (lib/scoreTiers.mjs), the same table the filter queries. "Q" as on
+              the quality badges: the S of a Score badge starts at 90, this one at quality 80. */}
+          {TIER_LETTERS.map((tier) => (
             <label
               key={tier}
               className="flex items-center gap-2 py-1 px-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer transition-colors"
@@ -56,11 +57,11 @@ export function FilterSidebar({ params, onUpdate, categories }: Props) {
                 onChange={() => toggleTier(tier)}
                 className="w-3.5 h-3.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
               />
-              <span className={`px-1.5 py-0.5 text-[10px] font-bold rounded ${getScoreColor(TIER_SCORES[i])}`}>
+              <span className={`px-1.5 py-0.5 text-[10px] font-bold rounded ${getTierBadgeColor(tier)}`}>
                 {tier}
               </span>
               <span className="text-xs text-gray-500 dark:text-gray-400">
-                {tier === "S" ? "≥80" : tier === "A" ? "65-79" : tier === "B" ? "50-64" : tier === "C" ? "35-49" : "<35"}
+                Q {tierRange(tier, QUALITY_TIERS)}
               </span>
             </label>
           ))}

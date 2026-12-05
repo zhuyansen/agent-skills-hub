@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useI18n } from "../i18n/I18nContext";
 import { useQuickSearch } from "../hooks/useQuickSearch";
 import { trackEvent } from "../lib/analytics";
-import { readCatalogCounts } from "../lib/catalogCounts";
+import { catalogTotal, readCatalogCounts } from "../lib/catalogCounts";
 import type { Skill, Stats } from "../types/skill";
 
 interface Guide {
@@ -61,7 +61,6 @@ const BUILD_COUNTS = readCatalogCounts();
 /** Stand-ins for a page without the build's counts (the dev server, or a build whose
  *  counting step failed), near the live ones on 11-02 (258,645 / 95,449 / 34,347 / 67,116). */
 const FALLBACK_COUNTS = {
-  total: 287_000,
   mcp: 105_000,
   claude: 39_000,
   agent: 74_000,
@@ -136,7 +135,7 @@ export function HeroSection({ stats, onSearch }: Props) {
     else search.move(e.key === "ArrowDown" ? 1 : -1);
   };
 
-  const totalSkills = stats?.total_skills ?? BUILD_COUNTS?.total ?? FALLBACK_COUNTS.total;
+  const totalSkills = catalogTotal(stats?.total_skills);
   const countDisplay = `${Math.floor(totalSkills / 1000).toLocaleString()},000+`;
 
   const mcpCount = categoryCount(stats, "mcp-server", FALLBACK_COUNTS.mcp);

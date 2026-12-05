@@ -15,6 +15,9 @@ import {
 import { normalizeGitHubInput } from "../lib/auditScan";
 import { isCompleteEmail, submitEnterpriseLead } from "../lib/enterpriseLead";
 import { trackEvent } from "../lib/analytics";
+import { catalogTotal } from "../lib/catalogCounts";
+import { RULE_COUNT } from "../lib/howWeGradeMeta.mjs";
+import { useStats } from "../hooks/useStats";
 import { HomepageSponsorRail } from "../components/HomepageSponsorRails";
 import { LEFT_SPONSORS, RIGHT_SPONSORS, TOTAL_SPONSOR_SLOTS } from "../data/sponsors";
 
@@ -42,6 +45,7 @@ function isFastTrackLocation(hash: string, search: string): boolean {
 export function SubmitPage() {
   const { lang } = useI18n();
   const isZh = lang === "zh";
+  const { stats } = useStats(); // the home page's count, from the same source
   const location = useLocation();
   const [repoUrl, setRepoUrl] = useState("");
   const [urlTouched, setUrlTouched] = useState(false);
@@ -532,9 +536,9 @@ export function SubmitPage() {
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
-                { value: "287K+", label: isZh ? "已索引工具" : "Skills Indexed" },
+                { value: catalogTotal(stats?.total_skills).toLocaleString("en-US"), label: isZh ? "已索引工具" : "Skills Indexed" },
                 { value: "20K+", label: isZh ? "月活开发者" : "Monthly Developers" },
-                { value: "44", label: isZh ? "静态安全规则" : "Security Rules" },
+                { value: String(RULE_COUNT), label: isZh ? "静态安全规则" : "Security Rules" },
                 { value: "8h", label: isZh ? "同步刷新周期" : "Refresh Cadence" },
               ].map((stat) => (
                 <div
