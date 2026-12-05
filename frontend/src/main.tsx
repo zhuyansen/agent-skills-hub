@@ -7,6 +7,7 @@ import "@fontsource-variable/inter/index.css"; // self-hosted Inter (bundled; wo
 import "./index.css";
 import App from "./App.tsx";
 import { rememberPrerenderedPage } from "./lib/prerenderedMeta";
+import { shouldReloadForMissingChunk } from "./lib/chunkReload.mjs";
 import { registerWebMcpTools } from "./lib/webmcp";
 
 // ── Resilience against browser translation extensions ────────────────────────
@@ -43,16 +44,10 @@ if (typeof Node === "function" && Node.prototype) {
 // the browser's 10-minute cache) then asks for a lazy chunk that is gone, and the page shows
 // "Failed to fetch dynamically imported module". Vite fires vite:preloadError for that;
 // reload once so the browser fetches the new index.html. If it fails again within 30
-// seconds, or sessionStorage is unavailable to remember the reload, let the error show
-// instead of looping.
+// seconds, or sessionStorage cannot remember the reload, let the error show instead of
+// looping (lib/chunkReload.mjs).
 window.addEventListener("vite:preloadError", (event) => {
-  const key = "ash:chunk-reload-at";
-  try {
-    if (Date.now() - (Number(sessionStorage.getItem(key)) || 0) < 30_000) return;
-    sessionStorage.setItem(key, String(Date.now()));
-  } catch {
-    return;
-  }
+  if (!shouldReloadForMissingChunk(() => window.sessionStorage)) return;
   event.preventDefault();
   window.location.reload();
 });

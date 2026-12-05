@@ -9,15 +9,23 @@
  * before, about 45 people clicked "Try Again" on that screen (PostHog); how many of them were
  * this case is not known, since the screen reported nothing.
  *
- * installStorageFallback() gives such a window an in-memory Storage, so every reader, ours or a
- * library's, gets a store that works for the tab's lifetime. readStored / writeStored /
- * removeStored are for code that runs while rendering: they never throw, whatever the window does.
+ * installStorageFallback() gives such a window an in-memory Storage, so a read of
+ * window.localStorage, ours or a library's, gets a store that works until the page is left or
+ * reloaded. readStored / writeStored / removeStored are for code that runs while rendering:
+ * they never throw, whatever the window does.
+ *
+ * It does not make such a browser a normal one. Chromium refuses Web Locks wherever it refuses
+ * storage, which stopped every database request until lib/supabase.ts learned to go without
+ * the lock; and whatever relied on storage surviving a reload must ask isMemoryStorage()
+ * (lib/chunkReload.mjs does).
  */
 
-/** A Storage that lives in memory: same methods, gone when the tab closes. */
+const memoryStorages = new WeakSet();
+
+/** A Storage that lives in memory: same methods, gone when the page is left or reloaded. */
 export function createMemoryStorage() {
   const items = new Map();
-  return {
+  const storage = {
     get length() {
       return items.size;
     },
@@ -27,7 +35,12 @@ export function createMemoryStorage() {
     removeItem: (key) => void items.delete(String(key)),
     clear: () => items.clear(),
   };
+  memoryStorages.add(storage);
+  return storage;
 }
+
+/** Whether this storage is the in-memory stand-in: it forgets everything on a reload. */
+export const isMemoryStorage = (storage) => memoryStorages.has(storage);
 
 const KINDS = ["localStorage", "sessionStorage"];
 

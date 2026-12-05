@@ -45,7 +45,8 @@
     "test:browse": "node --test scripts/browse-pages.test.mjs",
     "test:roles": "node --test scripts/role-stacks.test.mjs",
     "test:agent-ready": "node --test scripts/agent-skills-discovery.test.mjs",
-    "test:storage": "node --test scripts/safe-storage.test.mjs",
+    "test:storage": "node --test scripts/safe-storage.test.mjs scripts/chunk-reload.test.mjs",
+    "test:error-report": "node --test scripts/error-chunk.test.mjs",
     "test:first-paint": "node --test scripts/ssr-shell.test.mjs scripts/entry-memory.test.mjs"
   },
   "dependencies": {
