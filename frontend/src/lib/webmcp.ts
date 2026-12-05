@@ -111,13 +111,18 @@ function scoreEntry(item: IndexEntry, tokens: string[]): number {
   return hits * 1000 + Math.log10(Math.max(item.s, 1) + 1) * 50 + (item.q ?? 0);
 }
 
+/** Quality scores arrive with up to 13 decimals; agents get the whole number the site shows. */
+function wholeScore(q: number | null | undefined): number | null {
+  return typeof q === "number" && Number.isFinite(q) ? Math.round(q) : null;
+}
+
 function formatSkillSummary(item: IndexEntry): Record<string, unknown> {
   return {
     repo: item.f,
     name: item.n,
     category: item.c ?? "uncategorized",
     stars: item.s,
-    quality_score: item.q ?? null,
+    quality_score: wholeScore(item.q),
     security_grade: item.g ?? "unaudited",
     description: item.d ?? "",
     url: `${SITE_URL}/skill/${item.f}/`,
@@ -164,7 +169,7 @@ async function executeAuditSkill(input: Record<string, unknown>, ctx?: WebMcpExe
     repo: match.f,
     found: true,
     security_grade: match.g ?? "unaudited",
-    quality_score: match.q ?? null,
+    quality_score: wholeScore(match.q),
     stars: match.s,
     audit_url: `${SITE_URL}/audit/${match.f}/`,
     skill_url: `${SITE_URL}/skill/${match.f}/`,

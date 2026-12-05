@@ -9,7 +9,7 @@
   "serverInfo": {
     "name": "agentskillshub",
     "title": "Agent Skills Hub MCP Server",
-    "version": "0.3.0"
+    "version": "1.0.0"
   },
   "transport": {
     "type": "streamable-http",
@@ -17,13 +17,6 @@
   },
   "capabilities": {
     "tools": {
-      "listChanged": false
-    },
-    "resources": {
-      "subscribe": false,
-      "listChanged": false
-    },
-    "prompts": {
       "listChanged": false
     }
   },
@@ -34,19 +27,92 @@
   "tools": [
     {
       "name": "search_skills",
-      "description": "Find open-source AI agent skills and MCP servers by natural-language query with optional category, platform, star, quality, and security grade filters."
+      "title": "Search Agent Skills",
+      "description": "Search AgentSkillsHub's security-graded directory of AI agent skills, Claude skills, and MCP servers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keywords or use case to search for."
+          },
+          "category": {
+            "type": "string",
+            "description": "Optional category such as mcp-server, claude-skill, codex-skill, or agent-tool."
+          },
+          "min_security": {
+            "type": "string",
+            "enum": [
+              "safe",
+              "caution",
+              "unaudited",
+              "unsafe"
+            ],
+            "description": "Minimum acceptable security grade."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "description": "Maximum number of results to return (default: 10)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     },
     {
       "name": "audit_skill",
-      "description": "Run a free security trust check for a skill returning security grade (safe, caution, unsafe, reject, unaudited), plain-English verdict, and quality score."
+      "title": "Audit Skill Security",
+      "description": "Look up the rule-based security grade (safe, caution, unsafe, reject, or unaudited) and quality score for a GitHub skill repo.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "GitHub repository in 'owner/repo' format or GitHub URL."
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     },
     {
       "name": "get_skill_install",
-      "description": "Get install commands and a pre-install safety verification checklist for an indexed skill."
-    },
-    {
-      "name": "pro_search",
-      "description": "Deep search across the full README text of the indexed catalog, with category and security-grade filters (requires ASH_PRO_KEY)."
+      "title": "Get Skill Install Commands",
+      "description": "Return CLI audit and install commands plus safety notes for a GitHub AI agent skill or MCP server.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "description": "GitHub repository in 'owner/repo' format."
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     }
   ],
   "packages": [
@@ -56,8 +122,9 @@
       "version": "0.3.0",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "description": "Local stdio server with the same three tools, plus pro_search (deep search across full README text) when ASH_PRO_KEY is set. pro_search is not served by the remote endpoint."
     }
   ],
-  "instructions": "Connect directly via MCP Streamable HTTP at https://agentskillshub.top/mcp (no authentication required; e.g. `claude mcp add --transport http agentskillshub https://agentskillshub.top/mcp`), or run the local stdio server via `npx -y @agentskillshub/mcp` (supports optional ASH_PRO_KEY for pro_search)."
+  "instructions": "Connect directly via MCP Streamable HTTP at https://agentskillshub.top/mcp (no authentication required; e.g. `claude mcp add --transport http agentskillshub https://agentskillshub.top/mcp`). The remote server exposes search_skills, audit_skill and get_skill_install. The local stdio server (`npx -y @agentskillshub/mcp`) adds pro_search when ASH_PRO_KEY is set."
 }
