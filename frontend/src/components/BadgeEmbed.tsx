@@ -87,7 +87,7 @@ export function BadgeEmbed({ skill }: Props) {
         </span>
       </div>
       <div className="flex items-start gap-2 bg-gray-900 dark:bg-gray-950 rounded-lg pl-4 pr-2 py-2.5">
-        <code className="flex-1 text-xs text-green-400 font-mono whitespace-pre-wrap break-all select-all">
+        <code className="flex-1 min-w-0 text-xs text-green-400 font-mono whitespace-pre-wrap wrap-anywhere select-all">
           {snippet}
         </code>
         <button
