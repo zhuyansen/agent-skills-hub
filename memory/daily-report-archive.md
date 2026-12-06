@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-06
+1. JamesDimachkie/make-the-film — 🆕 用编程智能体根据创意简报制作音画同步短片和动态影像（522★ 74.3/day）
+2. ethanplusai/designtaste — 🆕 接入免鉴权网页设计灵感 MCP，帮智能体生成并分享情绪板（86★ 29.2/day）
+3. svetlovtech/capsa — 🆕 通过 MCP 接入 HelixDB 知识库，无需大模型即可语义检索记忆（46★ 13.4/day）
+4. Firmable/firmable-mcp-gtm-skills — 🆕 提供 22 项 B2B 增长技能，支持客户背调、相似客群与 CRM 核查（151★ 12.6/day）
+5. PriorLabs/autofit — 结合 TabPFN-4 在 Claude Code 内自动构建高精度表格预测模型（166★ 8.4/day）
+6. matheusmongarde/pagecraft — 🆕 可视化编辑 Claude Code 落地页，鼠标改版不耗 token 再按需唤起 AI（61★ 7.8/day）
+7. AIDotNet/Octopus — 集中调度 61 种编程智能体，提供工作树隔离、沙盒与端到端加密（181★ 7.5/day）
+8. EveningStudy/verre — 🆕 用 14MB 轻量原生界面统一操控 22 种编程智能体并支持手机遥控（90★ 7.0/day）
+9. 0xTaoZ/onebrain-rooms — 🆕 让多款编程智能体在 Mac 群聊协作并共享基于 Git 的增量记忆（63★ 6.0/day）
+10. floci-io/floci-ui — 提供 Web 控制台与 MCP 服务，本地模拟 AWS 等四大云环境供调试（554★ 2.6/day）
+🎯 今日趋势：去重后的 93 个候选里，**多智能体统一调度与共享记忆**持续升温，同时设计灵感、表格建模与本地云仿真正加速变成 MCP 与技能插件。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 159 个日期段，比对 1,566 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 97 条、去重后 93 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 27 个。**代码硬规则剔除**：Spymcconnector/hyperframes-studio-plus：名字或描述像破解 / 激活 / 外挂类诱饵；ammarkassabli/ai-site-cloner：刷星嫌疑：作者 0 粉、其余仓库最高 0★，94★ 只有 0 个 fork；guluguludog0-commits/officepals：刷星嫌疑：作者 1 粉、其余仓库最高 2★，69★ 只有 0 个 fork；5 个 security_grade 为 unknown。**模型排除项**：①okimesem1983/blender-ai-mcp-addon（232★ 138.7/day）：账号仅 1 个公开仓库且 0 粉，live_stars 高达 1209 却只有 3 个 fork，同时描述堆砌多个模型和工具名，刷星嫌疑高；②CityChampionBoutique/orca-community（210★ 91.3/day）：描述写明为 Orca 的社区 fork，且作者 0 粉、其余仓库全为 0 星（[0, 0, 0]）、0 个 issue，属搬运且有刷星嫌疑；③AvalancheTurkey/Claude-BugHunter-Lite（210★ 91.3/day）：描述写明为 Claude-BugHunter 的社区 fork，且作者 0 粉、其余仓库为 0 星、0 个 issue，与前项特征高度雷同；④Beingmogutter/t3code-extended（208★ 90.5/day）：描述写明为 t3code 的社区 fork，作者 0 粉、其余仓库全为 0 星（[0, 0, 0]）且 0 个 issue，搬运与刷星特征明显；⑤scrolltide/ai-studio-skill（554★ 43.7/day）：作者仅有 13 粉且其余仓库最高仅 4 星（[4, 2, 2]），此库在 12.7 天内涨至 662★，符合单一仓库突然爆星特征；⑥846652073ab-eng/agent-event-hooks（66★ 17.6/day）：作者仅 2 粉且其余仓库为 [1, 0] 星，0 个 issue 却有 85★ 和 50 fork，账号名与互动比例异常；⑦gracelungu/cosprite（103★ 15.5/day）：描述仅 5 个词过于空泛，且作者其余仓库最高仅 8 星（[8, 4, 3]），此库突然涨至 103★；⑧ArnasDon/wacrm（2944★ 12.6/day）：描述为自托管 WhatsApp CRM 模板，与 AI 智能体或 MCP 无关，且作者其余仓库仅 [2, 1, 1] 星却有 3345★；⑨ScienceGradient/shoal（67★ 11.7/day）：组织账号仅 2 粉且名下只有这 1 个仓库（无其他项目），同时项目描述过于笼统；⑩wc4440222/google-ai-offer-subscription（139★ 10.5/day）：用于在 root 安卓模拟器上通过 Play Billing 订阅 Google AI 隐藏优惠，涉及规避平台风控规则；11.isaiahagi/roblox-ai（315★ 6.4/day）：作者其余 50 个仓库最高仅 6 星（[6, 3, 3]），此库突然涨至 333★ 且 0 个 issue，存在刷星嫌疑；12.hazemdawahi/fewer（54★ 5.8/day）：作者仅 1 粉、其余仓库全为 0 星（[0, 0]）且 0 个 issue，缺乏可信的使用痕迹；13.fleetlayer/fleetlayer（37★ 3.6/day）：组织账号仅 1 粉且其余仓库最高仅 1 星（[1, 0, 0]），仅有 1 个 issue，刷星或冷启动虚高嫌疑较大；14.LittleChenLiya/teamlead（68★ 3.1/day）：作者仅 7 粉、其余 292 个仓库最高仅 1 星（[1, 1, 0]），68★ 下仅有 2 个 fork。**轻红旗**（保留）：JamesDimachkie/make-the-film：组织账号仅 7 粉且 0 个 issue，但有 62 个 fork 且名下另有 34★ 仓库；svetlovtech/capsa：仅 1 个 fork 且其余仓库个位数星，但 46★ 属正常体量且有 54 个 open issue、32 粉；Firmable/firmable-mcp-gtm-skills：165★ 下仅 2 个 fork 且组织仅 7 粉，但有 10 个 issue 且 2022 年建号另有 61★ 项目；EveningStudy/verre：作者仅 4 粉，但 2023 年老号另有 336★ 项目且本库有 13 fork、3 issue；0xTaoZ/onebrain-rooms：0 个 issue 且仅 3 个 fork，但作者有 55 个仓库且另有 23★ 项目。🆕 判定＝created_at 距今 14 天内：make-the-film（7.0 天）、designtaste（2.9 天）、capsa（3.4 天）、firmable-mcp-gtm-skills（11.9 天）、pagecraft（7.8 天）、verre（12.9 天）、onebrain-rooms（10.6 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-05
 1. simplexai-labs/linger — 运行全本地开源个人智能体，兼顾模型协同效率与数据自主掌控（6109★ 242.8/day）
 2. browser-use/video-use — 调用编程智能体自动化剪辑视频，大幅降低重复性成片制作成本（31929★ 134.6/day）
