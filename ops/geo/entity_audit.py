@@ -124,7 +124,7 @@ def audit_entity_home() -> dict[str, Any]:
             "has_disambiguation_dev": "agentskillshub.dev" in html,
             "has_doi_21292799": "10.5281/zenodo.21292799" in html,
             "has_doi_24387073": "10.5281/zenodo.24387073" in html,
-            "has_wikidata_q141986406": "Q141986406" in html,
+            "has_retired_wikidata_link": "wikidata.org/wiki/Q141986406" in html or "wikidata.org/wiki/Q141735092" in html,
         }
         pages.append(page_info)
         if url == f"{SITE}/":
@@ -165,44 +165,48 @@ def audit_entity_home() -> dict[str, Any]:
     }
 
 
+# Wikidata deleted both items on 2026-12-05T00:32Z ("Does not meet the notability policy"). A new item waits for
+# independent coverage (maintenance rule 1 in jasonzhu.ai's entity-consistency-sop.md), so a missing item is the
+# expected answer and not a fault. The node keeps asking: an item that answers again was re-created by someone,
+# and the sameAs links (entity_edges.py rule 14) and the fact sources then need a decision.
+WIKIDATA_RETIRED = {"organization": "Q141986406", "dataset": "Q141735092"}
+WIKIDATA_RETIRED_ON = "2026-12-05"
+
+
 def audit_wikidata() -> dict[str, Any]:
-    qids = {"organization": "Q141986406", "dataset": "Q141735092"}
     items = {}
-    all_alive = True
-    for role, qid in qids.items():
+    for role, qid in WIKIDATA_RETIRED.items():
         code, _, body = http_get(f"https://www.wikidata.org/w/api.php?action=wbgetentities&ids={qid}&format=json")
-        if code != 200:
+        try:
+            ent = json.loads(body).get("entities", {}).get(qid) if code == 200 else None
+        except ValueError:
+            ent = None
+        if not isinstance(ent, dict):  # could not ask, or an answer that does not name the item: not "deleted"
             items[role] = {"qid": qid, "status": "UNKNOWN", "http_status": code}
-            all_alive = False
-            continue
-        ent = json.loads(body).get("entities", {}).get(qid, {})
-        missing = "missing" in ent
-        claims = sorted(ent.get("claims", {}).keys())
-        sitelinks = list(ent.get("sitelinks", {}).keys())
-        if missing:
-            all_alive = False
-        gaps = []
-        if role == "organization":
-            for prop, label in [("P112", "founder"), ("P2037", "GitHub_username")]:
-                if prop not in claims:
-                    gaps.append(f"{prop}:{label}")
-            p856_refs = sum(len(c.get("references", [])) for c in ent.get("claims", {}).get("P856", []))
-            if p856_refs < 2:
-                gaps.append(f"P856:refs<2(now={p856_refs})")
-        items[role] = {
-            "qid": qid,
-            "alive": not missing,
-            "label_en": ent.get("labels", {}).get("en", {}).get("value"),
-            "claims_count": len(claims),
-            "claims": claims,
-            "sitelinks_count": len(sitelinks),
-            "recommended_additions": gaps,
-        }
-    has_gaps = any(items[r].get("recommended_additions") for r in items)
+        elif "missing" in ent:
+            items[role] = {"qid": qid, "status": "DELETED", "alive": False}
+        else:
+            items[role] = {
+                "qid": qid,
+                "status": "BACK",
+                "alive": True,
+                "label_en": ent.get("labels", {}).get("en", {}).get("value"),
+                "claims_count": len(ent.get("claims", {})),
+                "sitelinks_count": len(ent.get("sitelinks", {})),
+            }
+    states = {i["status"] for i in items.values()}
+    if "UNKNOWN" in states:
+        status = "UNKNOWN"
+    elif "BACK" in states:
+        status = "REVIEW_ITEM_BACK"
+    else:
+        status = f"RETIRED_{WIKIDATA_RETIRED_ON}"
     return {
         "node": "2_Wikidata_Knowledge_Graph",
-        "status": ("PARTIAL_NEEDS_REINFORCEMENT" if has_gaps else "VERIFIED") if all_alive else "DEGRADED",
+        "status": status,
         "items": items,
+        "note": ("Wikidata 2026-12-05 删了这两个条目（不符合收录标准），查不到是预期结果，不算故障；"
+                 "有独立报道前不重建。哪个条目又能查到了，说明有人重建，要决定 sameAs 和事实来源加不加回来。"),
     }
 
 

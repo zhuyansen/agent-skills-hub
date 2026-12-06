@@ -28,6 +28,11 @@ The rules, checked on the live pages:
      Skills Hub organization on /ai-info/ had 3 fewer than on the home page and no rule saw it). The reference
      set is the one most pages carry, the home page's on a tie; pages that differ from it are findings. The
      founder's Person is left to rule 2, which compares it with jasonzhu.ai, unless jasonzhu.ai cannot be read.
+     Retired links (rule 14) are left out of the comparison, so a page that already dropped one is not drift.
+ 14. no node lists a sameAs link that has been retired (RETIRED_SAME_AS). Wikidata deleted the product's item
+     and the 130K dataset's on 2026-12-05 for notability; a sameAs that points at a deleted item says "the same
+     thing as nothing". The frozen home page and the pages copied from its shell keep the links until the
+     freeze ends, so their findings are held as frozen.
 
 Which pages: every page template in the sitemaps. Until 2026-11-27 only the four main pages and the blog posts
 were read, so the 11-26 「9 条都过」 covered 12 pages while 36 scenario and Blue Book pages still carried an
@@ -83,13 +88,14 @@ LOC = re.compile(r"<loc>\s*([^<\s]+)\s*</loc>", re.I)
 META = re.compile(r"<meta\b[^>]*>", re.I)
 ATTR = re.compile(r'([\w:-]+)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')')
 LOG = "jasonzhu.ai: ops/geo/ENTITY-GRAPH-ITERATION-LOG.md（v2.6）"
-RULES = 13
+RULES = 14
 BLOG_INDEXES = frozenset({"/blog/", "/blog/zh/"})
 
 # The GIGALinks controlled experiment (ops/geo/experiments.json, gigalinks-agentskillshub) keeps these pages as they
 # were until its last readout on 2027-01-01: every /best/ page, the brand questions' target pages and /stats/.
 # /daily/ shares its template with the daily pages, and every page served from the SPA shell (frontend/index.html,
-# frozen with /; such a page carries <div id="root">) keeps the shell's twitter:site and the founder's aliases:
+# frozen with /; such a page carries <div id="root">) keeps the shell's twitter:site, the founder's aliases and
+# the retired sameAs links (rule 14):
 # the categories, the Blue Book, /submit/ and the other shell pages that do not write their own. Their fixes wait on branch FROZEN_BRANCH,
 # to merge on 2027-01-02. Until then a finding there is listed as frozen; from then on it is an issue, merged or not.
 FROZEN_UNTIL = date(2027, 1, 1)
@@ -98,6 +104,14 @@ FROZEN_PAGES = frozenset({"/", "/zh/", "/how-we-grade/", "/analyzer/", "/agent-s
                           "/blog/securing-117k-ai-skills/"})
 FROZEN_PREFIXES = ("/best/", "/daily/")
 SHELL_MARK = re.compile(r'<div[^>]+id=["\']root["\']', re.I)
+
+# sameAs links that stopped resolving (rule 14). Wikidata deleted both items on 2026-12-05T00:32Z, reason
+# "Does not meet the notability policy". A new item waits for independent coverage (maintenance rule 1 in
+# jasonzhu.ai's entity-consistency-sop.md); add a link here when one is retired, never just delete it from a page.
+RETIRED_SAME_AS = frozenset({
+    "https://www.wikidata.org/wiki/Q141986406",   # Agent Skills Hub (the Organization)
+    "https://www.wikidata.org/wiki/Q141735092",   # AI Agent Skills Security Grades (130K), the Dataset
+})
 
 # The Person's sameAs on jasonzhu.ai on 2026-11-25; used only when that page cannot be read.
 FALLBACK_PROFILES = frozenset({
@@ -135,6 +149,9 @@ FIX = {
         "改 frontend/index.html、frontend/scripts/generate-*.mjs、frontend/scripts/sub-skills.mjs 和 frontend/public/blog/",
     13: "同一个 @id 在每页的 sameAs 要一样：ASH 机构的 sameAs 由 frontend/scripts/ash-org-ld.mjs 统一给出，"
         "别的节点照多数页面（平手时照首页）那份改",
+    14: "把这条已经失效的链接从 sameAs 里拿掉（Wikidata 2026-12-05 删了这两个条目）。"
+        "改 frontend/scripts/ash-org-ld.mjs、frontend/scripts/generate-static-pages.mjs；首页 frontend/index.html 是冻结页，"
+        "改在分支 entity/gigalinks-frozen-fixes 上",
 }
 
 HttpGet = Callable[..., tuple[int, dict[str, str], str]]
@@ -223,6 +240,8 @@ def check_pages(pages: dict[str, str], profiles: set[str] | None, blog_paths: se
             same = [str(u) for u in as_list(n.get("sameAs"))]
             if "Person" not in t and set(same) & known:
                 add(1, page, label, "sameAs 里有本人的档案：" + "、".join(sorted(set(same) & known)))
+            if set(same) & RETIRED_SAME_AS:
+                add(14, page, label, "sameAs 里有已经失效的链接：" + "、".join(sorted(set(same) & RETIRED_SAME_AS)))
             if "Person" in t:
                 if nid == PERSON and same and profiles is not None and set(same) != set(profiles):
                     extra, missing = sorted(set(same) - set(profiles)), sorted(set(profiles) - set(same))
@@ -281,14 +300,16 @@ def check_pages(pages: dict[str, str], profiles: set[str] | None, blog_paths: se
 def same_as_drift(nodes_by_page: dict[str, list[dict[str, Any]]], person_checked: bool) -> list[tuple[str, str, str]]:
     """Rule 13: (page, @id, detail) for every page whose sameAs for an @id differs from the reference set, the
     one most pages carry (the home page's on a tie, else the larger). Nodes without sameAs are references and
-    are skipped. The founder's Person is rule 2's while jasonzhu.ai can be read."""
+    are skipped. The founder's Person is rule 2's while jasonzhu.ai can be read. Retired links are rule 14's
+    and are left out, so pages that have and have not dropped one yet still compare equal."""
     sets: dict[str, dict[str, frozenset[str]]] = {}
     for page, nodes in nodes_by_page.items():
         for n in nodes:
             nid, same = str(n.get("@id") or ""), as_list(n.get("sameAs"))
-            if not nid or not same or (nid == PERSON and person_checked):
+            live = {str(u) for u in same} - RETIRED_SAME_AS
+            if not nid or not live or (nid == PERSON and person_checked):
                 continue
-            sets.setdefault(nid, {})[page] = sets.get(nid, {}).get(page, frozenset()) | {str(u) for u in same}
+            sets.setdefault(nid, {})[page] = sets.get(nid, {}).get(page, frozenset()) | live
     out = []
     for nid, by_page in sorted(sets.items()):
         if len(set(by_page.values())) < 2:
@@ -326,7 +347,8 @@ def shell_person_block(home: str) -> str:
 
 def hold_frozen(result: dict[str, Any], pages: dict[str, str], today: date) -> dict[str, Any]:
     """Move the findings the freeze holds back from issues to frozen: those on frozen pages, and the shell's part
-    (twitter:site, the founder's aliases) on pages served from the shell. After FROZEN_UNTIL nothing is held."""
+    (twitter:site, the founder's aliases, the retired sameAs links) on pages served from the shell. After
+    FROZEN_UNTIL nothing is held."""
     if today > FROZEN_UNTIL:
         return {**result, "frozen": []}
     shell = shell_person_block(pages.get("/", ""))
@@ -334,7 +356,7 @@ def hold_frozen(result: dict[str, Any], pages: dict[str, str], today: date) -> d
     def held(i: dict[str, Any]) -> bool:
         if is_frozen(i["page"]):
             return True
-        shell_part = i["rule"] == 12 or (i["rule"] == 2 and i["detail"].startswith("别名"))
+        shell_part = i["rule"] in (12, 14) or (i["rule"] == 2 and i["detail"].startswith("别名"))
         html = pages.get(i["page"], "")
         return shell_part and (bool(SHELL_MARK.search(html)) or (bool(shell) and shell in html))
 
