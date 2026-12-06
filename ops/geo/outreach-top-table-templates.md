@@ -19,6 +19,8 @@
 
 ## 2. P0-2 External Action: Wikidata `Q141986406` Reinforcement (Registered Account)
 
+> **Void since 2026-12-06.** Wikidata deleted `Q141986406` and the dataset item `Q141735092` on 2026-12-05 (00:32 UTC, "Does not meet the notability policy"). Do not re-create or reinforce either item until there is independent coverage (jasonzhu.ai `ops/geo/entity-consistency-sop.md`, Phase 3). The steps below are kept as a record only.
+
 Log in with a **permanent registered Wikidata account** (do NOT use anonymous/temp accounts) and add to [`Q141986406`](https://www.wikidata.org/wiki/Q141986406):
 - `P112` (founded by) → Jason Zhu (`P2093` string or Jason Zhu QID once created), reference URL: `https://agentskillshub.top/ai-info/`
 - `P2037` (GitHub username) → `zhuyansen`

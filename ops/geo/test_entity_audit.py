@@ -38,5 +38,47 @@ class RetiredLayersTests(unittest.TestCase):
             self.assertNotIn(endpoint, src, endpoint)
 
 
+def wikidata_answers(by_qid):
+    """A stand-in for http_get: by_qid maps a QID to (http status, body)."""
+    def get(url, *args, **kwargs):
+        qid = url.split("ids=")[1].split("&")[0]
+        code, body = by_qid[qid]
+        return code, {}, body
+    return get
+
+
+GONE = lambda qid: (200, '{"entities":{"%s":{"id":"%s","missing":""}},"success":1}' % (qid, qid))  # noqa: E731
+ALIVE = lambda qid: (200, '{"entities":{"%s":{"id":"%s","labels":{"en":{"value":"Agent Skills Hub"}},"claims":{"P31":[]}}}}' % (qid, qid))  # noqa: E731
+
+
+class WikidataNodeTests(unittest.TestCase):
+    """Node 2. Wikidata deleted both items on 2026-12-05; a missing item is the expected answer."""
+
+    def setUp(self):
+        self._get = entity_audit.http_get
+        self.addCleanup(lambda: setattr(entity_audit, "http_get", self._get))
+
+    def run_with(self, by_qid):
+        entity_audit.http_get = wikidata_answers(by_qid)
+        return entity_audit.audit_wikidata()
+
+    def test_both_items_deleted_is_retired_not_degraded(self):
+        r = self.run_with({"Q141986406": GONE("Q141986406"), "Q141735092": GONE("Q141735092")})
+        self.assertEqual(r["status"], "RETIRED_2026-12-05")
+        self.assertEqual({i["status"] for i in r["items"].values()}, {"DELETED"})
+        self.assertIn("不算故障", r["note"])
+
+    def test_an_item_that_answers_again_asks_for_a_review(self):
+        r = self.run_with({"Q141986406": ALIVE("Q141986406"), "Q141735092": GONE("Q141735092")})
+        self.assertEqual(r["status"], "REVIEW_ITEM_BACK")
+        self.assertEqual(r["items"]["organization"]["label_en"], "Agent Skills Hub")
+
+    def test_when_wikidata_cannot_be_asked_it_says_unknown(self):
+        for bad in ((503, "upstream error"), (-1, "timed out"), (200, "<html>not json</html>"), (200, '{"entities":{}}')):
+            r = self.run_with({"Q141986406": bad, "Q141735092": GONE("Q141735092")})
+            self.assertEqual(r["status"], "UNKNOWN", bad)
+            self.assertEqual(r["items"]["organization"]["status"], "UNKNOWN", bad)
+
+
 if __name__ == "__main__":
     unittest.main()

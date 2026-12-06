@@ -345,5 +345,61 @@ class SameAsAcrossPagesTests(unittest.TestCase):
         self.assertEqual([(i["rule"], i["page"]) for i in r["frozen"]], [(13, "/best/x/")])
 
 
+WIKIDATA_ORG = "https://www.wikidata.org/wiki/Q141986406"
+WIKIDATA_DATASET = "https://www.wikidata.org/wiki/Q141735092"
+SHELL_ROOT = '<div id="root"></div>'
+
+
+def retired(result, key="issues"):
+    return sorted((i["page"], i["rule"]) for i in result[key] if i["rule"] in (13, 14))
+
+
+class RetiredSameAsTests(unittest.TestCase):
+    """Rule 14. Wikidata deleted the product's item and the 130K dataset's on 2026-12-05."""
+
+    def test_a_retired_link_is_found_with_its_page_node_and_fix(self):
+        r = check_pages({"/about/": org_page(ORG_9 + [WIKIDATA_ORG])}, PROFILES, set())
+        self.assertEqual([(i["rule"], i["page"]) for i in r["issues"]], [(14, "/about/")])
+        self.assertIn(WIKIDATA_ORG, r["issues"][0]["detail"])
+        self.assertTrue(r["issues"][0]["fix"])
+
+    def test_the_datasets_link_is_found_too(self):
+        dataset = page({"@type": "Dataset", "@id": f"{SITE}/#dataset", "name": "Security grades (130K)",
+                        "sameAs": ["https://doi.org/10.5281/zenodo.21292798", WIKIDATA_DATASET]})
+        r = check_pages({"/ai-info/": dataset}, PROFILES, set())
+        self.assertEqual([(i["rule"], i["page"]) for i in r["issues"]], [(14, "/ai-info/")])
+        self.assertIn(WIKIDATA_DATASET, r["issues"][0]["detail"])
+
+    def test_a_live_link_to_wikidata_is_not_retired(self):
+        r = check_pages({"/about/": org_page(ORG_9 + ["https://www.wikidata.org/wiki/Q42"])}, PROFILES, set())
+        self.assertEqual(r["issues"], [])
+
+    def test_pages_that_have_and_have_not_dropped_it_are_not_a_drift(self):
+        # 2026-12-06: /about/ and /ai-info/ dropped the link, the frozen home page keeps it until 2027-01-02.
+        pages = {"/": org_page(ORG_9 + [WIKIDATA_ORG]), "/about/": org_page(ORG_9), "/ai-info/": org_page(ORG_9)}
+        self.assertEqual(retired(check_pages(pages, PROFILES, set())), [("/", 14)])
+
+    def test_a_real_drift_next_to_a_retired_link_is_still_found(self):
+        pages = {"/": org_page(ORG_9 + [WIKIDATA_ORG]), "/about/": org_page(ORG_9), "/ai-info/": org_page(ORG_9[:2])}
+        self.assertEqual(retired(check_pages(pages, PROFILES, set())), [("/", 14), ("/ai-info/", 13)])
+
+    def test_on_the_frozen_home_page_and_its_shell_copies_it_is_held(self):
+        shell = SHELL_ROOT + org_page(ORG_9 + [WIKIDATA_ORG])
+        pages = {"/": shell, "/submit/": shell, "/about/": org_page(ORG_9)}
+        r = hold_frozen(check_pages(pages, PROFILES, set()), pages, DURING)
+        self.assertEqual((retired(r), retired(r, "frozen")), ([], [("/", 14), ("/submit/", 14)]))
+
+    def test_on_a_page_that_writes_its_own_json_ld_it_is_an_issue_during_the_freeze(self):
+        pages = {"/about/": org_page(ORG_9 + [WIKIDATA_ORG]), "/ai-info/": org_page(ORG_9)}
+        r = hold_frozen(check_pages(pages, PROFILES, set()), pages, DURING)
+        self.assertEqual((retired(r), r["frozen"]), ([("/about/", 14)], []))
+
+    def test_after_the_readout_it_is_an_issue_everywhere(self):
+        shell = SHELL_ROOT + org_page(ORG_9 + [WIKIDATA_ORG])
+        pages = {"/": shell, "/submit/": shell}
+        r = hold_frozen(check_pages(pages, PROFILES, set()), pages, AFTER)
+        self.assertEqual((retired(r), r["frozen"]), ([("/", 14), ("/submit/", 14)], []))
+
+
 if __name__ == "__main__":
     unittest.main()

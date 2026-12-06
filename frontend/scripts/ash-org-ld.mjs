@@ -7,7 +7,12 @@
  * entity check) and /about/ listed none.
  *
  * The home page (frontend/index.html) keeps its own hand-written copy: it is frozen for the GIGALinks readouts
- * until 2027-01-01. ash-org-ld.test.mjs fails when the two lists differ.
+ * until 2027-01-01. ash-org-ld.test.mjs fails when the two lists differ by anything but a retired link.
+ *
+ * 2026-12-06: the Wikidata item left the list. Wikidata deleted Q141986406 on 2026-12-05 for notability, so the
+ * link no longer resolves. The frozen home page still writes it until 2027-01-02 (branch
+ * entity/gigalinks-frozen-fixes); RETIRED_SAME_AS names it so the test and ops/geo/entity_edges.py (rule 14)
+ * tell a retired link from drift.
  */
 export const ASH_ORG_SAME_AS = Object.freeze([
   "https://github.com/zhuyansen/agent-skills-hub",
@@ -18,8 +23,10 @@ export const ASH_ORG_SAME_AS = Object.freeze([
   "https://smithery.ai/server/m17551076169/agentskillshub",
   "https://alternativeto.net/software/agent-skills-hub/",
   "https://www.crunchbase.com/organization/agent-skills-hub",
-  "https://www.wikidata.org/wiki/Q141986406",
 ]);
+
+/** Links that stopped resolving and must not come back into the list. */
+export const RETIRED_SAME_AS = Object.freeze(["https://www.wikidata.org/wiki/Q141986406"]);
 
 /** The list as a JSON array for a hand-written JSON-LD block, its lines indented to sit under a key at `indent` spaces. */
 export const sameAsJson = (indent) =>
