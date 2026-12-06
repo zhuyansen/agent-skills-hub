@@ -162,7 +162,7 @@
   },
   {
    "date": "2026-12-06",
-   "note": "指标口径变化（不是实验，冻结源文件 0 变更，check_frozen.py 无违规）：#133（Jason 12-06：「需要改」）。技能页 /skill/<owner>/<repo>/ 的「复制安装命令」按钮开始上报 copy_install，带 surface=skill_detail、repo、method（当前安装方式的标签）、copied（剪贴板和回退都失败时为 false）。此前这个按钮不发任何事件：copy_install 只来自 /best/ 页卡片上的复制按钮（内联脚本，不带 surface），所以日报的「复制安装」和增长表里 skill_detail 行的复制数一直只算了 /best/。上线前 7 天（到 12-06，PostHog 自动采集的点击）：技能页按钮 426 次、258 人，/best/ 页按钮 223 次、72 人。读数时：从上线那天起，PostHog 和 GA 里 copy_install 的合计会跳到原来的约 3 倍，这是口径变了，不是增长；要和之前比，只看 $pathname 以 /best/ 开头的那部分。日报在 copy_install 下面按位置拆开（ops/posthog/out/copy_surfaces.json），到 2027-01-03 为止附一句不可比的提示。没覆盖：首页卡片（SkillCard.tsx）的复制仍不上报，它在冻结名单里。另记：首页 CLI 卡片的 install_command_copied 从 11-28 起是 0（之前 10 天 10 次、7 人）。12-06 实测按钮能复制、事件照发；用 6fd55a69 构建对比，卡片位置和 11-28 首页改版前基本一样（桌面第 3.8 屏变第 3.5 屏，手机都是第 5 屏）；首页浏览量和下滑深度也没变。原因未定，不是埋点坏了。"
+   "note": "指标口径变化（不是实验，冻结源文件 0 变更，check_frozen.py 无违规）：#133（Jason 12-06：「需要改」）。技能页 /skill/<owner>/<repo>/ 的「复制安装命令」按钮开始上报 copy_install，带 surface=skill_detail、repo、method（安装方式，如 Claude Code；同一工具有两条命令时两个标签共用它）、tab（页面上的标签原文，如 Claude Code 2/2）、copied（剪贴板和回退都失败时为 false）。上线头一个多小时 method 发的是带编号的标签原文，当时还没有真实访客的事件。此前这个按钮不发任何事件：copy_install 只来自 /best/ 页卡片上的复制按钮（内联脚本，不带 surface），所以日报的「复制安装」和增长表里 skill_detail 行的复制数一直只算了 /best/。上线前 7 天（到 12-06，PostHog 自动采集的点击）：技能页按钮 426 次、258 人，/best/ 页按钮 223 次、72 人。读数时：从上线那天起，PostHog 和 GA 里 copy_install 的合计会跳到原来的约 3 倍，这是口径变了，不是增长；要和之前比，只看 $pathname 以 /best/ 开头的那部分。日报在 copy_install 下面按位置拆开（ops/posthog/out/copy_surfaces.json），到 2027-01-03 为止附一句不可比的提示。没覆盖：首页卡片（SkillCard.tsx）的复制仍不上报，它在冻结名单里。另记：首页 CLI 卡片的 install_command_copied 从 11-28 起是 0（之前 10 天 10 次、7 人）。12-06 实测按钮能复制、事件照发；用 6fd55a69 构建对比，卡片位置和 11-28 首页改版前基本一样（桌面第 3.8 屏变第 3.5 屏，手机都是第 5 屏）；首页浏览量和下滑深度也没变。原因未定，不是埋点坏了。"
   }
  ]
 }

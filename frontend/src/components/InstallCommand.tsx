@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import { trackEvent } from "../lib/analytics";
 import { retargetKind, retargetedSlug, rewriteMirrorCommand } from "../lib/goneRepo.mjs";
-import { distinctLabels } from "../lib/installLabels.mjs";
+import { withMethod } from "../lib/installLabels.mjs";
 import type { Skill } from "../types/skill";
 
 interface Props {
@@ -13,6 +13,8 @@ interface Props {
 
 export interface InstallOption {
   label: string;
+  /** The label before numbering: "Claude Code 1/2" and "Claude Code 2/2" share "Claude Code". */
+  method: string;
   command: string;
   primary?: boolean;
   fromReadme?: boolean;
@@ -55,7 +57,7 @@ export function getInstallCommands(
     retargetKind(skill.repo_full_name, skill.repo_url) === "mirror";
   const mirrorSlug = isMirror ? retargetedSlug(skill.repo_full_name, skill.repo_url) : null;
   const name = mirrorSlug ?? skill.repo_full_name;
-  const options: InstallOption[] = readmeCommands.map((raw) => {
+  const options: Omit<InstallOption, "method">[] = readmeCommands.map((raw) => {
     const command = mirrorSlug ? rewriteMirrorCommand(raw, skill.repo_full_name, mirrorSlug) : raw;
     return {
       label: labelOf(command),
@@ -72,7 +74,7 @@ export function getInstallCommands(
   if (!taken("Git Clone")) {
     options.push({ label: "Git Clone", command: `git clone https://github.com/${name}.git` });
   }
-  return distinctLabels(options).map((o, i) => ({ ...o, primary: i === 0 }));
+  return withMethod(options).map((o, i) => ({ ...o, primary: i === 0 }));
 }
 
 /** How long the button says the command was copied. */
@@ -132,10 +134,12 @@ export function InstallCommand({ skill, readmeCommands = [] }: Props) {
     // The event the /best/ pages send for their Copy buttons, so a copy counts the same on
     // both; `surface` tells them apart (the /best/ script sends none). This button reported
     // nothing until 2026-12-06, while it took twice the clicks of the /best/ ones.
+    // `method` is the tool; `tab` is the tab as shown, numbered when one tool has two commands.
     trackEvent("copy_install", {
       repo: skill.repo_full_name,
       surface: "skill_detail",
-      method: active.label,
+      method: active.method,
+      tab: active.label,
       copied,
     });
   };
