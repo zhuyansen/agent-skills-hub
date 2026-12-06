@@ -7309,5 +7309,40 @@
   "days": 35,
   "stars_per_day": 16.62857142857143,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "flaviomartil/herdr-jev",
+  "name": "herdr-jev",
+  "stars": 105,
+  "description": "Jev-driven multi-model triage and Triad orchestration plugin for Herdr and AI-Harness",
+  "topics": [
+   "ai-agents",
+   "claude-code",
+   "claude-code-plugin",
+   "mcp",
+   "multi-agent",
+   "orchestration",
+   "typescript"
+  ],
+  "created": "2026-09-18",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 11826,
+  "names_model": false,
+  "uses_jev": 0.89,
+  "is_software": 0.96,
+  "reusable_tool": 0.93,
+  "one_command_start": 0.25,
+  "complete_docs": 0.23,
+  "shows_result": 0.15,
+  "specific_outcome": 0.7,
+  "novel_angle": 0.71,
+  "shareable_output": 0.73,
+  "quality": 0.3325,
+  "tier": "低",
+  "hit_prior": 0.5299999999999999,
+  "days": 79,
+  "stars_per_day": 1.3291139240506329,
+  "verdict": "low_quality"
  }
 ]

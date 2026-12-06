@@ -2739,7 +2739,8 @@
     "polloaiofficial/skills",
     "dacnay816y62-hub/cinema-dna-21x9x3",
     "Hikhakk/genmedia-mcp",
-    "ai9app/ai9app-media-agent-skill"
+    "ai9app/ai9app-media-agent-skill",
+    "DirectorKun/character-sheet-skill"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2933,7 +2934,9 @@
     "laszapens/Atta",
     "droppedoutofcontext/claude-3d-character-skill",
     "okimesem1983/blender-ai-mcp-addon",
-    "manfye/blender-film-making"
+    "manfye/blender-film-making",
+    "wrong-nebula/forma",
+    "joeseesun/qiaomu-3d"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4190,7 +4193,10 @@
     "ymcbzrgn/engineering-corpus",
     "Synlabs-ai/synrag",
     "AndersonBY/open-livex-wiki",
-    "appleweiping/VeriWiki"
+    "appleweiping/VeriWiki",
+    "appleweiping/Aletheia",
+    "dodo-labs-ai/apive",
+    "0xTaoZ/brain-recall"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -4218,7 +4224,8 @@
     "1llu50ry/mcp-reverse",
     "FlowElement-xinliuyuansu/m_flow",
     "Cashara-io/eunomia",
-    "appleweiping/WEIPING_WIKI"
+    "appleweiping/WEIPING_WIKI",
+    "appleweiping/VeriWiki"
    ]
   },
   "related": [
@@ -5524,7 +5531,8 @@
     "ruijayfeng/zh-writing-humanizer",
     "zomss/osdi-paper-audit",
     "landie3310-bot/Design-master",
-    "makim-414/taster"
+    "makim-414/taster",
+    "andyluu98/vn-humanize"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -5537,7 +5545,8 @@
     "taufiquebuilds/nopurple",
     "erkamyaman/unslopovich",
     "proffitteoy/Mathematician-Humanizer",
-    "ilien-dev/quiron"
+    "ilien-dev/quiron",
+    "zomss/osdi-paper-audit"
    ]
   },
   "related": [
@@ -6069,7 +6078,10 @@
     "sonnivasquez/gsc-mcp",
     "Ryze-AI-Adgent/ads-seo-cursor-plugin",
     "oiov/overseas-web-seo",
-    "ankurmans/caldrin-search-oss"
+    "ankurmans/caldrin-search-oss",
+    "Gingiris-1031/gingiris-skills",
+    "Kitful/seo-skills",
+    "jalaalrd/creator-seo"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6607,7 +6619,9 @@
     "epoko77-ai/design-diversity",
     "mocasus/unprompted",
     "avivgerz-hue/unslop",
-    "makim-414/taster"
+    "makim-414/taster",
+    "bhesaniaaarish/glass-design-skills",
+    "struqapp/struq-design"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -9464,7 +9478,8 @@
     "OmniJev/Flide",
     "Endgame-Labs/understudy",
     "logicore-code/TraceCell",
-    "raydocs/egolite-jev"
+    "raydocs/egolite-jev",
+    "flaviomartil/herdr-jev"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -10244,7 +10259,15 @@
     "aiwalakapil/awk-studio",
     "anirdeepm/product-demo-video",
     "ozguryrr-design/map-shorts",
-    "BaselAshraf81/celshorts"
+    "BaselAshraf81/celshorts",
+    "sakuraoxo-clio/weiyu-vibevideo-skills",
+    "enraidev/antigravity-animation-skills",
+    "celticmatheus/claude-motion-graphics-v3",
+    "github774/claude-video-studio",
+    "abdullohazis/inimotion-lyrics",
+    "maszam31/cartoon-3d-shorts",
+    "caijiu01/lulu-meme-video",
+    "kyleherbel/Longplay"
    ],
    "sub_skills": [
     {

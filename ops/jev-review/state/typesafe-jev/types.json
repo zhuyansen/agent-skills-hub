@@ -5518,5 +5518,20 @@
    "general": 0.17
   },
   "kind": "devtool"
+ },
+ {
+  "repo": "flaviomartil/herdr-jev",
+  "stars": 105,
+  "description": "Jev-driven multi-model triage and Triad orchestration plugin for Herdr and AI-Harness",
+  "scores": {
+   "replica": 0.06,
+   "agent": 0.36,
+   "devtool": 0.98,
+   "sdk": 0.46,
+   "business": 0.06,
+   "consumer": 0.28,
+   "general": 0.29
+  },
+  "kind": "devtool"
  }
 ]

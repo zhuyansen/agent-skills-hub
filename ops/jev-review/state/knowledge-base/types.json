@@ -5542,5 +5542,47 @@
    "personal": 0.45
   },
   "kind": "graph"
+ },
+ {
+  "repo": "appleweiping/Aletheia",
+  "stars": 116,
+  "description": "Aletheia (Ἀλήθεια): Provenance-Bound Incremental Epistemic Knowledge Compiler & Submodular Context Engine for AI Agents (Zero-Dep Python 3.10+, Tarjan-SCC Merkle DAG, Contradiction Verifier, Stdio MCP, Interactive Studio)",
+  "scores": {
+   "llm_wiki": 0.51,
+   "rag_platform": 0.33,
+   "mcp": 0.82,
+   "docs_qa": 0.61,
+   "graph": 0.95,
+   "personal": 0.33
+  },
+  "kind": "graph"
+ },
+ {
+  "repo": "dodo-labs-ai/apive",
+  "stars": 106,
+  "description": "Give every agent your team's brain on day one. The memory layer for AI agents. Everything your team knows. Cited, and always up to date.",
+  "scores": {
+   "llm_wiki": 0.1,
+   "rag_platform": 0.61,
+   "mcp": 0.83,
+   "docs_qa": 0.57,
+   "graph": 0.13,
+   "personal": 0.16
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "0xTaoZ/brain-recall",
+  "stars": 11,
+  "description": "Raw-RAG memory framework for coding agents. Your agents forget; brain-recall remembers for all of them: Claude Code, Codex, Gemini CLI, OpenCode, Cursor. Any past answer in <1 ms with ~2k tokens instead of 56k; 17 → 28 of 29 past-work questions. CLI + MCP server, local, zero LLM calls: a lightweight alternative to Mem0 and claude-mem.",
+  "scores": {
+   "llm_wiki": 0.07,
+   "rag_platform": 0.24,
+   "mcp": 0.9,
+   "docs_qa": 0.45,
+   "graph": 0.04,
+   "personal": 0.21
+  },
+  "kind": "mcp"
  }
 ]

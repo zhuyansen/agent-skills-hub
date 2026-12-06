@@ -959,6 +959,14 @@
   "type": "image/png",
   "bytes": 962156
  },
+ "DirectorKun/character-sheet-skill": {
+  "repo": "DirectorKun/character-sheet-skill",
+  "url": "https://raw.githubusercontent.com/DirectorKun/character-sheet-skill/HEAD/images/04-gas-station-clerk.webp",
+  "alt": "拉丁裔加油站店员 35 岁人物三视图",
+  "score": 0.0,
+  "type": "image/webp",
+  "bytes": 191444
+ },
  "DmitriyGolub/threejs-devtools-mcp": {
   "repo": "DmitriyGolub/threejs-devtools-mcp",
   "url": "https://raw.githubusercontent.com/DmitriyGolub/threejs-devtools-mcp/HEAD/docs/images/example.png",
@@ -1214,6 +1222,14 @@
   "score": 1.8,
   "type": "image/png",
   "bytes": 490251
+ },
+ "Gingiris-1031/gingiris-skills": {
+  "repo": "Gingiris-1031/gingiris-skills",
+  "url": "https://raw.githubusercontent.com/Gingiris-1031/gingiris-skills/HEAD/docs/assets/gingiris-skills-en.png",
+  "alt": "Gingiris Skills — Make your next move.",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 50099
  },
  "Glade-tool/glade-mcp": {
   "repo": "Glade-tool/glade-mcp",
@@ -3263,6 +3279,14 @@
   "type": "image/jpeg",
   "bytes": 69249
  },
+ "appleweiping/Aletheia": {
+  "repo": "appleweiping/Aletheia",
+  "url": "https://raw.githubusercontent.com/appleweiping/Aletheia/HEAD/assets/aletheia-studio-demo.gif",
+  "alt": "Aletheia Compiler Studio Interactive Demo",
+  "score": 4.65,
+  "type": "image/gif",
+  "bytes": 2551559
+ },
  "appleweiping/VeriWiki": {
   "repo": "appleweiping/VeriWiki",
   "url": "https://raw.githubusercontent.com/appleweiping/VeriWiki/HEAD/assets/veriwiki-framework.png",
@@ -3534,6 +3558,14 @@
   "score": 1.9,
   "type": "image/jpeg",
   "bytes": 292118
+ },
+ "bhesaniaaarish/glass-design-skills": {
+  "repo": "bhesaniaaarish/glass-design-skills",
+  "url": "https://raw.githubusercontent.com/bhesaniaaarish/glass-design-skills/HEAD/docs/roulette.gif",
+  "alt": "Theme roulette: the same layout in all sixteen glass themes",
+  "score": 2.55,
+  "type": "image/gif",
+  "bytes": 2608011
  },
  "bibinprathap/VeritasGraph": {
   "repo": "bibinprathap/VeritasGraph",
@@ -4279,6 +4311,14 @@
   "type": "image/jpeg",
   "bytes": 504155
  },
+ "dodo-labs-ai/apive": {
+  "repo": "dodo-labs-ai/apive",
+  "url": "https://raw.githubusercontent.com/dodo-labs-ai/apive/main/.github/assets/demo-light.gif",
+  "alt": "On day one, a new hire asks a coding agent how to fix a ticket about a customer ",
+  "score": 4.8,
+  "type": "image/gif",
+  "bytes": 4941534
+ },
  "domvwt/chatgpt-code-review": {
   "repo": "domvwt/chatgpt-code-review",
   "url": "https://raw.githubusercontent.com/domvwt/chatgpt-code-review/main/media/example.png",
@@ -4726,6 +4766,14 @@
   "score": -2.5,
   "type": "image/png",
   "bytes": 2174610
+ },
+ "flaviomartil/herdr-jev": {
+  "repo": "flaviomartil/herdr-jev",
+  "url": "https://raw.githubusercontent.com/flaviomartil/herdr-jev/HEAD/docs/screenshots/cli-and-statusline.png",
+  "alt": "Real herdr-jev --help (8 everyday commands), fast-path route-turn JSON (~250ms w",
+  "score": 1.95,
+  "type": "image/png",
+  "bytes": 492979
  },
  "floflo11/mbb-decks": {
   "repo": "floflo11/mbb-decks",
@@ -5871,6 +5919,14 @@
   "type": "image/webp",
   "bytes": 2123250
  },
+ "joeseesun/qiaomu-3d": {
+  "repo": "joeseesun/qiaomu-3d",
+  "url": "https://raw.githubusercontent.com/joeseesun/qiaomu-3d/HEAD/examples/recipes/flange.png",
+  "alt": "五孔法兰",
+  "score": -0.3,
+  "type": "image/png",
+  "bytes": 25671
+ },
  "joeseesun/qiaomu-bento-ppt": {
   "repo": "joeseesun/qiaomu-bento-ppt",
   "url": "https://raw.githubusercontent.com/joeseesun/qiaomu-bento-ppt/HEAD/docs/assets/qiaomu-bento-ppt-hero.png",
@@ -6150,6 +6206,14 @@
   "score": 1.75,
   "type": "image/png",
   "bytes": 382873
+ },
+ "kyleherbel/Longplay": {
+  "repo": "kyleherbel/Longplay",
+  "url": "https://raw.githubusercontent.com/kyleherbel/Longplay/HEAD/docs/images/gallery.jpg",
+  "alt": "Frames from the example edit",
+  "score": 1.65,
+  "type": "image/jpeg",
+  "bytes": 588601
  },
  "lainshao/modern-ppt": {
   "repo": "lainshao/modern-ppt",
@@ -6494,6 +6558,14 @@
   "score": 5.0,
   "type": "image/gif",
   "bytes": 305272
+ },
+ "maszam31/cartoon-3d-shorts": {
+  "repo": "maszam31/cartoon-3d-shorts",
+  "url": "https://raw.githubusercontent.com/maszam31/cartoon-3d-shorts/HEAD/docs/sampul.jpg",
+  "alt": "Frame dari enam video yang dibuat dengan skill ini",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 177661
  },
  "matheusfillipe/diffler": {
   "repo": "matheusfillipe/diffler",
@@ -7567,6 +7639,14 @@
   "type": "image/jpeg",
   "bytes": 177661
  },
+ "sakuraoxo-clio/weiyu-vibevideo-skills": {
+  "repo": "sakuraoxo-clio/weiyu-vibevideo-skills",
+  "url": "https://raw.githubusercontent.com/sakuraoxo-clio/weiyu-vibevideo-skills/HEAD/docs/showcase/01-account.jpg",
+  "alt": "",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 171575
+ },
  "sammyteng/illustration-studio": {
   "repo": "sammyteng/illustration-studio",
   "url": "https://raw.githubusercontent.com/sammyteng/illustration-studio/HEAD/examples/airy-lifestyle-linedraw.png",
@@ -7926,6 +8006,14 @@
   "score": -0.85,
   "type": "image/jpeg",
   "bytes": 300060
+ },
+ "struqapp/struq-design": {
+  "repo": "struqapp/struq-design",
+  "url": "https://raw.githubusercontent.com/struqapp/struq-design/HEAD/assets/readme/showcase/vuur.webp",
+  "alt": "Vuur, a restaurant site built with the Struq skill, playing its opening and firs",
+  "score": 1.7,
+  "type": "image/webp",
+  "bytes": 2471614
  },
  "sturdy-dev/codeball-action": {
   "repo": "sturdy-dev/codeball-action",
@@ -8630,6 +8718,14 @@
   "score": 1.7,
   "type": "image/png",
   "bytes": 130976
+ },
+ "wrong-nebula/forma": {
+  "repo": "wrong-nebula/forma",
+  "url": "https://raw.githubusercontent.com/wrong-nebula/forma/HEAD/assets/readme_benchmarks.png",
+  "alt": "12-Model Benchmark Results: Forma vs Stock Blender 5.3",
+  "score": 1.85,
+  "type": "image/png",
+  "bytes": 500265
  },
  "wuyoscar/GPT-Image2-Skill": {
   "repo": "wuyoscar/GPT-Image2-Skill",

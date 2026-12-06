@@ -11770,5 +11770,149 @@
    "general": 0.06
   },
   "kind": "general"
+ },
+ {
+  "repo": "enraidev/antigravity-animation-skills",
+  "stars": 6,
+  "description": "Antigravity plugin & skill suite for creating local 3D cartoon and Minecraft animated vertical shorts (three.js + Remotion + green-screen captions).",
+  "scores": {
+   "promo": 0.15,
+   "explainer": 0.47,
+   "music": 0.06,
+   "motion": 0.12,
+   "shorts": 0.91,
+   "editing": 0.09,
+   "demo": 0.25,
+   "story": 0.87,
+   "avatar": 0.07,
+   "general": 0.36
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "celticmatheus/claude-motion-graphics-v3",
+  "stars": 5,
+  "description": "Skill grátis para o Claude Code: motion graphics por código para Shorts e vídeos longos (HyperFrames, sons gerados por código).",
+  "scores": {
+   "promo": 0.24,
+   "explainer": 0.7,
+   "music": 0.09,
+   "motion": 0.23,
+   "shorts": 0.8,
+   "editing": 0.1,
+   "demo": 0.31,
+   "story": 0.43,
+   "avatar": 0.08,
+   "general": 0.4
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "github774/claude-video-studio",
+  "stars": 5,
+  "description": "One front door for video in Claude Code: routes to the best video skills (brag, onetake, collage B-roll, HyperFrames, Remotion), edits footage via a zero-dependency ffmpeg MCP, and QA-checks every deliverable.",
+  "scores": {
+   "promo": 0.69,
+   "explainer": 0.4,
+   "music": 0.17,
+   "motion": 0.15,
+   "shorts": 0.79,
+   "editing": 0.88,
+   "demo": 0.26,
+   "story": 0.12,
+   "avatar": 0.26,
+   "general": 0.92
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "abdullohazis/inimotion-lyrics",
+  "stars": 5,
+  "description": "Multi-world Found Lyrics 1080x1920 @ 60fps kinetic typography Remotion engine & universal AI Agent Skill",
+  "scores": {
+   "promo": 0.13,
+   "explainer": 0.11,
+   "music": 0.97,
+   "motion": 0.49,
+   "shorts": 0.82,
+   "editing": 0.33,
+   "demo": 0.28,
+   "story": 0.16,
+   "avatar": 0.03,
+   "general": 0.17
+  },
+  "kind": "music"
+ },
+ {
+  "repo": "maszam31/cartoon-3d-shorts",
+  "stars": 5,
+  "description": "Skill Claude Code: Shorts animasi tokoh kartun 2D di dunia 3D (Remotion + three.js), narator Indonesia, caption, musik dan SFX.",
+  "scores": {
+   "promo": 0.06,
+   "explainer": 0.95,
+   "music": 0.06,
+   "motion": 0.17,
+   "shorts": 0.85,
+   "editing": 0.03,
+   "demo": 0.12,
+   "story": 0.7,
+   "avatar": 0.05,
+   "general": 0.06
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "caijiu01/lulu-meme-video",
+  "stars": 5,
+  "description": "Cursor Agent Skill: 水豚噜噜表情包视频生成",
+  "scores": {
+   "promo": 0.06,
+   "explainer": 0.08,
+   "music": 0.05,
+   "motion": 0.27,
+   "shorts": 0.37,
+   "editing": 0.03,
+   "demo": 0.11,
+   "story": 0.77,
+   "avatar": 0.04,
+   "general": 0.04
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "kyleherbel/Longplay",
+  "stars": 5,
+  "description": "Long-form AI video editor: drop in a raw talking-head recording, get a tightly cut, motion-designed, phone-ready YouTube video. Claude Code + Remotion.",
+  "scores": {
+   "promo": 0.29,
+   "explainer": 0.52,
+   "music": 0.02,
+   "motion": 0.08,
+   "shorts": 0.32,
+   "editing": 0.98,
+   "demo": 0.3,
+   "story": 0.05,
+   "avatar": 0.04,
+   "general": 0.08
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "sakuraoxo-clio/weiyu-vibevideo-skills",
+  "stars": 32,
+  "description": "喂鱼的 AI 剪辑 Skills：人后大字 + 圆窗关系图（Claude Code / Codex），个人免费，禁止商用 CC BY-NC-SA 4.0",
+  "scores": {
+   "promo": 0.17,
+   "explainer": 0.59,
+   "music": 0.05,
+   "motion": 0.24,
+   "shorts": 0.96,
+   "editing": 0.97,
+   "demo": 0.36,
+   "story": 0.08,
+   "avatar": 0.05,
+   "general": 0.44
+  },
+  "kind": "editing"
  }
 ]

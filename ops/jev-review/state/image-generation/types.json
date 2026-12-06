@@ -4016,5 +4016,19 @@
    "mcp": 0.25
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "DirectorKun/character-sheet-skill",
+  "stars": 5,
+  "description": "一句话生成超写实人物三视图｜Claude Code skill for Nano Banana Pro｜One sentence in, photoreal character sheet out",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.52,
+   "open_models": 0.05,
+   "editing": 0.02,
+   "design": 0.07,
+   "mcp": 0.06
+  },
+  "kind": "nano_banana"
  }
 ]

@@ -3190,5 +3190,33 @@
    "review": 0.95
   },
   "kind": "review"
+ },
+ {
+  "repo": "bhesaniaaarish/glass-design-skills",
+  "stars": 10,
+  "description": "Glass design skills for AI agents: 16 glass themes, editable PowerPoint decks, Word docs, posters and diagrams for Claude, Claude Code, Cursor and Codex.",
+  "scores": {
+   "ui": 0.54,
+   "system": 0.86,
+   "tool_mcp": 0.07,
+   "to_code": 0.05,
+   "graphics": 0.89,
+   "review": 0.27
+  },
+  "kind": "graphics"
+ },
+ {
+  "repo": "struqapp/struq-design",
+  "stars": 6,
+  "description": "Struq is a free, open-source design skill for Claude Code, Cursor, Codex and other AI coding tools: your AI settles the direction, type, colour and motion before it builds, so your site looks studio-made, not AI-made. Builds cinematic landing pages and agency sites with GSAP, Lenis and WebGL scroll animation. Not the StruQ prompt-injection paper.",
+  "scores": {
+   "ui": 0.96,
+   "system": 0.44,
+   "tool_mcp": 0.05,
+   "to_code": 0.24,
+   "graphics": 0.16,
+   "review": 0.3
+  },
+  "kind": "ui"
  }
 ]

@@ -4604,5 +4604,19 @@
    "rules": 0.5
   },
   "kind": "design"
+ },
+ {
+  "repo": "andyluu98/vn-humanize",
+  "stars": 6,
+  "description": "Skill viết lại văn tiếng Việt cho bớt giọng AI, giữ nguyên nội dung (phát triển từ blader/humanizer)",
+  "scores": {
+   "writing": 0.95,
+   "detector": 0.65,
+   "chinese": 0.02,
+   "code": 0.09,
+   "design": 0.06,
+   "rules": 0.81
+  },
+  "kind": "writing"
  }
 ]
