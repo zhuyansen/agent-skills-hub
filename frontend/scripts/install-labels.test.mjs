@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { distinctLabels } from "../src/lib/installLabels.mjs";
+import { distinctLabels, withMethod } from "../src/lib/installLabels.mjs";
 
 test("two README lines for the same tool get numbered labels, in order", () => {
   const out = distinctLabels([
@@ -20,6 +20,20 @@ test("labels used once, the commands and the other fields are left alone", () =>
   ];
   assert.deepEqual(distinctLabels(options), options);
   assert.deepEqual(distinctLabels([]), []);
+});
+
+test("numbered tabs keep the method they share, so copies group by tool", () => {
+  const out = withMethod([
+    { label: "Claude Code", command: "/plugin marketplace add acme/clips" },
+    { label: "Claude Code", command: "/plugin install clips@acme" },
+    { label: "Cursor", command: "npx skills add acme/clips --agent cursor" },
+  ]);
+  assert.deepEqual(out.map((o) => [o.label, o.method]), [
+    ["Claude Code 1/2", "Claude Code"],
+    ["Claude Code 2/2", "Claude Code"],
+    ["Cursor", "Cursor"],
+  ]);
+  assert.equal(out[1].command, "/plugin install clips@acme", "the command is untouched");
 });
 
 test("three of a kind count to three", () => {

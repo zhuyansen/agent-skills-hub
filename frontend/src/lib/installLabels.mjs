@@ -20,3 +20,12 @@ export function distinctLabels(options) {
     return { ...o, label: `${o.label} ${n}/${count}` };
   });
 }
+
+/**
+ * The same tabs, each also carrying `method`: its label before numbering, which
+ * "Claude Code 1/2" and "Claude Code 2/2" share. Analytics groups copies by it; a report
+ * grouped by the numbered label would split one tool into as many rows as it has commands.
+ */
+export function withMethod(options) {
+  return distinctLabels(options.map((o) => ({ ...o, method: o.label })));
+}
