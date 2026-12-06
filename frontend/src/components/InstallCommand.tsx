@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
+import { trackEvent } from "../lib/analytics";
 import { retargetKind, retargetedSlug, rewriteMirrorCommand } from "../lib/goneRepo.mjs";
 import { distinctLabels } from "../lib/installLabels.mjs";
 import type { Skill } from "../types/skill";
@@ -126,7 +127,17 @@ export function InstallCommand({ skill, readmeCommands = [] }: Props) {
   const active = commands[activeIdx];
 
   const handleCopy = async () => {
-    markCopied(await copyText(active.command));
+    const copied = await copyText(active.command);
+    markCopied(copied);
+    // The event the /best/ pages send for their Copy buttons, so a copy counts the same on
+    // both; `surface` tells them apart (the /best/ script sends none). This button reported
+    // nothing until 2026-12-06, while it took twice the clicks of the /best/ ones.
+    trackEvent("copy_install", {
+      repo: skill.repo_full_name,
+      surface: "skill_detail",
+      method: active.label,
+      copied,
+    });
   };
 
   return (

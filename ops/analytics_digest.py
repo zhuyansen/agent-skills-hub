@@ -10,6 +10,7 @@ Run: python ops/analytics_digest.py > digest.md
 import json
 import re
 import os
+from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -30,6 +31,28 @@ REVENUE_EVENTS = ("purchase_completed", "b2b_deal_won")
 def funnel_rows(rows, limit=15):
     """The top `limit` PostHog funnel rows (sorted by people), plus any revenue row below them."""
     return rows[:limit] + [r for r in rows[limit:] if r.get("event") in REVENUE_EVENTS]
+
+
+COPY_SURFACE_NAMES = {"best": "专题页", "skill_detail": "技能页", "home_cli": "首页 CLI 卡片", "other": "其他"}
+# The skill page's Copy button reported nothing before this day. While the 28-day window still
+# reaches back past it, the copy_install total cannot be compared with earlier digests.
+SKILL_COPY_TRACKED_FROM = date(2026, 12, 6)
+WINDOW_DAYS = 28
+
+
+def copy_surface_line(rows, today):
+    """Where install commands were copied in the last 7 days, as one line; None without data."""
+    if not rows:
+        return None
+    parts = [
+        f"{COPY_SURFACE_NAMES.get(r.get('surface'), r.get('surface'))} "
+        f"{r.get('users_7d', 0)} 人 ({r.get('events_7d', 0)} 次)"
+        for r in rows
+    ]
+    line = f"  ↳ 7 天按位置: {' · '.join(parts)}"
+    if today < SKILL_COPY_TRACKED_FROM + timedelta(days=WINDOW_DAYS):
+        line += f"。技能页 {SKILL_COPY_TRACKED_FROM:%m-%d} 起才上报,copy_install 的合计不能和这天之前比"
+    return line
 
 
 def section(title):
@@ -583,12 +606,15 @@ def main():
                 print(f"- {r.get('source')} / {r.get('medium')} — {r.get('sessions')} sessions ({r.get('visitors')} visitors)")
         if ph_fun:
             print("\n**PostHog 产品事件 (7天 / 28天去重人数)**:")
+            copy_line = copy_surface_line(load("posthog/out/copy_surfaces.json"), date.today())
             for r in funnel_rows(ph_fun):
                 if r.get("event") == "$pageview":
                     continue
                 rev = float(r.get("revenue_28d_usd") or 0)
                 rev_txt = f" · 收入 ${rev:.2f}" if rev > 0 else ""
                 print(f"- `{r.get('event')}`: 7d {r.get('users_7d', 0)} 人 ({r.get('events_7d', 0)} 次) · 28d {r.get('users_28d', 0)} 人 ({r.get('events_28d', 0)} 次){rev_txt}")
+                if r.get("event") == "copy_install" and copy_line:
+                    print(copy_line)
         if ph_dim:
             print("\n**增长拆解 (首触落地页 × 端 × 国家 → 付费/意图/复制)**:\n")
             print("| 首触落地页 | 端 | 国家 | 会话 | audit | 商业意图 | 复制安装 | 付费人数 |")
