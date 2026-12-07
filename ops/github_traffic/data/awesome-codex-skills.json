@@ -223,6 +223,34 @@
   "2026-11-29": {
    "count": 44,
    "uniques": 18
+  },
+  "2026-11-30": {
+   "count": 31,
+   "uniques": 25
+  },
+  "2026-12-01": {
+   "count": 26,
+   "uniques": 15
+  },
+  "2026-12-02": {
+   "count": 33,
+   "uniques": 19
+  },
+  "2026-12-03": {
+   "count": 20,
+   "uniques": 16
+  },
+  "2026-12-04": {
+   "count": 13,
+   "uniques": 11
+  },
+  "2026-12-05": {
+   "count": 4,
+   "uniques": 4
+  },
+  "2026-12-06": {
+   "count": 17,
+   "uniques": 8
   }
  },
  "clones": {
@@ -449,6 +477,34 @@
   "2026-11-29": {
    "count": 28,
    "uniques": 18
+  },
+  "2026-11-30": {
+   "count": 17,
+   "uniques": 13
+  },
+  "2026-12-01": {
+   "count": 25,
+   "uniques": 15
+  },
+  "2026-12-02": {
+   "count": 17,
+   "uniques": 13
+  },
+  "2026-12-03": {
+   "count": 33,
+   "uniques": 22
+  },
+  "2026-12-04": {
+   "count": 25,
+   "uniques": 16
+  },
+  "2026-12-05": {
+   "count": 28,
+   "uniques": 19
+  },
+  "2026-12-06": {
+   "count": 18,
+   "uniques": 11
   }
  },
  "referrers": {
@@ -589,6 +645,43 @@
     "referrer": "agentskillshub.top",
     "count": 2,
     "uniques": 2
+   },
+   {
+    "referrer": "youtube.com",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "referrer": "Google",
+    "count": 184,
+    "uniques": 152
+   },
+   {
+    "referrer": "github.com",
+    "count": 11,
+    "uniques": 9
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 1,
+    "uniques": 1
    },
    {
     "referrer": "youtube.com",
@@ -833,6 +926,58 @@
    },
    {
     "path": "/zhuyansen/awesome-codex-skills/branches",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "path": "/zhuyansen/awesome-codex-skills",
+    "count": 281,
+    "uniques": 201
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-skills/blob/main/README.zh-CN.md",
+    "count": 29,
+    "uniques": 16
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-skills/tree/main",
+    "count": 6,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-skills/blob/main/README.md",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-skills/blob/main/data/skills.json",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-skills/tree/main/assets",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-skills/tree/main/assets/previews",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-skills/tree/main/data",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-skills/blob/main/assets/previews/Pikapika260214__rw-consulting-ppt.jpg",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-skills/blob/main/assets/previews/Ronnie2025__codex-ppt-skill.jpg",
     "count": 1,
     "uniques": 1
    }

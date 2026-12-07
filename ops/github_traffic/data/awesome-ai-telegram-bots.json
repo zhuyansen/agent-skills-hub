@@ -283,6 +283,34 @@
   "2026-11-29": {
    "count": 2,
    "uniques": 1
+  },
+  "2026-11-30": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-01": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-02": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-03": {
+   "count": 3,
+   "uniques": 2
+  },
+  "2026-12-04": {
+   "count": 3,
+   "uniques": 2
+  },
+  "2026-12-05": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-06": {
+   "count": 1,
+   "uniques": 1
   }
  },
  "clones": {
@@ -569,6 +597,34 @@
   "2026-11-29": {
    "count": 25,
    "uniques": 16
+  },
+  "2026-11-30": {
+   "count": 11,
+   "uniques": 8
+  },
+  "2026-12-01": {
+   "count": 6,
+   "uniques": 5
+  },
+  "2026-12-02": {
+   "count": 28,
+   "uniques": 19
+  },
+  "2026-12-03": {
+   "count": 26,
+   "uniques": 16
+  },
+  "2026-12-04": {
+   "count": 14,
+   "uniques": 9
+  },
+  "2026-12-05": {
+   "count": 12,
+   "uniques": 9
+  },
+  "2026-12-06": {
+   "count": 10,
+   "uniques": 7
   }
  },
  "referrers": {
@@ -678,6 +734,23 @@
     "referrer": "github.com",
     "count": 1,
     "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "referrer": "github.com",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 2,
+    "uniques": 2
    }
   ]
  },
@@ -828,6 +901,18 @@
     "path": "/zhuyansen/awesome-ai-telegram-bots",
     "count": 8,
     "uniques": 6
+   }
+  ],
+  "2026-12-07": [
+   {
+    "path": "/zhuyansen/awesome-ai-telegram-bots",
+    "count": 14,
+    "uniques": 11
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-telegram-bots/branches",
+    "count": 1,
+    "uniques": 1
    }
   ]
  }

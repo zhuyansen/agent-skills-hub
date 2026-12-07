@@ -223,6 +223,34 @@
   "2026-11-29": {
    "count": 12,
    "uniques": 12
+  },
+  "2026-11-30": {
+   "count": 11,
+   "uniques": 10
+  },
+  "2026-12-01": {
+   "count": 28,
+   "uniques": 11
+  },
+  "2026-12-02": {
+   "count": 26,
+   "uniques": 18
+  },
+  "2026-12-03": {
+   "count": 23,
+   "uniques": 12
+  },
+  "2026-12-04": {
+   "count": 22,
+   "uniques": 14
+  },
+  "2026-12-05": {
+   "count": 21,
+   "uniques": 17
+  },
+  "2026-12-06": {
+   "count": 18,
+   "uniques": 14
   }
  },
  "clones": {
@@ -449,6 +477,34 @@
   "2026-11-29": {
    "count": 14,
    "uniques": 11
+  },
+  "2026-11-30": {
+   "count": 15,
+   "uniques": 12
+  },
+  "2026-12-01": {
+   "count": 22,
+   "uniques": 16
+  },
+  "2026-12-02": {
+   "count": 19,
+   "uniques": 16
+  },
+  "2026-12-03": {
+   "count": 34,
+   "uniques": 27
+  },
+  "2026-12-04": {
+   "count": 23,
+   "uniques": 18
+  },
+  "2026-12-05": {
+   "count": 43,
+   "uniques": 23
+  },
+  "2026-12-06": {
+   "count": 25,
+   "uniques": 20
   }
  },
  "referrers": {
@@ -594,6 +650,28 @@
     "referrer": "github.com",
     "count": 3,
     "uniques": 3
+   }
+  ],
+  "2026-12-07": [
+   {
+    "referrer": "Google",
+    "count": 113,
+    "uniques": 94
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 8,
+    "uniques": 4
+   },
+   {
+    "referrer": "github.com",
+    "count": 6,
+    "uniques": 6
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 3,
+    "uniques": 2
    }
   ]
  },
@@ -878,6 +956,58 @@
    },
    {
     "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/assets/previews/iart-ai__motion-design-skills.gif",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections",
+    "count": 181,
+    "uniques": 137
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/tree/main/data",
+    "count": 7,
+    "uniques": 6
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/README.zh-CN.md",
+    "count": 6,
+    "uniques": 6
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/data/skills.json",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/tree/main/assets/previews",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/tree/main",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/tree/main/assets",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/commits/main",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/actions",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/LICENSE",
     "count": 1,
     "uniques": 1
    }

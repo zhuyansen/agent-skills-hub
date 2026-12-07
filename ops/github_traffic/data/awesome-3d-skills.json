@@ -139,6 +139,34 @@
   "2026-11-29": {
    "count": 140,
    "uniques": 90
+  },
+  "2026-11-30": {
+   "count": 96,
+   "uniques": 64
+  },
+  "2026-12-01": {
+   "count": 90,
+   "uniques": 53
+  },
+  "2026-12-02": {
+   "count": 115,
+   "uniques": 71
+  },
+  "2026-12-03": {
+   "count": 85,
+   "uniques": 69
+  },
+  "2026-12-04": {
+   "count": 88,
+   "uniques": 54
+  },
+  "2026-12-05": {
+   "count": 78,
+   "uniques": 49
+  },
+  "2026-12-06": {
+   "count": 219,
+   "uniques": 60
   }
  },
  "clones": {
@@ -281,6 +309,34 @@
   "2026-11-29": {
    "count": 46,
    "uniques": 38
+  },
+  "2026-11-30": {
+   "count": 89,
+   "uniques": 64
+  },
+  "2026-12-01": {
+   "count": 35,
+   "uniques": 31
+  },
+  "2026-12-02": {
+   "count": 34,
+   "uniques": 29
+  },
+  "2026-12-03": {
+   "count": 37,
+   "uniques": 30
+  },
+  "2026-12-04": {
+   "count": 48,
+   "uniques": 42
+  },
+  "2026-12-05": {
+   "count": 47,
+   "uniques": 36
+  },
+  "2026-12-06": {
+   "count": 61,
+   "uniques": 42
   }
  },
  "referrers": {
@@ -377,6 +433,58 @@
    },
    {
     "referrer": "kagi.com",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "referrer": "Google",
+    "count": 757,
+    "uniques": 488
+   },
+   {
+    "referrer": "github.com",
+    "count": 47,
+    "uniques": 37
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 25,
+    "uniques": 18
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 12,
+    "uniques": 5
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "referrer": "Bing",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "DuckDuckGo",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "kagi.com",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "web.telegram.org",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "youtube.com",
     "count": 1,
     "uniques": 1
    }
@@ -524,6 +632,58 @@
     "path": "/zhuyansen/awesome-3d-skills/blob/main/assets/previews/3DSceneAgent__Vibe3DScene.jpg",
     "count": 4,
     "uniques": 4
+   },
+   {
+    "path": "/zhuyansen/awesome-3d-skills/blob/main/assets/previews/ATOI-Ming__FreeCAD-MCP.jpg",
+    "count": 2,
+    "uniques": 2
+   }
+  ],
+  "2026-12-07": [
+   {
+    "path": "/zhuyansen/awesome-3d-skills",
+    "count": 1204,
+    "uniques": 731
+   },
+   {
+    "path": "/zhuyansen/awesome-3d-skills/blob/main/README.zh-CN.md",
+    "count": 115,
+    "uniques": 69
+   },
+   {
+    "path": "/zhuyansen/awesome-3d-skills/blob/main/README.md",
+    "count": 35,
+    "uniques": 27
+   },
+   {
+    "path": "/zhuyansen/awesome-3d-skills/tree/main/assets/previews",
+    "count": 20,
+    "uniques": 16
+   },
+   {
+    "path": "/zhuyansen/awesome-3d-skills/tree/main",
+    "count": 20,
+    "uniques": 13
+   },
+   {
+    "path": "/zhuyansen/awesome-3d-skills/tree/main/data",
+    "count": 17,
+    "uniques": 13
+   },
+   {
+    "path": "/zhuyansen/awesome-3d-skills/blob/main/data/skills.json",
+    "count": 11,
+    "uniques": 10
+   },
+   {
+    "path": "/zhuyansen/awesome-3d-skills/tree/main/assets",
+    "count": 5,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-3d-skills/blob/main/assets/previews/3DSceneAgent__Vibe3DScene.jpg",
+    "count": 3,
+    "uniques": 3
    },
    {
     "path": "/zhuyansen/awesome-3d-skills/blob/main/assets/previews/ATOI-Ming__FreeCAD-MCP.jpg",

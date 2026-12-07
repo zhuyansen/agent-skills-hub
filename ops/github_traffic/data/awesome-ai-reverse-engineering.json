@@ -227,6 +227,34 @@
   "2026-11-29": {
    "count": 70,
    "uniques": 48
+  },
+  "2026-11-30": {
+   "count": 75,
+   "uniques": 56
+  },
+  "2026-12-01": {
+   "count": 65,
+   "uniques": 49
+  },
+  "2026-12-02": {
+   "count": 81,
+   "uniques": 57
+  },
+  "2026-12-03": {
+   "count": 65,
+   "uniques": 47
+  },
+  "2026-12-04": {
+   "count": 32,
+   "uniques": 28
+  },
+  "2026-12-05": {
+   "count": 46,
+   "uniques": 35
+  },
+  "2026-12-06": {
+   "count": 84,
+   "uniques": 59
   }
  },
  "clones": {
@@ -457,6 +485,34 @@
   "2026-11-29": {
    "count": 59,
    "uniques": 47
+  },
+  "2026-11-30": {
+   "count": 35,
+   "uniques": 27
+  },
+  "2026-12-01": {
+   "count": 32,
+   "uniques": 31
+  },
+  "2026-12-02": {
+   "count": 35,
+   "uniques": 24
+  },
+  "2026-12-03": {
+   "count": 37,
+   "uniques": 28
+  },
+  "2026-12-04": {
+   "count": 27,
+   "uniques": 19
+  },
+  "2026-12-05": {
+   "count": 40,
+   "uniques": 31
+  },
+  "2026-12-06": {
+   "count": 19,
+   "uniques": 17
   }
  },
  "referrers": {
@@ -767,6 +823,58 @@
     "referrer": "m.facebook.com",
     "count": 2,
     "uniques": 2
+   }
+  ],
+  "2026-12-07": [
+   {
+    "referrer": "Google",
+    "count": 257,
+    "uniques": 221
+   },
+   {
+    "referrer": "github.com",
+    "count": 80,
+    "uniques": 53
+   },
+   {
+    "referrer": "t.co",
+    "count": 60,
+    "uniques": 55
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 41,
+    "uniques": 21
+   },
+   {
+    "referrer": "yandex.ru",
+    "count": 13,
+    "uniques": 11
+   },
+   {
+    "referrer": "DuckDuckGo",
+    "count": 9,
+    "uniques": 8
+   },
+   {
+    "referrer": "Bing",
+    "count": 9,
+    "uniques": 7
+   },
+   {
+    "referrer": "link.zhihu.com",
+    "count": 5,
+    "uniques": 4
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "referrer": "Baidu",
+    "count": 1,
+    "uniques": 1
    }
   ]
  },
@@ -1123,6 +1231,58 @@
     "path": "/zhuyansen/awesome-ai-reverse-engineering/issues",
     "count": 2,
     "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/issues/2",
+    "count": 2,
+    "uniques": 2
+   }
+  ],
+  "2026-12-07": [
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering",
+    "count": 711,
+    "uniques": 521
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/blob/main/README.zh-CN.md",
+    "count": 75,
+    "uniques": 51
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/fork",
+    "count": 10,
+    "uniques": 10
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/tree/main/data",
+    "count": 8,
+    "uniques": 7
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/tree/main/assets/previews",
+    "count": 7,
+    "uniques": 7
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/tree/main",
+    "count": 6,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/blob/main/data/skills.json",
+    "count": 5,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/blob/main/README.md",
+    "count": 5,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/issues",
+    "count": 3,
+    "uniques": 3
    },
    {
     "path": "/zhuyansen/awesome-ai-reverse-engineering/issues/2",
