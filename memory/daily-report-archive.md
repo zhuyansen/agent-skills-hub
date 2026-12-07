@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-07
+1. wrong-nebula/forma — 🆕 用纯 Rust 无头引擎为智能体提供轻量 3D 建模与 MCP 服务（10947★ 2391.6/day）
+2. Eas00000n/persona-loop — 🆕 通过批量生成与盲审循环迭代调优 Claude Code 角色人设话术（65★ 65.0/day）
+3. Minglink/dsh-infinite-gen-5 — 集成反编译与自动脱壳工具，让编程智能体全自动完成逆向工程分析（4864★ 42.8/day）
+4. agnogad/ohmyrust — 🆕 加速 Rust 项目构建缓存与严格代码检查，提升智能体开发迭代效率（56★ 37.9/day）
+5. joeseesun/rockshot — 🆕 整合 macOS 截图美化、OCR、录屏与剪贴板历史，并配 AI 教程命令（35★ 21.2/day）
+6. joeseesun/qiaomu-3d — 🆕 生成可打印的水密 3D 模型并自动校验，一键导出图纸与交互网页（35★ 19.9/day）
+7. jinchenma94/jinchenma-ai-video-editing — 🆕 打通中文口播原片到字幕成片的一条龙 AI 视频剪辑自动化流程（86★ 18.2/day）
+8. Priyanshu-byte-coder/contributor-magnet — 🆕 提供十项开源运营技能，帮仓库自动完成文档审计、拉新与 PR 评审（55★ 15.5/day）
+9. Pi-in-Go/PiG — 用 Go 语言高保真移植 Pi 编程智能体，保持与上游一致的交互行为（940★ 11.7/day）
+10. AetherLabsAI/GameAnything — 🆕 驱动编程智能体将照片、小说等素材直接开发并试玩成可互动游戏（132★ 9.8/day）
+🎯 今日趋势：开发者正把智能体能力延伸到 **专业建模、逆向工程、视频剪辑与开源运营** 等细分工作流，纯 Rust 与 Go 等高性能底座也开始涌现。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 160 个日期段，比对 1,576 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 71 条、去重后 69 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 26 个。**代码硬规则剔除**：shiz81463/your-best-AIGC-end-to-end-Director：刷星嫌疑：203★ 却 0 个 fork。**模型排除项**：①CodeGeek04/agent-desktop-fleet（263★ 26.8/day）：作者其余 109 个仓库最高仅 3 星，该仓库却突然涨至 265 星且 0 个 open issue，符合刷星嫌疑特征；②DrCintas/quantum-safe（44★ 20.6/day）：作者其余仓库最高仅 1 星（[1, 0, 0]），该仓库却突然涨至 170 星，符合刷星嫌疑特征；③oaisofnaoeing/inra（4773★ 19.5/day）：拥有者抽查字段（owner_type、followers 等）均为 null，4774 星却 0 个 open issue 且描述空泛，存在明显异常；④Sakura-0311/Gemini-computeruse（34★ 18.1/day）：作者仅 7 粉且其余仓库最高仅 1 星，该仓库 35 星却只有 1 个 fork 且 0 个 open issue，符合刷星嫌疑特征；⑤arwidcool/BetterSPICE（498★ 16.7/day）：描述仅介绍电路仿真器而未体现 AI 智能体或 MCP 能力，且作者仅 13 粉、其余仓库最高 55 星却突然涨至 521 星；⑥gracelungu/cosprite（103★ 13.4/day）：描述空泛（仅一句 Cooperative sprite making with AI），且作者其余仓库最高仅 8 星、该仓库却达 106 星，疑似刷星；⑦wynneceles/ai-boot-animations（239★ 11.9/day）：作者近期建号、仅 3 粉且名下只有这 1 个仓库却达 245 星，且内容仅为应用开机动画，与智能体工具关联弱；⑧cbeeswax/software-factory（137★ 10.5/day）：作者仅 5 粉且其余 7 个仓库均为 0 星，该仓库却突然涨至 143 星，符合刷星嫌疑特征。**轻红旗**（保留）：Eas00000n/persona-loop：作者仅 7 粉且公开仓库只有 3 个，但账号注册于 2020 年且已有 13 个 fork；Priyanshu-byte-coder/contributor-magnet：62 星但 0 fork，不过有 8 个 open issue 且作者历史项目星数正常；Pi-in-Go/PiG：组织账号仅 3 粉，但有 84 个 fork 和 40 个 open issue，社区活跃度真实。🆕 判定＝created_at 距今 14 天内：forma（4.6 天）、persona-loop（0.9 天）、ohmyrust（1.5 天）、rockshot（1.7 天）、qiaomu-3d（1.8 天）、jinchenma-ai-video-editing（4.7 天）、contributor-magnet（3.5 天）、GameAnything（13.5 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-06
 1. JamesDimachkie/make-the-film — 🆕 用编程智能体根据创意简报制作音画同步短片和动态影像（522★ 74.3/day）
 2. ethanplusai/designtaste — 🆕 接入免鉴权网页设计灵感 MCP，帮智能体生成并分享情绪板（86★ 29.2/day）
