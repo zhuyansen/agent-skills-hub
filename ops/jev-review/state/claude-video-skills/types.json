@@ -11914,5 +11914,113 @@
    "general": 0.44
   },
   "kind": "editing"
+ },
+ {
+  "repo": "pddamq/ReelFlow",
+  "stars": 94,
+  "description": "Official douyin-open-cli GUI & Local AI Short-Video Factory + 11 MCP Tools | 抖音官方 CLI 可视化工作台：抖音/小红书/B站/快手/TikTok/视频号多平台发布、官方提逐字稿、AI 爆款拆解、直播 9:16 高光切片与 Claude/Cursor MCP",
+  "scores": {
+   "promo": 0.35,
+   "explainer": 0.18,
+   "music": 0.09,
+   "motion": 0.08,
+   "shorts": 0.89,
+   "editing": 0.89,
+   "demo": 0.28,
+   "story": 0.06,
+   "avatar": 0.2,
+   "general": 0.16
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "designeraashish/skills",
+  "stars": 8,
+  "description": "Skills for making promo videos and motion design with Claude.",
+  "scores": {
+   "promo": 0.92,
+   "explainer": 0.12,
+   "music": 0.04,
+   "motion": 0.62,
+   "shorts": 0.5,
+   "editing": 0.83,
+   "demo": 0.19,
+   "story": 0.08,
+   "avatar": 0.04,
+   "general": 0.14
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "vaddisrinivas/framecraft",
+  "stars": 8,
+  "description": "Claude skill + MCP config for demo video creation. Stitches playwright, ffmpeg, and edge-tts together. Not a framework — a recipe.",
+  "scores": {
+   "promo": 0.69,
+   "explainer": 0.47,
+   "music": 0.03,
+   "motion": 0.15,
+   "shorts": 0.07,
+   "editing": 0.05,
+   "demo": 0.9,
+   "story": 0.09,
+   "avatar": 0.05,
+   "general": 0.09
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "maxeffortyt/style-from-one-video",
+  "stars": 6,
+  "description": "Free Claude Code skill: give Claude one video, get a new animation in that style. It measures the style, builds the video in Remotion and scores the render against the original.",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.77,
+   "music": 0.04,
+   "motion": 0.21,
+   "shorts": 0.13,
+   "editing": 0.05,
+   "demo": 0.24,
+   "story": 0.14,
+   "avatar": 0.04,
+   "general": 0.11
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "OpenOrbitLabs/Vedit",
+  "stars": 5,
+  "description": "Open-source AI video editor for creators: cuts pauses and bad takes, adds captions, reframes for Shorts/Reels. CLI and Claude Code skill.",
+  "scores": {
+   "promo": 0.15,
+   "explainer": 0.31,
+   "music": 0.07,
+   "motion": 0.06,
+   "shorts": 0.92,
+   "editing": 0.95,
+   "demo": 0.29,
+   "story": 0.18,
+   "avatar": 0.1,
+   "general": 0.18
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "EVEDensity/Density-video",
+  "stars": 5,
+  "description": "Agent Skill and CLI for creating five-act launch films and year-in-review videos from JPEGs and JSON storyboards.",
+  "scores": {
+   "promo": 0.89,
+   "explainer": 0.16,
+   "music": 0.2,
+   "motion": 0.44,
+   "shorts": 0.08,
+   "editing": 0.52,
+   "demo": 0.63,
+   "story": 0.23,
+   "avatar": 0.05,
+   "general": 0.41
+  },
+  "kind": "promo"
  }
 ]

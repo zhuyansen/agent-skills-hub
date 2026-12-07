@@ -3838,5 +3838,37 @@
    "gen3d": 0.53
   },
   "kind": "cad"
+ },
+ {
+  "repo": "kaomei/explainer-video",
+  "stars": 32,
+  "description": "Turn one prompt into 1080p 3D launch videos & faceless YouTube explainers at $0 API cost — 100 pure-code styles (Three.js, WebGL, Canvas) for Claude Code, Codex, Antigravity & Cursor.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.9,
+   "gen3d": 0.19
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "OuterSpacee/claykit",
+  "stars": 18,
+  "description": "Headless 3D modeling for scripts and AI agents: exact solid booleans, previews, STL/OBJ/GLB/3MF/STEP export. One small Rust binary, also WebAssembly and an MCP server.",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.95,
+   "dcc": 0.03,
+   "web3d": 0.04,
+   "gen3d": 0.15
+  },
+  "kind": "cad"
  }
 ]

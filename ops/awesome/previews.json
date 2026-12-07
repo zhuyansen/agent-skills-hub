@@ -1,4 +1,12 @@
 {
+ "085410/loreferry": {
+  "repo": "085410/loreferry",
+  "url": "https://raw.githubusercontent.com/085410/loreferry/HEAD/docs/assets/screenshots/06-pdf-ocr.png",
+  "alt": "OCR output",
+  "score": 1.45,
+  "type": "image/png",
+  "bytes": 145908
+ },
  "0x7067/jev-browse": {
   "repo": "0x7067/jev-browse",
   "url": "https://raw.githubusercontent.com/0x7067/jev-browse/HEAD/docs/demo.gif",
@@ -767,6 +775,14 @@
   "type": "image/gif",
   "bytes": 135208
  },
+ "ChenxiZeng930/editable-ppt-master-skill": {
+  "repo": "ChenxiZeng930/editable-ppt-master-skill",
+  "url": "https://raw.githubusercontent.com/ChenxiZeng930/editable-ppt-master-skill/HEAD/assets/examples/editable-embodied-harness.png",
+  "alt": "Embodied Harness 的可编辑对象",
+  "score": -0.1,
+  "type": "image/png",
+  "bytes": 765620
+ },
  "CheshireJCat/blender": {
   "repo": "CheshireJCat/blender",
   "url": "https://raw.githubusercontent.com/CheshireJCat/blender/HEAD/assets/dsh-blender-lamp-preview.png",
@@ -1022,6 +1038,14 @@
   "score": 2.2,
   "type": "image/gif",
   "bytes": 138542
+ },
+ "EVEDensity/Density-video": {
+  "repo": "EVEDensity/Density-video",
+  "url": "https://raw.githubusercontent.com/EVEDensity/Density-video/HEAD/docs/demo/five-act-preview.jpg",
+  "alt": "Five frames from the 2026 demo, showing the letter mask, title impact, telemetry",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 46195
  },
  "EYamanS/chisel": {
   "repo": "EYamanS/chisel",
@@ -1575,6 +1599,14 @@
   "type": "image/png",
   "bytes": 215151
  },
+ "JaySpiffy/GameAssetStudio": {
+  "repo": "JaySpiffy/GameAssetStudio",
+  "url": "https://raw.githubusercontent.com/JaySpiffy/GameAssetStudio/HEAD/docs/evidence/slice9b/moss_knight_walk_e.gif",
+  "alt": "Moss Knight Walk",
+  "score": 2.7,
+  "type": "image/gif",
+  "bytes": 119539
+ },
  "JimLiu/open-artifacts": {
   "repo": "JimLiu/open-artifacts",
   "url": "https://raw.githubusercontent.com/JimLiu/open-artifacts/HEAD/assets/screenshots/claude-motion-player.webp",
@@ -1774,6 +1806,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 21811
+ },
+ "LiGonghao3/jnu-academic-ppt-skill": {
+  "repo": "LiGonghao3/jnu-academic-ppt-skill",
+  "url": "https://raw.githubusercontent.com/LiGonghao3/jnu-academic-ppt-skill/HEAD/examples/attention-is-all-you-need/preview/teal-s07.jpg",
+  "alt": "示例：Transformer 结构页",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 157281
  },
  "LiShengYang-yiyi/YIUI-UnityMCP": {
   "repo": "LiShengYang-yiyi/YIUI-UnityMCP",
@@ -2158,6 +2198,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 65086
+ },
+ "OuterSpacee/claykit": {
+  "repo": "OuterSpacee/claykit",
+  "url": "https://raw.githubusercontent.com/OuterSpacee/claykit/HEAD/docs/images/bracket.png",
+  "alt": "Wall bracket with fillets, chamfers and holes",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 18150
  },
  "PHANTOMTONYT/motion-design-skills": {
   "repo": "PHANTOMTONYT/motion-design-skills",
@@ -4247,6 +4295,14 @@
   "type": "image/gif",
   "bytes": 2887139
  },
+ "designeraashish/skills": {
+  "repo": "designeraashish/skills",
+  "url": "https://raw.githubusercontent.com/designeraashish/skills/HEAD/assets/storyboard.png",
+  "alt": "Storyboard of the five acts of promo-teaser",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 1449339
+ },
  "devagrawal09/jev-review": {
   "repo": "devagrawal09/jev-review",
   "url": "https://raw.githubusercontent.com/devagrawal09/jev-review/HEAD/docs/dashboard.png",
@@ -5591,6 +5647,14 @@
   "type": "image/gif",
   "bytes": 731994
  },
+ "imagine-art/cli": {
+  "repo": "imagine-art/cli",
+  "url": "https://raw.githubusercontent.com/imagine-art/cli/HEAD/assets/demo.gif",
+  "alt": "The ImagineArt CLI turning a prompt into an image: imagine image queues the rend",
+  "score": 4.9,
+  "type": "image/gif",
+  "bytes": 405174
+ },
  "imbue-ai/vet": {
   "repo": "imbue-ai/vet",
   "url": "https://raw.githubusercontent.com/imbue-ai/vet/main/images/demo.gif",
@@ -6014,6 +6078,14 @@
   "score": -0.35,
   "type": "image/png",
   "bytes": 82651
+ },
+ "kaomei/explainer-video": {
+  "repo": "kaomei/explainer-video",
+  "url": "https://kaomei.github.io/explainer-video/cards/macbook-3d-showcase.webp",
+  "alt": "Titanium Laptop Reveal",
+  "score": 1.4,
+  "type": "image/webp",
+  "bytes": 268336
  },
  "kaomei/stickman-video-director": {
   "repo": "kaomei/stickman-video-director",
@@ -6511,6 +6583,14 @@
   "type": "image/gif",
   "bytes": 4534820
  },
+ "mahaonanStart/novel-anti-ai-polish": {
+  "repo": "mahaonanStart/novel-anti-ai-polish",
+  "url": "https://raw.githubusercontent.com/mahaonanStart/novel-anti-ai-polish/HEAD/docs/images/zhuque_before.png",
+  "alt": "精修前朱雀AI检测结果：100% AI特征",
+  "score": -0.25,
+  "type": "image/png",
+  "bytes": 525017
+ },
  "makim-414/taster": {
   "repo": "makim-414/taster",
   "url": "https://raw.githubusercontent.com/makim-414/taster/HEAD/apps/web/public/compare/after-780.jpg",
@@ -6590,6 +6670,14 @@
   "score": 2.8,
   "type": "image/gif",
   "bytes": 5194524
+ },
+ "maxeffortyt/style-from-one-video": {
+  "repo": "maxeffortyt/style-from-one-video",
+  "url": "https://raw.githubusercontent.com/maxeffortyt/style-from-one-video/HEAD/examples/four-styles.jpg",
+  "alt": "Four animations Claude made, each from one reference video",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 215212
  },
  "maxritter/open-claude-artifacts": {
   "repo": "maxritter/open-claude-artifacts",
@@ -7238,6 +7326,14 @@
   "score": 1.55,
   "type": "image/webp",
   "bytes": 1473454
+ },
+ "pddamq/ReelFlow": {
+  "repo": "pddamq/ReelFlow",
+  "url": "https://raw.githubusercontent.com/pddamq/ReelFlow/HEAD/docs/images/preview-douyin-cli.png",
+  "alt": "ReelFlow Douyin CLI Center",
+  "score": -0.75,
+  "type": "image/png",
+  "bytes": 185171
  },
  "pedroxcardoso/maquina-cortes-gta": {
   "repo": "pedroxcardoso/maquina-cortes-gta",
@@ -8191,6 +8287,14 @@
   "type": "image/png",
   "bytes": 163366
  },
+ "thePlannerIvan/planners-board": {
+  "repo": "thePlannerIvan/planners-board",
+  "url": "https://raw.githubusercontent.com/thePlannerIvan/planners-board/HEAD/assets/showcase/board-demo.gif",
+  "alt": "Planner",
+  "score": 2.35,
+  "type": "image/gif",
+  "bytes": 2561319
+ },
  "theolundqvist/justshowme": {
   "repo": "theolundqvist/justshowme",
   "url": "https://raw.githubusercontent.com/theolundqvist/justshowme/HEAD/docs/screenshots/interactive-demo.png",
@@ -8470,6 +8574,14 @@
   "score": 4.75,
   "type": "image/gif",
   "bytes": 4221878
+ },
+ "vaddisrinivas/framecraft": {
+  "repo": "vaddisrinivas/framecraft",
+  "url": "https://raw.githubusercontent.com/vaddisrinivas/framecraft/HEAD/output/framecraft-demo-preview.gif",
+  "alt": "framecraft demo",
+  "score": 4.95,
+  "type": "image/gif",
+  "bytes": 1719550
  },
  "vamsireddy4/search-os": {
   "repo": "vamsireddy4/search-os",

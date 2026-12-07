@@ -3820,5 +3820,19 @@
    "business": 0.06
   },
   "kind": "fun"
+ },
+ {
+  "repo": "Vicious-Cycle/shirdal",
+  "stars": 14,
+  "description": "🦅 Fast, async Python framework for Telegram Bot API 10.5 & Native MTProto 2.0 (bots & userbots) — HybridAdapter, Rust crypto (shircrypt), FSM & AI-native llms.txt.",
+  "scores": {
+   "assistant": 0.05,
+   "remote": 0.22,
+   "framework": 0.98,
+   "utility": 0.08,
+   "fun": 0.08,
+   "business": 0.07
+  },
+  "kind": "framework"
  }
 ]

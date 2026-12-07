@@ -2264,7 +2264,8 @@
     "helderpgoncalves/feedbot",
     "shakhruz/mila-agent",
     "edwardjones7/keepos",
-    "RSaied/telegram-bot-serverless"
+    "RSaied/telegram-bot-serverless",
+    "Vicious-Cycle/shirdal"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2740,7 +2741,10 @@
     "dacnay816y62-hub/cinema-dna-21x9x3",
     "Hikhakk/genmedia-mcp",
     "ai9app/ai9app-media-agent-skill",
-    "DirectorKun/character-sheet-skill"
+    "DirectorKun/character-sheet-skill",
+    "JaySpiffy/GameAssetStudio",
+    "jdmnk/codex-imagegen-cli",
+    "imagine-art/cli"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2936,7 +2940,9 @@
     "okimesem1983/blender-ai-mcp-addon",
     "manfye/blender-film-making",
     "wrong-nebula/forma",
-    "joeseesun/qiaomu-3d"
+    "joeseesun/qiaomu-3d",
+    "kaomei/explainer-video",
+    "OuterSpacee/claykit"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -2955,7 +2961,8 @@
     "fumbdendade19718/blender-ai-copilot-desk",
     "precygtrucqui1981/blender-ai-copilot-lab",
     "tiobeharxi1987/blender-ai-copilot-flow",
-    "zovulrira1974/blender-ai-copilot-assets"
+    "zovulrira1974/blender-ai-copilot-assets",
+    "okimesem1983/blender-ai-mcp-addon"
    ]
   },
   "related": [
@@ -4196,7 +4203,8 @@
     "appleweiping/VeriWiki",
     "appleweiping/Aletheia",
     "dodo-labs-ai/apive",
-    "0xTaoZ/brain-recall"
+    "0xTaoZ/brain-recall",
+    "085410/loreferry"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5532,7 +5540,9 @@
     "zomss/osdi-paper-audit",
     "landie3310-bot/Design-master",
     "makim-414/taster",
-    "andyluu98/vn-humanize"
+    "andyluu98/vn-humanize",
+    "mahaonanStart/novel-anti-ai-polish",
+    "YefimovNikita/writing-skills-ru"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6081,7 +6091,8 @@
     "ankurmans/caldrin-search-oss",
     "Gingiris-1031/gingiris-skills",
     "Kitful/seo-skills",
-    "jalaalrd/creator-seo"
+    "jalaalrd/creator-seo",
+    "geofn-com/open-geo"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -7613,7 +7624,8 @@
     "MiraclePlus/pre-pp",
     "andyluu98/slidefly",
     "taufiquebuilds/nopurple",
-    "oil-oil/oil-ppt"
+    "oil-oil/oil-ppt",
+    "thePlannerIvan/planners-ppt-hell"
    ],
    "admit_reviewed": [
     "2slides/mcp-2slides",
@@ -7854,7 +7866,10 @@
     "nexu-io/codex-slides",
     "chenxupeng1990-eng/qifei-proposal-skill",
     "eduardo-de-bastiani/slideshow-skill",
-    "popokole/powerpoint-ai-pptx-skill"
+    "popokole/powerpoint-ai-pptx-skill",
+    "thePlannerIvan/planners-board",
+    "ChenxiZeng930/editable-ppt-master-skill",
+    "LiGonghao3/jnu-academic-ppt-skill"
    ],
    "featured": [
     "openai/skills",
@@ -10267,7 +10282,13 @@
     "abdullohazis/inimotion-lyrics",
     "maszam31/cartoon-3d-shorts",
     "caijiu01/lulu-meme-video",
-    "kyleherbel/Longplay"
+    "kyleherbel/Longplay",
+    "pddamq/ReelFlow",
+    "designeraashish/skills",
+    "vaddisrinivas/framecraft",
+    "maxeffortyt/style-from-one-video",
+    "OpenOrbitLabs/Vedit",
+    "EVEDensity/Density-video"
    ],
    "sub_skills": [
     {

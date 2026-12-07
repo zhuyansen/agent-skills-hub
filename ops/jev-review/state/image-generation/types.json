@@ -4030,5 +4030,47 @@
    "mcp": 0.06
   },
   "kind": "nano_banana"
+ },
+ {
+  "repo": "JaySpiffy/GameAssetStudio",
+  "stars": 90,
+  "description": "Open-source local 2D game asset studio — sprites, 4/8-dir Wan 2.2 animations, 47-tile autotiles, 2D normal-map lighting, game audio, Godot 4 live-sync & 126 MCP tools",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.84,
+   "editing": 0.15,
+   "design": 0.05,
+   "mcp": 0.79
+  },
+  "kind": "open_models"
+ },
+ {
+  "repo": "jdmnk/codex-imagegen-cli",
+  "stars": 50,
+  "description": "Image generation CLI that reuses your Codex (ChatGPT) login.",
+  "scores": {
+   "gpt_image": 0.71,
+   "nano_banana": 0.02,
+   "open_models": 0.04,
+   "editing": 0.16,
+   "design": 0.34,
+   "mcp": 0.09
+  },
+  "kind": "gpt_image"
+ },
+ {
+  "repo": "imagine-art/cli",
+  "stars": 12,
+  "description": "Official ImagineArt CLI: AI image, video and music generation from your terminal, plus one-command MCP setup for Claude Code, Cursor and Codex.",
+  "scores": {
+   "gpt_image": 0.03,
+   "nano_banana": 0.03,
+   "open_models": 0.06,
+   "editing": 0.02,
+   "design": 0.04,
+   "mcp": 0.6
+  },
+  "kind": "mcp"
  }
 ]

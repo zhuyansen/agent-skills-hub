@@ -5882,5 +5882,41 @@
   "days": 142,
   "stars_per_day": 0.8309859154929577,
   "verdict": "admit"
+ },
+ {
+  "repo": "thePlannerIvan/planners-board",
+  "name": "planners-board",
+  "stars": 250,
+  "description": "Planner's Board（原 planners-ppt-hell 全面升级）：通用商业视觉画布、图表/架构图换肤插槽与可编辑 PPTX/PDF 交付",
+  "topics": [
+   "agent-skills",
+   "claude-skills",
+   "codex-skills",
+   "planners-desk",
+   "pptx",
+   "production-line",
+   "svg-canvas"
+  ],
+  "created": "2026-06-26",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 7936,
+  "names_model": false,
+  "makes_slides": 0.66,
+  "agent_driven": 0.95,
+  "editable_output": 0.93,
+  "reusable_tool": 0.98,
+  "one_command_start": 0.24,
+  "complete_docs": 0.84,
+  "shows_result": 0.19,
+  "specific_outcome": 0.76,
+  "novel_angle": 0.93,
+  "shareable_output": 0.8,
+  "quality": 0.5075,
+  "tier": "中",
+  "hit_prior": 0.64,
+  "days": 164,
+  "stars_per_day": 1.524390243902439,
+  "verdict": "admit"
  }
 ]

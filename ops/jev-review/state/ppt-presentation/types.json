@@ -4296,5 +4296,47 @@
    "general": 0.08
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "thePlannerIvan/planners-board",
+  "stars": 250,
+  "description": "Planner's Board（原 planners-ppt-hell 全面升级）：通用商业视觉画布、图表/架构图换肤插槽与可编辑 PPTX/PDF 交付",
+  "scores": {
+   "image": 0.04,
+   "pptx": 0.91,
+   "html": 0.16,
+   "business": 0.94,
+   "convert": 0.7,
+   "general": 0.63
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "ChenxiZeng930/editable-ppt-master-skill",
+  "stars": 5,
+  "description": "Standalone Codex skill for authoring and rebuilding high-fidelity editable PowerPoint decks.",
+  "scores": {
+   "image": 0.23,
+   "pptx": 0.93,
+   "html": 0.02,
+   "business": 0.41,
+   "convert": 0.93,
+   "general": 0.06
+  },
+  "kind": "pptx"
+ },
+ {
+  "repo": "LiGonghao3/jnu-academic-ppt-skill",
+  "stars": 5,
+  "description": "暨大学术 PPT Skill：把组会周记、论文和答辩材料整理成暨南大学风格的可编辑 PPT，附模拟导师问答；另附本科毕业论文 LaTeX 排版技能。支持 Claude Code 与 Codex。",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.96,
+   "html": 0.02,
+   "business": 0.03,
+   "convert": 0.93,
+   "general": 0.14
+  },
+  "kind": "pptx"
  }
 ]

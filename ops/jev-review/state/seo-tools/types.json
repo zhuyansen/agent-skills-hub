@@ -5310,5 +5310,21 @@
    "marketing": 0.06
   },
   "kind": "geo"
+ },
+ {
+  "repo": "geofn-com/open-geo",
+  "stars": 5,
+  "description": "Open-source, AI-Native Generative Engine Optimization (GEO) & Technical Audit Suite. Like Lighthouse for Google SEO, open-geo is the open standard toolkit for Generative Engine Optimization (ChatGPT Search, Perplexity, Google AIO, Claude).",
+  "scores": {
+   "suite": 0.85,
+   "audit": 0.79,
+   "research": 0.15,
+   "data_mcp": 0.32,
+   "geo": 0.97,
+   "content": 0.16,
+   "links": 0.03,
+   "marketing": 0.1
+  },
+  "kind": "geo"
  }
 ]

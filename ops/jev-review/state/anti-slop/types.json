@@ -4618,5 +4618,33 @@
    "rules": 0.81
   },
   "kind": "writing"
+ },
+ {
+  "repo": "mahaonanStart/novel-anti-ai-polish",
+  "stars": 14,
+  "description": "小说去AI味 / 朱雀AI检测优化 / 网文精修通用 Agent Skill（650部经典网文统计语言模型 · 零依赖~15ms本地体检 · 快速/深度/朱雀报告定点微调）— 墨灵团队 InkSpire 开源",
+  "scores": {
+   "writing": 0.5,
+   "detector": 0.97,
+   "chinese": 0.98,
+   "code": 0.07,
+   "design": 0.06,
+   "rules": 0.68
+  },
+  "kind": "chinese"
+ },
+ {
+  "repo": "YefimovNikita/writing-skills-ru",
+  "stars": 8,
+  "description": "Скиллы для русских текстов: humanizer-ru убирает признаки нейросети, copywriting-ru пишет тексты для людей. Claude Code и Codex.",
+  "scores": {
+   "writing": 0.93,
+   "detector": 0.92,
+   "chinese": 0.01,
+   "code": 0.06,
+   "design": 0.1,
+   "rules": 0.56
+  },
+  "kind": "writing"
  }
 ]
