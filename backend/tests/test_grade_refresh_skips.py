@@ -4,9 +4,7 @@ From 2026-11-19 urlparse raised ValueError on one README (crbnos/carbon, id 7089
 went in id order and stopped there, so every repo added after it stayed ungraded for two days,
 and only a WARNING in the sync log said so.
 """
-from sqlalchemy import create_engine, event
 from sqlalchemy.exc import OperationalError
-from sqlalchemy.orm import sessionmaker
 
 import pytest
 
@@ -14,7 +12,7 @@ from app.models.skill import Skill
 from app.services import grade_refresh
 from app.services.security_scanner import SecurityScanner
 
-from tests.test_regrade_backlog import _array_as_text, _greatest  # noqa: F401 - registers the SQLite shims
+from tests.test_regrade_backlog import in_memory_catalog
 
 REAL_SCAN = SecurityScanner.scan_single
 BROKEN = 7
@@ -23,17 +21,12 @@ BROKEN = 7
 @pytest.fixture
 def catalog(monkeypatch):
     monkeypatch.delenv("SCAN_FULL", raising=False)
-    engine = create_engine("sqlite://")
-    event.listen(engine, "connect", _greatest)
-    Skill.__table__.create(engine)
-    db = sessionmaker(bind=engine)()
-    for i in range(1, 13):  # never graded, so all of them are this sync's work
-        db.add(Skill(id=i, repo_full_name=f"o/r{i}", repo_name=f"r{i}", repo_url=f"https://github.com/o/r{i}",
-                     author_name="o", readme_content="# r\nA plain readme."))
-    db.commit()
-    yield db
-    db.close()
-    engine.dispose()
+    with in_memory_catalog() as db:
+        for i in range(1, 13):  # never graded, so all of them are this sync's work
+            db.add(Skill(id=i, repo_full_name=f"o/r{i}", repo_name=f"r{i}", repo_url=f"https://github.com/o/r{i}",
+                         author_name="o", readme_content="# r\nA plain readme."))
+        db.commit()
+        yield db
 
 
 def _raises_on(row_id, exc):

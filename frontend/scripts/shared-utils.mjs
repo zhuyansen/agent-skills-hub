@@ -6,6 +6,7 @@
 import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
 import { isFeaturedRepo } from "./featured-repos.mjs";
 import { withoutCloneCampaigns } from "./clone-campaigns.mjs";
+import { withAuditDate } from "./audit-meta.mjs";
 
 export const SUPABASE_URL = "https://vknzzecmzsfmohglpfgm.supabase.co";
 export const SUPABASE_ANON_KEY =
@@ -514,8 +515,9 @@ export async function fetchAllSkills() {
     "last_commit_at", "created_at", "topics", "tags",
     "quality_score", "platforms", "star_momentum", "estimated_tokens",
     "open_issues", "total_commits", "security_grade", "security_flags",
-    // When the grade was last computed: the audit page's "Audited:" date.
-    "security_scanned_at",
+    // When the grade was last computed, and the grader's last look since (049): the audit page's
+    // "Audited:" date is the later of the two (withAuditDate).
+    "security_scanned_at", "security_checks(checked_at)",
     // Why a row is ungraded (see gradeState below); the marker is written by the sync and the backfill.
     "readme_size", "readme_fetched_at",
   ].join(",");
@@ -533,7 +535,7 @@ export async function fetchAllSkills() {
     });
     if (!data.length) break;
     for (const row of data) {
-      skills.push(row);
+      skills.push(withAuditDate(row));
     }
     lastId = data[data.length - 1].id;
     if (data.length < limit) break;

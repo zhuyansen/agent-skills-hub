@@ -6,11 +6,23 @@ hashes security_scanner.py and project_signals.py, so any change to how a projec
 is graded — a pattern, a helper, the trust tiers, a project check — changes it and
 forces a full re-grade, while edits here do not.
 
-Every sync grades the rows whose inputs moved since they were graded: never
-graded, a README fetched after the last grade, or stars/license/homepage changed
-(the sync and the stale-row probe bump last_synced only when a value actually
-changes). Before this, every sync re-read ~31K READMEs (~1.5 GB) and re-graded
-all of them.
+Every sync looks at the rows whose inputs moved since they were last looked at:
+never graded, a README fetched after the last look, or last_synced moved. A look
+reads what the rules see of the row apart from the README text and hashes it
+(input_key: the trust tier and the project checks, as the rules compute them,
+stand for the stars, license, forks and pushes behind them). Only a row whose key
+differs from its last look's (security_checks), that was never graded, or that
+carries other rules gets its README read and scanned; only a grade that changed,
+or a stamp the row lacks, is written to skills; every look is recorded in
+security_checks, whose checked_at the audit page shows with security_scanned_at.
+
+Until 2026-12-08 every look was a full re-grade written back to skills, and
+last_synced moves whenever the sync rewrites any field (stars, forks, the last
+push, prev_stars catching up). That day 11,422 of the 11,848 rows waiting were
+there for last_synced alone, re-scanning 1,000 of them changed none, and each
+rewrite re-inserts the row's README into the 1.1 GB full-text index: one stalled
+past the 2-minute statement timeout and the pass graded nothing. Before 2026-10,
+every sync re-read ~31K READMEs (~1.5 GB) and re-graded all of them.
 
 When a README'd row carries a different, non-null scanner_version (the rules
 changed), the sync then works through the re-grade backlog: rows graded under
@@ -25,7 +37,9 @@ README'd row, to the end. Never-stamped rows are incremental work, not a reason
 for a re-grade.
 
 Chunked with a commit per batch and keyset pagination by id: one 106K-row
-transaction once hit statement_timeout (57014) and wrote nothing.
+transaction once hit statement_timeout (57014) and wrote nothing. A database step
+that fails with an operational error (a statement timeout) is rolled back and run
+once more; a second failure ends the pass.
 """
 from __future__ import annotations
 
@@ -34,19 +48,26 @@ import json
 import logging
 import os
 import time
+from functools import partial
 from pathlib import Path
+from types import SimpleNamespace
+from typing import Any, Callable, Sequence, TypeVar
 
-from sqlalchemy import ColumnElement, bindparam, func, or_, true, update
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy import ColumnElement, Row, bindparam, case, func, or_, select, true, update
+from sqlalchemy.dialects import postgresql, sqlite
+from sqlalchemy.exc import OperationalError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.models.security_check import SecurityCheck
 from app.models.skill import Skill
 from app.services import project_signals, security_scanner
 
 logger = logging.getLogger(__name__)
+T = TypeVar("T")
 
 BATCH_SIZE = 500
 FINGERPRINT_CHARS = 16
+INPUT_KEY_CHARS = 32
 FORCED = "SCAN_FULL=1"
 # Ids one query may look through. A filter few rows match still reads every row in its
 # range: when a re-grade resumes, the rows an earlier pass already did (ids 0 to ~135K on
@@ -85,9 +106,11 @@ def current_rules() -> tuple[str, ...]:
     return (RULES_FINGERPRINT, *EQUIVALENT_RULES.get(RULES_FINGERPRINT, ()))
 
 _TABLE = Skill.__table__
+_CHECKS = SecurityCheck.__table__
 # Grading is not a sync. Writing last_synced explicitly stops the ORM's
 # onupdate=now() from firing: a bumped last_synced hides the row from the
 # stale-row probe (refresh-stale.yml orders by it) and freezes its stars.
+# One row per statement; regrade_project_signals.py writes with it. The sync writes a batch at once.
 _WRITE_GRADE = (
     update(_TABLE)
     .where(_TABLE.c.id == bindparam("_id"))
@@ -99,6 +122,27 @@ _WRITE_GRADE = (
         last_synced=_TABLE.c.last_synced,
     )
 )
+
+
+# Every field the rules read besides the README text (test_grade_inputs pins this list against the rules'
+# source), then the row's grade and stamps. The README's fetch stamp stands for its text.
+RULE_INPUTS = ("repo_full_name", "repo_name", "homepage_url", "author_name", "license", "stars", "forks",
+               "created_at", "pushed_at", "last_commit_at", "author_followers", "description", "topics")
+_LOOK_COLUMNS = ("id", *RULE_INPUTS, "readme_fetched_at", "security_grade", "security_flags",
+                 "security_scanned_at", "scanner_version")
+
+
+def input_key(row: Any) -> str:
+    """What the rules see of a row apart from its README text, which the README's fetch stamp stands for.
+
+    The trust tier and the project checks come from the rules' own functions, so stars, forks and pushes
+    move the key only where they can move a grade (790 -> 810 stars does not; 99 -> 100 with a license
+    does). _get_trust_tier is private to the rules file: exporting it would change RULES_FINGERPRINT and
+    re-grade every row.
+    """
+    seen = [str(row.readme_fetched_at or ""), row.repo_full_name or "", row.homepage_url or "",
+            security_scanner._get_trust_tier(row), sorted(project_signals.project_flags(row))]
+    return hashlib.sha256(json.dumps(seen).encode()).hexdigest()[:INPUT_KEY_CHARS]
 
 
 def _has_readme():
@@ -122,12 +166,13 @@ def full_scan_reason(db: Session | None) -> str | None:
     return "rules fingerprint changed" if stale else None
 
 
-def _inputs_changed_since_graded():
-    # greatest() skips NULLs, so a row never fetched through the marker still
-    # re-grades when last_synced moves.
+def _inputs_changed_since_checked():
+    # greatest() skips NULLs: a row never fetched through the marker is still looked at when last_synced
+    # moves, and a row with no recorded look is compared with when it was graded.
     return or_(
         Skill.security_scanned_at.is_(None),
-        Skill.security_scanned_at < func.greatest(Skill.readme_fetched_at, Skill.last_synced),
+        func.greatest(Skill.security_scanned_at, _CHECKS.c.checked_at)
+        < func.greatest(Skill.readme_fetched_at, Skill.last_synced),
     )
 
 
@@ -184,14 +229,14 @@ def _window(cursor: int, newest_first: bool):
 
 def _grade_readme_rows(
     db: Session, where: ColumnElement[bool], stats: dict, batch_size: int, deadline: float | None,
-    newest_first: bool = False,
+    newest_first: bool = False, scan_all: bool = False,
 ) -> int | None:
-    """Grade the README'd rows matching `where`, in id order (or newest first), ID_WINDOW ids per
-    query at most.
+    """Look at the README'd rows matching `where`, in id order (or newest first), ID_WINDOW ids per
+    query at most; `scan_all` scans every one of them whatever its key.
 
     Returns None once every id was looked at, or the id it stopped at when the deadline came.
-    A row written leaves both the changed-inputs and the other-rules filter, so a pass the
-    deadline stopped loses nothing: the next sync selects what is left.
+    A row looked at leaves the changed-inputs filter and a row written the other-rules filter, so
+    a pass the deadline stopped loses nothing: the next sync selects what is left.
     """
     scanner = security_scanner.SecurityScanner()
     top = db.query(func.max(Skill.id)).scalar() or 0
@@ -200,24 +245,122 @@ def _grade_readme_rows(
         if _past(deadline):
             return cursor
         bounds, window_end, order = _window(cursor, newest_first)
-        batch = (
-            db.query(Skill).filter(*_has_readme()).filter(where)
-            .filter(*bounds).order_by(order).limit(batch_size).all()
-        )
-        rows = [row for row in (_graded(scanner, skill, stats) for skill in batch) if row]
-        cursor = batch[-1].id if len(batch) == batch_size else window_end  # a short batch ends the window
+        rows = _retrying(db, partial(_rows_to_look_at, db, where, bounds, order, batch_size))
+        cursor = rows[-1].id if len(rows) == batch_size else window_end  # a short batch ends the window
         if rows:
-            db.execute(_WRITE_GRADE, rows)
-            db.commit()
+            _grade_batch(db, scanner, rows, stats, scan_all)
     return None
 
 
+def _rows_to_look_at(db: Session, where, bounds, order, batch_size: int) -> Sequence[Row]:
+    """What the rules read of a batch of rows, without the README, and the key of each row's last look."""
+    query = (
+        select(*(_TABLE.c[name] for name in _LOOK_COLUMNS), _CHECKS.c.input_key.label("checked_key"))
+        .select_from(_TABLE.outerjoin(_CHECKS, _CHECKS.c.skill_id == _TABLE.c.id))
+        .where(*_has_readme(), where, *bounds).order_by(order).limit(batch_size)
+    )
+    return db.execute(query).all()
+
+
+def _grade_batch(db: Session, scanner: security_scanner.SecurityScanner, rows: Sequence[Row], stats: dict,
+                 scan_all: bool) -> None:
+    """Scan the rows that need it, write the grades that changed, and record every look."""
+    keys = {row.id: input_key(row) for row in rows}
+    to_scan = [row for row in rows if scan_all or _needs_scan(row, keys[row.id])]
+    readmes = _retrying(db, partial(_readmes, db, [row.id for row in to_scan])) if to_scan else {}
+    graded = [g for g in (_graded(scanner, _with_readme(row, readmes), stats) for row in to_scan) if g]
+    by_id = {row.id: row for row in rows}
+    changed = [g for g in graded if _changes_row(by_id[g["_id"]], g)]
+    looked_at = {i: key for i, key in keys.items() if i not in stats["failed_ids"]}  # a skipped row comes back
+    _retrying(db, partial(_write_batch, db, changed, looked_at))
+    stats["looked_at"] += len(rows)
+    stats["written"] += len(changed)
+
+
+def _needs_scan(row: Row, key: str) -> bool:
+    """Never graded, graded under rules that are not current, or inputs that moved the key."""
+    return row.security_scanned_at is None or row.scanner_version not in current_rules() or row.checked_key != key
+
+
+def _changes_row(row: Row, graded: dict) -> bool:
+    """A grade to write: the row was never graded, carries other rules, or its grade or flags changed."""
+    if row.security_scanned_at is None or row.scanner_version not in current_rules():
+        return True
+    return graded["_grade"] != row.security_grade or not _same_flags(row.security_flags, graded["_flags"])
+
+
+def _same_flags(stored: str | None, scanned: str) -> bool:
+    if (stored or "[]") == scanned:
+        return True
+    try:
+        return json.loads(stored or "[]") == json.loads(scanned)
+    except ValueError:  # unreadable stored flags: write the scanned ones
+        return False
+
+
+def _readmes(db: Session, ids: list[int]) -> dict[int, str]:
+    """README text for the rows a batch scans, read for those rows only."""
+    found = db.execute(select(_TABLE.c.id, _TABLE.c.readme_content).where(_TABLE.c.id.in_(ids)))
+    return {row.id: row.readme_content or "" for row in found}
+
+
+def _with_readme(row: Row, readmes: dict[int, str]) -> SimpleNamespace:
+    return SimpleNamespace(**row._mapping, readme_content=readmes.get(row.id, ""))
+
+
+def _write_batch(db: Session, changed: list[dict], looked_at: dict[int, str]) -> None:
+    if changed:
+        db.execute(_grades_update(changed))
+    if looked_at:
+        db.execute(_checks_upsert(db, looked_at))
+    db.commit()
+
+
+def _grades_update(changed: list[dict]):
+    """One UPDATE for a batch's changed grades: every statement is a round trip to the database."""
+    row_id = _TABLE.c.id
+    return update(_TABLE).where(row_id.in_([g["_id"] for g in changed])).values(
+        security_grade=case({g["_id"]: g["_grade"] for g in changed}, value=row_id),
+        security_flags=case({g["_id"]: g["_flags"] for g in changed}, value=row_id),
+        security_scanned_at=func.now(),
+        scanner_version=RULES_FINGERPRINT,
+        last_synced=_TABLE.c.last_synced,  # not a sync: see _WRITE_GRADE
+    )
+
+
+def _checks_upsert(db: Session, looked_at: dict[int, str]):
+    insert = postgresql.insert if db.get_bind().dialect.name == "postgresql" else sqlite.insert
+    stmt = insert(_CHECKS).values([{"skill_id": i, "input_key": key} for i, key in looked_at.items()])
+    return stmt.on_conflict_do_update(
+        index_elements=[_CHECKS.c.skill_id],
+        set_={"input_key": stmt.excluded.input_key, "checked_at": func.now()},
+    )
+
+
+def _retrying(db: Session, step: Callable[[], T]) -> T:
+    """Run a database step; after an operational error (a statement timeout) roll back and run it once more.
+
+    2026-12-08: one write stalled past the 2-minute statement timeout (every writer of skills stalls for
+    a minute or two now and then) and the pass it ended graded none of 11,709 rows. A second failure
+    ends the pass, as before.
+    """
+    try:
+        return step()
+    except OperationalError as exc:
+        reason = str(exc.orig or exc).strip()[:FAILED_REASON_CHARS]
+        logger.warning("Security scan: %s; rolled back, trying once more", reason)
+        db.rollback()
+        return step()
+
+
 def _grade_changed(db: Session, stats: dict, batch_size: int, deadline: float | None) -> None:
-    stopped_after = _grade_readme_rows(db, _inputs_changed_since_graded(), stats, batch_size, deadline)
-    if stopped_after is not None:
-        # New and changed repos wait a sync: the phases before the scan used up its time.
+    # Newest first (2026-12-08): new repos are the daily report's candidates and the Trending rails'.
+    # In id order, a deadline left them for the next sync.
+    stopped_below = _grade_readme_rows(db, _inputs_changed_since_checked(), stats, batch_size, deadline,
+                                       newest_first=True)
+    if stopped_below is not None:
         logger.warning(
-            "Changed rows: stopped at the deadline after id %d; the next sync grades the rest", stopped_after,
+            "Changed rows: stopped at the deadline below id %d; the next sync grades the rest", stopped_below,
         )
 
 
@@ -267,16 +410,16 @@ def _mark_readmeless_unknown(db: Session, stats: dict, batch_size: int) -> None:
 
 
 def _new_stats() -> dict:
-    return {"scanned": 0, "safe": 0, "caution": 0, "unsafe": 0, "reject": 0, "unknown": 0, "no_readme": 0,
-            "failed": 0, "failed_rows": [], "failed_ids": set()}
+    return {"looked_at": 0, "scanned": 0, "written": 0, "safe": 0, "caution": 0, "unsafe": 0, "reject": 0,
+            "unknown": 0, "no_readme": 0, "failed": 0, "failed_rows": [], "failed_ids": set()}
 
 
 def _log_summary(stats: dict) -> None:
     logger.info(
-        "Security scan complete: %d scanned, %d safe, %d caution, %d unsafe, %d reject, %d newly-unknown, "
-        "%d skipped (the scanner raised)",
-        stats["scanned"], stats["safe"], stats["caution"], stats["unsafe"], stats["reject"], stats["no_readme"],
-        stats["failed"],
+        "Security scan complete: %d looked at, %d scanned (%d safe, %d caution, %d unsafe, %d reject), "
+        "%d grades written, %d newly-unknown, %d skipped (the scanner raised)",
+        stats["looked_at"], stats["scanned"], stats["safe"], stats["caution"], stats["unsafe"], stats["reject"],
+        stats["written"], stats["no_readme"], stats["failed"],
     )
 
 
@@ -289,7 +432,7 @@ def refresh_grades(db: Session, batch_size: int = BATCH_SIZE, deadline: float | 
         "full" if reason else "incremental", f" reason={reason}" if reason else "", RULES_FINGERPRINT,
     )
     if reason == FORCED:
-        _grade_readme_rows(db, true(), stats, batch_size, deadline=None)  # asked for all of it
+        _grade_readme_rows(db, true(), stats, batch_size, deadline=None, scan_all=True)  # asked for all of it
     else:
         _grade_changed(db, stats, batch_size, deadline)
         if reason:
