@@ -32,6 +32,7 @@ jobs:
       - name: Poll Stripe for new paid orders
         env:
           STRIPE_RESTRICTED_KEY: ${{ secrets.STRIPE_RESTRICTED_KEY }}
+          STRIPE_RESTRICTED_KEY_GOSAIL: ${{ secrets.STRIPE_RESTRICTED_KEY_GOSAIL }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
           # Order issues go to the private repo ash-orders (fine-grained token, Issues only).

@@ -74,6 +74,7 @@ jobs:
       - name: Stripe summary
         env:
           STRIPE_RESTRICTED_KEY: ${{ secrets.STRIPE_RESTRICTED_KEY }}
+          STRIPE_RESTRICTED_KEY_GOSAIL: ${{ secrets.STRIPE_RESTRICTED_KEY_GOSAIL }}
         run: python ops/stripe/poll_stripe.py --summary-only || true
 
       - name: Task & API balance health check

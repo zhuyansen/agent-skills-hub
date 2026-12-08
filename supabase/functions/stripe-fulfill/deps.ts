@@ -1,7 +1,7 @@
 /** The real outside calls behind process.ts, configured from the function's secrets. */
 import { createHash } from "node:crypto";
 import type { Deps, KeyResult } from "./process.ts";
-import { EARLY_BIRD_LINK, parseGosailClubRef, splitClientRef, type Session, type Sku } from "./fulfil.ts";
+import { isEarlyBirdLink, parseGosailClubRef, splitClientRef, type Session, type Sku } from "./fulfil.ts";
 import { sealKey } from "../_shared/claim.ts";
 
 const env = (name: string, fallback = "") => Deno.env.get(name) ?? fallback;
@@ -127,7 +127,7 @@ async function capturePurchase(s: Session, sku: Sku): Promise<boolean> {
   const cents = Number(s.amount_total || 0);
   const properties = {
     sku, revenue: Math.round(cents) / 100, amount_cents: cents, currency: (s.currency || "usd").toUpperCase(),
-    is_early_bird: s.payment_link === EARLY_BIRD_LINK, attributed_to_session: Boolean(phId),
+    is_early_bird: isEarlyBirdLink(s.payment_link), attributed_to_session: Boolean(phId),
     source: "stripe_s2s", $geoip_disable: true, $insert_id: s.id,
   };
   const distinctId = phId || `stripe_${createHash("sha256").update(s.id).digest("hex").slice(0, 16)}`;

@@ -3,7 +3,10 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import sys
+import time
+import urllib.error
 
 import pytest
 
@@ -112,6 +115,79 @@ def test_standard_link_classified():
     assert poll_stripe.classify_session({"payment_link": "plink_1UgzUyC0OZ4h2np2GtR3MNok"}) == ("sponsor", "homepage-rail")
 
 
+GOSAIL_CLUB_LINK = "plink_1UkLE3KxN1pR2MRjzp5XXKkM"
+CLUB_REF = "gosailclub--sc123--octocat--REF88--en__ph_vis99"
+CLUB_META = {"source": "agentskillshub", "sku": "gosailclub"}
+
+
+def test_gosailglobal_links_classified():
+    expected = {
+        "plink_1UkLDlKxN1pR2MRjgk5gb96J": ("pro", "pro-member"),
+        "plink_1UkLDoKxN1pR2MRjWh4qEaCN": ("pro", "pro-member"),
+        "plink_1UkLDtKxN1pR2MRjIZZ0noY5": ("cigate", "team-ci-gate"),
+        "plink_1UkLDvKxN1pR2MRj1Ydp2Ayv": ("fasttrack", "(not provided)"),
+        "plink_1UkLDxKxN1pR2MRjHQSSFIwu": ("sponsor", "homepage-rail"),
+        GOSAIL_CLUB_LINK: ("gosailclub", "club-starter"),
+    }
+    assert {link: poll_stripe.classify_session({"payment_link": link}) for link in expected} == expected
+    # As Stripe sends them: the link's metadata is on the session.
+    assert poll_stripe.classify_session({"payment_link": "plink_1UkLDtKxN1pR2MRjIZZ0noY5", "client_reference_id": "cigate--acme--team",
+                                         "metadata": {"source": "agentskillshub", "sku": "cigate"}}) == ("cigate", "acme/team")
+
+
+@pytest.mark.parametrize("link, note", [
+    ("plink_1UchmqC0OZ4h2np2kGFSR5Qr", "pro-usd-29"),  # BRICKAI early bird
+    ("plink_1UkLDlKxN1pR2MRjgk5gb96J", "pro-usd-29"),  # GoSailGlobal early bird
+    ("plink_1Uci7YC0OZ4h2np2hIc1ZLGo", "pro-usd-49"),  # BRICKAI standard
+    ("plink_1UkLDoKxN1pR2MRjWh4qEaCN", "pro-usd-49"),  # GoSailGlobal standard
+])
+def test_either_early_bird_link_records_the_29_note(monkeypatch, link, note):
+    monkeypatch.setattr(poll_stripe, "SUPABASE_URL", "https://example.test")
+    monkeypatch.setattr(poll_stripe, "SUPABASE_ANON_KEY", "test")
+    monkeypatch.setattr(poll_stripe, "ISSUE_SECRET", "test")
+    calls = record_http(monkeypatch, {"/rpc/issue_pro_key": {"status": "already_issued"}})
+    poll_stripe.issue_member_key({"id": "cs_live_x", "payment_link": link, "amount_total": 2900}, "pro", "a@example.com")
+    assert [body["p_note"] for _, body in calls] == [note]
+
+
+def test_a_purchase_on_either_early_bird_link_is_reported_as_early_bird(monkeypatch):
+    calls = record_http(monkeypatch)
+    for link in sorted(poll_stripe.EARLY_BIRD_LINKS):
+        poll_stripe.send_posthog_purchase(live_session(payment_link=link, amount_total=2900), "pro")
+    assert [body["properties"]["is_early_bird"] for _, body in calls] == [True, True]
+
+
+def test_the_club_link_is_gosailclub_with_and_without_the_prefix():
+    classify = poll_stripe.classify_session
+    # metadata.sku decides first, so the target is the rest of the reference, as for any SKU sold that way
+    assert classify({"payment_link": GOSAIL_CLUB_LINK, "metadata": CLUB_META, "client_reference_id": CLUB_REF}) == (
+        "gosailclub", "sc123/octocat/REF88/en")
+    assert classify({"payment_link": GOSAIL_CLUB_LINK, "metadata": CLUB_META}) == ("gosailclub", "(self-serve)")
+    assert classify({"payment_link": GOSAIL_CLUB_LINK, "client_reference_id": CLUB_REF}) == ("gosailclub", "octocat/en")
+    assert classify({"payment_link": GOSAIL_CLUB_LINK}) == ("gosailclub", "club-starter")
+
+
+def test_a_club_link_order_goes_to_jasonzhu_ai_with_its_reference_parsed(monkeypatch):
+    monkeypatch.setattr(poll_stripe, "ISSUE_SECRET", "issue-secret")
+    monkeypatch.setattr(poll_stripe, "RESEND_KEY", "re_test")
+    monkeypatch.setattr(poll_stripe, "EMAIL_FROM", "hub@agentskillshub.top")
+    monkeypatch.setattr(poll_stripe, "sync_subscriptions", lambda *a: None)
+    calls = record_http(monkeypatch, {
+        poll_stripe.GOSAIL_FULFILL_URL: {"ok": True, "status": "completed", "emailSent": True},
+        "/issues": {"html_url": "https://github.com/o/r/issues/2"},
+    })
+    session = live_session(payment_link=GOSAIL_CLUB_LINK, metadata=CLUB_META, client_reference_id=CLUB_REF,
+                           customer_details={"email": "member@example.com"})
+    assert poll_stripe.process_session(session) == "https://github.com/o/r/issues/2"
+    assert [body for url, body in calls if url == poll_stripe.GOSAIL_FULFILL_URL] == [{
+        "session_id": "cs_live_a1", "email": "member@example.com", "amount_cents": 4900, "intent_id": "sc123",
+        "github": "octocat", "ref_code": "REF88", "lang": "en", "posthog_distinct_id": "vis99"}]
+    urls = [url for url, _ in calls]
+    assert not any("issue_pro_key" in url for url in urls)  # no Hub key from this path: jasonzhu.ai provisions
+    assert poll_stripe.POSTHOG_CAPTURE_URL not in urls  # jasonzhu.ai records the Club purchase itself
+    assert "club_issued_and_emailed" in next(body for url, body in calls if url.endswith("/issues"))["body"]
+
+
 def test_subscription_periods_and_cancellation():
     from datetime import datetime
     def stamp(sub):
@@ -135,11 +211,12 @@ def test_stripe_pagination_includes_old_sessions(monkeypatch):
     urls = []
     def fake_http(url, headers):
         urls.append(url)
+        assert headers["Authorization"] == "Bearer rk_test"
         if len(urls) == 1:
             return {"data": [{"id": "cs_old", "created": 1, "payment_status": "paid"}], "has_more": True}
         return {"data": [{"id": "cs_new", "payment_status": "paid"}], "has_more": False}
     monkeypatch.setattr(poll_stripe, "http_json", fake_http)
-    assert len(poll_stripe.stripe_sessions()) == 2
+    assert len(poll_stripe.stripe_sessions("rk_test")) == 2
     assert "starting_after=cs_old" in urls[1]
     assert "created" not in urls[0]
 
@@ -163,8 +240,9 @@ def test_old_ticketed_order_still_synced(monkeypatch):
     old = {"id": "cs_old", "created": 1, "client_reference_id": "pro--old"}
     synced = []
     monkeypatch.setattr(poll_stripe, "STRIPE_KEY", "test")
+    monkeypatch.setattr(poll_stripe, "STRIPE_KEY_GOSAIL", "")
     monkeypatch.setattr(poll_stripe, "GH_TOKEN", "gh-token")
-    monkeypatch.setattr(poll_stripe, "stripe_sessions", lambda: [old])
+    monkeypatch.setattr(poll_stripe, "stripe_sessions", lambda key: [old])
     monkeypatch.setattr(poll_stripe, "existing_order_ids", lambda: {"cs_old"})
     monkeypatch.setattr(poll_stripe, "sync_subscriptions", lambda sessions: synced.extend(sessions))
     monkeypatch.setattr(poll_stripe, "process_session", lambda s: (_ for _ in ()).throw(AssertionError("old order replayed")))
@@ -244,14 +322,138 @@ def test_the_poll_and_the_webhook_agree_on_the_window():
     assert f"WEBHOOK_WINDOW_SECONDS = {poll_stripe.WEBHOOK_WINDOW_SECONDS};" in fn.read_text()
 
 
+def test_the_poll_and_the_webhook_know_the_same_links():
+    ts = (POLL_PATH.parents[2] / "supabase" / "functions" / "stripe-fulfill" / "fulfil.ts").read_text()
+    assert dict(re.findall(r'"(plink_\w+)": "(\w+)"', ts)) == poll_stripe.PAYMENT_LINK_SKUS
+    early = re.search(r"EARLY_BIRD_LINKS\b.*?\]\)", ts, re.S).group(0)
+    assert set(re.findall(r'"(plink_\w+)"', early)) == poll_stripe.EARLY_BIRD_LINKS
+    assert {poll_stripe.PAYMENT_LINK_SKUS[link] for link in poll_stripe.EARLY_BIRD_LINKS} == {"pro"}
+
+
 def test_orders_go_to_private_repo_and_missing_token_stops_the_run(monkeypatch):
     import pytest
     assert poll_stripe.GH_REPO == "zhuyansen/ash-orders"
     monkeypatch.setattr(poll_stripe, "STRIPE_KEY", "test")
+    monkeypatch.setattr(poll_stripe, "STRIPE_KEY_GOSAIL", "")
     monkeypatch.setattr(poll_stripe, "GH_TOKEN", "")
-    monkeypatch.setattr(poll_stripe, "stripe_sessions", lambda: [{"id": "cs_x", "created": 1, "client_reference_id": "pro--x"}])
+    monkeypatch.setattr(poll_stripe, "stripe_sessions", lambda key: [{"id": "cs_x", "created": 1, "client_reference_id": "pro--x"}])
     monkeypatch.setattr(poll_stripe, "sync_subscriptions", lambda sessions: None)
     monkeypatch.setattr(poll_stripe, "write_summary", lambda sessions: {})
     monkeypatch.setattr(poll_stripe, "existing_order_ids", lambda: (_ for _ in ()).throw(AssertionError("read orders without token")))
     with pytest.raises(RuntimeError, match="ORDERS_GH_TOKEN"):
         poll_stripe.main()
+
+
+def two_accounts():
+    """What each Stripe account lists: on BRICKAI a renewing early-bird subscription sold long ago and a late
+    payment on an old link; on GoSailGlobal a new early-bird order and another product's checkout."""
+    now = int(time.time())
+    sub = {"status": "active", "current_period_end": now + 30 * 86400}
+    brickai = [
+        {"id": "cs_live_brickai_sub", "created": now - 200 * 86400, "payment_status": "paid", "mode": "subscription",
+         "payment_link": "plink_1UchmqC0OZ4h2np2kGFSR5Qr", "client_reference_id": "pro--web", "amount_total": 2900,
+         "subscription": sub},
+        {"id": "cs_live_brickai_new", "created": now - 3600, "payment_status": "paid",
+         "payment_link": "plink_1UgzRAC0OZ4h2np2aID8YJyu", "client_reference_id": "fasttrack--o--r", "amount_total": 1900},
+    ]
+    gosail = [
+        {"id": "cs_live_gosail_new", "created": now - 3600, "payment_status": "paid", "mode": "subscription",
+         "payment_link": "plink_1UkLDlKxN1pR2MRjgk5gb96J", "metadata": {"source": "agentskillshub", "sku": "pro"},
+         "client_reference_id": "pro--web", "amount_total": 2900, "subscription": sub},
+        {"id": "cs_live_other_product", "created": now - 3600, "payment_status": "paid", "payment_link": "plink_someone_else"},
+    ]
+    return brickai, gosail
+
+
+def run_against(monkeypatch, tmp_path, brickai, gosail):
+    """Stub http_json for a run with both keys set. Stripe answers each key with its account's sessions, or
+    raises the exception given for it; everything else answers as on a quiet day. Returns the calls made."""
+    for name, value in {"STRIPE_KEY": "rk_brickai", "STRIPE_KEY_GOSAIL": "rk_gosail", "GH_TOKEN": "gh-token",
+                        "RESEND_KEY": "re_test", "EMAIL_FROM": "hub@agentskillshub.top", "EARLY_BIRD_SOLD": 0,
+                        "SUMMARY_OUT": str(tmp_path / "summary.json")}.items():
+        monkeypatch.setattr(poll_stripe, name, value)
+    listed = {"Bearer rk_brickai": brickai, "Bearer rk_gosail": gosail}
+    calls = []
+    def fake_http(url, headers, data=None, method="GET"):
+        body = json.loads(data.decode()) if data else None
+        calls.append((url, headers.get("Authorization"), body))
+        if url.startswith("https://api.stripe.com/"):
+            if isinstance(listed[headers["Authorization"]], Exception):
+                raise listed[headers["Authorization"]]
+            return {"data": listed[headers["Authorization"]], "has_more": False}
+        if url.endswith("/rpc/sync_member_key_expiry"):
+            return {"status": "ok", "received": len(body["p_items"]), "updated": 0}
+        if url.endswith("/issues"):
+            return {"html_url": "https://github.com/zhuyansen/ash-orders/issues/1"}
+        return [] if "/issues?" in url else {}  # no order recorded yet
+    monkeypatch.setattr(poll_stripe, "http_json", fake_http)
+    return calls
+
+
+def stripe_keys_used(calls):
+    return [auth for url, auth, _ in calls if url.startswith("https://api.stripe.com/")]
+
+
+def synced_orders(calls):
+    """The order ids of main()'s subscription sync (the first one; process_session syncs its order again)."""
+    return [item["order_id"] for item in next(body["p_items"] for url, _, body in calls if url.endswith("/sync_member_key_expiry"))]
+
+
+def recorded_orders(calls):
+    return [re.search(r"\*\*Session\*\*: `(cs_\w+)`", body["body"]).group(1) for url, _, body in calls if url.endswith("/issues")]
+
+
+def test_both_accounts_are_read_and_their_orders_and_subscriptions_handled(monkeypatch, tmp_path):
+    calls = run_against(monkeypatch, tmp_path, *two_accounts())
+    assert poll_stripe.main() == 0
+    assert stripe_keys_used(calls) == ["Bearer rk_brickai", "Bearer rk_gosail"]
+    assert synced_orders(calls) == ["cs_live_brickai_sub", "cs_live_gosail_new"]
+    assert recorded_orders(calls) == ["cs_live_brickai_new", "cs_live_gosail_new"]
+    assert poll_stripe.EARLY_BIRD_SOLD == 2  # one early-bird order on each account
+    alerts = [body["html"] for url, _, body in calls if "api.resend.com" in url]
+    assert len(alerts) == 2 and all("美元早鸟已售：2/100" in html for html in alerts)
+
+
+@pytest.mark.parametrize("down, synced, recorded", [
+    ("BRICKAI", ["cs_live_gosail_new"], ["cs_live_gosail_new"]),
+    ("GoSailGlobal", ["cs_live_brickai_sub"], ["cs_live_brickai_new"]),
+])
+def test_one_account_failing_still_handles_the_other_then_fails_the_run(monkeypatch, tmp_path, down, synced, recorded):
+    brickai, gosail = two_accounts()
+    outage = urllib.error.HTTPError("https://api.stripe.com/v1/checkout/sessions", 401, "Unauthorized", {}, None)
+    calls = run_against(monkeypatch, tmp_path, outage if down == "BRICKAI" else brickai, outage if down == "GoSailGlobal" else gosail)
+    with pytest.raises(RuntimeError, match=f"^Stripe API failed for {down}$") as failure:
+        poll_stripe.main()
+    assert failure.value.__cause__ is outage
+    assert stripe_keys_used(calls) == ["Bearer rk_brickai", "Bearer rk_gosail"]
+    assert synced_orders(calls) == synced
+    assert recorded_orders(calls) == recorded
+
+
+def test_without_the_gosailglobal_key_only_brickai_is_read(monkeypatch, tmp_path):
+    calls = run_against(monkeypatch, tmp_path, *two_accounts())
+    monkeypatch.setattr(poll_stripe, "STRIPE_KEY_GOSAIL", "")
+    assert poll_stripe.main() == 0
+    assert stripe_keys_used(calls) == ["Bearer rk_brickai"]
+    assert recorded_orders(calls) == ["cs_live_brickai_new"]
+
+
+def test_the_summary_adds_up_both_accounts(monkeypatch, tmp_path):
+    calls = run_against(monkeypatch, tmp_path, *two_accounts())
+    monkeypatch.setattr(sys, "argv", ["poll_stripe.py", "--summary-only"])
+    assert poll_stripe.main() == 0
+    summary = json.loads((tmp_path / "summary.json").read_text())
+    assert (summary["total_orders"], summary["early_bird_sold"]) == (3, 2)
+    assert {sku: row["orders_all"] for sku, row in summary["by_sku"].items()} == {"pro": 2, "fasttrack": 1}
+    assert stripe_keys_used(calls) == ["Bearer rk_brickai", "Bearer rk_gosail"]
+    assert len(calls) == 2  # Stripe only: no order or subscription touched
+
+
+def test_no_summary_short_of_an_account(monkeypatch, tmp_path):
+    # analytics_digest would report it as all the revenue; the step fails instead, as a Stripe error always made it.
+    brickai, _ = two_accounts()
+    run_against(monkeypatch, tmp_path, brickai, TimeoutError("timed out"))
+    monkeypatch.setattr(sys, "argv", ["poll_stripe.py", "--summary-only"])
+    with pytest.raises(RuntimeError, match="GoSailGlobal"):
+        poll_stripe.main()
+    assert not (tmp_path / "summary.json").exists()

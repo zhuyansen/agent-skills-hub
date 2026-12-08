@@ -1,10 +1,17 @@
 // deno test supabase/functions/stripe-fulfill/
 import { assert, assertEquals, assertRejects } from "jsr:@std/assert@1";
-import { classify, EARLY_BIRD_LINK, keyNote, maskEmail, type Session, verifySignature } from "./fulfil.ts";
+import {
+  classify, EARLY_BIRD_LINKS, type GosailClubRef, isEarlyBirdLink, keyNote, maskEmail, parseGosailClubRef, PAYMENT_LINK_SKUS,
+  type Session, verifySignature, verifyWithAnySecret,
+} from "./fulfil.ts";
 import { type Deps, processSession } from "./process.ts";
 
 const SECRET = "whsec_test";
 const NOW = 1_800_000_000;
+const BRICKAI_EARLY_BIRD = "plink_1UchmqC0OZ4h2np2kGFSR5Qr";
+const GOSAIL_EARLY_BIRD = "plink_1UkLDlKxN1pR2MRjgk5gb96J";
+const GOSAIL_CLUB = "plink_1UkLE3KxN1pR2MRjzp5XXKkM";
+const CLUB_REF = "gosailclub--sc123--octocat--REF88--en__ph_vis99";
 
 async function sign(body: string, t = NOW, secret = SECRET): Promise<string> {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -24,8 +31,27 @@ Deno.test("a changed body, a wrong secret, an old timestamp or no header is refu
   assert(!(await verifySignature(SECRET, null, "{}", NOW)));
 });
 
+Deno.test("an event signed with either account's webhook secret is accepted, with neither refused", async () => {
+  const secrets = ["whsec_brickai", "whsec_gosail"];
+  assert(await verifyWithAnySecret(secrets, await sign("{}", NOW, "whsec_brickai"), "{}", NOW));
+  assert(await verifyWithAnySecret(secrets, await sign("{}", NOW, "whsec_gosail"), "{}", NOW));
+  assert(!(await verifyWithAnySecret(secrets, await sign("{}", NOW, "whsec_other"), "{}", NOW)));
+  assert(!(await verifyWithAnySecret(secrets, await sign("{}", NOW - 301, "whsec_gosail"), "{}", NOW)));
+  assert(!(await verifyWithAnySecret(["", ""], await sign("{}"), "{}", NOW)));
+  assert(!(await verifyWithAnySecret([], await sign("{}"), "{}", NOW)));
+});
+
+Deno.test("with only BRICKAI's secret set (GoSailGlobal's empty), verification is unchanged", async () => {
+  const header = await sign("{}");
+  assert(await verifyWithAnySecret([SECRET, ""], header, "{}", NOW));
+  assert(!(await verifyWithAnySecret([SECRET, ""], header, '{"x":1}', NOW)));
+  assert(!(await verifyWithAnySecret([SECRET, ""], await sign("{}", NOW, "whsec_other"), "{}", NOW)));
+  assert(!(await verifyWithAnySecret([SECRET, ""], await sign("{}", NOW - 301), "{}", NOW)));
+  assert(!(await verifyWithAnySecret([SECRET, ""], null, "{}", NOW)));
+});
+
 const order = (extra: Partial<Session> = {}): Session => ({
-  id: "cs_live_a1", livemode: true, payment_status: "paid", payment_link: EARLY_BIRD_LINK,
+  id: "cs_live_a1", livemode: true, payment_status: "paid", payment_link: BRICKAI_EARLY_BIRD,
   client_reference_id: "pro--web__ph_abc", customer_details: { email: "buyer@example.com" },
   amount_total: 2900, currency: "usd", created: NOW, ...extra,
 });
@@ -39,6 +65,22 @@ Deno.test("sessions are classified as the poll classifies them", () => {
   assertEquals(classify(order({ client_reference_id: "x", metadata: { source: "agentskillshub", sku: "pro" } })), ["pro", "x"]);
 });
 
+Deno.test("GoSailGlobal's links classify as BRICKAI's do", () => {
+  const link = (payment_link: string) => classify(order({ payment_link, client_reference_id: null }));
+  assertEquals(link(GOSAIL_EARLY_BIRD), ["pro", "pro-member"]);
+  assertEquals(link("plink_1UkLDoKxN1pR2MRjWh4qEaCN"), ["pro", "pro-member"]);
+  assertEquals(link("plink_1UkLDtKxN1pR2MRjIZZ0noY5"), ["cigate", "team-ci-gate"]);
+  assertEquals(link("plink_1UkLDvKxN1pR2MRj1Ydp2Ayv"), ["fasttrack", "(not provided)"]);
+  assertEquals(link("plink_1UkLDxKxN1pR2MRjHQSSFIwu"), ["sponsor", "homepage-rail"]);
+  assertEquals(link(GOSAIL_CLUB), ["gosailclub", "club-starter"]);
+  // As Stripe sends them: the link's metadata is on the session.
+  const meta = (sku: string) => ({ source: "agentskillshub", sku });
+  assertEquals(classify(order({ payment_link: "plink_1UkLDtKxN1pR2MRjIZZ0noY5", client_reference_id: "cigate--acme--team", metadata: meta("cigate") })),
+    ["cigate", "acme/team"]);
+  assertEquals(classify(order({ payment_link: "plink_1UkLDvKxN1pR2MRj1Ydp2Ayv", client_reference_id: "fasttrack--o--r", metadata: meta("fasttrack") })),
+    ["fasttrack", "o/r"]);
+});
+
 Deno.test("another site's checkout on the shared Stripe account is not ours", () => {
   assertEquals(classify(order({ payment_link: "plink_someone_else", client_reference_id: "user_42" })), null);
 });
@@ -48,6 +90,26 @@ Deno.test("the early-bird link records the $29 note", () => {
   assertEquals(keyNote(order({ payment_link: "plink_1Uci7YC0OZ4h2np2hIc1ZLGo", amount_total: 4900 }), "pro"), "pro-usd-49");
   assertEquals(keyNote(order(), "cigate"), "cigate-team-49");
   assertEquals(maskEmail("buyer@example.com"), "b***@example.com");
+});
+
+Deno.test("either account's early-bird link is a Pro link that records the $29 note", () => {
+  assertEquals([...EARLY_BIRD_LINKS].sort(), [BRICKAI_EARLY_BIRD, GOSAIL_EARLY_BIRD].sort());
+  for (const link of EARLY_BIRD_LINKS) {
+    assertEquals(PAYMENT_LINK_SKUS[link], "pro");
+    assert(isEarlyBirdLink(link));
+    assertEquals(keyNote(order({ payment_link: link, metadata: { source: "agentskillshub", sku: "pro" } }), "pro"), "pro-usd-29");
+  }
+  assertEquals(keyNote(order({ payment_link: "plink_1UkLDoKxN1pR2MRjWh4qEaCN", amount_total: 4900 }), "pro"), "pro-usd-49");
+  assert(!isEarlyBirdLink("plink_1UkLDoKxN1pR2MRjWh4qEaCN") && !isEarlyBirdLink(null) && !isEarlyBirdLink(undefined));
+});
+
+Deno.test("GoSail Club's own link is gosailclub with and without the gosailclub-- prefix", () => {
+  const meta = { source: "agentskillshub", sku: "gosailclub" };
+  // metadata.sku decides first, so the target is the rest of the reference, as for any SKU sold that way
+  assertEquals(classify(order({ payment_link: GOSAIL_CLUB, metadata: meta, client_reference_id: CLUB_REF })), ["gosailclub", "sc123/octocat/REF88/en"]);
+  assertEquals(classify(order({ payment_link: GOSAIL_CLUB, metadata: meta, client_reference_id: null })), ["gosailclub", "(self-serve)"]);
+  assertEquals(classify(order({ payment_link: GOSAIL_CLUB, client_reference_id: CLUB_REF })), ["gosailclub", "octocat/en"]);
+  assertEquals(classify(order({ payment_link: GOSAIL_CLUB, client_reference_id: null })), ["gosailclub", "club-starter"]);
 });
 
 function stubDeps(over: Partial<Deps> = {}) {
@@ -163,4 +225,24 @@ Deno.test("a GoSail Club checkout on the shared $49/yr link routes to jasonzhu.a
     "mail ops@example.com 💰 49.00 USD [gosailclub] 成交:octocat/en",
     "issue ⛵ GoSail Club Starter ($49/yr) — octocat/en",
   ]);
+});
+
+Deno.test("a Pro order on GoSailGlobal's early-bird link gets a $29 key", async () => {
+  const { deps, calls } = stubDeps();
+  const out = await processSession(order({ id: "cs_live_g1", payment_link: GOSAIL_EARLY_BIRD, metadata: { source: "agentskillshub", sku: "pro" } }), deps);
+  assert(out.done && out.sku === "pro" && out.keyStatus === "issued_and_emailed");
+  assert(calls.includes("key pro-usd-29 cs_live_g1"));
+});
+
+Deno.test("a checkout on GoSail Club's own link still goes to jasonzhu.ai with its reference parsed", async () => {
+  const club = order({ payment_link: GOSAIL_CLUB, metadata: { source: "agentskillshub", sku: "gosailclub" }, client_reference_id: CLUB_REF, amount_total: 4900 });
+  const parsed: GosailClubRef[] = [];
+  const { deps, calls } = stubDeps({
+    // deps.ts builds the jasonzhu.ai request from parseGosailClubRef(s.client_reference_id), as here.
+    fulfillGosailClub: (s) => (parsed.push(parseGosailClubRef(s.client_reference_id)), Promise.resolve("club_issued_and_emailed")),
+  });
+  const out = await processSession(club, deps);
+  assert(out.done && out.sku === "gosailclub" && out.keyStatus === "club_issued_and_emailed");
+  assertEquals(parsed, [{ intentId: "sc123", github: "octocat", refCode: "REF88", lang: "en", posthogDistinctId: "vis99" }]);
+  assert(!calls.some((c) => c.startsWith("key") || c.startsWith("claim") || c === "posthog"), "no Hub key and no Hub purchase event");
 });

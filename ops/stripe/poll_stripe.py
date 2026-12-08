@@ -2,7 +2,8 @@
 """Poll Stripe for new paid checkout sessions → fulfill Pro/CI-Gate keys,
 notify operator + buyer via Resend, and create deduped GitHub delivery issues.
 
-Runs on GitHub Actions cron (every 30 min). Idempotent: dedupes against
+Runs on GitHub Actions cron (every 5 min), the fallback behind the Stripe webhook
+(supabase/functions/stripe-fulfill). Idempotent: dedupes against
 existing GitHub issues labeled `order` that contain the session id, and
 `issue_pro_key` itself dedupes on `p_order_id = session["id"]`.
 
@@ -10,12 +11,15 @@ Supported client_reference_id prefixes:
   - `pro--...`        → Pro Deep Search membership (`$29/yr` / `$49/yr`)
   - `cigate--...`     → Team CI Skill Gate (`$49/mo` + bundled Team `ash_pro_` key)
   - `fasttrack--...`  → 48h Fast-Track Security Review (`$49`)
-The Stripe account is shared with other products, so a session is only handled
-when it comes from one of PAYMENT_LINK_SKUS, carries metadata
+Orders are paid into two Stripe accounts, and every run reads both: BRICKAI LIMITED
+(UK), where the subscriptions sold before the move keep renewing, and GoSailGlobal
+LLC (US), which takes every new order. Both can carry other products' checkouts, so
+a session is only handled when it comes from one of PAYMENT_LINK_SKUS, carries metadata
 source=agentskillshub, or has one of the prefixes above. Everything else is skipped.
 
 Env:
-  STRIPE_RESTRICTED_KEY       restricted key, read-only on Checkout Sessions and Subscriptions
+  STRIPE_RESTRICTED_KEY       BRICKAI's restricted key, read-only on Checkout Sessions and Subscriptions
+  STRIPE_RESTRICTED_KEY_GOSAIL  the same for GoSailGlobal; optional, that account is skipped while unset
   RESEND_API_KEY / EMAIL_FROM notification & buyer delivery email
   ORDERS_GH_TOKEN / ORDERS_REPO  order issues: fine-grained token for the private
                               repo zhuyansen/ash-orders (Issues read/write only)
@@ -42,7 +46,8 @@ import time
 import urllib.error
 import urllib.request
 
-STRIPE_KEY = os.environ.get("STRIPE_RESTRICTED_KEY", "")
+STRIPE_KEY = os.environ.get("STRIPE_RESTRICTED_KEY", "")  # BRICKAI LIMITED
+STRIPE_KEY_GOSAIL = os.environ.get("STRIPE_RESTRICTED_KEY_GOSAIL", "")  # GoSailGlobal LLC
 RESEND_KEY = os.environ.get("RESEND_API_KEY", "")
 EMAIL_FROM = os.environ.get("EMAIL_FROM", "")
 ALERT_EMAIL = os.environ.get("ALERT_EMAIL", "m17551076169@gmail.com")
@@ -79,17 +84,32 @@ WEBHOOK_WINDOW_SECONDS = 600
 SESSION_PAGE = 100
 GRACE_SECONDS = 3 * 24 * 3600
 EARLY_BIRD_LIMIT = 100
-EARLY_BIRD_LINK = "plink_1UchmqC0OZ4h2np2kGFSR5Qr"
+# The $29/yr Pro early-bird link on each account; either one records note pro-usd-29.
+EARLY_BIRD_LINKS = frozenset({
+    "plink_1UchmqC0OZ4h2np2kGFSR5Qr",  # BRICKAI LIMITED
+    "plink_1UkLDlKxN1pR2MRjgk5gb96J",  # GoSailGlobal LLC: capped at 99 sessions, as 1 early-bird key already exists
+})
 EARLY_BIRD_SOLD = 0
 
-# Live Payment Links created 2026-11-17 (each also carries metadata source=agentskillshub + sku).
+# Our Payment Links on both Stripe accounts; supabase/functions/stripe-fulfill/fulfil.ts keeps the same map.
 PAYMENT_LINK_SKUS = {
+    # BRICKAI LIMITED (UK, acct_1RKfdrC0OZ4h2np2), live 2026-11-17 (each also carries metadata
+    # source=agentskillshub + sku). Kept after the move: their subscriptions renew there, and a
+    # late payment on one of them is still our order.
     "plink_1Uci7YC0OZ4h2np2hIc1ZLGo": "pro",  # $49/yr standard
     "plink_1UchmqC0OZ4h2np2kGFSR5Qr": "pro",  # $29/yr early bird
     "plink_1UchmwC0OZ4h2np2J1kAJkOW": "fasttrack",  # $49 one-time (legacy)
     "plink_1UgzRAC0OZ4h2np2aID8YJyu": "fasttrack",  # $19 one-time launch promo
     "plink_1UchmyC0OZ4h2np253XNPeHj": "cigate",  # $49/mo
     "plink_1UgzUyC0OZ4h2np2GtR3MNok": "sponsor",  # $69/mo homepage side-rail sponsor
+    # GoSailGlobal LLC (US, acct_1UkJcyKxN1pR2MRj), created 2026-12-08 with metadata
+    # source=agentskillshub + sku: every new order.
+    "plink_1UkLDlKxN1pR2MRjgk5gb96J": "pro",  # $29/yr early bird
+    "plink_1UkLDoKxN1pR2MRjWh4qEaCN": "pro",  # $49/yr standard
+    "plink_1UkLDtKxN1pR2MRjIZZ0noY5": "cigate",  # $49/mo Team CI Gate
+    "plink_1UkLDvKxN1pR2MRj1Ydp2Ayv": "fasttrack",  # $19 one-time
+    "plink_1UkLDxKxN1pR2MRjHQSSFIwu": "sponsor",  # $69/mo homepage sponsor
+    "plink_1UkLE3KxN1pR2MRjzp5XXKkM": "gosailclub",  # $49/yr GoSail Club Starter, its own link (jasonzhu.ai fulfils it)
 }
 
 
@@ -101,13 +121,13 @@ def http_json(url: str, headers: dict[str, str], data: bytes | None = None, meth
         return json.loads(raw) if raw.strip() else {}
 
 
-def stripe_sessions() -> list[dict]:
+def stripe_sessions(key: str) -> list[dict]:
     # Include old sessions: renewals/cancellations must still update old keys.
     params = {"limit": SESSION_PAGE, "status": "complete", "expand[]": "data.subscription"}
     sessions = []
     while True:
         out = http_json("https://api.stripe.com/v1/checkout/sessions?" + urlencode(params),
-                        {"Authorization": f"Bearer {STRIPE_KEY}"})
+                        {"Authorization": f"Bearer {key}"})
         page = out.get("data", [])
         sessions.extend(s for s in page if s.get("payment_status") == "paid")
         if not out.get("has_more"):
@@ -115,6 +135,31 @@ def stripe_sessions() -> list[dict]:
         if not page:
             raise RuntimeError("Stripe returned an empty page with has_more")
         params["starting_after"] = page[-1]["id"]
+
+
+def all_stripe_sessions() -> tuple[list[dict], dict[str, Exception]]:
+    """Paid sessions from every account with a key, and the error of each account that failed.
+
+    An account that fails does not stop the other: main() processes what it got, then raises.
+    """
+    sessions: list[dict] = []
+    failed: dict[str, Exception] = {}
+    for account, key in (("BRICKAI", STRIPE_KEY), ("GoSailGlobal", STRIPE_KEY_GOSAIL)):
+        if not key:
+            print(f"Stripe {account}: no restricted key set, skipped.")
+            continue
+        try:
+            sessions.extend(stripe_sessions(key))
+        except Exception as exc:  # re-raised by raise_failed_accounts once the other account is done
+            print(f"ERROR: Stripe {account}: listing checkout sessions failed: {type(exc).__name__}: {exc}")
+            failed[account] = exc
+    return sessions, failed
+
+
+def raise_failed_accounts(failed: dict[str, Exception]) -> None:
+    """Fail the run, as a Stripe error always has, naming each account that could not be read."""
+    if failed:
+        raise RuntimeError(f"Stripe API failed for {', '.join(failed)}") from next(iter(failed.values()))
 
 
 def subscription_expiry(sub: dict) -> str:
@@ -212,7 +257,7 @@ def parse_gosailclub_ref(raw_ref: str) -> dict[str, str]:
 
 
 def is_ours(session: dict) -> bool:
-    """The Stripe account also sells other products; only fulfill sessions that are provably ours."""
+    """Both Stripe accounts can carry other products' checkouts; only fulfill sessions that are provably ours."""
     meta = session.get("metadata") or {}
     ref, _ = split_client_ref(session.get("client_reference_id") or "")
     return (
@@ -262,6 +307,7 @@ def classify_session(session: dict) -> tuple[str, str] | None:
             "cigate": "team-ci-gate",
             "fasttrack": "(not provided)",
             "sponsor": "homepage-rail",
+            "gosailclub": "club-starter",
         }
         return link_sku, ref.replace("--", "/") if ref else defaults[link_sku]
     return None
@@ -277,7 +323,7 @@ def issue_member_key(session: dict, sku: str, buyer_email: str) -> dict | None:
     amount_cents = session.get("amount_total") or 0
     if sku == "cigate":
         note = "cigate-team-49"
-    elif session.get("payment_link") == EARLY_BIRD_LINK or (
+    elif session.get("payment_link") in EARLY_BIRD_LINKS or (
         not session.get("payment_link") and amount_cents <= 3000
     ):
         note = "pro-usd-29"
@@ -539,7 +585,7 @@ def send_posthog_purchase(session: dict, sku: str) -> bool:
             "revenue": round(amount_cents / 100, 2),
             "amount_cents": amount_cents,
             "currency": (session.get("currency") or "usd").upper(),
-            "is_early_bird": session.get("payment_link") == EARLY_BIRD_LINK,
+            "is_early_bird": session.get("payment_link") in EARLY_BIRD_LINKS,
             "attributed_to_session": bool(ph_id),
             "source": "stripe_s2s",
             # Sent from a GitHub runner: PostHog would place every purchase at the runner (it
@@ -613,7 +659,7 @@ def write_summary(sessions: list[dict]) -> dict:
         "orders_28d": orders_28d,
         "revenue_28d_usd": round(cents_28d / 100, 2),
         "attributed_28d": attributed_28d,
-        "early_bird_sold": sum(s.get("payment_link") == EARLY_BIRD_LINK for s in sessions),
+        "early_bird_sold": sum(s.get("payment_link") in EARLY_BIRD_LINKS for s in sessions),
         "early_bird_limit": EARLY_BIRD_LIMIT,
         "by_sku": by_sku,
     }
@@ -677,6 +723,18 @@ def pending_orders(sessions: list[dict], seen: set[str], cutoff: int, newest: in
     return [s for s in sessions if s["id"] not in seen and cutoff <= s.get("created", 0) <= newest]
 
 
+def summary_only(sessions: list[dict], failed: dict[str, Exception]) -> int:
+    """--summary-only, for analytics_digest, which reports the summary as all the revenue: so no summary
+    (the step fails, as on any Stripe error) rather than one short of an account."""
+    raise_failed_accounts(failed)
+    summary = write_summary(sessions)
+    print(
+        f"Stripe summary: 28d={summary['orders_28d']} orders (${summary['revenue_28d_usd']:.2f}), "
+        f"early_bird={summary['early_bird_sold']}/{EARLY_BIRD_LIMIT}."
+    )
+    return 0
+
+
 def main() -> int:
     global EARLY_BIRD_SOLD
     if not STRIPE_KEY:
@@ -684,16 +742,12 @@ def main() -> int:
             print("STRIPE_RESTRICTED_KEY 未设置，跳过 Stripe 汇总。")
             return 0
         raise RuntimeError("STRIPE_RESTRICTED_KEY not set")
-    paid = stripe_sessions()
+    paid, failed = all_stripe_sessions()
     sessions = [s for s in paid if classify_session(s)]
-    EARLY_BIRD_SOLD = sum(s.get("payment_link") == EARLY_BIRD_LINK for s in sessions)
-    summary = write_summary(sessions)
+    EARLY_BIRD_SOLD = sum(s.get("payment_link") in EARLY_BIRD_LINKS for s in sessions)
     if "--summary-only" in sys.argv:
-        print(
-            f"Stripe summary: 28d={summary['orders_28d']} orders (${summary['revenue_28d_usd']:.2f}), "
-            f"early_bird={summary['early_bird_sold']}/{EARLY_BIRD_LIMIT}."
-        )
-        return 0
+        return summary_only(sessions, failed)
+    write_summary(sessions)
     sync_subscriptions(sessions)
     if sessions and not GH_TOKEN:
         raise RuntimeError("ORDERS_GH_TOKEN not set: cannot check or record orders in the private repo")
@@ -707,6 +761,7 @@ def main() -> int:
             recorded += 1
             print(f"NEW ORDER: {session['id']} → {issue_url}")
     print(f"Orders: {recorded}/{len(new)} recorded; early bird: {EARLY_BIRD_SOLD}/{EARLY_BIRD_LIMIT}.")
+    raise_failed_accounts(failed)  # only now: the other account's subscriptions and orders are done
     return 0
 
 
