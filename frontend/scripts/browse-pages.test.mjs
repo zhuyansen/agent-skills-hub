@@ -63,3 +63,39 @@ test("names are escaped in links and text", () => {
   assert.ok(html.includes("a/&quot;x&lt;y"));
   assert.ok(!html.includes('a/"x<y'));
 });
+
+test("the /browse/ hub renders the 4-tab explorer (use-case, role, output, agent) with all panels in static HTML", () => {
+  const html = hubHtml({ skills: paginate("skills", ["a/1"]), audits: paginate("audits", ["b/1"]) });
+  for (const id of ["use-case", "role", "output", "agent"]) {
+    assert.ok(html.includes(`data-tab="${id}"`), `tab button ${id}`);
+    assert.ok(html.includes(`data-panel="${id}"`), `tab panel ${id}`);
+  }
+  assert.ok(html.includes('href="/for/content-creator/"'));
+  assert.ok(html.includes('href="/for/designer/"'));
+  assert.ok(html.includes('href="/for/researcher/"'));
+  assert.ok(html.includes('href="/for/indie-hacker/"'));
+  assert.ok(html.includes('href="/best/claude-video-skills/"'));
+  assert.ok(!html.includes("/assets/"), "no SPA bundle on /browse/");
+});
+
+
+test("every browse page carries the site header, the shared stylesheet and the footer", () => {
+  const skills = paginate("skills", ["acme/one", "acme/two"]);
+  const audits = paginate("audits", ["acme/one"]);
+  for (const html of [hubHtml({ skills, audits }), listHtml(skills[0], skills)]) {
+    assert.match(html, /<link rel="stylesheet" href="\/best-pages\.css" \/>/);
+    assert.match(html, /<header id="site-header" class="bp-header">/);
+    assert.match(html, /<footer [^>]*>[\s\S]*href="\/for\/"[\s\S]*<\/footer>/);
+    assert.equal((html.match(/id="lang-toggle"/g) || []).length, 1, "one language toggle, from the shared header");
+  }
+});
+
+test("the explorer cannot push a phone screen sideways and card text is not clipped", () => {
+  const html = hubHtml({ skills: paginate("skills", ["acme/one"]), audits: paginate("audits", ["acme/one"]) });
+  // a grid item's minimum width is its content unless the track says minmax(0, …)
+  assert.match(html, /\.bx-wrap\{display:grid;grid-template-columns:196px minmax\(0,1fr\)/);
+  assert.match(html, /@media \(max-width:720px\)\{\.bx-wrap\{grid-template-columns:minmax\(0,1fr\)\}/);
+  // overflow rules do nothing on an inline <span>: the description has to be a block
+  assert.match(html, /\.bx-card-desc\{display:block;/);
+  assert.ok(!/\.bx-card-desc\{[^}]*white-space:nowrap/.test(html));
+});

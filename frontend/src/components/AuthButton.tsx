@@ -81,7 +81,7 @@ export function AuthButton() {
       <div className="relative" ref={ref}>
         <button
           onClick={() => setOpen(!open)}
-          className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+          className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
         >
           {user.user_metadata?.avatar_url ? (
             <img
@@ -96,8 +96,8 @@ export function AuthButton() {
           )}
         </button>
         {open && (
-          <div className="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-lg py-2 z-50">
-            <div className="px-4 py-2 text-xs text-gray-500 truncate border-b border-gray-100">
+          <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-lg py-2 z-50">
+            <div className="px-4 py-2 text-xs text-gray-500 dark:text-gray-400 truncate border-b border-gray-100 dark:border-gray-800">
               {user.email}
             </div>
             <button
@@ -105,7 +105,7 @@ export function AuthButton() {
                 signOut();
                 setOpen(false);
               }}
-              className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+              className="w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
             >
               {t("auth.signOut")}
             </button>
@@ -119,13 +119,13 @@ export function AuthButton() {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(!open)}
-        className="px-3 py-1.5 text-xs bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition-colors font-medium cursor-pointer"
+        className="px-3 py-1.5 text-xs bg-gray-800 dark:bg-gray-700 text-white rounded-lg hover:bg-gray-900 dark:hover:bg-gray-600 transition-colors font-medium cursor-pointer"
       >
         {t("auth.signIn")}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-80 bg-white border border-gray-200 rounded-xl shadow-xl p-5 z-50">
-          <h3 className="text-base font-semibold text-gray-900 mb-4 text-center">
+        <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl shadow-xl p-5 z-50">
+          <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-4 text-center">
             {mode === "forgot"
               ? t("auth.resetPassword")
               : mode === "signup"
@@ -138,7 +138,7 @@ export function AuthButton() {
             <>
               <button
                 onClick={signInWithGoogle}
-                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
                   <path
@@ -162,9 +162,9 @@ export function AuthButton() {
               </button>
 
               <div className="flex items-center gap-3 my-4">
-                <div className="flex-1 h-px bg-gray-200" />
-                <span className="text-xs text-gray-400">{t("auth.or")}</span>
-                <div className="flex-1 h-px bg-gray-200" />
+                <div className="flex-1 h-px bg-gray-200 dark:bg-gray-800" />
+                <span className="text-xs text-gray-400 dark:text-gray-500">{t("auth.or")}</span>
+                <div className="flex-1 h-px bg-gray-200 dark:bg-gray-800" />
               </div>
             </>
           )}
@@ -177,7 +177,7 @@ export function AuthButton() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder={t("auth.email")}
               required
-              className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2.5 bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
             {mode !== "forgot" && (
               <input
@@ -187,18 +187,18 @@ export function AuthButton() {
                 placeholder={t("auth.password")}
                 required
                 minLength={6}
-                className="w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2.5 bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
             )}
 
             {error && (
-              <div className="px-3 py-2 bg-red-50 border border-red-100 rounded-lg">
-                <p className="text-xs text-red-600">{error}</p>
+              <div className="px-3 py-2 bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/60 rounded-lg">
+                <p className="text-xs text-red-600 dark:text-red-400">{error}</p>
               </div>
             )}
             {message && (
-              <div className="px-3 py-2 bg-green-50 border border-green-100 rounded-lg">
-                <p className="text-xs text-green-700">{message}</p>
+              <div className="px-3 py-2 bg-green-50 dark:bg-green-950/40 border border-green-100 dark:border-green-900/60 rounded-lg">
+                <p className="text-xs text-green-700 dark:text-green-400">{message}</p>
               </div>
             )}
 

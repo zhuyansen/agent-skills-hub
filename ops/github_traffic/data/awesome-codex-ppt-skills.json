@@ -255,6 +255,62 @@
   "2026-11-22": {
    "count": 21,
    "uniques": 16
+  },
+  "2026-11-23": {
+   "count": 58,
+   "uniques": 30
+  },
+  "2026-11-24": {
+   "count": 55,
+   "uniques": 36
+  },
+  "2026-11-25": {
+   "count": 29,
+   "uniques": 23
+  },
+  "2026-11-26": {
+   "count": 67,
+   "uniques": 45
+  },
+  "2026-11-27": {
+   "count": 45,
+   "uniques": 33
+  },
+  "2026-11-28": {
+   "count": 31,
+   "uniques": 20
+  },
+  "2026-11-29": {
+   "count": 26,
+   "uniques": 21
+  },
+  "2026-11-30": {
+   "count": 46,
+   "uniques": 36
+  },
+  "2026-12-01": {
+   "count": 62,
+   "uniques": 44
+  },
+  "2026-12-02": {
+   "count": 64,
+   "uniques": 34
+  },
+  "2026-12-03": {
+   "count": 48,
+   "uniques": 35
+  },
+  "2026-12-04": {
+   "count": 36,
+   "uniques": 28
+  },
+  "2026-12-05": {
+   "count": 36,
+   "uniques": 22
+  },
+  "2026-12-06": {
+   "count": 18,
+   "uniques": 9
   }
  },
  "clones": {
@@ -513,6 +569,62 @@
   "2026-11-22": {
    "count": 18,
    "uniques": 15
+  },
+  "2026-11-23": {
+   "count": 33,
+   "uniques": 22
+  },
+  "2026-11-24": {
+   "count": 23,
+   "uniques": 19
+  },
+  "2026-11-25": {
+   "count": 19,
+   "uniques": 15
+  },
+  "2026-11-26": {
+   "count": 24,
+   "uniques": 19
+  },
+  "2026-11-27": {
+   "count": 33,
+   "uniques": 25
+  },
+  "2026-11-28": {
+   "count": 28,
+   "uniques": 18
+  },
+  "2026-11-29": {
+   "count": 17,
+   "uniques": 11
+  },
+  "2026-11-30": {
+   "count": 16,
+   "uniques": 12
+  },
+  "2026-12-01": {
+   "count": 19,
+   "uniques": 18
+  },
+  "2026-12-02": {
+   "count": 31,
+   "uniques": 24
+  },
+  "2026-12-03": {
+   "count": 21,
+   "uniques": 17
+  },
+  "2026-12-04": {
+   "count": 27,
+   "uniques": 18
+  },
+  "2026-12-05": {
+   "count": 16,
+   "uniques": 11
+  },
+  "2026-12-06": {
+   "count": 18,
+   "uniques": 12
   }
  },
  "referrers": {
@@ -831,6 +943,110 @@
     "referrer": "l.meta.ai",
     "count": 1,
     "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "referrer": "Google",
+    "count": 98,
+    "uniques": 81
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 40,
+    "uniques": 23
+   },
+   {
+    "referrer": "t.co",
+    "count": 29,
+    "uniques": 21
+   },
+   {
+    "referrer": "note.com",
+    "count": 28,
+    "uniques": 26
+   },
+   {
+    "referrer": "Bing",
+    "count": 18,
+    "uniques": 15
+   },
+   {
+    "referrer": "github.com",
+    "count": 15,
+    "uniques": 13
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 6,
+    "uniques": 4
+   },
+   {
+    "referrer": "l.meta.ai",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "referrer": "Yahoo",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "referrer": "Google",
+    "count": 98,
+    "uniques": 81
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 47,
+    "uniques": 29
+   },
+   {
+    "referrer": "note.com",
+    "count": 23,
+    "uniques": 22
+   },
+   {
+    "referrer": "t.co",
+    "count": 22,
+    "uniques": 16
+   },
+   {
+    "referrer": "Bing",
+    "count": 21,
+    "uniques": 19
+   },
+   {
+    "referrer": "github.com",
+    "count": 18,
+    "uniques": 16
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 4,
+    "uniques": 2
+   },
+   {
+    "referrer": "teams.public.onecdn.static.microsoft",
+    "count": 4,
+    "uniques": 2
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 3,
+    "uniques": 2
    }
   ]
  },
@@ -1169,6 +1385,110 @@
    {
     "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/assets/previews/2slides__mcp-2slides.jpg",
     "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills",
+    "count": 356,
+    "uniques": 261
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/README.zh-CN.md",
+    "count": 77,
+    "uniques": 46
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/README.md",
+    "count": 76,
+    "uniques": 62
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/tree/main",
+    "count": 14,
+    "uniques": 12
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/tree/main/assets/previews",
+    "count": 6,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/data/skills.json",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/pulls",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/956930518418eecca3482a07cfc580d18e64ff4e/README.zh-CN.md",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/tos-cn-i-ik7evvg4ik/rc/supertask/09dfc140aa32436abcf8d8594061422a~tplv-a9rns2rl98-image.image",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/tos-cn-i-ik7evvg4ik/rc/supertask/1ea7b90b15bf4eb7aa88516bd90f37b1~tplv-a9rns2rl98-image.image",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills",
+    "count": 435,
+    "uniques": 314
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/README.zh-CN.md",
+    "count": 87,
+    "uniques": 53
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/README.md",
+    "count": 63,
+    "uniques": 50
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/tree/main",
+    "count": 8,
+    "uniques": 7
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/tree/main/assets/previews",
+    "count": 4,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/tree/main/data",
+    "count": 3,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/LICENSE",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/data/skills.json",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/956930518418eecca3482a07cfc580d18e64ff4e/README.zh-CN.md",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/tags",
+    "count": 2,
     "uniques": 1
    }
   ]

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   auditDescription, auditTitle, auditTitleVariant, loadTitleTest, scanMonth, sharedRepoNames, titleBucket, titleTestGroup,
+  withAuditDate,
 } from "./audit-meta.mjs";
 import { DESCRIPTION_LIMIT, TITLE_MAX_WIDTH, displayWidth } from "../src/lib/skillMeta.mjs";
 
@@ -145,4 +146,21 @@ test("the variant names the grade and the month of the scan, within the title wi
   assert.ok(displayWidth(long) <= TITLE_MAX_WIDTH, long);
   assert.match(long, /UNSAFE, Nov 2026$/);
   assert.equal(auditTitleVariant(scanned("x/y", null), "SAFE"), null);
+});
+
+test("the audit date is the later of the last grade and the grader's last look", () => {
+  const graded = "2026-12-01T08:00:00+00:00";
+  const looked = "2026-12-08T09:30:00.123+00:00";
+  const row = { repo_full_name: "o/r", security_scanned_at: graded, security_checks: { checked_at: looked } };
+  assert.deepEqual(withAuditDate(row), { repo_full_name: "o/r", security_scanned_at: looked });
+  const regraded = { ...row, security_scanned_at: "2026-12-09T00:00:00+00:00" };
+  assert.equal(withAuditDate(regraded).security_scanned_at, "2026-12-09T00:00:00+00:00");
+});
+
+test("a row with no look, or never scanned, keeps its date (or none: the title test excludes it)", () => {
+  assert.equal(withAuditDate({ security_scanned_at: "2026-12-01T08:00:00+00:00", security_checks: null }).security_scanned_at,
+    "2026-12-01T08:00:00+00:00");
+  const never = withAuditDate({ security_scanned_at: null, security_checks: { checked_at: "2026-12-08T09:30:00+00:00" } });
+  assert.equal(never.security_scanned_at, null);
+  assert.ok(!("security_checks" in never));
 });

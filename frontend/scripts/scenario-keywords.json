@@ -118,7 +118,8 @@
     "wdnmd1265/Audison",
     "minetechnic2012-lang/claude-ops-inspector",
     "mturac/simulacra",
-    "mattzcarey/shippie"
+    "mattzcarey/shippie",
+    "w1ckedxt/cynical-sally"
    ]
   },
   "related": [
@@ -138,6 +139,12 @@
     "a": "The-PR-Agent/pr-agent reviews pull requests on GitHub, GitLab and others; alibaba/open-code-review is a code review engine used at Alibaba's scale; kodustech/kodus-ai is self-hosted and works with your own LLM. They are listed on this page under PR bots & CI, Local & CLI and Platforms.",
     "qZh": "有哪些开源的 AI 代码审查工具能审 Pull Request?",
     "aZh": "The-PR-Agent/pr-agent 在 GitHub、GitLab 等平台审查 PR;alibaba/open-code-review 是在阿里规模上用过的审查引擎;kodustech/kodus-ai 可自托管,接你自己的大模型。本页把它们归在「PR 机器人与 CI」「本地与命令行」「自托管平台」几类。"
+   },
+   {
+    "q": "What is the best code review skill for Claude Code PRs in 2026?",
+    "a": "In our 2026-10-10 test of 16 review tools across 12 pull requests (8 with planted defects and 4 clean), Claude Code with no skill already caught all 8 defects in about 1 minute with 0 false alarms, and 6 tools matched it. For a structured SKILL.md checklist and fixed report format, awesome-skills/code-review-skill matched 8/8 in 1 minute (1.8 findings/PR), while vikingmute/review-forge (1.3 findings/PR, 2 min) and amElnagdy/guard-skills (1.4 findings/PR, 2 min) also caught 8/8 with 0 false alarms. For background commit reviews, kenn-io/roborev caught 8/8 at 0.9 findings/PR (13 min); for lowest noise, adamjgmiller/adamsreview averaged 0.5 findings/PR (7/7 completed within 30 min). Watch test diffs yourself: 4 of 13 tools missed a weakened test assertion.",
+    "qZh": "2026 年 Claude Code 审 PR 最好用的 code review skill 是哪个？",
+    "aZh": "在我们 2026-10-10 用 12 个 PR（8 个各埋入一个缺陷、4 个干净）对 16 个审查工具的实测里，什么都不装的 Claude Code 约 1 分钟就找全了 8 个缺陷且零误报，6 个工具与它打平。想要成文的 SKILL.md 检查清单和固定报告格式，awesome-skills/code-review-skill 约 1 分钟找全 8/8（每个 PR 1.8 条发现），vikingmute/review-forge（1.3 条/PR，2 分钟）和 amElnagdy/guard-skills（1.4 条/PR，2 分钟）同样 8/8 且零误报。需要提交后后台自动审查可选 kenn-io/roborev（8/8，0.9 条/PR，13 分钟）；追求最低噪音可选 adamjgmiller/adamsreview（0.5 条/PR，30 分钟内审完的 7 个全中）。注意自己核对测试改动：13 个跑成的工具里有 4 个放过了被削弱的测试断言。"
    }
   ],
   "method": {
@@ -1311,19 +1318,22 @@
     "parser"
    ],
    "min_results": 5,
-   "max_results": 10,
+   "max_results": 15,
    "tag_matches": [
     "document"
    ],
    "featured": [
-    "PDFMathTranslate/PDFMathTranslate",
-    "yusufkaraaslan/Skill_Seekers",
-    "joeseesun/qiaomu-anything-to-notebooklm",
-    "chrisryugj/kordoc",
+    "anthropics/skills",
+    "zcaceres/markdownify-mcp",
+    "NameetP/pdfmux",
+    "bruc3van/bruce-doc-converter",
+    "alchaincyf/huashu-md-html",
     "SylphxAI/anymd",
-    "magicyuan876/mineru-tianshu",
-    "opendatalab/MinerU-Document-Explorer",
-    "deusyu/translate-book"
+    "chrisryugj/kordoc",
+    "xberg-io/xberg",
+    "YOLOW92/pagesift",
+    "libnyx/LT2MD",
+    "opendatalab/MinerU-Document-Explorer"
    ]
   },
   "related": [
@@ -1331,7 +1341,166 @@
    "summarization",
    "data-pipeline"
   ],
-  "retired": true
+  "method": {
+   "h2": "How we tested PDF to Markdown",
+   "h2_zh": "PDF 转 Markdown 怎么测",
+   "thesis": "We made the PDFs ourselves, so every word, cell and equation has a known answer; two agents, one judge.",
+   "thesis_zh": "PDF 是我们自己做的，每个字、每个单元格、每个公式都有标准答案；两个代理，同一个评审。",
+   "h3_routes": [
+    "What the PDF contains",
+    "PDF 里有什么"
+   ],
+   "columns": [
+    [
+     "PDF content",
+     "PDF 内容"
+    ],
+    [
+     "Conversion work",
+     "怎么转换"
+    ],
+    [
+     "What we verify",
+     "查什么"
+    ],
+    [
+     "Typical failure",
+     "容易错在哪"
+    ]
+   ],
+   "routes": [
+    {
+     "name": "Text layer",
+     "name_zh": "文字层",
+     "how": "Read the text and reconstruct its layout.",
+     "how_zh": "提取文字，恢复阅读顺序。",
+     "gain": "Paragraphs and footnotes.",
+     "gain_zh": "段落和脚注。",
+     "cost": "Column joins and running headers.",
+     "cost_zh": "跨栏接句与重复页眉。"
+    },
+    {
+     "name": "Tables and equations",
+     "name_zh": "表格和公式",
+     "how": "Read cells and transcribe math in LaTeX.",
+     "how_zh": "按行列读取，公式转成 LaTeX。",
+     "gain": "Values in the right column and equivalent equations.",
+     "gain_zh": "单元格行列正确，公式等价。",
+     "cost": "Merged cells and math symbols.",
+     "cost_zh": "合并单元格和数学符号。"
+    },
+    {
+     "name": "Image-only pages",
+     "name_zh": "纯图片页",
+     "how": "Read rendered page images or use local OCR.",
+     "how_zh": "读渲染图或调用本地 OCR。",
+     "gain": "Text and figures from scans and charts.",
+     "gain_zh": "扫描件的字和图表的数。",
+     "cost": "Skew, noise and lost cell boundaries.",
+     "cost_zh": "倾斜、噪点和模糊的单元格边界。"
+    }
+   ],
+   "gap": "A valid Markdown file can still put a value into the wrong quarter. The table checks look at the value and its position.",
+   "gap_zh": "Markdown 能显示，金额也可能落在错误季度。表格检查同时核对数值和位置。",
+   "h3_next": [
+    "Which tool on these samples",
+    "这套样本各场景怎么选"
+   ],
+   "next_stop": [
+    {
+     "who": "Scanned pages (OCR)",
+     "who_zh": "扫描件 OCR",
+     "pick": "anthropics/skills. Codex 9/9, Claude 9/9 on this category. 3 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 9/9, Claude 9/9 — no tool is needed for this on these samples.",
+     "pick_zh": "anthropics/skills。 本类 Codex 9/9、Claude 9/9。本类有 3 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 9/9、Claude 9/9，这类 PDF 不装工具也够用。"
+    },
+    {
+     "who": "Tables",
+     "who_zh": "表格",
+     "pick": "anthropics/skills. Codex 14/14, Claude 14/14 on this category. 6 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 14/14, Claude 14/14 — no tool is needed for this on these samples.",
+     "pick_zh": "anthropics/skills。 本类 Codex 14/14、Claude 14/14。本类有 6 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 14/14、Claude 14/14，这类 PDF 不装工具也够用。"
+    },
+    {
+     "who": "Formulas",
+     "who_zh": "公式",
+     "pick": "anthropics/skills. Codex 11/11, Claude 11/11 on this category. 6 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 11/11, Claude 11/11 — no tool is needed for this on these samples.",
+     "pick_zh": "anthropics/skills。 本类 Codex 11/11、Claude 11/11。本类有 6 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 11/11、Claude 11/11，这类 PDF 不装工具也够用。"
+    },
+    {
+     "who": "Text and layout",
+     "who_zh": "纯文字与版式",
+     "pick": "anthropics/skills. Codex 10/10, Claude 10/10 on this category. 5 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 10/10, Claude 10/10 — no tool is needed for this on these samples.",
+     "pick_zh": "anthropics/skills。 本类 Codex 10/10、Claude 10/10。本类有 5 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 10/10、Claude 10/10，这类 PDF 不装工具也够用。"
+    }
+   ],
+   "h3_questions": [
+    "Three questions we score",
+    "实测核对三件事"
+   ],
+   "questions": [
+    {
+     "q": "Did the content stay in order and preserve exact values?",
+     "q_zh": "文字有没有错序，数值有没有串列？"
+    },
+    {
+     "q": "Did the converter add any unsupported figures or text?",
+     "q_zh": "有没有加进原文没有的数字或内容？"
+    },
+    {
+     "q": "How long did conversion take in the sandbox?",
+     "q_zh": "沙箱里的转换实际花了多久？"
+    }
+   ],
+   "floor_activity": [
+    "processing PDFs",
+    "解析 PDF 时"
+   ],
+   "findings": [
+    {
+     "item": "No tool beat no tool. The control passed 47/47 with Codex (4.0 min, 0 added) and 47/47 with Claude Code (2.9 min, 0 added). With Codex 8 of 9 tools also passed all 47; with Claude Code 3 of 10 did. The same tool scored far lower under Claude Code than under Codex: YOLOW92/pagesift 47 vs 22; xberg-io/xberg 47 vs 24; chrisryugj/kordoc 47 vs 28; SylphxAI/anymd 47 vs 30; alchaincyf/huashu-md-html 47 vs 36; bruc3van/bruce-doc-converter 45 vs 39. Under the original strict watermark and header rule the control scores 45 (Codex) and 47 (Claude).",
+     "item_zh": "装工具没有比不装更好。对照组 Codex 过 47/47（4.0 分钟，新增 0 项），Claude Code 过 47/47（2.9 分钟，新增 0 项）。Codex 装成的 9 个工具里 8 个也全过；Claude Code 装成的 10 个里 3 个全过。同一个工具换成 Claude Code 分数低很多：YOLOW92/pagesift 47 对 22；xberg-io/xberg 47 对 24；chrisryugj/kordoc 47 对 28；SylphxAI/anymd 47 对 30；alchaincyf/huashu-md-html 47 对 36；bruc3van/bruce-doc-converter 45 对 39。按原来的严格水印、页眉规则，对照组是 Codex 45、Claude 47。",
+     "ours": true
+    }
+   ],
+   "did": [
+    {
+     "item": "We ran 11 PDF-to-Markdown tools and a no-tool control twice, once with Codex (GPT-6.2-Sol) and once with Claude Code (Claude Opus 5.5), in the same fresh Linux ARM64 CPU sandbox. Each agent installed the tool itself from its README (20-minute limit) and got the same one-line request to turn six self-made PDFs into Markdown, with tables kept and formulas in LaTeX. The 47 checks compare the output with the PDFs' known source: a bilingual two-column brief, merged-cell tables, equations, image-only scans, a chart and a 19-page report. A script checks text, order, cells, OCR and exact LaTeX; one Codex (GPT-6.2-Sol) session judged the remaining formulas and anything added, for both agents. Codex set up 9 tools and Claude Code 10.",
+     "item_zh": "11 个 PDF 转 Markdown 工具加一个不装工具的对照，各跑两遍：一遍用 Codex（GPT-6.2-Sol），一遍用 Claude Code（Claude Opus 5.5），都在同一个全新的 Linux ARM64 CPU 沙箱里。代理自己按 README 安装工具（上限 20 分钟），然后收到同一句话：把 6 份自制 PDF 转成 Markdown，表格保留、公式用 LaTeX。47 项检查拿输出和 PDF 的已知原文比：中英双栏、合并单元格表格、公式、纯图片扫描件、图表和一份 19 页年报。脚本查文字、顺序、单元格、OCR 和完全一致的 LaTeX；剩下的公式和新增内容由同一个 Codex (GPT-6.2-Sol) 会话评审，两个代理用同一个评审。Codex 装成 9 个工具，Claude Code 装成 10 个。",
+     "ours": true
+    },
+    {
+     "item": "Category picks: the most checks in that category summed over both agents, among tools both agents could run; ties go to fewer added items, then conversion time. The table is ordered the same way over all 47 checks. The watermark and running-header checks (D4, L3) use the lenient reading adopted after seeing results: one standalone title line at the top passes; repeating or inside a sentence fails.",
+     "item_zh": "按场景：两个代理在该类检查的通过数相加，只比两边都跑成的工具；同分看新增项，再看转换时间。表格按全部 47 项同样排序。水印和页眉两项（D4、L3）用看到结果后定的宽松读法：开头单独一行标题算通过，重复出现或夹在句子里算不通过。",
+     "ours": true
+    }
+   ],
+   "not_done": [
+    {
+     "item": "On these samples Claude Code or Codex with nothing installed already passed every check, so try without a tool first. Each tool ran once per agent on six made-up PDFs with local CPU conversion; the same tool scored very differently under the two agents, so the agent mattered as much as the tool. For three Claude reruns (xberg, anymd, pdfmux) the model and wheel downloads were pre-fetched, because the network was too slow for the 20-minute setup.",
+     "item_zh": "在这套样本上，什么都不装的 Claude Code 或 Codex 已经全过，先别急着装工具。每个工具每个代理只跑一次，样本是 6 份自制 PDF、CPU 本地转换；同一个工具换个代理分数差很多，代理和工具一样影响结果。Claude 一轮里 xberg、anymd、pdfmux 重跑前预先下载了模型和依赖，因为当天网络太慢、20 分钟装不完。",
+     "ours": true
+    },
+    {
+     "item": "The watermark and running-header rule (D4, L3) was made lenient after we saw the results: every Codex row kept one title line at the top, which the strict rule could not tell from a per-page leak. Strict counts are on RESULTS.md and every evidence page.",
+     "item_zh": "水印和页眉规则（D4、L3）是看到结果后才放宽的：Codex 每一行都在开头留了一行标题，严格规则分不出这一行和每页都漏进来的页眉。严格规则下的通过数写在 RESULTS.md 和每个证据页上。",
+     "ours": true
+    }
+   ],
+   "sources": [
+    {
+     "label": "PDF fixtures, checks and full results",
+     "url": "https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/RESULTS.md"
+    }
+   ],
+   "author": {
+    "name": "Jason Zhu",
+    "about": "/about/",
+    "x": "https://x.com/GoSailGlobal",
+    "github": "https://github.com/zhuyansen",
+    "role": "Builds and maintains Agent Skills Hub; tracking open-source agent skills since 2024; author of the Blue Book of Agent Skills 2026.",
+    "role_zh": "Agent Skills Hub 的作者与维护者；2024 年起追踪开源 agent skill；《Agent Skills 蓝皮书 2026》作者。",
+    "reviewed": "2026-12-03"
+   }
+  }
  },
  {
   "slug": "workflow-automation",
@@ -1481,8 +1650,8 @@
  },
  {
   "slug": "browser-automation",
-  "title": "browser-use, Playwright MCP & AI Browser Agents",
-  "description": "browser-use, playwright-mcp, MediaCrawler, Scrapling, mcp-chrome and 20+ open-source AI browser agents compared — stars, security grade, and which to install.",
+  "title": "Playwright MCP vs browser-use vs Stagehand: AI Browser Agents",
+  "description": "Playwright MCP vs browser-use vs Stagehand compared head-to-head — architecture, determinism, security grade, stars, and 20+ open-source AI browser agents.",
   "match": {
    "categories": [],
    "primary_keywords": [
@@ -1613,7 +1782,106 @@
     "qZh": "AI agent 能用我已登录的浏览器吗?",
     "aZh": "有专门为此做的工具:Tencent/BrowserSkill 让 agent 使用你真实的、已登录的浏览器,jackwener/OpenCLI 把网站变成命令,在你已登录的浏览器里执行。把登录状态交给它们之前,先看本页的安全评级。"
    }
-  ]
+  ],
+  "explainer": {
+   "what": {
+    "h2": "Playwright MCP vs browser-use vs Stagehand: Which AI browser tool fits?",
+    "h2_zh": "Playwright MCP、browser-use、Stagehand 怎么选？",
+    "text": "AI browser automation splits into three patterns: deterministic MCP tool servers for coding agents (Playwright MCP), autonomous vision/DOM web agents that complete multi-step tasks on their own (browser-use), and hybrid TypeScript/Python SDKs that mix Playwright code with LLM self-healing selectors (Stagehand). Pick by how much determinism vs autonomy your workflow needs — and always check security grades before sharing logged-in browser profiles.",
+    "text_zh": "AI 浏览器自动化主要分三类路线：给编程 Agent 用的确定性 MCP 工具服务（Playwright MCP）、自主规划多步网页任务的视觉/DOM Agent（browser-use），以及把传统 Playwright 代码与 LLM 自愈定位结合的混合 SDK（Stagehand）。选型核心看你的场景更需要确定性还是自主探索，并在挂载已登录浏览器前务必核对安全评级。"
+   },
+   "comparison": {
+    "h2": "Playwright MCP vs browser-use vs Stagehand — At-a-Glance Comparison",
+    "h2_zh": "Playwright MCP vs browser-use vs Stagehand 核心对比表",
+    "columns": [
+     {
+      "key": "arch",
+      "en": "Architecture",
+      "zh": "核心架构"
+     },
+     {
+      "key": "best_for",
+      "en": "Best For",
+      "zh": "最适合场景"
+     },
+     {
+      "key": "control",
+      "en": "Determinism",
+      "zh": "可控性与稳定性"
+     },
+     {
+      "key": "risk",
+      "en": "Session & Security",
+      "zh": "登录态与安全"
+     }
+    ],
+    "rows": [
+     {
+      "repo": "microsoft/playwright-mcp",
+      "label": "Playwright MCP",
+      "arch": "Accessibility-tree MCP server (Node.js)",
+      "arch_zh": "无障碍树驱动的官方 MCP 服务（Node.js）",
+      "best_for": "Claude Code / Cursor QA, E2E debugging & deterministic browser steps",
+      "best_for_zh": "Claude Code / Cursor 联调、E2E 回归测试与可控网页操作",
+      "control": "High — structured snapshot refs, minimal vision hallucination",
+      "control_zh": "高——基于结构化快照引用，极少视觉幻觉",
+      "risk": "Isolated browser profile by default; opt-in persistent context",
+      "risk_zh": "默认隔离浏览器配置，按需开启持久化登录态"
+     },
+     {
+      "repo": "browser-use/browser-use",
+      "label": "browser-use",
+      "arch": "Autonomous Python agent (DOM + vision loop)",
+      "arch_zh": "自主规划 Python Agent（DOM + 视觉闭环）",
+      "best_for": "Open-ended web research, form filling & multi-site workflows",
+      "best_for_zh": "开放式网页调研、跨站填表与长链路自动化任务",
+      "control": "Medium — autonomous retries; higher token spend on long tasks",
+      "control_zh": "中——支持自主重试，长链路任务 Token 消耗较高",
+      "risk": "Review prompt-injection & cookie scope before unattended runs",
+      "risk_zh": "无人值守前需隔离 Cookie 并防范网页 Prompt 注入"
+     },
+     {
+      "repo": "browserbase/stagehand",
+      "label": "Stagehand",
+      "arch": "Hybrid Playwright SDK (act / extract / observe)",
+      "arch_zh": "混合 Playwright SDK（act / extract / observe 原语）",
+      "best_for": "Production scraping & brittle SaaS workflows needing cached actions",
+      "best_for_zh": "生产级采集与页面频繁改版的 SaaS 流程（支持动作缓存）",
+      "control": "High — mix deterministic Playwright code with cached AI steps",
+      "control_zh": "高——常规步骤写 Playwright 代码，易碎环节用可缓存 AI 动作",
+      "risk": "Explicit step boundaries make enterprise review & sandboxing easier",
+      "risk_zh": "步骤边界清晰，适合企业沙箱部署与代码审查"
+     }
+    ],
+    "note": "Stars and security grades above pull directly from our 8-hour index refresh. Inspect any repo's full 44-rule audit before granting access to logged-in sessions.",
+    "note_zh": "上表星标与安全评级随每 8 小时全库索引自动更新。授予已登录浏览器权限前，建议点进详情页查看完整 44 条安全规则扫描报告。"
+   },
+   "top": {
+    "h2": "Top 3 AI browser automation picks to start with",
+    "h2_zh": "首选的 3 个 AI 浏览器自动化工具",
+    "items": [
+     {
+      "repo": "microsoft/playwright-mcp",
+      "label": "Playwright MCP",
+      "line": "Best default for Claude Code, Codex and Cursor. Uses structured accessibility snapshots instead of pixel screenshots, making UI testing and debugging faster and far cheaper per turn.",
+      "line_zh": "Claude Code、Codex 与 Cursor 的默认首选。直接读结构化无障碍树而非逐帧截图，UI 联调与回归测试更快、单轮 Token 成本更低。"
+     },
+     {
+      "repo": "browser-use/browser-use",
+      "label": "browser-use",
+      "line": "Best when you want an autonomous Python agent to navigate unfamiliar sites end-to-end without writing step-by-step Playwright scripts.",
+      "line_zh": "需要让 Python Agent 自主探索陌生网站并端到端完成任务、不想手写逐步 Playwright 脚本时的首选。"
+     },
+     {
+      "repo": "browserbase/stagehand",
+      "label": "Stagehand",
+      "line": "Best for production pipelines where UI selectors break frequently — lock stable steps in plain Playwright and let act()/extract() self-heal only the brittle edges.",
+      "line_zh": "最适合生产流水线：稳定步骤保留原生 Playwright 代码，仅在容易因改版失效的环节用 act()/extract() 自愈。"
+     }
+    ]
+   }
+  },
+  "serp_subject": "Playwright MCP, browser-use & Stagehand"
  },
  {
   "slug": "data-pipeline",
@@ -1994,7 +2262,10 @@
     "hlibsuslov/telegram-bot-ui",
     "qwwiwi/codex-cli-telegram-plugin",
     "helderpgoncalves/feedbot",
-    "shakhruz/mila-agent"
+    "shakhruz/mila-agent",
+    "edwardjones7/keepos",
+    "RSaied/telegram-bot-serverless",
+    "Vicious-Cycle/shirdal"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2131,7 +2402,8 @@
   "slug": "refactoring",
   "seo_keyword": "code refactoring tool",
   "title": "Code Refactoring",
-  "description": "Discover AI tools for automated code refactoring, optimization, and architectural improvements.",
+  "serp_subject": "AI Code Refactoring Skills for Claude",
+  "description": "AI code refactoring skills and MCP tools for Claude Code, Codex and AI coding agents: automated cleanup, modernization and architecture refactoring, every repo security-graded before you install.",
   "match": {
    "categories": [],
    "keywords": [
@@ -2461,7 +2733,18 @@
     "hatchlight/hatchlight",
     "jakubcurik/nano-banana",
     "legolev/mediamcp",
-    "pichalabs/kenya-real-images"
+    "pichalabs/kenya-real-images",
+    "hyeonsangjeon/AIsketcher",
+    "ehmo/mj",
+    "Luxvanyu/prompt-craft",
+    "polloaiofficial/skills",
+    "dacnay816y62-hub/cinema-dna-21x9x3",
+    "Hikhakk/genmedia-mcp",
+    "ai9app/ai9app-media-agent-skill",
+    "DirectorKun/character-sheet-skill",
+    "JaySpiffy/GameAssetStudio",
+    "jdmnk/codex-imagegen-cli",
+    "imagine-art/cli"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2472,7 +2755,8 @@
     "ilovehugetits/codex-images",
     "Arekejoker/qwen21-nsfw-pose-skill",
     "DenRakEiw/scumble",
-    "webkubor/museav-mcp"
+    "webkubor/museav-mcp",
+    "Hikhakk/higgsfield-mcp-unified"
    ],
    "featured": [
     "helloianneo/ian-xiaohei-illustrations",
@@ -2640,7 +2924,25 @@
     "jiangyurong609/motion-pages",
     "Moh4696/inkworks-skill",
     "Students-of-Local/smoothstone",
-    "wonseokjung/connect-ai-xr"
+    "wonseokjung/connect-ai-xr",
+    "StarKnightt/world-taste",
+    "Rain-dust/paper-vinyl",
+    "chaudharyvivek1/forge3d",
+    "zhicwan/manifold3d-mcp",
+    "dongliang1993/3d-card-master",
+    "run58669-maker/lowpoly-photo-collage",
+    "voyager-so/vork",
+    "Aaryan1524/Visualize",
+    "cth9191/blender-to-web",
+    "EL4CTEO/rust-blender-mcp",
+    "laszapens/Atta",
+    "droppedoutofcontext/claude-3d-character-skill",
+    "okimesem1983/blender-ai-mcp-addon",
+    "manfye/blender-film-making",
+    "wrong-nebula/forma",
+    "joeseesun/qiaomu-3d",
+    "kaomei/explainer-video",
+    "OuterSpacee/claykit"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -2659,7 +2961,8 @@
     "fumbdendade19718/blender-ai-copilot-desk",
     "precygtrucqui1981/blender-ai-copilot-lab",
     "tiobeharxi1987/blender-ai-copilot-flow",
-    "zovulrira1974/blender-ai-copilot-assets"
+    "zovulrira1974/blender-ai-copilot-assets",
+    "okimesem1983/blender-ai-mcp-addon"
    ]
   },
   "related": [
@@ -2925,7 +3228,9 @@
     "SkylarKitchen/skills",
     "cbrock84/headcount",
     "replicate/skills",
-    "explorium-ai/gtm-skills"
+    "explorium-ai/gtm-skills",
+    "jaechang-hits/SciAgent-Skills",
+    "LegalQuants/lq-skills"
    ]
   },
   "related": [
@@ -3891,7 +4196,15 @@
     "zenoyang-ai/nihaixia-knowledge-graph",
     "Cashara-io/cupel",
     "substrate-systems/evermatter",
-    "GoogleCloudPlatform/knowledge-compiler"
+    "GoogleCloudPlatform/knowledge-compiler",
+    "ymcbzrgn/engineering-corpus",
+    "Synlabs-ai/synrag",
+    "AndersonBY/open-livex-wiki",
+    "appleweiping/VeriWiki",
+    "appleweiping/Aletheia",
+    "dodo-labs-ai/apive",
+    "0xTaoZ/brain-recall",
+    "085410/loreferry"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -3918,7 +4231,9 @@
     "xingranya/GitHub-Stars-AI-Tools",
     "1llu50ry/mcp-reverse",
     "FlowElement-xinliuyuansu/m_flow",
-    "Cashara-io/eunomia"
+    "Cashara-io/eunomia",
+    "appleweiping/WEIPING_WIKI",
+    "appleweiping/VeriWiki"
    ]
   },
   "related": [
@@ -4063,9 +4378,9 @@
   "slug": "skill-management-tools",
   "title": "Skill & Agent Management",
   "github_list": "https://github.com/zhuyansen/awesome-agent-skills-managers",
-  "serp_subject": "Claude Skills Managers & CLIs",
+  "serp_subject": "Claude Skill Managers & Alternatives",
   "seo_keyword": "claude skills manager",
-  "description": "Claude skills managers and skills CLIs that install Claude skills, keep them updated and sync them across Claude Code, Codex and 15+ other AI coding tools: desktop apps, package managers, registries.",
+  "description": "Open-source Claude skill managers, CLIs and desktop apps — practical alternatives to skills.rest and qaskills.sh for installing, auditing and syncing skills across Claude Code, Codex and 15+ AI coding agents.",
   "match": {
    "categories": [],
    "primary_keywords": [
@@ -4261,7 +4576,11 @@
     "enulus/OpenPackage",
     "nodemode-dev/formskills",
     "Jerome1337/ccc",
-    "SpatariuRares/agent-config-manager"
+    "SpatariuRares/agent-config-manager",
+    "broomva/skills",
+    "SoonIter/skills-package-manager",
+    "soulsteads/soulsteads-agent-skillstore",
+    "ilang-ai/autocode"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -4299,6 +4618,12 @@
     "a": "Use a manager that installs to every agent from one place: runkids/skillshare manages skills, agents, rules, MCP connections and hooks across tools; microsoft/apm is a package manager for agents; shanliuling/skills-link syncs local skills to 41+ coding agents with one command.",
     "qZh": "怎么在 Claude Code、Codex 等多个 agent 之间统一管理 skill?",
     "aZh": "用能一处安装、分发到所有 agent 的管理工具:runkids/skillshare 跨工具管理 skill、agent、规则、MCP 和 hooks;microsoft/apm 是 agent 的包管理器;shanliuling/skills-link 一条命令把本地 skill 同步到 41 个以上的编程 agent。"
+   },
+   {
+    "q": "What are the best alternatives to skills.rest and qaskills.sh?",
+    "a": "For a security-graded directory instead of hosted registries like skills.rest or qaskills.sh, Agent Skills Hub indexes 282,000+ open-source skills and MCP servers with automated security grades and hands-on tests. Pair it with an open-source local skill manager: luongnv89/asm (the only manager of 14 we tested that refused a curl | sh script by default), runkids/skillshare (audits installs and syncs across agents), shanliuling/skills-link (syncs local skills to 41+ coding agents), or xingkongliang/skills-manager for a desktop GUI.",
+    "qZh": "skills.rest 和 qaskills.sh 有哪些开源替代品？",
+    "aZh": "如果想找 skills.rest 或 qaskills.sh 的开源替代方案，可以先用 Agent Skills Hub 按安全评级和实测结果检索 282,000+ 开源 skill 与 MCP 服务，再配合本地开源管理器安装同步：命令行推荐 luongnv89/asm（我们实测 14 个工具里唯一默认拦截 curl | sh 危险脚本的）、跨 agent 同步推荐 runkids/skillshare（安装时审计并支持跨工具同步）或 shanliuling/skills-link（一条命令同步到 41+ 编程 agent），偏爱桌面图形界面可选 xingkongliang/skills-manager。"
    }
   ],
   "method": {
@@ -5203,7 +5528,21 @@
     "shandaiqiecheng-commits/aigc-humanizer-skill",
     "tasarren/x-anti-slop",
     "eugeniughelbur/clearmode",
-    "mgiovani/stopslop"
+    "mgiovani/stopslop",
+    "NB-Corp/gpt-with-taste",
+    "mocasus/unprompted",
+    "illien-dev/quiron",
+    "meikis/remove-ai-flavor-writing-skill",
+    "fengxingxuerong/quaiwei",
+    "AntonioCardenas/unmistakable",
+    "monologg/humanizer-kr",
+    "ruijayfeng/zh-writing-humanizer",
+    "zomss/osdi-paper-audit",
+    "landie3310-bot/Design-master",
+    "makim-414/taster",
+    "andyluu98/vn-humanize",
+    "mahaonanStart/novel-anti-ai-polish",
+    "YefimovNikita/writing-skills-ru"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -5215,7 +5554,9 @@
     "tasteskill/tasteskill",
     "taufiquebuilds/nopurple",
     "erkamyaman/unslopovich",
-    "proffitteoy/Mathematician-Humanizer"
+    "proffitteoy/Mathematician-Humanizer",
+    "ilien-dev/quiron",
+    "zomss/osdi-paper-audit"
    ]
   },
   "related": [
@@ -5503,7 +5844,7 @@
   "slug": "seo-tools",
   "seo_keyword": "claude seo skill",
   "title": "Claude SEO Skills & SEO MCP Servers",
-  "serp_subject": "Claude SEO Skills & SEO MCP Servers",
+  "serp_subject": "SEO MCP Servers & Claude SEO Skills",
   "github_list": "https://github.com/zhuyansen/awesome-claude-seo-skills",
   "description": "Open-source Claude SEO skills and SEO MCP servers, security-graded: claude-seo, geo-seo-claude, audit and keyword-research skills, GEO tools, and MCP servers for Google Search Console, Ahrefs and DataForSEO. Vet before you install.",
   "quick_pick": "AgriciDaniel/claude-seo",
@@ -5741,7 +6082,17 @@
     "koihq/koi",
     "ifyour/gefei-seo-skill",
     "meka-im/google-trends-for-agent",
-    "BeatAPI/BeatCMO"
+    "BeatAPI/BeatCMO",
+    "AlexjComeau/marmalade",
+    "NicoSKOOL/rea-seo",
+    "sonnivasquez/gsc-mcp",
+    "Ryze-AI-Adgent/ads-seo-cursor-plugin",
+    "oiov/overseas-web-seo",
+    "ankurmans/caldrin-search-oss",
+    "Gingiris-1031/gingiris-skills",
+    "Kitful/seo-skills",
+    "jalaalrd/creator-seo",
+    "geofn-com/open-geo"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -5806,6 +6157,12 @@
     "a": "Use a Google Search Console MCP server. AminForou/mcp-gsc signs in with a browser OAuth login or a service account. saurabhsharma2u/search-console-mcp is set up with npx search-console-mcp setup and also reads Bing Webmaster Tools and GA4. ahonn/mcp-server-gsc uses a service-account key. Each one can read only the properties your Google account or service account has access to.",
     "qZh": "怎么把 Google Search Console 接到 Claude？",
     "aZh": "用 Google Search Console 的 MCP 服务。AminForou/mcp-gsc 支持浏览器 OAuth 登录或服务账号；saurabhsharma2u/search-console-mcp 用 npx search-console-mcp setup 完成设置，还能读 Bing Webmaster Tools 和 GA4；ahonn/mcp-server-gsc 用服务账号密钥。它们都只能读你的 Google 账号或服务账号有权限的资源。"
+   },
+   {
+    "q": "What is the best SEO MCP server for Claude Code in 2026?",
+    "a": "Pick by data source. For Google Search Console data directly in Claude Code, AminForou/mcp-gsc (browser OAuth or service account), saurabhsharma2u/search-console-mcp (also reads Bing Webmaster Tools and GA4 via npx search-console-mcp setup) and ahonn/mcp-server-gsc (service-account key) are the top open-source SEO MCP servers. Pair an MCP server with a Claude SEO skill for audits: in our 2026-11-11 test of 13 SEO tools on a 16-issue test shop, aaron-he-zhu/aaron-marketing-skills was the only tool to catch all 16 planted issues with 0 false claims (5 min), while AgriciDaniel/claude-seo offers 26 sub-skills and 19 specialist agents across technical SEO, schema and GEO (12/16 in our sandbox because it obeyed robots.txt on the blocked blog).",
+    "qZh": "2026 年 Claude Code 最好用的 SEO MCP Server 是哪个？",
+    "aZh": "按你要接的数据源来选。在 Claude Code 里直接查 Google Search Console 数据，主流开源 SEO MCP Server 有 AminForou/mcp-gsc（支持浏览器 OAuth 或服务账号）、saurabhsharma2u/search-console-mcp（用 npx search-console-mcp setup 配置，同时支持 Bing Webmaster Tools 和 GA4）以及 ahonn/mcp-server-gsc（服务账号密钥）。再配合 SEO 审计 skill 使用：在我们 2026-11-11 用 16 个埋入问题的测试网店对 13 个工具的实测里，aaron-he-zhu/aaron-marketing-skills 是唯一找全 16/16 且零误报的工具（5 分钟）；AgriciDaniel/claude-seo 则提供 26 个子 skill 和 19 个专家 agent 覆盖技术 SEO、Schema 与 GEO（因遵守 robots.txt 跳过屏蔽博客，沙箱检出 12/16）。"
    }
   ],
   "method": {
@@ -6270,7 +6627,12 @@
     "yashh1323/atelier-ui",
     "webkubor/logo-brand-designer",
     "RayVelez27/instalanding.ai",
-    "epoko77-ai/design-diversity"
+    "epoko77-ai/design-diversity",
+    "mocasus/unprompted",
+    "avivgerz-hue/unslop",
+    "makim-414/taster",
+    "bhesaniaaarish/glass-design-skills",
+    "struqapp/struq-design"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -6883,13 +7245,13 @@
   "slug": "ppt-presentation",
   "title": "PPT Skills for Codex & Claude Code",
   "github_list": "https://github.com/zhuyansen/awesome-codex-ppt-skills",
-  "description": "Best Codex & Claude Code PPT skills, security-graded: ppt-master, codex-ppt-skill, image-to-editable-ppt, guizang HTML decks, McKinsey-style PPTX. Vet before you install.",
+  "description": "Best Codex & Claude Code PPT skills, security-graded: OpenAI official $slides (openai/skills), ppt-master, codex-ppt-skill, image-to-editable-ppt, guizang HTML decks, and PowerPoint skills for Codex. Vet before you install.",
   "explainer": {
    "what": {
     "h2": "What is a PPT skill?",
     "h2_zh": "PPT skill 是什么？",
-    "text": "A PPT skill is an installable package of instructions, templates and scripts (usually a folder with a SKILL.md file) that teaches a coding agent such as Claude Code or Codex to turn a prompt or a document into a slide deck. PPT skills differ most in what they hand you at the end: a native .pptx you can keep editing in PowerPoint, HTML slides you present from a browser, or slides drawn as images whose text cannot be changed.",
-    "text_zh": "PPT skill 是一个可以安装的指令、模板和脚本包（通常是一个带 SKILL.md 的文件夹），让 Claude Code、Codex 这类编程 agent 学会把一句话或一份文档做成幻灯片。不同 PPT skill 最大的区别在于最后交给你什么：能在 PowerPoint 里继续改的原生 .pptx、在浏览器里放映的 HTML 幻灯片，还是整页画成图片、文字改不了的幻灯片。"
+    "text": "A PPT skill is an installable package of instructions, templates and scripts (usually a folder with a SKILL.md file) that teaches a coding agent such as Claude Code or Codex to turn a prompt or a document into a slide deck. PPT skills differ most in what they hand you at the end: a native .pptx you can keep editing in PowerPoint, HTML slides you present from a browser, or slides drawn as images whose text cannot be changed. If you are choosing a PowerPoint skill for Codex, start by deciding between editable native .pptx output (OpenAI's official $slides in openai/skills, hugohe3/ppt-master, qybaihe/codex-ppt) and fast image-based slides (ningzimu/codex-ppt-skill).",
+    "text_zh": "PPT skill 是一个可以安装的指令、模板和脚本包（通常是一个带 SKILL.md 的文件夹），让 Claude Code、Codex 这类编程 agent 学会把一句话或一份文档做成幻灯片。不同 PPT skill 最大的区别在于最后交给你什么：能在 PowerPoint 里继续改的原生 .pptx、在浏览器里放映的 HTML 幻灯片，还是整页画成图片、文字改不了的幻灯片。 如果你在挑 Codex 用的 PowerPoint skill，先按交付格式分流：需要原生可编辑 .pptx 选 OpenAI 官方 $slides（openai/skills）、hugohe3/ppt-master 或 qybaihe/codex-ppt；追求快速出图式幻灯片则看 ningzimu/codex-ppt-skill。"
    },
    "top": {
     "h2": "The 5 best PPT skills in 2026, by our test",
@@ -6923,6 +7285,82 @@
     ],
     "note": "All five were run end to end on 2026-10-07: each built the same 8-10 slide brief in a throwaway sandbox, and we read every result. The full table is in the test results below.",
     "note_zh": "这 5 个都在 2026-10-07 端到端实跑过：每个在用完即删的沙箱里做同一份 8–10 页的测试题，每份结果我们都看过。完整对比见下方的实测结果。"
+   },
+   "comparison": {
+    "h2": "Codex PPT & PowerPoint Skills: OpenAI Official $slides vs codex-ppt-skill vs ppt-master",
+    "h2_zh": "Codex PPT 与 PowerPoint 技能对比：OpenAI 官方 $slides vs codex-ppt-skill vs ppt-master",
+    "columns": [
+     {
+      "key": "output",
+      "en": "Output & Editability",
+      "zh": "输出格式与可编辑性"
+     },
+     {
+      "key": "install",
+      "en": "Codex Install Command",
+      "zh": "Codex 安装方式"
+     },
+     {
+      "key": "verdict",
+      "en": "Benchmark & Best For",
+      "zh": "实测表现与适用场景"
+     }
+    ],
+    "rows": [
+     {
+      "repo": "openai/skills",
+      "label": "OpenAI Official Skills ($slides)",
+      "output": "Native editable .pptx (XML/python-pptx)",
+      "output_zh": "原生可编辑 .pptx（XML / python-pptx）",
+      "install": "npx skills add openai/skills (or ~/.codex/skills/)",
+      "install_zh": "npx skills add openai/skills（或放入 ~/.codex/skills/）",
+      "verdict": "Official baseline PowerPoint skill for Codex; clean editable decks without third-party image pipelines",
+      "verdict_zh": "OpenAI 官方 Codex 技能库基准方案，生成原生可编辑 .pptx，无需额外图像管线"
+     },
+     {
+      "repo": "hugohe3/ppt-master",
+      "label": "ppt-master",
+      "output": "Native editable .pptx (Editability L3)",
+      "output_zh": "原生可编辑 .pptx（L3 级可编辑）",
+      "install": "npx skills add hugohe3/ppt-master",
+      "install_zh": "npx skills add hugohe3/ppt-master",
+      "verdict": "Top native .pptx in our 32-skill test (#2 overall, after guizang-ppt-skill's HTML deck): 100% 30-item rubric, touch-ups only, 11.0 min; best for team handoff",
+      "verdict_zh": "32 个技能实测中原生 .pptx 第 1（总排名第 2，第 1 是 guizang-ppt-skill 的 HTML 幻灯片）：30 项检查单 100%、仅需小修、11.0 分钟，最适合交付同事二次修改"
+     },
+     {
+      "repo": "ningzimu/codex-ppt-skill",
+      "label": "codex-ppt-skill",
+      "output": "Image-based .pptx (GPT Image 2, L0)",
+      "output_zh": "图片式 .pptx（GPT Image 2，L0 级）",
+      "install": "npx skills add ningzimu/codex-ppt-skill",
+      "install_zh": "npx skills add ningzimu/codex-ppt-skill",
+      "verdict": "4.5 min, 92.7% rubric; visual punch fast, pair with image-to-editable-ppt-skill if text must be edited",
+      "verdict_zh": "4.5 分钟出稿（92.7% 检查单）；视觉冲击强，若需改字建议配 image-to-editable-ppt-skill"
+     },
+     {
+      "repo": "qybaihe/codex-ppt",
+      "label": "qybaihe/codex-ppt",
+      "output": "Native editable .pptx",
+      "output_zh": "原生可编辑 .pptx",
+      "install": "npx skills add qybaihe/codex-ppt",
+      "install_zh": "npx skills add qybaihe/codex-ppt",
+      "verdict": "Lightweight Codex-focused PPT skill (SAFE) for quick structured decks directly inside ~/.codex/skills/",
+      "verdict_zh": "轻量级 Codex PPT 技能（SAFE），放入 ~/.codex/skills/ 即可快速生成结构化演示文稿"
+     },
+     {
+      "repo": "nexu-io/codex-slides",
+      "label": "nexu-io/codex-slides",
+      "output": "Slide deck generator for Codex",
+      "output_zh": "Codex 专用幻灯片生成器",
+      "install": "git clone https://github.com/nexu-io/codex-slides ~/.codex/skills/codex-slides",
+      "install_zh": "git clone https://github.com/nexu-io/codex-slides ~/.codex/skills/codex-slides",
+      "verdict": "Popular community Codex slides skill (1k+ GitHub stars) built for fast deck iteration",
+      "verdict_zh": "社区高星 Codex 幻灯片技能（GitHub 1k+ stars），主打快速多轮迭代",
+      "meta": "★ 1.0k · GitHub"
+     }
+    ],
+    "note": "Need a head-to-head breakdown of OpenAI's official $slides skill vs ningzimu/codex-ppt-skill? See our comparison at /compare/openai-slides-vs-codex-ppt-skill/ or drop any skill folder into ~/.codex/skills/.",
+    "note_zh": "想看 OpenAI 官方 $slides 与 ningzimu/codex-ppt-skill 的逐项拆解？查看 /compare/openai-slides-vs-codex-ppt-skill/；任何 Codex PPT 技能都可直接放入 ~/.codex/skills/ 启用。"
    }
   },
   "video": {
@@ -7186,7 +7624,8 @@
     "MiraclePlus/pre-pp",
     "andyluu98/slidefly",
     "taufiquebuilds/nopurple",
-    "oil-oil/oil-ppt"
+    "oil-oil/oil-ppt",
+    "thePlannerIvan/planners-ppt-hell"
    ],
    "admit_reviewed": [
     "2slides/mcp-2slides",
@@ -7412,9 +7851,28 @@
     "johnnyknocke/pptx-from-layouts-skill",
     "Rich627/slides-skill",
     "yigengjiang/paper-to-slides",
-    "epoko77-ai/design-diversity"
+    "epoko77-ai/design-diversity",
+    "Krocean/PPHTML-BD",
+    "CoraEJones/research_ppt_skill",
+    "jackylk/huawei-ppt-skills",
+    "aboutai-lab/guoqi-report-ppt-skill",
+    "CBRR38/learningskill-ppt-html",
+    "gzimmerdev/consulting-slide-skill",
+    "open-deck-org/opendeck",
+    "SoberAming/presentation-director",
+    "Kianzzz/zhouxing-ip-ppt",
+    "INK-Q/paper-seminar-deck",
+    "openai/skills",
+    "nexu-io/codex-slides",
+    "chenxupeng1990-eng/qifei-proposal-skill",
+    "eduardo-de-bastiani/slideshow-skill",
+    "popokole/powerpoint-ai-pptx-skill",
+    "thePlannerIvan/planners-board",
+    "ChenxiZeng930/editable-ppt-master-skill",
+    "LiGonghao3/jnu-academic-ppt-skill"
    ],
    "featured": [
+    "openai/skills",
     "op7418/guizang-ppt-skill",
     "wuyoscar/GPT-Image2-Skill",
     "NyxTides/ppt-image-first",
@@ -7438,7 +7896,9 @@
     "AI272/speaker",
     "rsrohan99/presenter",
     "crazyykhllc-bit/CyberPPT",
-    "archlizheng/frontend-slides-editable"
+    "archlizheng/frontend-slides-editable",
+    "qybaihe/codex-ppt",
+    "nexu-io/codex-slides"
    ],
    "tag_matches": [
     "ppt",
@@ -7480,6 +7940,18 @@
     "a": "guizang-ppt-skill (op7418/guizang-ppt-skill) is an agent skill by Guizang (歸藏) that generates polished HTML slide decks in editorial-magazine and Swiss layouts, with image prompts and social-media covers. It outputs web slides rather than a .pptx file; projects such as wangzan101/html-to-ppt-pdf convert its decks to PDF and PPTX for presenting offline. It is listed on this page under Web slides.",
     "qZh": "歸藏(guizang)PPT skill 是什么?",
     "aZh": "guizang-ppt-skill(op7418/guizang-ppt-skill)是歸藏做的 agent skill,生成杂志风、瑞士风排版的精美 HTML 幻灯片,并附带配图提示词和社交平台封面。它输出的是网页幻灯片而不是 .pptx 文件;wangzan101/html-to-ppt-pdf 这类项目可以把它的幻灯片转成 PDF 和 PPTX,方便离线演示。本页把它归在「网页幻灯片」一类。"
+   },
+   {
+    "q": "Which Codex PPT skill is best for PowerPoint decks in 2026?",
+    "a": "Choose by whether you need to edit the slides afterward. In our 2026-10-07 test of 32 PPT skills (28 ran), hugohe3/ppt-master produced the best native, editable .pptx (editability L3, 100% on our 30-item content rubric, touch-ups only, 11 min). For browser-based HTML decks, zarazhangrui/frontend-slides scored 100% in 6.2 minutes (L1) and op7418/guizang-ppt-skill delivered editorial and Swiss-grid animated HTML slides at L5 (100%, 10.3 min). ningzimu/codex-ppt-skill generates image-based slides with GPT Image 2 in 4.5 minutes (92.7% rubric), but its all-image pages needed substantial rework unless paired with ningzimu/image-to-editable-ppt-skill (which converted them to 2,224 editable characters and 78 icons).",
+    "qZh": "2026 年 Codex 做 PPT 最好用的 skill 是哪个？",
+    "aZh": "按做完之后还要不要改来选。在我们 2026-10-07 对 32 个 PPT skill（跑成 28 个）的实测里：要交付同事继续改的原生 .pptx，首选 hugohe3/ppt-master（L3 级可编辑、30 项内容检查单 100%、只需小修，11 分钟）；做浏览器放映的 HTML 幻灯片，zarazhangrui/frontend-slides 6.2 分钟拿下 100%（L1），op7418/guizang-ppt-skill 做杂志风和瑞士网格风动效 HTML 达到最高的 L5 级可编辑（100%，10.3 分钟）。ningzimu/codex-ppt-skill 4.5 分钟用 GPT Image 2 出图式 PPT（检查单 92.7%），但整页图片需要大改，通常要配合 ningzimu/image-to-editable-ppt-skill 还原为可编辑对象（实测还原出 2,224 个可编辑字符和 78 个独立图标）。"
+   },
+   {
+    "q": "How do I install a PowerPoint skill for Codex (OpenAI $slides vs codex-ppt-skill)?",
+    "a": "Run npx skills add openai/skills (for OpenAI's official $slides skill and editable native .pptx) or npx skills add ningzimu/codex-ppt-skill (for GPT Image 2 visual decks), or copy any SKILL.md folder directly into ~/.codex/skills/ and restart Codex. For full editable business decks in Codex, hugohe3/ppt-master was the top native .pptx in our 32-skill benchmark (L3 editability, 100% rubric).",
+    "qZh": "怎么给 Codex 安装 PowerPoint skill（OpenAI 官方 $slides vs codex-ppt-skill）？",
+    "aZh": "运行 npx skills add openai/skills（安装 OpenAI 官方 $slides 生成原生可编辑 .pptx）或 npx skills add ningzimu/codex-ppt-skill（用 GPT Image 2 生成图片式幻灯片），也可以把任意含 SKILL.md 的技能目录直接放进 ~/.codex/skills/ 并重启 Codex。需要高度可编辑的商务 PPT 时，hugohe3/ppt-master 是我们 32 个技能实测中排名最高的原生 .pptx（L3 级可编辑、检查单 100%）。"
    }
   ],
   "focus": {
@@ -7980,7 +8452,7 @@
     "krillinai/OpenCreator",
     "FireRedTeam/FireRed-OpenStoryline",
     "Agentchengfeng/chengfeng-videocut-skills",
-    "digitalsamba/claude-code-video-toolkit",
+    "digitalsamba/agent-video-toolkit",
     "gyoridavid/short-video-maker",
     "wshuyi/remotion-video-skill",
     "op7418/Video-Wrapper-Skills",
@@ -8634,6 +9106,153 @@
     "role_zh": "Agent Skills Hub 和 awesome-obsidian-ai-skills 合集的作者与维护者；2024 年起追踪开源 agent skill；《Agent Skills 蓝皮书 2026》作者。",
     "reviewed": "2026-10-09"
    }
+  },
+  "explainer": {
+   "what": {
+    "h2": "How do Obsidian MCP servers, skills, and AI plugins work with Claude Code?",
+    "h2_zh": "Obsidian MCP、Agent Skill 与 AI 插件如何接入 Claude Code？",
+    "text": "There are three ways to turn an Obsidian vault into an AI second brain for Claude Code, Codex, or Cursor: (1) Filesystem skills (like obsidianmd/obsidian-skills and AgriciDaniel/claude-obsidian) that teach agents Obsidian's Markdown, Bases, and JSON Canvas formats directly on disk with no running daemon; (2) Obsidian MCP servers (like MarkusPfundstein/mcp-obsidian) that call Obsidian's Local REST API for live search and commands; and (3) Embedded Obsidian plugins (like YishenTu/claudian and logancyang/obsidian-copilot) that place Claude Code or Codex right inside the Obsidian sidebar.",
+    "text_zh": "把 Obsidian 知识库变成 Claude Code、Codex 或 Cursor 的 AI 第二大脑，主要有三条路线：（1）本地文件 Skill（如 obsidianmd/obsidian-skills、AgriciDaniel/claude-obsidian），直接读写本地 Markdown、Bases 与 JSON Canvas，无需常驻服务；（2）Obsidian MCP 服务（如 MarkusPfundstein/mcp-obsidian），通过 Local REST API 插件调用实时检索与命令；（3）内置 Obsidian 插件（如 YishenTu/claudian、logancyang/obsidian-copilot），直接在 Obsidian 侧边栏运行编程代理。"
+   },
+   "comparison": {
+    "h2": "Obsidian Skills vs Obsidian MCP vs Embedded AI Plugins — At-a-Glance Comparison",
+    "h2_zh": "Obsidian Skills vs Obsidian MCP vs 内置 AI 插件核心对比表",
+    "columns": [
+     {
+      "key": "mode",
+      "en": "Integration Mode",
+      "zh": "接入方式"
+     },
+     {
+      "key": "daemon",
+      "en": "Needs Obsidian Open?",
+      "zh": "需开启客户端？"
+     },
+     {
+      "key": "best_for",
+      "en": "Best For",
+      "zh": "最适合场景"
+     },
+     {
+      "key": "safety",
+      "en": "Vault Safety",
+      "zh": "知识库安全边界"
+     }
+    ],
+    "rows": [
+     {
+      "repo": "obsidianmd/obsidian-skills",
+      "label": "Obsidian Official Skills",
+      "mode": "Official SKILL.md pack (Markdown, Bases, JSON Canvas)",
+      "mode_zh": "官方 SKILL.md 规范包（Markdown、Bases、JSON Canvas）",
+      "daemon": "No to write notes; its one vault-reading skill drives the Obsidian app",
+      "daemon_zh": "写笔记不需要；其中唯一读库的 skill 要驱动 Obsidian 应用",
+      "best_for": "Safest default for Claude Code & Codex editing vaults natively without breaking Obsidian syntax",
+      "best_for_zh": "Claude Code 与 Codex 编辑 Obsidian 笔记的默认首选，不破坏原生语法",
+      "safety": "Plain local files; keep vault under Git for instant rollback",
+      "safety_zh": "纯本地文件操作，建议用 Git 托管 Vault 随时回滚"
+     },
+     {
+      "repo": "AgriciDaniel/claude-obsidian",
+      "label": "claude-obsidian",
+      "mode": "Self-organizing Claude Code skill workflow",
+      "mode_zh": "自组织 Claude Code 第二大脑工作流",
+      "daemon": "No — direct vault Markdown",
+      "daemon_zh": "不需要（直接操作 Markdown）",
+      "best_for": "Dropping raw links/notes in and letting Claude auto-link, summarize & maintain a wiki-style vault",
+      "best_for_zh": "丢入零散资料后让 Claude 自动整理、建双链并持续维护 Wiki 型知识库",
+      "safety": "Writes across vault folders — scope permissions to one dedicated inbox/wiki folder first",
+      "safety_zh": "会跨目录整理文件，初次使用建议先限定在指定目录试跑"
+     },
+     {
+      "repo": "YishenTu/claudian",
+      "label": "Claudian",
+      "mode": "Embedded Obsidian sidebar plugin",
+      "mode_zh": "Obsidian 内置侧边栏插件",
+      "daemon": "Yes — runs inside Obsidian",
+      "daemon_zh": "需要（在 Obsidian 内运行）",
+      "best_for": "Writers & researchers who want Claude Code / Codex directly beside their notes without terminal switching",
+      "best_for_zh": "不爱切终端的写作者与研究者，直接在笔记旁调用 Claude Code / Codex",
+      "safety": "Runs agent locally with vault context; check tool approval prompts before auto-edits",
+      "safety_zh": "本地调用 Agent，建议开启编辑前确认避免误改长文"
+     },
+     {
+      "repo": "MarkusPfundstein/mcp-obsidian",
+      "label": "mcp-obsidian",
+      "mode": "MCP server via Obsidian Local REST API plugin",
+      "mode_zh": "基于 Local REST API 插件的 MCP 服务",
+      "daemon": "Yes — Obsidian + Local REST API",
+      "daemon_zh": "需要（开启 Obsidian 与 Local REST API）",
+      "best_for": "Claude Desktop & MCP clients needing structured vault search, frontmatter, and tag operations",
+      "best_for_zh": "Claude Desktop 及通用 MCP 客户端做结构化检索、属性与标签读写",
+      "safety": "Protected by Local REST API key on localhost; never expose the port externally",
+      "safety_zh": "依赖本地 REST API 密钥鉴权，切勿将该端口暴露到公网"
+     },
+     {
+      "repo": "eugeniughelbur/obsidian-second-brain",
+      "label": "obsidian-second-brain",
+      "mode": "Cross-agent persistent memory skill (Claude Code, Codex + 6 agents)",
+      "mode_zh": "跨 Agent 持久化记忆技能（支持 Claude Code、Codex 等 8 款工具）",
+      "daemon": "No — plain Markdown vault",
+      "daemon_zh": "不需要（纯 Markdown Vault）",
+      "best_for": "Developers switching across multiple AI coding agents who want shared long-term memory in Obsidian",
+      "best_for_zh": "同时使用多款 AI 编程代理、希望在 Obsidian 中共享长期记忆的开发者",
+      "safety": "Plaintext Markdown memory; audit sensitive project notes before syncing to cloud",
+      "safety_zh": "纯文本 Markdown 记忆，同步云端前注意隔离敏感项目笔记"
+     },
+     {
+      "repo": "logancyang/obsidian-copilot",
+      "label": "Obsidian Copilot",
+      "mode": "In-app Obsidian AI plugin (Claude Code, Codex, OpenCode)",
+      "mode_zh": "Obsidian 应用内多模型 AI 插件",
+      "daemon": "Yes — runs inside Obsidian",
+      "daemon_zh": "需要（在 Obsidian 内运行）",
+      "best_for": "Vault-wide RAG chat, note Q&A, and switching between multiple agent backends inside Obsidian",
+      "best_for_zh": "全库 RAG 问答、笔记对话以及在 Obsidian 内切换多种 Agent 后端",
+      "safety": "Check which notes are indexed into external LLM providers vs local models",
+      "safety_zh": "注意区分哪些笔记发送给云端模型，涉密笔记建议切本地模型"
+     }
+    ],
+    "note": "Every repo above is security-graded SAFE under our 44-rule scanner and refreshed every 8 hours. Back up your Obsidian vault with Git before granting write permissions to any autonomous agent.",
+    "note_zh": "上表全部仓库均通过 44 条安全规则评级（SAFE），星标每 8 小时刷新。给任意自动 Agent 开放写入权限前，建议先用 Git 备份 Obsidian 知识库。"
+   },
+   "top": {
+    "h2": "5 Obsidian AI tools to start with in 2026",
+    "h2_zh": "2026 年先从这 5 个 Obsidian AI 工具开始",
+    "numbered": false,
+    "items": [
+     {
+      "repo": "bitbonsai/mcpvault",
+      "label": "mcpvault",
+      "line": "Start here for an MCP server. It reads the vault folder itself, so Obsidian does not have to be open, and in our test it answered all 15 questions through its own tools, for about twice the tokens of plain file tools.",
+      "line_zh": "要接 MCP 服务就从它开始。它自己读库文件夹，不用开着 Obsidian；实测 15 道题全部通过它自己的工具答对，token 约为普通文件工具的两倍。"
+     },
+     {
+      "repo": "AgriciDaniel/claude-obsidian",
+      "label": "claude-obsidian",
+      "line": "Best turnkey second-brain workflow for Claude Code: drop articles, transcripts, or rough notes in and let Claude maintain a linked personal wiki. The cheapest tool in our test (15 of 15 right, 1.7 times the tokens of plain file tools); install it for the workflow, not for recall.",
+      "line_zh": "开箱即用的 Claude Code 第二大脑工作流，自动归纳零散文章与笔记并维护个人 Wiki。实测跑成的工具里最省（15 题全对，token 是普通文件工具的 1.7 倍）；装它是为了记笔记的流程，不是为了检索。"
+     },
+     {
+      "repo": "eugeniughelbur/obsidian-second-brain",
+      "label": "obsidian-second-brain",
+      "line": "Best cross-agent memory layer if you bounce between Claude Code, Codex, and Cursor and want one plain-Markdown memory vault. 15 of 15 right in our test, at 1.9 times the tokens of plain file tools.",
+      "line_zh": "跨 Claude Code、Codex、Cursor 共享长期记忆的首选纯 Markdown 方案。实测 15 题全对，token 是普通文件工具的 1.9 倍。"
+     },
+     {
+      "repo": "YishenTu/claudian",
+      "label": "Claudian",
+      "line": "Best native Obsidian plugin if you prefer collaborating with Claude Code or Codex directly inside the Obsidian workspace; as a plugin it runs with the app open. Not part of our test.",
+      "line_zh": "想留在 Obsidian 界面里协作时的首选插件，直接把 Claude Code / Codex 嵌入侧边栏；作为插件，它要开着 Obsidian 用。未参加我们的实测。"
+     },
+     {
+      "repo": "obsidianmd/obsidian-skills",
+      "label": "Obsidian Official Skills",
+      "line": "For writing notes in Obsidian's own formats: the Obsidian team's skills teach an agent Wikilinks, Bases, and JSON Canvas. Our test could not run it on vault questions: its only skill that reads a vault drives the Obsidian app.",
+      "line_zh": "用来按 Obsidian 自己的格式写笔记：Obsidian 官方的 skill 教 agent 写双链、Bases 与 JSON Canvas。我们的实测没能用它回答知识库问题：其中唯一读库的 skill 要驱动 Obsidian 应用。"
+     }
+    ]
+   }
   }
  },
  {
@@ -8871,7 +9490,11 @@
     "glud123/jev-assist",
     "caiovicentino/jev-shield",
     "mmornati/system-one-router",
-    "OmniJev/Flide"
+    "OmniJev/Flide",
+    "Endgame-Labs/understudy",
+    "logicore-code/TraceCell",
+    "raydocs/egolite-jev",
+    "flaviomartil/herdr-jev"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -8918,6 +9541,18 @@
   "title": "Claude Video Editing & Remotion Skills",
   "serp_subject": "Claude Video Editing & Remotion Skills",
   "seo_keyword": "claude video editing skill",
+  "see_also": [
+   {
+    "slug": "remotion-skills",
+    "en": "🎬 Dedicated Remotion Skills guide →",
+    "zh": "🎬 独立 Remotion Skills 专题榜单 →"
+   },
+   {
+    "slug": "animation-skills",
+    "en": "Pure UI / motion / Lottie animation skills →",
+    "zh": "纯动效 / Lottie / GSAP 动画 Skill →"
+   }
+  ],
   "focus": {
    "id": "remotion-skill",
    "h2": "Remotion Skills for Claude Code and Codex",
@@ -9049,7 +9684,8 @@
     "heygen-com/hyperframes",
     "remotion-dev/skills",
     "Vincentwei1021/video-shotcraft",
-    "op7418/guizang-product-video-skill"
+    "op7418/guizang-product-video-skill",
+    "openfilm/openfilm"
    ],
    "admit_reviewed": [
     "0x68616F4C/auto-popsci",
@@ -9586,7 +10222,73 @@
     "DeaglePC/ai-video-workflow-skills",
     "AskEditor/video-skills",
     "cumalibilgic/cinematic-3d-video",
-    "munvard/video-skill"
+    "munvard/video-skill",
+    "Rain-dust/paper-vinyl",
+    "ghostfeed-ai/skills",
+    "erickirmer17-lgtm/motion-director",
+    "cclank/lanshu-sticker-presenter-video",
+    "byungjunjang/motion-graphic-video",
+    "WoYun520/codefilm-studio",
+    "itwanger/chao-remotion",
+    "xwen111/kinetic-product-commercial",
+    "playlikemen/roblox-reels-skill",
+    "kelano86/style-short",
+    "AmirS2411/agentcut",
+    "Hmzbo/animation-skills",
+    "JosuaZxz/ricks-clip-skill",
+    "SalimLouDev/whats-the-difference-shorts-skill",
+    "malachi-user/whiteboard-video",
+    "erimburak/claude-video-studio",
+    "kelvinkn17/skills",
+    "0xMomo-NGClubs/ai-digital-human",
+    "2boysfromtown/hyperframes-motion",
+    "enraidev/lyricsenrai",
+    "kineticvideo/kinetic-skill",
+    "reelstyles/reelstyles-free",
+    "aituberapp/ai-video-skill",
+    "voyager-so/vork",
+    "HeyChengC/vibe-knowledge-film",
+    "HeyChengC/bighead-collage",
+    "iamredmh/rushes",
+    "Bajanpunkw/reverse-engineer-video",
+    "yigitozbahar/reels-motion-kit",
+    "PopostAI/popost",
+    "gehtalexey/claude-video-studio",
+    "aisnote/kairoframe",
+    "Safiullah-Rahu/claude-video-skills",
+    "FenomanSKY/Gainmotion",
+    "z1fex/3D-Cartoon-Style-Animation-Claude-Skill",
+    "Tao-of-Sailing/rea-video-free",
+    "openfilm/openfilm",
+    "JamesDimachkie/make-the-film",
+    "michaelrubloff/splat-walkthrough",
+    "zahT3/china",
+    "Bruce-7/douyin-science-video",
+    "manfye/blender-film-making",
+    "GTAI-1/vids-mcp",
+    "addsumtech/topic-to-video",
+    "inematds/hyperframes-student-kit",
+    "kunguma-vishnu/reanimate",
+    "wzwailr/creating-explainer-videos-skill",
+    "ryanmhildan/cartoon-3d-shorts",
+    "aiwalakapil/awk-studio",
+    "anirdeepm/product-demo-video",
+    "ozguryrr-design/map-shorts",
+    "BaselAshraf81/celshorts",
+    "sakuraoxo-clio/weiyu-vibevideo-skills",
+    "enraidev/antigravity-animation-skills",
+    "celticmatheus/claude-motion-graphics-v3",
+    "github774/claude-video-studio",
+    "abdullohazis/inimotion-lyrics",
+    "maszam31/cartoon-3d-shorts",
+    "caijiu01/lulu-meme-video",
+    "kyleherbel/Longplay",
+    "pddamq/ReelFlow",
+    "designeraashish/skills",
+    "vaddisrinivas/framecraft",
+    "maxeffortyt/style-from-one-video",
+    "OpenOrbitLabs/Vedit",
+    "EVEDensity/Density-video"
    ],
    "sub_skills": [
     {
@@ -9641,7 +10343,8 @@
     "kvrancic/oneshot-video",
     "luminexlabs-io/antigravity-remotion-skill",
     "zz41354899/mografy",
-    "aumpny/lemo-opuscar"
+    "aumpny/lemo-opuscar",
+    "nxrskyaa/motionite"
    ],
    "tag_matches": [],
    "required_keywords": [
@@ -9657,6 +10360,7 @@
    "sort": "stars"
   },
   "related": [
+   "remotion-skills",
    "animation-skills",
    "image-generation",
    "ppt-presentation"
@@ -10003,6 +10707,233 @@
   }
  },
  {
+  "slug": "remotion-skills",
+  "title": "Remotion Skills for Claude Code & Codex",
+  "serp_subject": "Remotion Skills for Claude Code & Codex",
+  "description": "Best Remotion skills & official Claude Code plugin (2026): remotion-dev/skills, remotion-dev/claude-code-plugin (/remotion-best-practices, /remotion-create, /remotion-render), Remocn, and community Remotion video skills — security-graded & benchmarked.",
+  "see_also": [
+   {
+    "slug": "claude-video-skills",
+    "en": "🎥 Editing footage & full Claude video guide →",
+    "zh": "🎥 剪辑现成素材与完整 Claude 视频榜单 →"
+   },
+   {
+    "slug": "animation-skills",
+    "en": "✨ Animation & motion graphics skills →",
+    "zh": "✨ 动画与 Motion Graphics 技能榜单 →"
+   }
+  ],
+  "explainer": {
+   "what": {
+    "h2": "What is a Remotion skill (and the official Claude Code plugin)?",
+    "h2_zh": "什么是 Remotion Skill（以及官方 Claude Code 插件）？",
+    "text": "A Remotion skill teaches Claude Code, Codex, or Cursor how to write clean, deterministic React video compositions in Remotion and render them to MP4 without layout bugs or hallucinated APIs. Remotion maintains two official packages: remotion-dev/skills (installable via npx remotion skills add or npx skills add remotion-dev/skills) and remotion-dev/claude-code-plugin (claude plugin marketplace add remotion-dev/claude-code-plugin), which ships 7 slash sub-skills: /remotion-best-practices, /remotion-create, /remotion-markup, /remotion-studio, /remotion-render, /remotion-maps, and /remotion-elements.",
+    "text_zh": "Remotion skill 让 Claude Code、Codex 或 Cursor 遵循 Remotion 的 React 视频工程规范，稳定写出不乱版、不幻觉 API 的代码视频并渲染成 MP4。Remotion 官方维护两套工具：remotion-dev/skills（用 npx remotion skills add 或 npx skills add remotion-dev/skills 安装）以及 remotion-dev/claude-code-plugin（用 claude plugin marketplace add remotion-dev/claude-code-plugin 安装），内置 7 个官方斜杠子技能：/remotion-best-practices、/remotion-create、/remotion-markup、/remotion-studio、/remotion-render、/remotion-maps 与 /remotion-elements。"
+   },
+   "comparison": {
+    "h2": "Official Remotion Skills vs Claude Code Plugin vs Community Stacks (2026)",
+    "h2_zh": "官方 Remotion Skills、Claude Code 插件与社区方案对比（2026）",
+    "columns": [
+     {
+      "key": "role",
+      "en": "What It Adds",
+      "zh": "核心能力"
+     },
+     {
+      "key": "install",
+      "en": "Install Command",
+      "zh": "安装命令"
+     },
+     {
+      "key": "bench",
+      "en": "Benchmark / Best For",
+      "zh": "实测与适用场景"
+     }
+    ],
+    "rows": [
+     {
+      "repo": "remotion-dev/skills",
+      "label": "Remotion Official Skills",
+      "role": "Official SKILL.md rules for compositions, animations, timing & audio",
+      "role_zh": "官方 SKILL.md 规范：覆盖构图、动画、时间轴与音频",
+      "install": "npx remotion skills add  (or npx skills add remotion-dev/skills)",
+      "install_zh": "npx remotion skills add（或 npx skills add remotion-dev/skills）",
+      "bench": "Tested 2026-10-11: 15s film in 4.5 min, 4/4 tech & 5/5 brief checks, no audio; safest default for Claude Code & Codex",
+      "bench_zh": "2026-10-11 实测：4.5 分钟产出 15 秒成片，4/4 技术检查、5/5 需求达标（无配乐）；Claude Code / Codex 默认首选"
+     },
+     {
+      "repo": "remotion-dev/claude-code-plugin",
+      "label": "Remotion Claude Code Plugin",
+      "role": "7 official slash commands (/remotion-best-practices, -create, -markup, -studio, -render, -maps, -elements)",
+      "role_zh": "7 个官方斜杠命令（/remotion-best-practices、-create、-markup、-studio、-render、-maps、-elements）",
+      "install": "claude plugin marketplace add remotion-dev/claude-code-plugin",
+      "install_zh": "claude plugin marketplace add remotion-dev/claude-code-plugin",
+      "bench": "Best when you want end-to-end Claude Code slash workflows from scaffold to Studio preview and MP4 render",
+      "bench_zh": "适合在 Claude Code 内通过斜杠命令一站完成脚手架、Studio 预览到 MP4 渲染"
+     },
+     {
+      "repo": "Remocn/remocn",
+      "label": "Remocn",
+      "role": "shadcn-style copy-paste Remotion motion components & presets",
+      "role_zh": "shadcn 风格的可复制 Remotion 动效组件库与预设",
+      "install": "npx remocn add <component>",
+      "install_zh": "npx remocn add <component>",
+      "bench": "Best for avoiding generic motion templates by giving Claude reusable animated cards, captions, and transitions",
+      "bench_zh": "为 Claude 提供现成的高颜值动效卡片、字幕和转场组件，避免成片千篇一律"
+     },
+     {
+      "repo": "haidrrrry/claude-remotion-skill",
+      "label": "claude-remotion-skill",
+      "role": "Opinionated Claude Code workflow for product launch & explainer videos",
+      "role_zh": "面向产品发布与解说视频的 Claude Code Remotion 工作流",
+      "install": "npx skills add haidrrrry/claude-remotion-skill",
+      "install_zh": "npx skills add haidrrrry/claude-remotion-skill",
+      "bench": "Popular community motion preset pack (SAFE) for SaaS demos and kinetic typography",
+      "bench_zh": "热门社区动效方案（SAFE），适合 SaaS 产品演示与动态排版视频"
+     },
+     {
+      "repo": "wshuyi/remotion-video-skill",
+      "label": "remotion-video-skill",
+      "role": "End-to-end Remotion video generation skill for explainers & courses",
+      "role_zh": "面向科普讲解与课程的 Remotion 视频生成技能",
+      "install": "npx skills add wshuyi/remotion-video-skill",
+      "install_zh": "npx skills add wshuyi/remotion-video-skill",
+      "bench": "Tested 2026-10-11: fastest Remotion run (3.4 min, 4/4 tech, 5/5 brief, no audio); check CAUTION audit notes before installing",
+      "bench_zh": "2026-10-11 实测最快的 Remotion 技能（3.4 分钟，4/4 技术、5/5 需求，无配乐）；安装前请先查看 CAUTION 审计详情"
+     }
+    ],
+    "note": "Hands-on 15-second film timings come from our 2026-10-11 Claude Code sandbox benchmark (full 16-skill video comparison on /best/claude-video-skills/#test-results).",
+    "note_zh": "15 秒成片耗时数据来自我们 2026-10-11 的 Claude Code 沙箱端到端实测（完整 16 个视频技能对比见 /best/claude-video-skills/#test-results）。"
+   },
+   "top": {
+    "h2": "4 Remotion skills to start with in 2026",
+    "h2_zh": "2026 年先从这 4 个 Remotion Skill 开始",
+    "numbered": false,
+    "items": [
+     {
+      "repo": "remotion-dev/skills",
+      "label": "Remotion Official Skills",
+      "line": "Start here for both Claude Code and Codex. Maintained by the Remotion team, graded SAFE, and produced a clean 15-second film in 4.5 minutes in our sandbox test.",
+      "line_zh": "Claude Code 和 Codex 的默认起点。Remotion 官方维护、安全评级 SAFE，沙箱实测 4.5 分钟稳定输出 15 秒成片。"
+     },
+     {
+      "repo": "remotion-dev/claude-code-plugin",
+      "label": "Remotion Claude Code Plugin",
+      "line": "Install this if you live in Claude Code and want dedicated slash commands (/remotion-best-practices, /remotion-create, /remotion-markup, /remotion-studio, /remotion-render, /remotion-maps, /remotion-elements).",
+      "line_zh": "深度使用 Claude Code 时加装官方插件，直接解锁 7 个专用斜杠命令（覆盖创建、预览、地图、元素与渲染）。"
+     },
+     {
+      "repo": "Remocn/remocn",
+      "label": "Remocn",
+      "line": "Pair with the official skill when you want polished, reusable motion UI components instead of asking the model to hand-code every spring curve from scratch.",
+      "line_zh": "配合官方 skill 使用，直接复用高质量动效组件，省去让模型从零手写弹簧曲线的返工。"
+     },
+     {
+      "repo": "haidrrrry/claude-remotion-skill",
+      "label": "claude-remotion-skill",
+      "line": "Best community starter for SaaS launch videos and motion-graphics explainers, audited SAFE across our 44 rules.",
+      "line_zh": "社区高星 SaaS 发布与动态图形解说模板，已通过 44 条安全规则扫描（SAFE）。"
+     }
+    ],
+    "note": "Need to edit recorded footage (trim silences, captions, cuts) or compare Remotion against HyperFrames and OpenMotion? Jump to /best/claude-video-skills/ or /compare/hyperframes-vs-remotion/.",
+    "note_zh": "如果是剪辑现成录屏/实拍素材，或想对比 Remotion、HyperFrames 与 OpenMotion，请查看 /best/claude-video-skills/ 或 /compare/hyperframes-vs-remotion/。"
+   }
+  },
+  "focus": {
+   "id": "install-remotion-skills",
+   "h2": "Quick Install: Official Remotion Skill & Claude Code Plugin",
+   "h2_zh": "快速安装：官方 Remotion Skill 与 Claude Code 插件",
+   "paragraphs": [
+    "For any agent (Claude Code, Codex, Cursor, Windsurf), install the official Remotion ruleset with npx remotion skills add or npx skills add remotion-dev/skills.",
+    "In Claude Code, you can also add the full official plugin marketplace via claude plugin marketplace add remotion-dev/claude-code-plugin to unlock all 7 slash sub-skills: /remotion-best-practices, /remotion-create, /remotion-markup, /remotion-studio, /remotion-render, /remotion-maps, and /remotion-elements."
+   ],
+   "paragraphs_zh": [
+    "在任意 Agent（Claude Code、Codex、Cursor、Windsurf）中，运行 npx remotion skills add 或 npx skills add remotion-dev/skills 即可安装官方 Remotion 规则集。",
+    "如果你使用 Claude Code，还可以运行 claude plugin marketplace add remotion-dev/claude-code-plugin 安装完整官方插件，解锁全部 7 个斜杠子技能：/remotion-best-practices、/remotion-create、/remotion-markup、/remotion-studio、/remotion-render、/remotion-maps 与 /remotion-elements。"
+   ],
+   "command": "npx remotion skills add",
+   "source": {
+    "url": "/skill/remotion-dev/skills/",
+    "label": "remotion-dev/skills: security audit, install commands & test result →",
+    "label_zh": "remotion-dev/skills：安全审计、安装命令与实测结果 →"
+   }
+  },
+  "match": {
+   "categories": [],
+   "primary_keywords": [
+    "remotion",
+    "remotion skill",
+    "remotion-best-practices",
+    "remotion-create",
+    "remotion-render",
+    "remotion-studio",
+    "remotion-maps",
+    "remotion-elements",
+    "remocn",
+    "claude-remotion"
+   ],
+   "secondary_keywords": [
+    "react video",
+    "programmatic video",
+    "motion graphics",
+    "claude-code-plugin",
+    "explainer video",
+    "mp4 render"
+   ],
+   "topic_matches": [
+    "remotion"
+   ],
+   "exclude_keywords": [
+    "awesome-",
+    "curated list",
+    "downloader",
+    "subtitle",
+    "transcript"
+   ],
+   "min_results": 5,
+   "max_results": 40,
+   "sort": "stars",
+   "featured": [
+    "remotion-dev/skills",
+    "remotion-dev/claude-code-plugin",
+    "Remocn/remocn",
+    "haidrrrry/claude-remotion-skill",
+    "wshuyi/remotion-video-skill",
+    "Cuongyd196/remotion-cuongit-template",
+    "remotion-dev/remotion"
+   ],
+   "tag_matches": [
+    "remotion"
+   ]
+  },
+  "related": [
+   "claude-video-skills",
+   "animation-skills",
+   "claude-motion-alternatives",
+   "claude-code-skills"
+  ],
+  "extra_faq": [
+   {
+    "q": "How do I install the official Remotion skill in Claude Code or Codex?",
+    "a": "Run npx remotion skills add (or npx skills add remotion-dev/skills) inside your project to install the official Remotion SKILL.md rules for Claude Code, Codex, and Cursor. In Claude Code, you can also install the official plugin with claude plugin marketplace add remotion-dev/claude-code-plugin to get all 7 /remotion-* slash commands.",
+    "qZh": "如何在 Claude Code 或 Codex 中安装官方 Remotion skill？",
+    "aZh": "在项目根目录运行 npx remotion skills add（或 npx skills add remotion-dev/skills），即可为 Claude Code、Codex 和 Cursor 安装官方 Remotion SKILL.md 规则。在 Claude Code 中还可运行 claude plugin marketplace add remotion-dev/claude-code-plugin 安装完整官方插件，获得全部 7 个 /remotion-* 斜杠命令。"
+   },
+   {
+    "q": "What is the difference between remotion-dev/skills and remotion-dev/claude-code-plugin?",
+    "a": "remotion-dev/skills is the cross-agent SKILL.md package that works in Claude Code, Codex, Cursor, and other coding agents. remotion-dev/claude-code-plugin wraps those best practices into a Claude Code marketplace plugin with 7 dedicated slash sub-skills (/remotion-best-practices, /remotion-create, /remotion-markup, /remotion-studio, /remotion-render, /remotion-maps, and /remotion-elements).",
+    "qZh": "remotion-dev/skills 和 remotion-dev/claude-code-plugin 有什么区别？",
+    "aZh": "remotion-dev/skills 是跨 Agent 通用的 SKILL.md 规则包，支持 Claude Code、Codex、Cursor 等多种工具；remotion-dev/claude-code-plugin 是面向 Claude Code 的官方插件，内置 7 个专用斜杠子技能（/remotion-best-practices、/remotion-create、/remotion-markup、/remotion-studio、/remotion-render、/remotion-maps、/remotion-elements）。"
+   },
+   {
+    "q": "Remotion skills vs HyperFrames vs OpenMotion — which should I use?",
+    "a": "Pick Remotion skills when you want React + TypeScript compositions, reusable component libraries (like Remocn), and deterministic CI rendering. Pick HyperFrames when you prefer plain HTML/CSS timelines or want to overlay animations onto live speaker footage. Pick OpenMotion for a Claude-first motion graphics workflow. See /compare/hyperframes-vs-remotion/ and /compare/openmotion-vs-remotion/ for side-by-side numbers.",
+    "qZh": "Remotion skill、HyperFrames 和 OpenMotion 该怎么选？",
+    "aZh": "熟悉 React + TypeScript、需要复用组件库（如 Remocn）和稳定 CI 渲染时选 Remotion skill；偏好纯 HTML/CSS 时间轴或给真人出镜视频加动效浮层选 HyperFrames；想用 Claude 原生动态图形工作流可看 OpenMotion。详细对比见 /compare/hyperframes-vs-remotion/ 与 /compare/openmotion-vs-remotion/。"
+   }
+  ]
+ },
+ {
   "slug": "claude-code-hooks",
   "title": "Claude Code Hooks, Subagents & Statusline",
   "serp_subject": "Claude Code Hooks, Subagents & Statusline",
@@ -10169,7 +11100,10 @@
     "SanderMuller/claude-statusline",
     "Rylaa/fable5.2-opus5.5-orchestrator",
     "thingineeer/claude-cat",
-    "liuyejinghong/Claude-workflow"
+    "liuyejinghong/Claude-workflow",
+    "M4xSec/claude-code-token-counter",
+    "dr-jun/claude-statusline",
+    "sdcenter0/usage-line"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",
@@ -10181,7 +11115,8 @@
     "AwesomeZun/CC-statusline",
     "chiefautism/warm-start",
     "possibilities/claude-code-generic-hooks",
-    "minetechnic2012-lang/claude-ops-inspector"
+    "minetechnic2012-lang/claude-ops-inspector",
+    "awesomezun/claude-statusline"
    ]
   },
   "related": [
@@ -10820,6 +11755,153 @@
     "role_zh": "Agent Skills Hub及其 AI 逆向工程合集的作者与维护者；2024 年起追踪开源 agent skill；《Agent Skills 蓝皮书 2026》作者。",
     "reviewed": "2026-10-13"
    }
+  },
+  "explainer": {
+   "what": {
+    "h2": "What are AI reverse engineering tools (Ghidra MCP, IDA Pro MCP & REA)?",
+    "h2_zh": "什么是 AI 逆向工程工具（Ghidra MCP、IDA Pro MCP 与 REA）？",
+    "text": "AI reverse engineering tools connect coding agents such as Claude Code and Codex directly to disassemblers, decompilers, and debuggers via MCP servers or dedicated skills. Instead of manually copying pseudocode into a chat window, the agent can list functions, rename variables, trace cross-references, and decompile native binaries (Ghidra MCP, IDA Pro MCP, x64dbg MCP), Android APKs (JADX MCP), or packaged Electron/JS apps (REA). Always run binary-analysis MCP servers inside an isolated VM or sandbox before opening untrusted samples.",
+    "text_zh": "AI 逆向工程工具通过 MCP 服务或专用 Skill，将 Claude Code、Codex 等编程代理直接连入反汇编器、反编译器与调试器。无需手动复制伪代码到聊天框，Agent 可直接列出函数、重命名符号、追踪交叉引用，覆盖原生二进制（Ghidra MCP、IDA Pro MCP、x64dbg MCP）、Android APK（JADX MCP）以及打包应用与前端协议（REA）。分析不可信样本前务必在隔离虚拟机或沙箱中运行。"
+   },
+   "comparison": {
+    "h2": "Ghidra MCP vs IDA Pro MCP vs REA vs JADX MCP — At-a-Glance Comparison",
+    "h2_zh": "Ghidra MCP vs IDA Pro MCP vs REA vs JADX MCP 核心对比表",
+    "columns": [
+     {
+      "key": "backend",
+      "en": "Target & Backend",
+      "zh": "底层引擎与目标"
+     },
+     {
+      "key": "cost",
+      "en": "License / Cost",
+      "zh": "授权与成本"
+     },
+     {
+      "key": "best_for",
+      "en": "Best For",
+      "zh": "最适合场景"
+     },
+     {
+      "key": "safety",
+      "en": "Setup & Isolation",
+      "zh": "接入与隔离建议"
+     }
+    ],
+    "rows": [
+     {
+      "repo": "LaurieWired/GhidraMCP",
+      "label": "GhidraMCP",
+      "backend": "Ghidra plugin + MCP bridge (native ELF/PE/Mach-O)",
+      "backend_zh": "Ghidra 插件 + MCP 桥接（原生 ELF/PE/Mach-O）",
+      "cost": "Free & open-source (Apache-2.0)",
+      "cost_zh": "完全免费开源（Apache-2.0）",
+      "best_for": "Default choice for static binary triage, decompilation & symbol renaming in Claude Code / Cursor",
+      "best_for_zh": "静态二进制初筛、反编译与函数批量重命名的默认首选",
+      "safety": "Local bridge; run inside a VM when inspecting untrusted malware",
+      "safety_zh": "本地桥接；分析不可信样本时请在虚拟机内运行"
+     },
+     {
+      "repo": "mrexodia/ida-pro-mcp",
+      "label": "IDA Pro MCP",
+      "backend": "IDA Pro / Hex-Rays MCP server",
+      "backend_zh": "IDA Pro / Hex-Rays 官方生态 MCP 服务",
+      "cost": "Plugin OSS; requires IDA Pro license",
+      "cost_zh": "插件开源；需自备 IDA Pro 授权",
+      "best_for": "Teams already on IDA Pro wanting live Hex-Rays decompilation, struct editing & cross-ref queries",
+      "best_for_zh": "已有 IDA Pro 环境的逆向工程师，实时调用 Hex-Rays 标注结构体与交叉引用",
+      "safety": "Exposes live IDA database mutations — back up .i64 before autonomous runs",
+      "safety_zh": "允许直接修改 IDB 数据库，自动分析前先备份 .i64"
+     },
+     {
+      "repo": "bethington/ghidra-mcp",
+      "label": "ghidra-mcp (200+ tools)",
+      "backend": "Ghidra GUI plugin + headless MCP server",
+      "backend_zh": "Ghidra GUI 插件 + 无头（Headless）MCP 服务",
+      "cost": "Free & open-source",
+      "cost_zh": "完全免费开源",
+      "best_for": "Deep automated binary analysis & headless CI pipelines needing 200+ fine-grained Ghidra tools",
+      "best_for_zh": "需要 200+ 细粒度工具或无头批量分析的自动化逆向流水线",
+      "safety": "Headless mode simplifies container sandboxing and reproducible runs",
+      "safety_zh": "无头模式便于放入容器沙箱，结果更易复现"
+     },
+     {
+      "repo": "morluto/rea",
+      "label": "REA (Reverse Engineer Anything)",
+      "backend": "Multi-target agent skill (native, Electron/JS, firmware, browser)",
+      "backend_zh": "跨目标逆向框架（原生、Electron/JS、固件、浏览器）",
+      "cost": "Free & open-source",
+      "cost_zh": "完全免费开源",
+      "best_for": "End-to-end feature analysis, version diffing & clean-room reconstruction from shipped artifacts",
+      "best_for_zh": "从发行产物做端到端功能拆解、版本对比与白盒重构",
+      "safety": "Evidence-driven workflow; scope targets to authorized binaries only",
+      "safety_zh": "基于运行时证据分析，仅限在授权目标上使用"
+     },
+     {
+      "repo": "zinja-coder/jadx-ai-mcp",
+      "label": "JADX AI MCP",
+      "backend": "JADX Android APK/DEX decompiler MCP plugin",
+      "backend_zh": "JADX Android APK/DEX 反编译 MCP 插件",
+      "cost": "Free & open-source",
+      "cost_zh": "完全免费开源",
+      "best_for": "Mobile security audits, Android APK deobfuscation & API endpoint discovery",
+      "best_for_zh": "Android APK 逆向、反混淆与移动端接口安全审计",
+      "safety": "Read-focused static APK inspection via JADX GUI bridge",
+      "safety_zh": "基于 JADX 静态反编译桥接，风险面小"
+     },
+     {
+      "repo": "duty1g/x64dbg-mcp-server",
+      "label": "x64dbg MCP Server",
+      "backend": "Native Windows x64dbg dynamic debugger MCP",
+      "backend_zh": "Windows 原生 x64dbg 动态调试器 MCP",
+      "cost": "Free & open-source",
+      "cost_zh": "完全免费开源",
+      "best_for": "Dynamic Windows debugging: live breakpoints, register/memory inspection & unpacking",
+      "best_for_zh": "Windows 动态调试：断点控制、寄存器/内存查看与脱壳分析",
+      "safety": "Executes target code live — always isolate inside a disposable Windows VM",
+      "safety_zh": "会真实运行目标程序，必须在一次性 Windows 虚拟机中隔离"
+     }
+    ],
+    "note": "All stars and 44-rule security grades refresh every 8 hours. Reverse engineering tools operate on untrusted binaries — always inspect each repo's full audit page and run inside a VM.",
+    "note_zh": "上表星标与 44 条安全评级每 8 小时自动刷新。逆向工具常面对不可信二进制样本，建议查看完整审计报告并在隔离虚拟机内运行。"
+   },
+   "top": {
+    "h2": "5 AI reverse engineering tools to start with in 2026",
+    "h2_zh": "2026 年先从这 5 个 AI 逆向工程工具开始",
+    "numbered": false,
+    "items": [
+     {
+      "repo": "LaurieWired/GhidraMCP",
+      "label": "GhidraMCP",
+      "line": "Best free starting point for native binary reversing. Connects Ghidra to Claude Code, Cursor, or Codex with zero commercial license required.",
+      "line_zh": "免费原生二进制逆向首选，零商业授权门槛即可将 Ghidra 接入 Claude Code、Cursor 或 Codex。"
+     },
+     {
+      "repo": "mrexodia/ida-pro-mcp",
+      "label": "IDA Pro MCP",
+      "line": "Best for IDA Pro & Hex-Rays users. Lets your agent query pseudocode, rename functions, and annotate types directly inside an active IDA session.",
+      "line_zh": "IDA Pro 与 Hex-Rays 用户首选，可在活跃会话中直接查伪代码、改函数名与标注类型。"
+     },
+     {
+      "repo": "morluto/rea",
+      "label": "REA (Reverse Engineer Anything)",
+      "line": "Best cross-target skill when you need to analyze Electron/JS bundles, packaged apps, firmware, or browser targets alongside native binaries.",
+      "line_zh": "跨目标分析首选，同时覆盖 Electron/JS 打包应用、固件、浏览器与原生二进制。"
+     },
+     {
+      "repo": "zinja-coder/jadx-ai-mcp",
+      "label": "JADX AI MCP",
+      "line": "Best for Android APK reversing. Bridges JADX decompiled Java/Smali directly into Claude for fast mobile audit workflows.",
+      "line_zh": "Android APK 逆向首选，直接把 JADX 反编译的 Java/Smali 喂给 Claude 做安全审计。"
+     },
+     {
+      "repo": "duty1g/x64dbg-mcp-server",
+      "label": "x64dbg MCP Server",
+      "line": "Best for Windows dynamic debugging when static decompilation alone cannot get past packed or obfuscated executables.",
+      "line_zh": "Windows 动态调试首选，面对加壳或强混淆程序时可配合断点与内存转储突破静态瓶颈。"
+     }
+    ]
+   }
   }
  },
  {
@@ -10827,6 +11909,11 @@
   "title": "Animation Skills",
   "serp_subject": "Claude Animation & Motion Graphics Skills",
   "seo_keyword": "claude animation skill",
+  "see_also": {
+   "slug": "claude-video-skills",
+   "en": "Video editing & Remotion pipelines →",
+   "zh": "视频剪辑与 Remotion 管线 →"
+  },
   "description": "Claude animation skills for cinematic animated video and motion graphics (Remotion), GSAP web motion, Lottie, game sprite sheets, 3D characters and Manim. Every one is security-graded before you install it, and the top ones were tested against Claude Code on its own.",
   "match": {
    "categories": [],

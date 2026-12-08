@@ -20,10 +20,10 @@ jobs:
     permissions:
       contents: read
       issues: write
-    # 120 until 10-05: three runs in a row hit it after the upsert (extra_repos had ~1,000
-    # queued repos; a README rate-limit wait of 18 min), cutting off grading. 180 still
-    # ends before the next run, 8 hours later.
-    timeout-minutes: 180
+    # 120 until 10-05; 180 until 12-03 (hit 180m at 292K skills before bulk-SQL
+    # scoring landed). 240 keeps ample headroom while still ending well before the
+    # next 8-hour scheduled run.
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: backend

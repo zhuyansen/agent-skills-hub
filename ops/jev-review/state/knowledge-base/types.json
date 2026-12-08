@@ -5486,5 +5486,117 @@
    "personal": 0.57
   },
   "kind": "graph"
+ },
+ {
+  "repo": "ymcbzrgn/engineering-corpus",
+  "stars": 5,
+  "description": "Research agents that study how open-source projects solved your problem and cite every source: exact lines at a pinned commit, each file's license, a receipt. MCP server and CLI for Claude Code and Codex. MIT, local.",
+  "scores": {
+   "llm_wiki": 0.06,
+   "rag_platform": 0.19,
+   "mcp": 0.97,
+   "docs_qa": 0.84,
+   "graph": 0.18,
+   "personal": 0.1
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "Synlabs-ai/synrag",
+  "stars": 9,
+  "description": "CPU-native search and context for AI agents: hybrid retrieval, own multilingual embedding model, document parsing, compact cited LLM context, MCP. One 3 MB binary, no GPU.",
+  "scores": {
+   "llm_wiki": 0.05,
+   "rag_platform": 0.27,
+   "mcp": 0.85,
+   "docs_qa": 0.79,
+   "graph": 0.05,
+   "personal": 0.12
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "AndersonBY/open-livex-wiki",
+  "stars": 5,
+  "description": "Git-Native, OKF-Compatible Agent Knowledge Base Toolkit for AI Coding Agents",
+  "scores": {
+   "llm_wiki": 0.36,
+   "rag_platform": 0.51,
+   "mcp": 0.59,
+   "docs_qa": 0.64,
+   "graph": 0.97,
+   "personal": 0.14
+  },
+  "kind": "graph"
+ },
+ {
+  "repo": "appleweiping/VeriWiki",
+  "stars": 116,
+  "description": "VeriWiki: Provenance-Bound Incremental Epistemic Knowledge Compiler & Submodular Context Engine for AI Agents (Tarjan-SCC Merkle DAG, Contradiction Verifier, Submodular Context Packager & Zero-Dep Stdio MCP)",
+  "scores": {
+   "llm_wiki": 0.66,
+   "rag_platform": 0.25,
+   "mcp": 0.85,
+   "docs_qa": 0.6,
+   "graph": 0.95,
+   "personal": 0.45
+  },
+  "kind": "graph"
+ },
+ {
+  "repo": "appleweiping/Aletheia",
+  "stars": 116,
+  "description": "Aletheia (Ἀλήθεια): Provenance-Bound Incremental Epistemic Knowledge Compiler & Submodular Context Engine for AI Agents (Zero-Dep Python 3.10+, Tarjan-SCC Merkle DAG, Contradiction Verifier, Stdio MCP, Interactive Studio)",
+  "scores": {
+   "llm_wiki": 0.51,
+   "rag_platform": 0.33,
+   "mcp": 0.82,
+   "docs_qa": 0.61,
+   "graph": 0.95,
+   "personal": 0.33
+  },
+  "kind": "graph"
+ },
+ {
+  "repo": "dodo-labs-ai/apive",
+  "stars": 106,
+  "description": "Give every agent your team's brain on day one. The memory layer for AI agents. Everything your team knows. Cited, and always up to date.",
+  "scores": {
+   "llm_wiki": 0.1,
+   "rag_platform": 0.61,
+   "mcp": 0.83,
+   "docs_qa": 0.57,
+   "graph": 0.13,
+   "personal": 0.16
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "0xTaoZ/brain-recall",
+  "stars": 11,
+  "description": "Raw-RAG memory framework for coding agents. Your agents forget; brain-recall remembers for all of them: Claude Code, Codex, Gemini CLI, OpenCode, Cursor. Any past answer in <1 ms with ~2k tokens instead of 56k; 17 → 28 of 29 past-work questions. CLI + MCP server, local, zero LLM calls: a lightweight alternative to Mem0 and claude-mem.",
+  "scores": {
+   "llm_wiki": 0.07,
+   "rag_platform": 0.24,
+   "mcp": 0.9,
+   "docs_qa": 0.45,
+   "graph": 0.04,
+   "personal": 0.21
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "085410/loreferry",
+  "stars": 20,
+  "description": "A lightweight, business-friendly AI knowledge base with document retrieval, evidence tracking, OCR, and MCP integration.",
+  "scores": {
+   "llm_wiki": 0.06,
+   "rag_platform": 0.9,
+   "mcp": 0.38,
+   "docs_qa": 0.82,
+   "graph": 0.07,
+   "personal": 0.15
+  },
+  "kind": "rag_platform"
  }
 ]

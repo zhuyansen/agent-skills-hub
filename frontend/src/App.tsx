@@ -11,6 +11,8 @@ import { Home } from "./pages/Home";
 // extra chunk on all its pages.
 import { SubSkillPage } from "./pages/SubSkillPage";
 import { CompareBar } from "./components/CompareBar";
+import { prerenderedShell } from "./lib/prerenderedMeta";
+import { isSsrShell } from "./lib/ssrShell.mjs";
 
 const SkillDetailPage = lazy(() =>
   import("./pages/SkillDetailPage").then((m) => ({
@@ -83,6 +85,17 @@ const PAGE_FALLBACK = (
   </div>
 );
 
+/**
+ * What is on screen while a route's code loads. On a direct load of a pre-rendered page that
+ * is the page's own static content, exactly as the browser already shows it, so nothing
+ * blinks (lib/ssrShell.mjs); anywhere else it is a spinner.
+ */
+function RouteFallback() {
+  const shell = prerenderedShell();
+  if (isSsrShell(shell)) return <div dangerouslySetInnerHTML={{ __html: shell }} />;
+  return PAGE_FALLBACK;
+}
+
 function App() {
   return (
     <ErrorBoundary>
@@ -90,7 +103,7 @@ function App() {
         <ThemeProvider>
           <I18nProvider>
             <BrowserRouter>
-              <Suspense fallback={PAGE_FALLBACK}>
+              <Suspense fallback={<RouteFallback />}>
                 <Routes>
                   <Route path="/" element={<Home />} />
                   {/* The home page's Chinese twin (scripts/generate-home-zh.mjs). */}
@@ -179,6 +192,35 @@ function App() {
                   <Route path="/enterprise/" element={<EnterprisePage />} />
                   <Route path="/favorites" element={<FavoritesPage />} />
                   <Route path="/favorites/" element={<FavoritesPage />} />
+                  {/* AI 404 hallucination redirects (edge Worker also sends HTTP 301). */}
+                  <Route path="/pricing" element={<Navigate to="/enterprise/" replace />} />
+                  <Route path="/pricing/" element={<Navigate to="/enterprise/" replace />} />
+                  <Route path="/top" element={<Navigate to="/best/" replace />} />
+                  <Route path="/top/" element={<Navigate to="/best/" replace />} />
+                  <Route path="/leaderboard" element={<Navigate to="/best/" replace />} />
+                  <Route path="/leaderboard/" element={<Navigate to="/best/" replace />} />
+                  <Route path="/rankings" element={<Navigate to="/best/" replace />} />
+                  <Route path="/rankings/" element={<Navigate to="/best/" replace />} />
+                  <Route path="/trending" element={<Navigate to="/daily/" replace />} />
+                  <Route path="/trending/" element={<Navigate to="/daily/" replace />} />
+                  <Route path="/submit-skill" element={<Navigate to="/submit/" replace />} />
+                  <Route path="/submit-skill/" element={<Navigate to="/submit/" replace />} />
+                  <Route path="/about-us" element={<Navigate to="/about/" replace />} />
+                  <Route path="/about-us/" element={<Navigate to="/about/" replace />} />
+                  <Route path="/mcp-servers" element={<Navigate to="/category/mcp-server/" replace />} />
+                  <Route path="/mcp-servers/" element={<Navigate to="/category/mcp-server/" replace />} />
+                  <Route path="/claude-skills" element={<Navigate to="/category/claude-skill/" replace />} />
+                  <Route path="/claude-skills/" element={<Navigate to="/category/claude-skill/" replace />} />
+                  <Route path="/codex-skills" element={<Navigate to="/category/codex-skill/" replace />} />
+                  <Route path="/codex-skills/" element={<Navigate to="/category/codex-skill/" replace />} />
+                  <Route path="/security" element={<Navigate to="/how-we-grade/" replace />} />
+                  <Route path="/security/" element={<Navigate to="/how-we-grade/" replace />} />
+                  <Route path="/methodology" element={<Navigate to="/how-we-grade/" replace />} />
+                  <Route path="/methodology/" element={<Navigate to="/how-we-grade/" replace />} />
+                  <Route path="/docs" element={<Navigate to="/how-we-grade/" replace />} />
+                  <Route path="/docs/" element={<Navigate to="/how-we-grade/" replace />} />
+                  <Route path="/directories" element={<Navigate to="/agent-skills-directories/" replace />} />
+                  <Route path="/directories/" element={<Navigate to="/agent-skills-directories/" replace />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </Suspense>

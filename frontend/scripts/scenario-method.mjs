@@ -108,15 +108,34 @@ function sourcesList(m) {
   return `${h3("Sources", "来源")}<ul style="list-style:disc;padding-left:22px;margin:8px 0;line-height:1.7;font-size:14px">${items}</ul>`;
 }
 
-function authorBox(a) {
+/** The later of the hand-set review date and the page's last test: a page is reviewed when it is tested.
+ *  Six pages said "Last reviewed 2026-10-08" above a test run on 10-10 (seo-tools: 10-17 above 11-11). */
+export function reviewedOn(reviewed, testedOn) {
+  return [reviewed, testedOn].filter(Boolean).sort().at(-1) || "";
+}
+
+function authorBox(a, reviewed = a.reviewed) {
   return `<div style="display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:14px 16px;border:1px solid var(--bp-border);border-radius:10px;background:var(--bp-card-bg)">
         <div style="font-size:13px;line-height:1.6;color:var(--bp-text-secondary)">
           <strong style="color:var(--bp-text)"><a href="${esc(a.about)}">${esc(a.name)}</a></strong>
           · <a href="${esc(a.x)}" rel="noopener">X</a> · <a href="${esc(a.github)}" rel="noopener">GitHub</a><br>
           <span ${bi(a, "role")}>${text(a, "role")}</span><br>
-          <span ${biAttrs(`Last reviewed ${a.reviewed}`, `最近审阅 ${a.reviewed}`)}>Last reviewed ${esc(a.reviewed)}</span>
+          <span ${biAttrs(`Last reviewed ${reviewed}`, `最近审阅 ${reviewed}`)}>Last reviewed ${esc(reviewed)}</span>
         </div>
       </div>`;
+}
+
+// The author of a tested page that has no method section (3d-mcp, image-generation, vibe-coding...): the
+// same box the other tested pages carry at the end of their method, here under the test (2026-12-05).
+const SITE_AUTHOR = {
+  name: "Jason Zhu", about: "/about/", x: "https://x.com/GoSailGlobal", github: "https://github.com/zhuyansen",
+  role: "Builds and maintains Agent Skills Hub; tracking open-source agent skills since 2024; author of the Blue Book of Agent Skills 2026.",
+  role_zh: "Agent Skills Hub 的作者与维护者；2024 年起追踪开源 agent skill；《Agent Skills 蓝皮书 2026》作者。",
+};
+
+/** The author box for a tested page without a method section, dated by its last test. */
+export function testAuthorHtml(testedOn) {
+  return testedOn ? `<div class="bp-test-author" style="margin:0 0 32px">${authorBox(SITE_AUTHOR, testedOn)}</div>` : "";
 }
 
 const h3 = (en, zh) => `<h3 style="font-size:17px;font-weight:600;margin:24px 0 8px" ${biAttrs(en, zh)}>${esc(en)}</h3>`;
@@ -127,8 +146,9 @@ export function hasMethod(scenario, scenarioKinds) {
   return Boolean(m && (scenarioKinds || m.routes.every((r) => !r.kinds)));
 }
 
-/** The section, or "" when the page has no method or its table needs reviewed kinds that are missing. */
-export function methodHtml(scenario, cards, scenarioKinds) {
+/** The section, or "" when the page has no method or its table needs reviewed kinds that are missing.
+ *  `testedOn`: the page's last test date, which the review date never predates. */
+export function methodHtml(scenario, cards, scenarioKinds, testedOn = null) {
   const m = scenario.method;
   if (!hasMethod(scenario, scenarioKinds)) return "";
   return `<!-- Method -->
@@ -148,18 +168,18 @@ export function methodHtml(scenario, cards, scenarioKinds) {
         ${list(m.did, "item")}
         ${list(m.not_done, "item")}
         ${sourcesList(m)}
-        ${authorBox(m.author)}
+        ${authorBox(m.author, reviewedOn(m.author.reviewed, testedOn))}
       </section>`;
 }
 
-/** WebPage JSON-LD naming the author and the review date, or "" without a method. */
-export function methodLd(scenario, pageUrl) {
+/** WebPage JSON-LD naming the author and the review date (as the page shows it), or "" without a method. */
+export function methodLd(scenario, pageUrl, testedOn = null) {
   const a = scenario.method?.author;
   if (!a) return "";
   const person = isFounder(a.name)
     ? FOUNDER
     : { "@type": "Person", name: a.name, url: `https://agentskillshub.top${a.about}`, sameAs: [a.x, a.github] };
-  const data = { "@context": "https://schema.org", "@type": "WebPage", url: pageUrl, author: person, reviewedBy: person, lastReviewed: a.reviewed,
+  const data = { "@context": "https://schema.org", "@type": "WebPage", url: pageUrl, author: person, reviewedBy: person, lastReviewed: reviewedOn(a.reviewed, testedOn),
     ...(scenario.method.sources?.length ? { citation: scenario.method.sources.map((x) => ({ "@type": /arxiv\.org|doi\.org/.test(x.url) ? "ScholarlyArticle" : "CreativeWork", name: x.label, url: x.url })) } : {}) };
   return `  <script type="application/ld+json">\n${JSON.stringify(data)}\n  </script>`;
 }

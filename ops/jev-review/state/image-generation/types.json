@@ -3918,5 +3918,159 @@
    "mcp": 0.21
   },
   "kind": "gpt_image"
+ },
+ {
+  "repo": "hyeonsangjeon/AIsketcher",
+  "stars": 15,
+  "description": "Model-independent sketch-to-image studies: restored DreamShaper Canny quality, native Apple Silicon MLX FLUX.2, zero-dep stdio MCP server & replayable manifests.",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.89,
+   "editing": 0.07,
+   "design": 0.09,
+   "mcp": 0.72
+  },
+  "kind": "open_models"
+ },
+ {
+  "repo": "ehmo/mj",
+  "stars": 5,
+  "description": "Unofficial Midjourney web CLI and MCP server. Bring your own account; drives a Camoufox browser via gomoufox.",
+  "scores": {
+   "gpt_image": 0.01,
+   "nano_banana": 0.02,
+   "open_models": 0.03,
+   "editing": 0.13,
+   "design": 0.07,
+   "mcp": 0.86
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "Luxvanyu/prompt-craft",
+  "stars": 126,
+  "description": "把「想画的东西」变成能出图的提示词：先定七维、再测参考图、写完过十四道关、出图量差值。反推一张参考图走「前测 → Layout → 16px 框对齐与叠框核验」，位置写成数字；平面设计与海报版式单独成卷；多格页与角色卡走 MOSS 分格页引擎。含切块看图、二十问盲读、反推前测三件工具。规则来自 174 张出图实验 + 10958 条真实提示词。MOSS / NAI / Anima / Krea 2，网页端手写同样适用。完整版 main + 轻量版 lite。",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.13,
+   "editing": 0.02,
+   "design": 0.1,
+   "mcp": 0.13
+  },
+  "kind": "open_models"
+ },
+ {
+  "repo": "polloaiofficial/skills",
+  "stars": 5,
+  "description": "Official Pollo AI agent skills — teach Claude Code, Cursor, Codex and other coding agents to generate images and videos with Pollo. Install with npx skills add polloaiofficial/skills",
+  "scores": {
+   "gpt_image": 0.03,
+   "nano_banana": 0.03,
+   "open_models": 0.1,
+   "editing": 0.14,
+   "design": 0.02,
+   "mcp": 0.36
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "dacnay816y62-hub/cinema-dna-21x9x3",
+  "stars": 1621,
+  "description": "梵想美学 CINEMA DNA｜电影感图像生成、分镜与视频生成前期 Skill：AI 导演、影视摄影、胶片滤镜质感与色彩设计。Cinematic image generation, video-generation planning, storyboards, AI director & film look. 中文提示词 + HTML 工作台；实际生成依赖可用图像/视频后端。",
+  "scores": {
+   "gpt_image": 0.04,
+   "nano_banana": 0.03,
+   "open_models": 0.13,
+   "editing": 0.03,
+   "design": 0.05,
+   "mcp": 0.19
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "Hikhakk/genmedia-mcp",
+  "stars": 111,
+  "description": "Local-first MCP server for the Higgsfield AI API: 85 typed image & video models (Seedance 2.5, Kling 3.0, Wan 3, Genjutsu, Soul, Cinema Studio), webhooks, cost estimates, Soul ID training. Opt-in web backend for Sora 2, Veo 3, Nano Banana.",
+  "scores": {
+   "gpt_image": 0.01,
+   "nano_banana": 0.02,
+   "open_models": 0.04,
+   "editing": 0.04,
+   "design": 0.03,
+   "mcp": 0.97
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "ai9app/ai9app-media-agent-skill",
+  "stars": 5,
+  "description": "Agent skill for Claude, ChatGPT, etc that lets a browser agent use the AI9app AI Media Agent page to make AI images, videos, avatars and voice. It uses the page's own controls and references, keeps AI Agent Mode off, and asks before spending credits.",
+  "scores": {
+   "gpt_image": 0.04,
+   "nano_banana": 0.03,
+   "open_models": 0.09,
+   "editing": 0.03,
+   "design": 0.03,
+   "mcp": 0.25
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "DirectorKun/character-sheet-skill",
+  "stars": 5,
+  "description": "一句话生成超写实人物三视图｜Claude Code skill for Nano Banana Pro｜One sentence in, photoreal character sheet out",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.52,
+   "open_models": 0.05,
+   "editing": 0.02,
+   "design": 0.07,
+   "mcp": 0.06
+  },
+  "kind": "nano_banana"
+ },
+ {
+  "repo": "JaySpiffy/GameAssetStudio",
+  "stars": 90,
+  "description": "Open-source local 2D game asset studio — sprites, 4/8-dir Wan 2.2 animations, 47-tile autotiles, 2D normal-map lighting, game audio, Godot 4 live-sync & 126 MCP tools",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.84,
+   "editing": 0.15,
+   "design": 0.05,
+   "mcp": 0.79
+  },
+  "kind": "open_models"
+ },
+ {
+  "repo": "jdmnk/codex-imagegen-cli",
+  "stars": 50,
+  "description": "Image generation CLI that reuses your Codex (ChatGPT) login.",
+  "scores": {
+   "gpt_image": 0.71,
+   "nano_banana": 0.02,
+   "open_models": 0.04,
+   "editing": 0.16,
+   "design": 0.34,
+   "mcp": 0.09
+  },
+  "kind": "gpt_image"
+ },
+ {
+  "repo": "imagine-art/cli",
+  "stars": 12,
+  "description": "Official ImagineArt CLI: AI image, video and music generation from your terminal, plus one-command MCP setup for Claude Code, Cursor and Codex.",
+  "scores": {
+   "gpt_image": 0.03,
+   "nano_banana": 0.03,
+   "open_models": 0.06,
+   "editing": 0.02,
+   "design": 0.04,
+   "mcp": 0.6
+  },
+  "kind": "mcp"
  }
 ]

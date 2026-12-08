@@ -12,10 +12,16 @@
  *      `ash_ai_crawl_log`) for core pages (skipping `/audit/*`, zero KV writes).
  *   4. A 301 from an audit page the build no longer writes to the repo's skill
  *      page, which carries the same grade (auditGoneRedirect, 2026-11).
+ *   5. One log record per crawler request, posted to the crawler-log relay
+ *      (forwardCrawlerLog, 2026-12). Off unless GEO_DRAIN_URL and
+ *      GEO_DRAIN_SECRET are set as Worker secrets.
  */
 
 import { OFFICIAL_BOT_CIDRS } from "./bot-ranges.js";
 import { handleMcpRequest } from "./mcp.js";
+import { handleSearchRequest } from "./search.js";
+import { hallucinationRedirect } from "./redirects.js";
+import { ensureAgentFrontmatter, FALLBACK_HOME_MARKDOWN, serveEdgeManifestFallback } from "./well-known.js";
 
 // Chrome 149-162 WebMCP Origin Trial token for https://agentskillshub.top (expires 2027-03-29).
 const WEBMCP_ORIGIN_TRIAL_TOKEN = "Av4qNLcb6Jnxq9G/Vb1xVmK1nQboDSeyS/8XmOVwjvBdZnqnCdkfq+o0CugmDVMA5Dm/aodgb738bqyoFm9iiwYAAABSeyJvcmlnaW4iOiJodHRwczovL2FnZW50c2tpbGxzaHViLnRvcDo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODA2MzY0ODAwfQ==";
@@ -23,6 +29,8 @@ const WEBMCP_ORIGIN_TRIAL_TOKEN = "Av4qNLcb6Jnxq9G/Vb1xVmK1nQboDSeyS/8XmOVwjvBdZ
 const HOME_LINK_HEADER = [
   '</llms.txt>; rel="describedby"; type="text/plain"',
   '</index.md>; rel="alternate"; type="text/markdown"',
+  '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
+  '</.well-known/agent-skills/index.json>; rel="agent-skills"; type="application/json"',
   '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
 ].join(", ");
 
@@ -234,39 +242,173 @@ function scheduleTelemetry(env, _ctx, request, url, response) {
   }
 }
 
+/**
+ * Same test the relay applies: it keeps crawler requests and drops visitors, so
+ * a visitor's address or path never leaves the Worker.
+ */
+const DRAIN_CRAWLER = /bot|crawl|spider|slurp|fetch|agent|-user|cohere|anthropic|openai|perplexity|gemini|mistral|kimi|bytedance|petal/i;
+
+/**
+ * One request as a log-drain record (the shape Vercel Log Drains use, which the
+ * relay and GEOInflow already read), or null for a request that is not a crawler's.
+ */
+export function drainEntry(request, url, response, now = Date.now()) {
+  const userAgent = request.headers.get("User-Agent") || "";
+  if (!DRAIN_CRAWLER.test(userAgent)) return null;
+  const ray = request.headers.get("CF-Ray") || crypto.randomUUID();
+  return {
+    id: `ash-edge-${ray}`,
+    source: "external",
+    timestamp: now,
+    proxy: {
+      timestamp: now,
+      host: url.hostname,
+      path: url.pathname.length > 500 ? url.pathname.slice(0, 500) : url.pathname,
+      method: request.method,
+      statusCode: response.status,
+      userAgent: [userAgent.slice(0, 500)],
+      clientIp: request.headers.get("CF-Connecting-IP") || "",
+      responseByteSize: Number(response.headers.get("Content-Length")) || 0,
+    },
+  };
+}
+
+async function hmacSha1Hex(secret, body) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-1" },
+    false,
+    ["sign"],
+  );
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body)));
+  return Array.from(mac, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * Posts a crawler request's record to the relay after the response is on its
+ * way. A relay that is down or slow never touches the page: the send runs in
+ * waitUntil and its failure is dropped.
+ */
+export function forwardCrawlerLog(env, ctx, request, url, response) {
+  const target = env && env.GEO_DRAIN_URL;
+  const secret = env && env.GEO_DRAIN_SECRET;
+  if (!target || !secret || !ctx || typeof ctx.waitUntil !== "function") return false;
+  const entry = drainEntry(request, url, response);
+  if (!entry) return false;
+  const body = JSON.stringify([entry]);
+  ctx.waitUntil(
+    hmacSha1Hex(secret, body)
+      .then((signature) =>
+        fetch(target, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-vercel-signature": signature },
+          body,
+        }),
+      )
+      .catch(() => {}),
+  );
+  return true;
+}
+
 function estimateTokens(markdown) {
   return String(Math.max(1, Math.ceil(markdown.length / 4)));
+}
+
+function estimateTokensHeader(body, headers) {
+  if (body !== null) return estimateTokens(body);
+  const len = Number(headers.get("Content-Length"));
+  return Number.isFinite(len) && len > 0 ? String(Math.max(1, Math.ceil(len / 4))) : null;
 }
 
 function isHomepagePath(pathname) {
   return pathname === "/" || pathname === "/index.html";
 }
 
-function appendVaryAccept(headers) {
+export function appendVaryAccept(headers) {
   const existing = headers.get("Vary");
   if (!existing) {
     headers.set("Vary", "Accept");
     return;
   }
-  if (!existing.toLowerCase().includes("accept")) {
+  const tokens = existing.split(",").map((token) => token.trim().toLowerCase());
+  if (!tokens.includes("accept")) {
     headers.set("Vary", `${existing}, Accept`);
   }
 }
 
 async function serveMarkdownHome(request, url) {
   const mdUrl = new URL("/index.md", url.origin);
+  let mdResp = null;
+  try {
+    mdResp = await fetch(mdUrl.toString(), {
+      method: request.method,
+      headers: { "User-Agent": "agentskillshub-edge/1.0" },
+    });
+  } catch {
+    mdResp = null;
+  }
+  const rawBody = mdResp && mdResp.ok ? (request.method === "HEAD" ? null : await mdResp.text()) : null;
+  const body = request.method === "HEAD" ? null : ensureAgentFrontmatter(rawBody || FALLBACK_HOME_MARKDOWN);
+  const headers = new Headers(mdResp && mdResp.ok ? mdResp.headers : undefined);
+  headers.set("Content-Type", "text/markdown; charset=utf-8");
+  headers.set("Link", HOME_LINK_HEADER);
+  headers.set("Cache-Control", "public, max-age=600");
+  appendVaryAccept(headers);
+  const tokens = estimateTokensHeader(body, headers);
+  if (tokens) headers.set("x-markdown-tokens", tokens);
+  return new Response(body, { status: 200, headers });
+}
+
+function markdownTwinPath(pathname) {
+  if (pathname.endsWith(".md") || pathname.startsWith("/.well-known/") || pathname.startsWith("/audit/")) return null;
+  const clean = pathname.replace(/\/+$/, "");
+  if (!clean) return null;
+  if (clean === "/how-we-grade" || clean === "/ai-info" || clean === "/best" || clean.startsWith("/best/")) {
+    return `${clean}.md`;
+  }
+  return null;
+}
+
+async function serveMarkdownTwin(request, url, twinPath) {
+  const mdUrl = new URL(twinPath, url.origin);
   const mdResp = await fetch(mdUrl.toString(), {
     method: request.method,
-    headers: { "User-Agent": request.headers.get("User-Agent") || "agentskillshub-edge" },
+    headers: { "User-Agent": "agentskillshub-edge/1.0" },
   });
   if (!mdResp.ok) return null;
   const body = request.method === "HEAD" ? null : await mdResp.text();
   const headers = new Headers(mdResp.headers);
+  const canonicalPath = `${twinPath.slice(0, -3)}/`;
   headers.set("Content-Type", "text/markdown; charset=utf-8");
-  headers.set("Link", HOME_LINK_HEADER);
+  headers.set("Link", `<${url.origin}${canonicalPath}>; rel="canonical"`);
   appendVaryAccept(headers);
-  if (body !== null) headers.set("x-markdown-tokens", estimateTokens(body));
+  const tokens = estimateTokensHeader(body, headers);
+  if (tokens) headers.set("x-markdown-tokens", tokens);
   return new Response(body, { status: mdResp.status, headers });
+}
+
+function wellKnownContentType(pathname) {
+  if (pathname === "/.well-known/api-catalog") return "application/linkset+json; charset=utf-8";
+  if (pathname === "/.well-known/agent-skills/index.json") return "application/json; charset=utf-8";
+  if (pathname === "/.well-known/mcp/server-card.json") return "application/json; charset=utf-8";
+  if (pathname === "/.well-known/agent-card.json") return "application/json; charset=utf-8";
+  if (pathname === "/.well-known/ai-catalog.json") return "application/json; charset=utf-8";
+  if (pathname === "/openapi.json") return "application/openapi+json; charset=utf-8";
+  if (pathname === "/auth.md") return "text/markdown; charset=utf-8";
+  if (pathname.startsWith("/.well-known/agent-skills/") && pathname.endsWith("/SKILL.md")) {
+    return "text/markdown; charset=utf-8";
+  }
+  return null;
+}
+
+function withWellKnownHeaders(pathname, response) {
+  const contentType = wellKnownContentType(pathname);
+  if (!contentType || response.status !== 200) return response;
+  const headers = new Headers(response.headers);
+  headers.set("Content-Type", contentType);
+  headers.set("Access-Control-Allow-Origin", "*");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
 /** /skill/<owner>/<repo>/ for an /audit/<owner>/<repo>/ path, else null. */
@@ -291,48 +433,91 @@ export async function auditGoneRedirect(url, originResponse) {
   return probe.status === 200 ? Response.redirect(targetUrl, 301) : null;
 }
 
+const STATIC_ASSET_RE = /^\/assets\/|\.(?:js|css|woff2?|png|jpe?g|webp|svg|ico|gif|map)$/i;
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
-      return handleMcpRequest(request, url);
+    if (STATIC_ASSET_RE.test(url.pathname)) {
+      return fetch(request);
     }
-    const isRead = request.method === "GET" || request.method === "HEAD";
-    if (isRead && isHomepagePath(url.pathname) && prefersMarkdown(request.headers.get("Accept"))) {
-      const mdResponse = await serveMarkdownHome(request, url);
-      if (mdResponse) {
-        scheduleTelemetry(env, ctx, request, url, mdResponse);
-        return mdResponse;
-      }
-    }
-
-    const originResponse = await fetch(request);
-    if (!isHomepagePath(url.pathname)) {
-      const moved = isRead ? await auditGoneRedirect(url, originResponse) : null;
-      let response = moved || originResponse;
-      if (isRead && !moved && response.status === 200 && url.pathname.endsWith(".md") && url.pathname !== "/index.md" && url.pathname !== "/skill.md") {
-        const canonicalPath = `${url.pathname.slice(0, -3)}/`;
-        const body = request.method === "HEAD" ? null : await response.text();
-        const headers = new Headers(response.headers);
-        headers.set("Content-Type", "text/markdown; charset=utf-8");
-        headers.set("Link", `<${url.origin}${canonicalPath}>; rel="canonical"`);
-        if (body !== null) headers.set("x-markdown-tokens", estimateTokens(body));
-        response = new Response(body, { status: 200, headers });
-      }
-      scheduleTelemetry(env, ctx, request, url, response);
-      return response;
-    }
-
-    const headers = new Headers(originResponse.headers);
-    headers.set("Link", HOME_LINK_HEADER);
-    headers.set("Origin-Trial", WEBMCP_ORIGIN_TRIAL_TOKEN);
-    appendVaryAccept(headers);
-    const finalResp = new Response(originResponse.body, {
-      status: originResponse.status,
-      statusText: originResponse.statusText,
-      headers,
-    });
-    scheduleTelemetry(env, ctx, request, url, finalResp);
-    return finalResp;
+    const response = await handle(request, env, ctx);
+    forwardCrawlerLog(env, ctx, request, url, response);
+    return response;
   },
 };
+
+async function finalizeNonHome(request, url, originResponse, isRead, twinPath) {
+  const moved = isRead ? await auditGoneRedirect(url, originResponse) : null;
+  if (moved) return moved;
+  if (isRead && originResponse.status === 404) {
+    const edgeManifest = serveEdgeManifestFallback(url.pathname, request.method);
+    if (edgeManifest) return edgeManifest;
+  }
+  let response = withWellKnownHeaders(url.pathname, originResponse);
+  if (isRead && response.status === 200 && url.pathname.endsWith(".md") && url.pathname !== "/index.md" && url.pathname !== "/skill.md") {
+    const canonicalPath = `${url.pathname.slice(0, -3)}/`;
+    const body = request.method === "HEAD" ? null : await response.text();
+    const headers = new Headers(response.headers);
+    headers.set("Content-Type", "text/markdown; charset=utf-8");
+    headers.set("Link", `<${url.origin}${canonicalPath}>; rel="canonical"`);
+    const tokens = estimateTokensHeader(body, headers);
+    if (tokens) headers.set("x-markdown-tokens", tokens);
+    return new Response(body, { status: 200, headers });
+  }
+  if (twinPath && response.status === 200) {
+    const headers = new Headers(response.headers);
+    appendVaryAccept(headers);
+    response = new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  }
+  return response;
+}
+
+async function handle(request, env, ctx) {
+  const url = new URL(request.url);
+  if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
+    return handleMcpRequest(request, url);
+  }
+  if (url.pathname === "/.well-known/search" || url.pathname === "/.well-known/search/") {
+    return handleSearchRequest(request, url);
+  }
+  const isRead = request.method === "GET" || request.method === "HEAD";
+  const redirectResp = isRead ? hallucinationRedirect(url) : null;
+  if (redirectResp) return redirectResp;
+
+  const wantsMarkdown = isRead && prefersMarkdown(request.headers.get("Accept"));
+  if (wantsMarkdown && isHomepagePath(url.pathname)) {
+    const mdResponse = await serveMarkdownHome(request, url);
+    if (mdResponse) {
+      scheduleTelemetry(env, ctx, request, url, mdResponse);
+      return mdResponse;
+    }
+  }
+  const twinPath = markdownTwinPath(url.pathname);
+  if (wantsMarkdown && twinPath) {
+    const twinResp = await serveMarkdownTwin(request, url, twinPath);
+    if (twinResp) {
+      scheduleTelemetry(env, ctx, request, url, twinResp);
+      return twinResp;
+    }
+  }
+
+  const originResponse = await fetch(request);
+  if (!isHomepagePath(url.pathname)) {
+    const response = await finalizeNonHome(request, url, originResponse, isRead, twinPath);
+    scheduleTelemetry(env, ctx, request, url, response);
+    return response;
+  }
+
+  const headers = new Headers(originResponse.headers);
+  headers.set("Link", HOME_LINK_HEADER);
+  headers.set("Origin-Trial", WEBMCP_ORIGIN_TRIAL_TOKEN);
+  appendVaryAccept(headers);
+  const finalResp = new Response(originResponse.body, {
+    status: originResponse.status,
+    statusText: originResponse.statusText,
+    headers,
+  });
+  scheduleTelemetry(env, ctx, request, url, finalResp);
+  return finalResp;
+}

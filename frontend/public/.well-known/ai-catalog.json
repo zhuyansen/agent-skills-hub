@@ -1,0 +1,51 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "AgentSkillsHub",
+    "identifier": "did:web:agentskillshub.top",
+    "url": "https://agentskillshub.top"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:agentskillshub.top:mcp:catalog",
+      "displayName": "AgentSkillsHub Remote MCP Server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://agentskillshub.top/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "search safe Claude Code skills",
+        "audit security grade of a GitHub MCP server",
+        "get safe install command for an agent skill"
+      ]
+    },
+    {
+      "identifier": "urn:air:agentskillshub.top:skills:index",
+      "displayName": "AgentSkillsHub Agent Skills Discovery Index",
+      "type": "application/json",
+      "url": "https://agentskillshub.top/.well-known/agent-skills/index.json",
+      "representativeQueries": [
+        "discover AgentSkillsHub SKILL.md bundles",
+        "verify SHA-256 digests for AgentSkillsHub skills"
+      ]
+    },
+    {
+      "identifier": "urn:air:agentskillshub.top:search:markdown",
+      "displayName": "AgentSkillsHub Search for Agents",
+      "type": "text/markdown",
+      "url": "https://agentskillshub.top/.well-known/search?q={query}",
+      "representativeQueries": [
+        "search AgentSkillsHub catalog in Markdown",
+        "find top security-graded MCP servers"
+      ]
+    },
+    {
+      "identifier": "urn:air:agentskillshub.top:api:catalog",
+      "displayName": "AgentSkillsHub API Catalog & OpenAPI 3.1",
+      "type": "application/linkset+json",
+      "url": "https://agentskillshub.top/.well-known/api-catalog",
+      "representativeQueries": [
+        "inspect AgentSkillsHub public read-only API endpoints",
+        "download OpenAPI 3.1 schema for AgentSkillsHub"
+      ]
+    }
+  ]
+}

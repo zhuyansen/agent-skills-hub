@@ -121,7 +121,7 @@ export function resetMcpCacheForTests() {
   cacheExpiresAt = 0;
 }
 
-async function loadCatalog(origin) {
+export async function loadCatalog(origin) {
   const now = Date.now();
   if (cachedSkills && now < cacheExpiresAt) return cachedSkills;
   const indexUrl = `${origin}/search-index.json`;
@@ -148,14 +148,14 @@ function normalizeRepo(raw) {
     .toLowerCase();
 }
 
-function matchesMinGrade(grade, minGrade) {
+export function matchesMinGrade(grade, minGrade) {
   if (!minGrade) return true;
   const actual = GRADE_RANK[(grade ?? "unknown").toLowerCase()] ?? 2;
   const required = GRADE_RANK[minGrade.toLowerCase()] ?? 0;
   return actual >= required;
 }
 
-function scoreEntry(item, tokens) {
+export function scoreEntry(item, tokens) {
   const haystack = `${item.f} ${item.n} ${item.d ?? ""} ${(item.t ?? []).join(" ")}`.toLowerCase();
   let hits = 0;
   for (const token of tokens) {
@@ -165,13 +165,18 @@ function scoreEntry(item, tokens) {
   return hits * 1000 + Math.log10(Math.max(item.s || 0, 1) + 1) * 50 + (item.q ?? 0);
 }
 
-function formatSkillSummary(item) {
+/** Quality scores arrive with up to 13 decimals; agents get the whole number the site shows. */
+export function roundScore(q) {
+  return typeof q === "number" && Number.isFinite(q) ? Math.round(q) : null;
+}
+
+export function formatSkillSummary(item) {
   return {
     repo: item.f,
     name: item.n,
     category: item.c ?? "uncategorized",
     stars: item.s,
-    quality_score: item.q ?? null,
+    quality_score: roundScore(item.q),
     security_grade: item.g ?? "unaudited",
     description: item.d ?? "",
     url: `${SITE_URL}/skill/${item.f}/`,
@@ -229,7 +234,7 @@ async function executeTool(name, args, origin) {
           repo: match.f,
           found: true,
           security_grade: match.g ?? "unaudited",
-          quality_score: match.q ?? null,
+          quality_score: roundScore(match.q),
           stars: match.s,
           audit_url: `${SITE_URL}/audit/${match.f}/`,
           skill_url: `${SITE_URL}/skill/${match.f}/`,
@@ -366,6 +371,10 @@ export async function handleMcpRequest(request, url) {
       transport: "streamable-http",
       endpoint: `${SITE_URL}/mcp`,
       serverCard: `${SITE_URL}/.well-known/mcp/server-card.json`,
+      install: {
+        claude_code: `claude mcp add --transport http agentskillshub ${SITE_URL}/mcp`,
+        url: `${SITE_URL}/mcp`,
+      },
       usage: "Send MCP JSON-RPC 2.0 POST requests (initialize, tools/list, tools/call) to this endpoint.",
       tools: MCP_TOOLS.map((t) => ({ name: t.name, title: t.title })),
     };

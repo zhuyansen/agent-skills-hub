@@ -7,6 +7,7 @@
  */
 import { supabase } from "../lib/supabase";
 import type { PaginatedSkills, Skill, SkillsQueryParams } from "../types/skill";
+import { QUALITY_TIERS, TIER_LETTERS, tierCondition } from "../lib/scoreTiers.mjs";
 
 // Columns to SELECT for list queries (exclude readme_content to save bandwidth)
 export const SKILL_COLUMNS = [
@@ -170,13 +171,10 @@ function countMode(search: string): CountMode {
 }
 
 // Quality tier filter (S/A/B/C/D checkboxes)
-const QUALITY_TIER_FILTERS: Partial<Record<string, string>> = {
-  S: "quality_score.gte.80",
-  A: "and(quality_score.gte.65,quality_score.lt.80)",
-  B: "and(quality_score.gte.50,quality_score.lt.65)",
-  C: "and(quality_score.gte.35,quality_score.lt.50)",
-  D: "quality_score.lt.35",
-};
+// The Quality Grade filter's tiers: the table the sidebar labels read (lib/scoreTiers.mjs).
+const QUALITY_TIER_FILTERS: Partial<Record<string, string>> = Object.fromEntries(
+  TIER_LETTERS.map((tier) => [tier, tierCondition(tier, QUALITY_TIERS, "quality_score")]),
+);
 
 function applyQualityTiers(query: SkillsQuery, tiers: string): SkillsQuery {
   const conditions = tiers

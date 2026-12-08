@@ -5166,5 +5166,165 @@
    "marketing": 0.96
   },
   "kind": "marketing"
+ },
+ {
+  "repo": "AlexjComeau/marmalade",
+  "stars": 38,
+  "description": "Stop paying hundreds for AEO / GEO. Open source alternative to Profound, Peec AI and Jam. Find out which brands AI recommends to your buyers.",
+  "scores": {
+   "suite": 0.24,
+   "audit": 0.12,
+   "research": 0.15,
+   "data_mcp": 0.11,
+   "geo": 0.98,
+   "content": 0.33,
+   "links": 0.02,
+   "marketing": 0.19
+  },
+  "kind": "geo"
+ },
+ {
+  "repo": "NicoSKOOL/rea-seo",
+  "stars": 14,
+  "description": "Free Claude skill by AI Ranking: find out why a site is outranked. Checks 5 to 10 keywords, finds the 3 real rivals, compares everything and writes the plan. Runs on the DataForSEO connector. Inspired by REA, not affiliated.",
+  "scores": {
+   "suite": 0.82,
+   "audit": 0.62,
+   "research": 0.81,
+   "data_mcp": 0.11,
+   "geo": 0.2,
+   "content": 0.14,
+   "links": 0.12,
+   "marketing": 0.04
+  },
+  "kind": "suite"
+ },
+ {
+  "repo": "sonnivasquez/gsc-mcp",
+  "stars": 5,
+  "description": "Local Google Search Console MCP server for SEO analysis",
+  "scores": {
+   "suite": 0.11,
+   "audit": 0.19,
+   "research": 0.2,
+   "data_mcp": 0.98,
+   "geo": 0.11,
+   "content": 0.06,
+   "links": 0.03,
+   "marketing": 0.03
+  },
+  "kind": "data_mcp"
+ },
+ {
+  "repo": "Ryze-AI-Adgent/ads-seo-cursor-plugin",
+  "stars": 6,
+  "description": "Ryze AI Cursor plugin for paid ads and SEO, with access to Google Ads, Meta Ads, GA4, Google Search Console, and other marketing data sources.",
+  "scores": {
+   "suite": 0.25,
+   "audit": 0.1,
+   "research": 0.19,
+   "data_mcp": 0.83,
+   "geo": 0.17,
+   "content": 0.09,
+   "links": 0.03,
+   "marketing": 0.93
+  },
+  "kind": "marketing"
+ },
+ {
+  "repo": "oiov/overseas-web-seo",
+  "stars": 5,
+  "description": "出海 SEO + GEO 实战 skill：找词判词、新词站 SOP、养老站、AI 搜索、外链与流量诊断，给 Claude Code / Codex 等 AI Agent 用",
+  "scores": {
+   "suite": 0.73,
+   "audit": 0.07,
+   "research": 0.65,
+   "data_mcp": 0.03,
+   "geo": 0.37,
+   "content": 0.36,
+   "links": 0.1,
+   "marketing": 0.08
+  },
+  "kind": "suite"
+ },
+ {
+  "repo": "ankurmans/caldrin-search-oss",
+  "stars": 417,
+  "description": "SEO and AI-visibility platform with an MCP server. Self-host on Cloudflare with your own provider keys.",
+  "scores": {
+   "suite": 0.2,
+   "audit": 0.2,
+   "research": 0.74,
+   "data_mcp": 0.94,
+   "geo": 0.82,
+   "content": 0.12,
+   "links": 0.16,
+   "marketing": 0.1
+  },
+  "kind": "data_mcp"
+ },
+ {
+  "repo": "Gingiris-1031/gingiris-skills",
+  "stars": 93,
+  "description": "Evidence-backed AI skills for research, content, SEO/GEO and growth. Bilingual guides, complete worked examples and task-based installation.",
+  "scores": {
+   "suite": 0.17,
+   "audit": 0.05,
+   "research": 0.19,
+   "data_mcp": 0.02,
+   "geo": 0.23,
+   "content": 0.49,
+   "links": 0.03,
+   "marketing": 0.92
+  },
+  "kind": "marketing"
+ },
+ {
+  "repo": "Kitful/seo-skills",
+  "stars": 11,
+  "description": "Free agent skills for SEO articles that don't read as AI, on-site SEO, stores and product marketing. Works in Claude Code, Codex and other agents.",
+  "scores": {
+   "suite": 0.69,
+   "audit": 0.11,
+   "research": 0.16,
+   "data_mcp": 0.02,
+   "geo": 0.08,
+   "content": 0.96,
+   "links": 0.06,
+   "marketing": 0.35
+  },
+  "kind": "content"
+ },
+ {
+  "repo": "jalaalrd/creator-seo",
+  "stars": 5,
+  "description": "Claude skill: get creators and personal brands found on Google and Bing, and recommended by ChatGPT, Claude, Perplexity and Copilot.",
+  "scores": {
+   "suite": 0.71,
+   "audit": 0.5,
+   "research": 0.07,
+   "data_mcp": 0.04,
+   "geo": 0.91,
+   "content": 0.21,
+   "links": 0.05,
+   "marketing": 0.06
+  },
+  "kind": "geo"
+ },
+ {
+  "repo": "geofn-com/open-geo",
+  "stars": 5,
+  "description": "Open-source, AI-Native Generative Engine Optimization (GEO) & Technical Audit Suite. Like Lighthouse for Google SEO, open-geo is the open standard toolkit for Generative Engine Optimization (ChatGPT Search, Perplexity, Google AIO, Claude).",
+  "scores": {
+   "suite": 0.85,
+   "audit": 0.79,
+   "research": 0.15,
+   "data_mcp": 0.32,
+   "geo": 0.97,
+   "content": 0.16,
+   "links": 0.03,
+   "marketing": 0.1
+  },
+  "kind": "geo"
  }
 ]

@@ -126,3 +126,9 @@ Key 是你的会员凭证,请勿公开分享。到期续费同价(锁定入会�
 - 上线:2026-10-31 13:05 UTC 单事务应用。提交前核对 6 个搜索相关函数的 owner、权限、SET、SECURITY DEFINER、输入签名都没变,4 个内部函数仍不对外;以 anon 冒烟(回滚):试用 'mcp' 返回 20 行、标记 false,会员接口用错 key 仍是 42501。公开接口(临时会员 key,测完已吊销):'"code review agent"' LIMIT 200 用 3.9 秒返回 24 行、全标 true,同一搜索 offset 200 返回 HTTP 422 search_incomplete;'"skill marketplace"' LIMIT 200 返回 149 行、标 true;'rust'、'mcp' LIMIT 200 和 '"security audit"' 限 claude-skill LIMIT 50 都是满额、标 false。
 - 对 API 会员的影响:多一列不影响 MCP(@agentskillshub/mcp)和 CLI(@agentskillshub/cli),它们只取自己用的字段,所以也看不到这个标记。一行都没找到时,它们以前拿到空列表,现在会显示 "pro_search failed (HTTP 422)"。要让它们也显示这个提示,得另改这两个仓库并发布 npm。
 - 回退:在同一个事务里 DROP 这四个函数,再依次重跑 038 的 `_pro_search_tier_ids`、037 的 `_pro_search_core`、035 的 `pro_search`、040 的 `pro_search_trial` 定义和对应的 REVOKE,补上 `ALTER FUNCTION pro_search(text, text, text, text, int, int) SET statement_timeout = '8s';`(040 的 trial 定义里已经带了),最后 `NOTIFY pgrst, 'reload schema';`。前端回退到改动前即可;旧前端不认这一列,只是不显示提示。
+
+## 早鸟价结束（Early-bird end，2026-12-05 起）
+
+Pro 前 100 单 $29/年，之后 $49/年（`pro_early_bird_status`，迁移 045；Stripe 端也会限额）。会自己读实时状态的（`useProOffer`）：/pro/ 的价格和支付链接，Pro 榜单页「Go Pro」按钮上的价格（`ProBoardPage.tsx`）。**静态页做不到**：/best/ 的「Pro Deep Search ($29/yr)」、/enterprise/ 的 Pro 档价格和「Go Pro ($29/yr)」都是部署时生成的，看不到实时单数。
+
+售罄那天要做的：把 `frontend/src/lib/pricing.mjs` 里的 `EARLY_BIRD_OPEN` 改成 `false`，提交、部署。所有读 `PRO_LABEL_PRICE` 的短标签（/best/ CTA 条中英文、/enterprise/ 的 Pro 档价格、单位和按钮）一起变成 $49/年。`PRO_PRICE_TEXT`（「前 100 单 $29/年，之后 $49/年」）说的是规则，售罄后仍然成立，不用改。

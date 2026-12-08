@@ -179,10 +179,10 @@ function AdvertiseCard({ side, openTotal }: { side: "left" | "right"; openTotal:
 }
 
 /**
- * Desktop-only side rail (xl+ screens).
- * Keeps visual noise low: shows all booked paid sponsors up to SLOTS_PER_SIDE,
- * and caps unsold house cards at 2 restrained utility cards per side.
- * Shows a single subtle solid "Sponsor" link card on the right rail only.
+ * Desktop-only side rail (xl+ screens): 5 left + 5 right = 10 symmetric slots.
+ * Shows booked paid sponsors first, fills remaining top seats with restrained
+ * monochrome utility house cards, and places the Sponsor CTA card in the 5th slot
+ * on each side whenever seats remain open.
  */
 export function HomepageSponsorRail({ side }: { side: "left" | "right" }) {
   const paid = side === "left" ? LEFT_SPONSORS : RIGHT_SPONSORS;
@@ -192,10 +192,10 @@ export function HomepageSponsorRail({ side }: { side: "left" | "right" }) {
     TOTAL_SPONSOR_SLOTS - LEFT_SPONSORS.length - RIGHT_SPONSORS.length,
   );
 
-  const visibleHouseCount = paid.length >= 2 ? 0 : Math.max(0, 2 - paid.length);
+  const maxContentSlots = openTotal > 0 ? Math.max(1, SLOTS_PER_SIDE - 1) : SLOTS_PER_SIDE;
   const cards: SponsorSlot[] = [
-    ...paid.slice(0, SLOTS_PER_SIDE).map((s) => ({ ...s, sponsored: true })),
-    ...house.slice(0, visibleHouseCount),
+    ...paid.slice(0, maxContentSlots).map((s) => ({ ...s, sponsored: true })),
+    ...house.slice(0, Math.max(0, maxContentSlots - paid.length)),
   ];
 
   return (
@@ -206,7 +206,7 @@ export function HomepageSponsorRail({ side }: { side: "left" | "right" }) {
       {cards.map((slot) => (
         <RailCard key={slot.id} slot={slot} side={side} />
       ))}
-      {side === "right" && openTotal > 0 && <AdvertiseCard side={side} openTotal={openTotal} />}
+      {openTotal > 0 && <AdvertiseCard side={side} openTotal={openTotal} />}
     </aside>
   );
 }

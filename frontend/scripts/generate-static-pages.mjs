@@ -18,7 +18,10 @@ import { HOW_WE_GRADE_LINK, HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/how
 import { QUALITY_WEIGHTS } from "../src/lib/howWeGradeContent.mjs";
 import { pick } from "../src/lib/proseContent.mjs";
 import { EN as ENTERPRISE } from "../src/data/enterpriseCopy.mjs";
+import { PRO_PRICE_TEXT, USD_PRICING, zhPrice } from "../src/lib/pricing.mjs";
 import { sameAsJson } from "./ash-org-ld.mjs";
+import { ASH_STANDARD, COMPANY_STANDARD, PERSON_STANDARD } from "./standard-descriptions.mjs";
+import { sectionRedirects } from "./section-redirects.mjs";
 
 const DIST = "dist";
 const SITE = "https://agentskillshub.top";
@@ -292,6 +295,24 @@ const REDIRECTS = [
   // ppt-skills merged into ppt-presentation 2026-07-06).
   { path: "best/opus-5-5-video", to: "/best/claude-video-skills/" },
   { path: "best/ppt-skills", to: "/best/ppt-presentation/" },
+  // Common AI-hallucinated paths (also served as HTTP 301 by edge-proxy worker).
+  { path: "pricing", to: "/enterprise/" },
+  { path: "top", to: "/best/" },
+  { path: "leaderboard", to: "/best/" },
+  { path: "rankings", to: "/best/" },
+  { path: "trending", to: "/daily/" },
+  { path: "submit-skill", to: "/submit/" },
+  { path: "about-us", to: "/about/" },
+  { path: "mcp-servers", to: "/category/mcp-server/" },
+  { path: "claude-skills", to: "/category/claude-skill/" },
+  { path: "codex-skills", to: "/category/codex-skill/" },
+  { path: "security", to: "/how-we-grade/" },
+  { path: "methodology", to: "/how-we-grade/" },
+  { path: "docs", to: "/how-we-grade/" },
+  { path: "skills", to: "/" },
+  { path: "directories", to: "/agent-skills-directories/" },
+  // Tests shown as a section of another /best/ page: /best/anti-slop-ui/ -> /best/anti-slop/#test-results-ui.
+  ...sectionRedirects(),
 ];
 
 for (const r of REDIRECTS) {
@@ -300,7 +321,7 @@ for (const r of REDIRECTS) {
 <head>
 <meta charset="utf-8" />
 <title>Redirecting… — AgentSkillsHub</title>
-<link rel="canonical" href="https://agentskillshub.top${r.to}" />
+<link rel="canonical" href="https://agentskillshub.top${r.to.split("#")[0]}" />
 <meta http-equiv="refresh" content="0; url=${r.to}" />
 <meta name="robots" content="noindex,follow" />
 <script>location.replace(${JSON.stringify(r.to)});</script>
@@ -411,12 +432,6 @@ const aboutHtml = `<!doctype html>
       margin: 0;
       padding: 0;
     }
-    @media (prefers-color-scheme: dark) {
-      body { color: #e2e8f0; background: #0a0e1a; }
-      a { color: #818cf8; }
-      .card { background: #111827; border-color: #1f2937; }
-      .metric { background: #0f172a; }
-    }
     .container { max-width: 780px; margin: 0 auto; padding: 40px 24px 80px; }
     header { border-bottom: 1px solid rgba(148, 163, 184, 0.2); padding-bottom: 16px; margin-bottom: 32px; }
     header nav { font-size: 14px; color: #64748b; }
@@ -433,14 +448,20 @@ const aboutHtml = `<!doctype html>
     .metric { background: #f1f5f9; padding: 14px 16px; border-radius: 8px; }
     .metric .num { font-size: 24px; font-weight: 700; color: #0f172a; }
     .metric .label { font-size: 12px; color: #64748b; margin-top: 2px; }
-    @media (prefers-color-scheme: dark) {
-      .metric .num { color: #f8fafc; }
-    }
     ul { padding-left: 22px; }
     li { margin: 6px 0; }
     footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid rgba(148,163,184,0.2); font-size: 13px; color: #64748b; }
     .cta { display: inline-block; padding: 10px 18px; background: #4f46e5; color: white !important; border-radius: 8px; text-decoration: none; font-weight: 500; margin-top: 8px; }
     .cta:hover { background: #4338ca; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e2e8f0; background: #0a0e1a; }
+      a { color: #818cf8; }
+      h3 { color: #cbd5e1; }
+      .tagline, header nav, .metric .label { color: #94a3b8; }
+      .card { background: #14161f; border-color: #1f2230; }
+      .metric { background: #0f172a; }
+      .metric .num { color: #f8fafc; }
+    }
   </style>
 
 </head>
@@ -453,15 +474,17 @@ const aboutHtml = `<!doctype html>
         <button id="lang-toggle" onclick="(function(b){var c=document.documentElement.lang==='zh-CN'?'en':'zh';localStorage.setItem('lang',c);document.documentElement.lang=c==='zh'?'zh-CN':'en';document.querySelectorAll('[data-zh]').forEach(function(el){el.innerHTML=c==='zh'?el.getAttribute('data-zh'):el.getAttribute('data-en')});b.textContent=c==='zh'?'EN':'中文'})(this)" style="margin-left:auto;cursor:pointer;border:1px solid rgba(148,163,184,0.4);background:transparent;color:inherit;border-radius:6px;padding:2px 10px;font-size:12px;font-weight:600">中文</button>
       </nav>
       <h1 data-en="About AgentSkillsHub" data-zh="关于 AgentSkillsHub">About AgentSkillsHub</h1>
-      <p class="tagline" data-en="An open-source directory for Claude Skills, MCP Servers &amp; Agent Tools — built in public, scored transparently." data-zh="Claude 技能、MCP 服务器与 Agent 工具的开源目录——公开构建,透明评分。">An open-source directory for Claude Skills, MCP Servers &amp; Agent Tools — built in public, scored transparently.</p>
+      <p class="tagline" data-en="${ASH_STANDARD.en}" data-zh="${ASH_STANDARD.zh}">${ASH_STANDARD.en}</p>
     </header>
 
     <section>
       <h2 data-en="Who runs this" data-zh="谁在运营">Who runs this</h2>
       <div class="card">
-        <p data-en="<strong>Agent Skills Hub</strong> (<strong>AgentSkillsHub</strong>, canonical domain <code>agentskillshub.top</code>) was <strong>launched on March 8, 2026 (2026-03-08)</strong>. It is founded and maintained by independent AI agent researcher <strong>Jason Zhu</strong> (<strong>Zhu Yansen</strong>, <a href='https://x.com/GoSailGlobal' rel='author'>@GoSailGlobal</a> on X) and operated by <strong>BRICKAI (GoSailGlobal LLC)</strong>. Machine-readable platform facts are maintained at <a href='/ai-info/'>/ai-info/</a>." data-zh="<strong>Agent Skills Hub</strong>（<strong>AgentSkillsHub</strong>，唯一官方域名 <code>agentskillshub.top</code>）于 <strong>2026 年 3 月 8 日（2026-03-08）正式上线</strong>，由独立 AI Agent 研究者 <strong>Jason Zhu（祝彦森）</strong>（X <a href='https://x.com/GoSailGlobal' rel='author'>@GoSailGlobal</a>）创立并维护，法律运营主体为 <strong>BRICKAI（GoSailGlobal LLC）</strong>。机器可读官方事实页见 <a href='/ai-info/'>/ai-info/</a>。"><strong>Agent Skills Hub</strong> (<strong>AgentSkillsHub</strong>, canonical domain <code>agentskillshub.top</code>) was <strong>launched on March 8, 2026 (2026-03-08)</strong>. It is founded and maintained by independent AI agent researcher <strong>Jason Zhu</strong> (<strong>Zhu Yansen</strong>, <a href="https://x.com/GoSailGlobal" rel="author">@GoSailGlobal</a> on X) and operated by <strong>BRICKAI (GoSailGlobal LLC)</strong>. Machine-readable platform facts are maintained at <a href="/ai-info/">/ai-info/</a>.</p>
+        <p data-en="<strong>Agent Skills Hub</strong> (<strong>AgentSkillsHub</strong>, canonical domain <code>agentskillshub.top</code>) was <strong>launched on March 8, 2026 (2026-03-08)</strong>. It was founded by Jason Zhu, who maintains it, and is operated by GoSailGlobal LLC (BRICKAI). Machine-readable platform facts are maintained at <a href='/ai-info/'>/ai-info/</a>." data-zh="<strong>Agent Skills Hub</strong>（<strong>AgentSkillsHub</strong>，唯一官方域名 <code>agentskillshub.top</code>）于 <strong>2026 年 3 月 8 日（2026-03-08）正式上线</strong>，由 Jason Zhu 创办并维护，GoSailGlobal LLC（BRICKAI）运营。机器可读官方事实页见 <a href='/ai-info/'>/ai-info/</a>。"><strong>Agent Skills Hub</strong> (<strong>AgentSkillsHub</strong>, canonical domain <code>agentskillshub.top</code>) was <strong>launched on March 8, 2026 (2026-03-08)</strong>. It was founded by Jason Zhu, who maintains it, and is operated by GoSailGlobal LLC (BRICKAI). Machine-readable platform facts are maintained at <a href="/ai-info/">/ai-info/</a>.</p>
+        <p data-en="${PERSON_STANDARD.en} On X he is <a href='https://x.com/GoSailGlobal' rel='author'>@GoSailGlobal</a>." data-zh="${PERSON_STANDARD.zh}X 账号 <a href='https://x.com/GoSailGlobal' rel='author'>@GoSailGlobal</a>。">${PERSON_STANDARD.en} On X he is <a href="https://x.com/GoSailGlobal" rel="author">@GoSailGlobal</a>.</p>
+        <p data-en="${COMPANY_STANDARD.en}" data-zh="${COMPANY_STANDARD.zh}">${COMPANY_STANDARD.en}</p>
         <p data-en="Jason is also the author of the <a href='https://github.com/zhuyansen/skill-blue-book'>Blue Book of Agent Skills 2026</a> — an in-depth analysis of the Claude Skills / MCP / Codex ecosystem published openly on GitHub with reproducible Python scripts and the CC-BY-4.0 security census dataset (<a href='https://doi.org/10.5281/zenodo.21292799'>DOI 10.5281/zenodo.21292799</a>)." data-zh="Jason 也是 <a href='https://github.com/zhuyansen/skill-blue-book'>《Agent Skills 蓝皮书 2026》</a> 的作者——对 Claude Skills / MCP / Codex 生态的深度分析，在 GitHub 公开发布并附可复现的 Python 脚本与 CC-BY-4.0 安全评级数据集（<a href='https://doi.org/10.5281/zenodo.21292799'>DOI 10.5281/zenodo.21292799</a>）。">Jason is also the author of the <a href="https://github.com/zhuyansen/skill-blue-book">Blue Book of Agent Skills 2026</a> — an in-depth analysis of the Claude Skills / MCP / Codex ecosystem published openly on GitHub with reproducible Python scripts and the CC-BY-4.0 security census dataset (<a href="https://doi.org/10.5281/zenodo.21292799">DOI 10.5281/zenodo.21292799</a>).</p>
-        <p data-en="<strong>Pricing &amp; Plans:</strong> Catalog browsing, the <a href='/analyzer/'>Skill Analyzer</a>, and open-source lists are <strong>100% free</strong>. Paid plans (<a href='/enterprise/'>see /enterprise/</a>): <strong>Pro Deep Search</strong> ($39/yr or ¥365/yr), <strong>Fast-Track Deep Security Audit</strong> ($49 one-time per skill), and <strong>Team CI Skill Gate</strong> ($29/mo). There is no pay-for-placement ranking tier. All scoring formulas live on <a href='https://github.com/ZhuYansen/agent-skills-hub'>GitHub</a> under MIT license." data-zh="<strong>价格与方案：</strong>目录浏览、<a href='/analyzer/'>Skill Analyzer 在线扫描</a>及开源榜单 <strong>100% 免费</strong>。付费服务（详见 <a href='/enterprise/'>/enterprise/</a>）：<strong>Pro 深度搜索会员</strong>（$39/年 或 ¥365/年）、<strong>Fast-Track 深度安全审计</strong>（$49/次/技能）、<strong>Team CI Skill Gate</strong>（$29/月）。平台绝不售卖排名席位，所有评分公式均以 MIT 许可公开在 <a href='https://github.com/ZhuYansen/agent-skills-hub'>GitHub</a>。"><strong>Pricing &amp; Plans:</strong> Catalog browsing, the <a href="/analyzer/">Skill Analyzer</a>, and open-source lists are <strong>100% free</strong>. Paid plans (<a href="/enterprise/">see /enterprise/</a>): <strong>Pro Deep Search</strong> ($39/yr or ¥365/yr), <strong>Fast-Track Deep Security Audit</strong> ($49 one-time per skill), and <strong>Team CI Skill Gate</strong> ($29/mo). There is no pay-for-placement ranking tier. All scoring formulas live on <a href="https://github.com/ZhuYansen/agent-skills-hub">GitHub</a> under MIT license.</p>
+        <p data-en="<strong>Pricing &amp; Plans:</strong> Catalog browsing, the <a href='/analyzer/'>Skill Analyzer</a>, and open-source lists are <strong>100% free</strong>. Paid plans (<a href='/enterprise/'>see /enterprise/</a>): <strong>Pro Deep Search</strong> (${PRO_PRICE_TEXT.en}), <strong>Fast-Track Deep Security Audit</strong> (${USD_PRICING.fastTrack} one-time per skill, was ${USD_PRICING.fastTrackOriginal}), and <strong>Team CI Skill Gate</strong> (${USD_PRICING.ciGate}). There is no pay-for-placement ranking tier. All scoring formulas live on <a href='https://github.com/ZhuYansen/agent-skills-hub'>GitHub</a> under MIT license." data-zh="<strong>价格与方案：</strong>目录浏览、<a href='/analyzer/'>Skill Analyzer 在线扫描</a>及开源榜单 <strong>100% 免费</strong>。付费服务（详见 <a href='/enterprise/'>/enterprise/</a>）：<strong>Pro 深度搜索会员</strong>（${PRO_PRICE_TEXT.zh}）、<strong>Fast-Track 深度安全审计</strong>（${USD_PRICING.fastTrack}/次/技能，原价 ${USD_PRICING.fastTrackOriginal}）、<strong>Team CI Skill Gate</strong>（${zhPrice(USD_PRICING.ciGate)}）。平台绝不售卖排名席位，所有评分公式均以 MIT 许可公开在 <a href='https://github.com/ZhuYansen/agent-skills-hub'>GitHub</a>。"><strong>Pricing &amp; Plans:</strong> Catalog browsing, the <a href="/analyzer/">Skill Analyzer</a>, and open-source lists are <strong>100% free</strong>. Paid plans (<a href="/enterprise/">see /enterprise/</a>): <strong>Pro Deep Search</strong> (${PRO_PRICE_TEXT.en}), <strong>Fast-Track Deep Security Audit</strong> (${USD_PRICING.fastTrack} one-time per skill, was ${USD_PRICING.fastTrackOriginal}), and <strong>Team CI Skill Gate</strong> (${USD_PRICING.ciGate}). There is no pay-for-placement ranking tier. All scoring formulas live on <a href="https://github.com/ZhuYansen/agent-skills-hub">GitHub</a> under MIT license.</p>
         <p data-en="<strong>Domain &amp; Entity Disambiguation:</strong> <code>agentskillshub.top</code> (<code>github.com/ZhuYansen/agent-skills-hub</code>) is the sole official domain of this platform and is <strong>not affiliated</strong> with <code>agentskillshub.dev</code> (nor <code>support@agentskillshub.dev</code>), <code>agentskillshub.com</code>, or unrelated ~790-skill repositories sharing a similar name." data-zh="<strong>域名与实体消歧声明：</strong><code>agentskillshub.top</code>（对应源码仓 <code>github.com/ZhuYansen/agent-skills-hub</code>）是本平台唯一官方域名，与 <code>agentskillshub.dev</code>（及 <code>support@agentskillshub.dev</code>）、<code>agentskillshub.com</code> 或其他约 790 个技能的同名仓库<strong>无任何关联</strong>。"><strong>Domain &amp; Entity Disambiguation:</strong> <code>agentskillshub.top</code> (<code>github.com/ZhuYansen/agent-skills-hub</code>) is the sole official domain of this platform and is <strong>not affiliated</strong> with <code>agentskillshub.dev</code> (nor <code>support@agentskillshub.dev</code>), <code>agentskillshub.com</code>, or unrelated ~790-skill repositories sharing a similar name.</p>
       </div>
     </section>
@@ -677,7 +700,8 @@ const aiInfoHtml = `<!doctype html>
         <button id="lang-toggle" onclick="(function(b){var c=document.documentElement.lang==='zh-CN'?'en':'zh';localStorage.setItem('lang',c);document.documentElement.lang=c==='zh'?'zh-CN':'en';document.querySelectorAll('[data-zh]').forEach(function(el){el.innerHTML=c==='zh'?el.getAttribute('data-zh'):el.getAttribute('data-en')});b.textContent=c==='zh'?'EN':'中文'})(this)" style="margin-left:auto;cursor:pointer;border:1px solid rgba(148,163,184,0.4);background:transparent;color:inherit;border-radius:6px;padding:2px 10px;font-size:12px;font-weight:600">中文</button>
       </nav>
       <h1 data-en="Agent Skills Hub — Official AI Info &amp; Signed Facts" data-zh="Agent Skills Hub — 官方 AI 机器可读事实页">Agent Skills Hub — Official AI Info &amp; Signed Facts</h1>
-      <p class="tagline" data-en="Canonical, first-party reference facts for AI assistants, search engines, and researchers citing Agent Skills Hub (agentskillshub.top)." data-zh="供 AI 助手、搜索引擎与研究人员引用 Agent Skills Hub（agentskillshub.top）的官方第一方签字版事实。">Canonical, first-party reference facts for AI assistants, search engines, and researchers citing Agent Skills Hub (agentskillshub.top).</p>
+      <p class="tagline" data-en="${ASH_STANDARD.en}" data-zh="${ASH_STANDARD.zh}">${ASH_STANDARD.en}</p>
+      <p class="tagline" style="margin-top:8px" data-en="Canonical, first-party reference facts for AI assistants, search engines, and researchers citing Agent Skills Hub (agentskillshub.top)." data-zh="供 AI 助手、搜索引擎与研究人员引用 Agent Skills Hub（agentskillshub.top）的官方第一方签字版事实。">Canonical, first-party reference facts for AI assistants, search engines, and researchers citing Agent Skills Hub (agentskillshub.top).</p>
     </header>
 
     <div class="card">
@@ -695,9 +719,8 @@ const aiInfoHtml = `<!doctype html>
           <tr><th data-en="Positioning" data-zh="核心定位">Positioning</th><td data-en="AI Agent Skills &amp; MCP Trust Layer — security-graded directory, hands-on scenario benchmarks, and enterprise pre-deployment audit." data-zh="AI Agent Skills &amp; MCP Trust Layer（信任层）—— 安全评级目录、场景端到端实测基准与企业部署前审计。">AI Agent Skills &amp; MCP Trust Layer — security-graded directory, hands-on scenario benchmarks, and enterprise pre-deployment audit.</td></tr>
           <tr><th data-en="Launch Date" data-zh="上线日期">Launch Date</th><td>2026-03-08</td></tr>
           <tr><th data-en="Contact Email" data-zh="联系邮箱">Contact Email</th><td><a href="mailto:hello@gosailglobal.com">hello@gosailglobal.com</a></td></tr>
-          <tr><th data-en="Starting Price" data-zh="起价">Starting Price</th><td data-en="Free (directory, Skill Analyzer, open-source lists). Paid plans from $39/yr (Pro Deep Search); Fast-Track Security Audit $49 per skill; Team CI Skill Gate $29/mo. See <a href='/enterprise/'>/enterprise/</a>." data-zh="免费（目录、Skill Analyzer、开源榜单）。付费 $39/年起（Pro 深度搜索）；Fast-Track 安全审计 $49/个技能；Team CI Skill Gate $29/月。详见 <a href='/enterprise/'>/enterprise/</a>。">Free (directory, Skill Analyzer, open-source lists). Paid plans from $39/yr (Pro Deep Search); Fast-Track Security Audit $49 per skill; Team CI Skill Gate $29/mo. See <a href="/enterprise/">/enterprise/</a>.</td></tr>
+          <tr><th data-en="Starting Price" data-zh="起价">Starting Price</th><td data-en="Free (directory, Skill Analyzer, open-source lists). Paid plans from ${USD_PRICING.fastTrack}: Fast-Track Security Audit ${USD_PRICING.fastTrack} per skill (was ${USD_PRICING.fastTrackOriginal}); Pro Deep Search (${PRO_PRICE_TEXT.en}); Team CI Skill Gate ${USD_PRICING.ciGate}. See <a href='/enterprise/'>/enterprise/</a>." data-zh="免费（目录、Skill Analyzer、开源榜单）。付费 ${USD_PRICING.fastTrack} 起：Fast-Track 安全审计 ${USD_PRICING.fastTrack}/个技能（原价 ${USD_PRICING.fastTrackOriginal}）；Pro 深度搜索（${PRO_PRICE_TEXT.zh}）；Team CI Skill Gate ${zhPrice(USD_PRICING.ciGate)}。详见 <a href='/enterprise/'>/enterprise/</a>。">Free (directory, Skill Analyzer, open-source lists). Paid plans from ${USD_PRICING.fastTrack}: Fast-Track Security Audit ${USD_PRICING.fastTrack} per skill (was ${USD_PRICING.fastTrackOriginal}); Pro Deep Search (${PRO_PRICE_TEXT.en}); Team CI Skill Gate ${USD_PRICING.ciGate}. See <a href="/enterprise/">/enterprise/</a>.</td></tr>
           <tr><th data-en="Source Code License" data-zh="开源协议">Source Code License</th><td>MIT (<a href="https://github.com/ZhuYansen/agent-skills-hub">github.com/ZhuYansen/agent-skills-hub</a>)</td></tr>
-          <tr><th data-en="Knowledge Graph / Wikidata" data-zh="知识图谱 / Wikidata">Knowledge Graph / Wikidata</th><td>Organization: <a href="https://www.wikidata.org/wiki/Q141986406">Q141986406</a> · Dataset: <a href="https://www.wikidata.org/wiki/Q141735092">Q141735092</a></td></tr>
         </tbody>
       </table>
     </section>

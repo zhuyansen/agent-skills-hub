@@ -18197,5 +18197,43 @@
   "days": 153,
   "stars_per_day": 0.5163398692810458,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "dr-jun/claude-statusline",
+  "name": "claude-statusline",
+  "stars": 223,
+  "description": "An aesthetic statusline for Claude Code by dr-jun",
+  "topics": [
+   "anthropic",
+   "awesome",
+   "catppuccin",
+   "claude",
+   "claude-code",
+   "cli-tools",
+   "developer-tools",
+   "plugin",
+   "productivity",
+   "statusline",
+   "terminal"
+  ],
+  "created": "2026-01-18",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 27813,
+  "names_model": false,
+  "on_subject": 0.97,
+  "is_software": 0.98,
+  "shows_result": 0.36,
+  "one_command_start": 0.95,
+  "specific_outcome": 0.83,
+  "complete_docs": 0.41,
+  "novel_angle": 0.77,
+  "shareable_output": 0.8,
+  "quality": 0.6375,
+  "tier": "中",
+  "hit_prior": 0.6433333333333334,
+  "days": 320,
+  "stars_per_day": 0.696875,
+  "verdict": "low_quality"
  }
 ]

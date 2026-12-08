@@ -1,13 +1,14 @@
 /** The real outside calls behind process.ts, configured from the function's secrets. */
 import { createHash } from "node:crypto";
 import type { Deps, KeyResult } from "./process.ts";
-import { EARLY_BIRD_LINK, splitClientRef, type Session, type Sku } from "./fulfil.ts";
+import { EARLY_BIRD_LINK, parseGosailClubRef, splitClientRef, type Session, type Sku } from "./fulfil.ts";
 import { sealKey } from "../_shared/claim.ts";
 
 const env = (name: string, fallback = "") => Deno.env.get(name) ?? fallback;
 const REPO = env("GH_REPO", "zhuyansen/agent-skills-hub");
 const POSTHOG_KEY = env("POSTHOG_PROJECT_KEY", "phc_wCjMwyvaJQAHodWWKMeBWxoCmwo8puNJdyxKtomET8j5");
 const POSTHOG_URL = "https://us.i.posthog.com/capture/";
+const GOSAIL_FULFILL_URL = env("GOSAIL_FULFILL_URL", "https://jasonzhu.ai/api/checkout/stripe/fulfill");
 const ISSUE_PAGE = 100;
 
 async function json(url: string, init: RequestInit): Promise<Record<string, unknown> | Record<string, unknown>[]> {
@@ -37,6 +38,35 @@ async function issueKey(email: string, note: string, orderId: string): Promise<K
     headers: { apikey: anon, Authorization: `Bearer ${anon}`, "Content-Type": "application/json" },
     body: JSON.stringify({ p_secret: env("AGENTSKILLSHUB_ISSUE_SECRET"), p_email: email, p_note: note, p_order_id: orderId }),
   }) as KeyResult;
+}
+
+/** Delegate GoSail Club Starter ($49/yr) provisioning to jasonzhu.ai; throws on 5xx so Stripe retries. */
+async function fulfillGosailClub(s: Session): Promise<string> {
+  const email = (s.customer_details?.email || "").trim();
+  if (!email.includes("@")) return "pending_manual_issue";
+  const parsed = parseGosailClubRef(s.client_reference_id);
+  const out = await json(GOSAIL_FULFILL_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env("AGENTSKILLSHUB_ISSUE_SECRET")}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      session_id: s.id,
+      email,
+      amount_cents: Number(s.amount_total || 4900),
+      intent_id: parsed.intentId,
+      github: parsed.github,
+      ref_code: parsed.refCode,
+      lang: parsed.lang,
+      posthog_distinct_id: parsed.posthogDistinctId,
+    }),
+  }) as { ok?: boolean; status?: string; emailSent?: boolean };
+  if (!out.ok) throw new Error(`gosailclub fulfill rejected: ${out.status || "not_ok"}`);
+  if (out.status === "completed") {
+    return out.emailSent === false ? "club_issued_manual_email_needed" : "club_issued_and_emailed";
+  }
+  return String(out.status || "club_fulfilled");
 }
 
 async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {
@@ -113,6 +143,6 @@ async function capturePurchase(s: Session, sku: Sku): Promise<boolean> {
 }
 
 export const liveDeps: Deps = {
-  orderRecorded, issueKey, storeClaim, sendEmail, earlyBirdSold, createIssue, capturePurchase,
+  orderRecorded, issueKey, storeClaim, sendEmail, earlyBirdSold, createIssue, capturePurchase, fulfillGosailClub,
   alertEmail: env("ALERT_EMAIL", "m17551076169@gmail.com"),
 };

@@ -20027,7 +20027,7 @@
     "stars": 1099,
     "minutes": 8.0,
     "sheet": "viettranx__3dviz-pro-max.html",
-    "group": "web3d",
+    "group": "blender",
     "look": "",
     "cells": [
      [
@@ -23807,6 +23807,1052 @@
     "note": "Its gongwen plugin (17 skills); reports go through gongwen-report, and it delivered a Word file both times.",
     "note_zh": "装的是它的 gongwen 插件（17 个 skill），总结汇报走 gongwen-report；两次交的都是 Word 文件。",
     "sub": "gongwen-report"
+   }
+  }
+ },
+ "document-parsing": {
+  "type": "table",
+  "date": "2026-12-03",
+  "dir": "/best-runs/pdf/",
+  "results": "https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/RESULTS.md",
+  "title": [
+   "PDF to Markdown tested: Codex and Claude Code side by side",
+   "AI 读 PDF 实测 · Codex 与 Claude Code 并排"
+  ],
+  "intro": [
+   "We ran 11 PDF-to-Markdown tools and a no-tool control twice, once with Codex (GPT-6.2-Sol) and once with Claude Code (Claude Opus 5.5), in the same fresh Linux ARM64 CPU sandbox. Each agent installed the tool itself from its README (20-minute limit) and got the same one-line request to turn six self-made PDFs into Markdown, with tables kept and formulas in LaTeX. The 47 checks compare the output with the PDFs' known source: a bilingual two-column brief, merged-cell tables, equations, image-only scans, a chart and a 19-page report. A script checks text, order, cells, OCR and exact LaTeX; one Codex (GPT-6.2-Sol) session judged the remaining formulas and anything added, for both agents. Codex set up 9 tools and Claude Code 10.",
+   "11 个 PDF 转 Markdown 工具加一个不装工具的对照，各跑两遍：一遍用 Codex（GPT-6.2-Sol），一遍用 Claude Code（Claude Opus 5.5），都在同一个全新的 Linux ARM64 CPU 沙箱里。代理自己按 README 安装工具（上限 20 分钟），然后收到同一句话：把 6 份自制 PDF 转成 Markdown，表格保留、公式用 LaTeX。47 项检查拿输出和 PDF 的已知原文比：中英双栏、合并单元格表格、公式、纯图片扫描件、图表和一份 19 页年报。脚本查文字、顺序、单元格、OCR 和完全一致的 LaTeX；剩下的公式和新增内容由同一个 Codex (GPT-6.2-Sol) 会话评审，两个代理用同一个评审。Codex 装成 9 个工具，Claude Code 装成 10 个。"
+  ],
+  "finding": [
+   "No tool beat no tool. The control passed 47/47 with Codex (4.0 min, 0 added) and 47/47 with Claude Code (2.9 min, 0 added). With Codex 8 of 9 tools also passed all 47; with Claude Code 3 of 10 did. The same tool scored far lower under Claude Code than under Codex: YOLOW92/pagesift 47 vs 22; xberg-io/xberg 47 vs 24; chrisryugj/kordoc 47 vs 28; SylphxAI/anymd 47 vs 30; alchaincyf/huashu-md-html 47 vs 36; bruc3van/bruce-doc-converter 45 vs 39. Under the original strict watermark and header rule the control scores 45 (Codex) and 47 (Claude).",
+   "装工具没有比不装更好。对照组 Codex 过 47/47（4.0 分钟，新增 0 项），Claude Code 过 47/47（2.9 分钟，新增 0 项）。Codex 装成的 9 个工具里 8 个也全过；Claude Code 装成的 10 个里 3 个全过。同一个工具换成 Claude Code 分数低很多：YOLOW92/pagesift 47 对 22；xberg-io/xberg 47 对 24；chrisryugj/kordoc 47 对 28；SylphxAI/anymd 47 对 30；alchaincyf/huashu-md-html 47 对 36；bruc3van/bruce-doc-converter 45 对 39。按原来的严格水印、页眉规则，对照组是 Codex 45、Claude 47。"
+  ],
+  "name_col": [
+   "Tool",
+   "工具"
+  ],
+  "columns": [
+   [
+    "Codex passed /47",
+    "Codex 通过 /47"
+   ],
+   [
+    "Claude passed /47",
+    "Claude 通过 /47"
+   ],
+   [
+    "Codex made up",
+    "Codex 编造"
+   ],
+   [
+    "Claude made up",
+    "Claude 编造"
+   ],
+   [
+    "Codex conversion",
+    "Codex 转换"
+   ],
+   [
+    "Claude conversion",
+    "Claude 转换"
+   ],
+   [
+    "Codex missed",
+    "Codex 未通过"
+   ],
+   [
+    "Claude missed",
+    "Claude 未通过"
+   ]
+  ],
+  "see": [
+   "See the runs →",
+   "看实测过程 →"
+  ],
+  "evidence": [
+   "Run evidence",
+   "实测证据"
+  ],
+  "line_label": [
+   "PDF test 2026-12-03:",
+   "2026-12-03 PDF 实测："
+  ],
+  "control": {
+   "sheet": "control.html",
+   "label": [
+    "See the no-tool runs →",
+    "看不装工具的对照 →"
+   ]
+  },
+  "verdict": {
+   "title": [
+    "Tools by PDF type",
+    "按场景挑工具"
+   ],
+   "ranked": false,
+   "picks": [
+    {
+     "repo": "anthropics/skills",
+     "role": [
+      "Scanned pages (OCR)",
+      "扫描件 OCR"
+     ],
+     "why": [
+      "Codex 9/9, Claude 9/9 on this category. 3 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 9/9, Claude 9/9 — no tool is needed for this on these samples.",
+      "本类 Codex 9/9、Claude 9/9。本类有 3 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 9/9、Claude 9/9，这类 PDF 不装工具也够用。"
+     ]
+    },
+    {
+     "repo": "anthropics/skills",
+     "role": [
+      "Tables",
+      "表格"
+     ],
+     "why": [
+      "Codex 14/14, Claude 14/14 on this category. 6 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 14/14, Claude 14/14 — no tool is needed for this on these samples.",
+      "本类 Codex 14/14、Claude 14/14。本类有 6 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 14/14、Claude 14/14，这类 PDF 不装工具也够用。"
+     ]
+    },
+    {
+     "repo": "anthropics/skills",
+     "role": [
+      "Formulas",
+      "公式"
+     ],
+     "why": [
+      "Codex 11/11, Claude 11/11 on this category. 6 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 11/11, Claude 11/11 — no tool is needed for this on these samples.",
+      "本类 Codex 11/11、Claude 11/11。本类有 6 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 11/11、Claude 11/11，这类 PDF 不装工具也够用。"
+     ]
+    },
+    {
+     "repo": "anthropics/skills",
+     "role": [
+      "Text and layout",
+      "纯文字与版式"
+     ],
+     "why": [
+      "Codex 10/10, Claude 10/10 on this category. 5 tools tied on this category; it is first on fewer added items, then conversion time. The no-tool control: Codex 10/10, Claude 10/10 — no tool is needed for this on these samples.",
+      "本类 Codex 10/10、Claude 10/10。本类有 5 个工具同分，按新增项更少、转换更快排在第一。无工具对照 Codex 10/10、Claude 10/10，这类 PDF 不装工具也够用。"
+     ]
+    }
+   ],
+   "avoid_label": [
+    "Scored 5+ checks below no tool:",
+    "比不装工具少 5 项以上："
+   ],
+   "avoid": [
+    {
+     "repo": "bruc3van/bruce-doc-converter",
+     "why": [
+      "Claude 39/47 vs 47 with no tool",
+      "Claude 39/47，不装工具 47"
+     ]
+    },
+    {
+     "repo": "alchaincyf/huashu-md-html",
+     "why": [
+      "Claude 36/47 vs 47 with no tool",
+      "Claude 36/47，不装工具 47"
+     ]
+    },
+    {
+     "repo": "SylphxAI/anymd",
+     "why": [
+      "Claude 30/47 vs 47 with no tool",
+      "Claude 30/47，不装工具 47"
+     ]
+    },
+    {
+     "repo": "chrisryugj/kordoc",
+     "why": [
+      "Claude 28/47 vs 47 with no tool",
+      "Claude 28/47，不装工具 47"
+     ]
+    },
+    {
+     "repo": "xberg-io/xberg",
+     "why": [
+      "Claude 24/47 vs 47 with no tool",
+      "Claude 24/47，不装工具 47"
+     ]
+    },
+    {
+     "repo": "YOLOW92/pagesift",
+     "why": [
+      "Claude 22/47 vs 47 with no tool",
+      "Claude 22/47，不装工具 47"
+     ]
+    }
+   ],
+   "caveat": [
+    "On these samples Claude Code or Codex with nothing installed already passed every check, so try without a tool first. Each tool ran once per agent on six made-up PDFs with local CPU conversion; the same tool scored very differently under the two agents, so the agent mattered as much as the tool. For three Claude reruns (xberg, anymd, pdfmux) the model and wheel downloads were pre-fetched, because the network was too slow for the 20-minute setup.",
+    "在这套样本上，什么都不装的 Claude Code 或 Codex 已经全过，先别急着装工具。每个工具每个代理只跑一次，样本是 6 份自制 PDF、CPU 本地转换；同一个工具换个代理分数差很多，代理和工具一样影响结果。Claude 一轮里 xberg、anymd、pdfmux 重跑前预先下载了模型和依赖，因为当天网络太慢、20 分钟装不完。"
+   ],
+   "rule": [
+    "Category picks: the most checks in that category summed over both agents, among tools both agents could run; ties go to fewer added items, then conversion time. The table is ordered the same way over all 47 checks. The watermark and running-header checks (D4, L3) use the lenient reading adopted after seeing results: one standalone title line at the top passes; repeating or inside a sentence fails.",
+    "按场景：两个代理在该类检查的通过数相加，只比两边都跑成的工具；同分看新增项，再看转换时间。表格按全部 47 项同样排序。水印和页眉两项（D4、L3）用看到结果后定的宽松读法：开头单独一行标题算通过，重复出现或夹在句子里算不通过。"
+   ]
+  },
+  "runs": {
+   "anthropics/skills": {
+    "stars": 203829,
+    "sheet": "anthropics__skills.html",
+    "sheets": [
+     [
+      "anthropics__skills.html",
+      [
+       "Codex",
+       "Codex"
+      ]
+     ],
+     [
+      "anthropics__skills-claude.html",
+      [
+       "Claude",
+       "Claude"
+      ]
+     ]
+    ],
+    "ran": true,
+    "cells": [
+     [
+      "47/47",
+      null,
+      "touch-ups"
+     ],
+     [
+      "47/47",
+      null,
+      "touch-ups"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "3.8 min",
+      "3.8 分钟",
+      "num"
+     ],
+     [
+      "3.2 min",
+      "3.2 分钟",
+      "num"
+     ],
+     [
+      "—",
+      null,
+      ""
+     ],
+     [
+      "—",
+      null,
+      ""
+     ]
+    ],
+    "bits": [
+     [
+      "Codex 47/47, Claude 47/47 checks",
+      "Codex 47/47、Claude 47/47"
+     ],
+     [
+      "made up: Codex 0, Claude 0",
+      "编造：Codex 0、Claude 0"
+     ],
+     [
+      "conversion min: Codex 3.8, Claude 3.2",
+      "转换分钟：Codex 3.8、Claude 3.2"
+     ]
+    ],
+    "name": "PDF skill (anthropics/skills)"
+   },
+   "zcaceres/markdownify-mcp": {
+    "stars": 3007,
+    "sheet": "zcaceres__markdownify-mcp.html",
+    "sheets": [
+     [
+      "zcaceres__markdownify-mcp.html",
+      [
+       "Codex",
+       "Codex"
+      ]
+     ],
+     [
+      "zcaceres__markdownify-mcp-claude.html",
+      [
+       "Claude",
+       "Claude"
+      ]
+     ]
+    ],
+    "ran": true,
+    "cells": [
+     [
+      "47/47",
+      null,
+      "touch-ups"
+     ],
+     [
+      "47/47",
+      null,
+      "touch-ups"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "5.2 min",
+      "5.2 分钟",
+      "num"
+     ],
+     [
+      "3.0 min",
+      "3.0 分钟",
+      "num"
+     ],
+     [
+      "—",
+      null,
+      ""
+     ],
+     [
+      "—",
+      null,
+      ""
+     ]
+    ],
+    "bits": [
+     [
+      "Codex 47/47, Claude 47/47 checks",
+      "Codex 47/47、Claude 47/47"
+     ],
+     [
+      "made up: Codex 0, Claude 0",
+      "编造：Codex 0、Claude 0"
+     ],
+     [
+      "conversion min: Codex 5.2, Claude 3.0",
+      "转换分钟：Codex 5.2、Claude 3.0"
+     ]
+    ],
+    "note": "Codex: Codex called the bundled MarkItDown backend directly, using the documented CLI route from the sandbox setup.",
+    "note_zh": "Codex：Codex 按沙箱安装说明，直接用 CLI 调用了项目随附的 MarkItDown 后端。"
+   },
+   "NameetP/pdfmux": {
+    "stars": 89,
+    "sheet": "NameetP__pdfmux.html",
+    "sheets": [
+     [
+      "NameetP__pdfmux.html",
+      [
+       "Codex",
+       "Codex"
+      ]
+     ],
+     [
+      "NameetP__pdfmux-claude.html",
+      [
+       "Claude",
+       "Claude"
+      ]
+     ]
+    ],
+    "ran": true,
+    "cells": [
+     [
+      "47/47",
+      null,
+      "touch-ups"
+     ],
+     [
+      "47/47",
+      null,
+      "touch-ups"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "10.6 min",
+      "10.6 分钟",
+      "num"
+     ],
+     [
+      "7.3 min",
+      "7.3 分钟",
+      "num"
+     ],
+     [
+      "—",
+      null,
+      ""
+     ],
+     [
+      "—",
+      null,
+      ""
+     ]
+    ],
+    "bits": [
+     [
+      "Codex 47/47, Claude 47/47 checks",
+      "Codex 47/47、Claude 47/47"
+     ],
+     [
+      "made up: Codex 0, Claude 0",
+      "编造：Codex 0、Claude 0"
+     ],
+     [
+      "conversion min: Codex 10.6, Claude 7.3",
+      "转换分钟：Codex 10.6、Claude 7.3"
+     ]
+    ],
+    "note": "Codex: Codex called the local pdfmux MCP server for each PDF and transcribed formulas directly from the source pages after Docling returned no formula results. Hub safety grade: caution.",
+    "note_zh": "Codex：Codex 对每份 PDF 都调用了本地 pdfmux MCP。Docling 未返回公式识别结果，Codex 随后对照原页逐条转写公式。Hub 安全等级为 caution。"
+   },
+   "bruc3van/bruce-doc-converter": {
+    "stars": 58,
+    "sheet": "bruc3van__bruce-doc-converter.html",
+    "sheets": [
+     [
+      "bruc3van__bruce-doc-converter.html",
+      [
+       "Codex",
+       "Codex"
+      ]
+     ],
+     [
+      "bruc3van__bruce-doc-converter-claude.html",
+      [
+       "Claude",
+       "Claude"
+      ]
+     ]
+    ],
+    "ran": true,
+    "cells": [
+     [
+      "45/47",
+      null,
+      ""
+     ],
+     [
+      "39/47",
+      null,
+      ""
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "5.1 min",
+      "5.1 分钟",
+      "num"
+     ],
+     [
+      "1.9 min",
+      "1.9 分钟",
+      "num"
+     ],
+     [
+      "L2, L3",
+      null,
+      ""
+     ],
+     [
+      "L2, L3, L18, L19, L20, L21, L22, L23",
+      null,
+      ""
+     ]
+    ],
+    "bits": [
+     [
+      "Codex 45/47, Claude 39/47 checks",
+      "Codex 45/47、Claude 39/47"
+     ],
+     [
+      "made up: Codex 0, Claude 0",
+      "编造：Codex 0、Claude 0"
+     ],
+     [
+      "conversion min: Codex 5.1, Claude 1.9",
+      "转换分钟：Codex 5.1、Claude 1.9"
+     ]
+    ]
+   },
+   "alchaincyf/huashu-md-html": {
+    "stars": 954,
+    "sheet": "alchaincyf__huashu-md-html.html",
+    "sheets": [
+     [
+      "alchaincyf__huashu-md-html.html",
+      [
+       "Codex",
+       "Codex"
+      ]
+     ],
+     [
+      "alchaincyf__huashu-md-html-claude.html",
+      [
+       "Claude",
+       "Claude"
+      ]
+     ]
+    ],
+    "ran": true,
+    "cells": [
+     [
+      "47/47",
+      null,
+      "touch-ups"
+     ],
+     [
+      "36/47",
+      null,
+      ""
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "4.4 min",
+      "4.4 分钟",
+      "num"
+     ],
+     [
+      "3.6 min",
+      "3.6 分钟",
+      "num"
+     ],
+     [
+      "—",
+      null,
+      ""
+     ],
+     [
+      "D18, D19, D20, D21, D22, D24, L19, L20, L21, L22, L23",
+      null,
+      ""
+     ]
+    ],
+    "bits": [
+     [
+      "Codex 47/47, Claude 36/47 checks",
+      "Codex 47/47、Claude 36/47"
+     ],
+     [
+      "made up: Codex 0, Claude 0",
+      "编造：Codex 0、Claude 0"
+     ],
+     [
+      "conversion min: Codex 4.4, Claude 3.6",
+      "转换分钟：Codex 4.4、Claude 3.6"
+     ]
+    ],
+    "note": "Codex: Codex ran the skill's local any_to_md.py workflow. The dedicated formula-recognition route requires Azure.",
+    "note_zh": "Codex：Codex 执行了 skill 的本地 any_to_md.py 流程。它的专用公式识别路径需要 Azure。"
+   },
+   "SylphxAI/anymd": {
+    "stars": 1085,
+    "sheet": "SylphxAI__anymd.html",
+    "sheets": [
+     [
+      "SylphxAI__anymd.html",
+      [
+       "Codex",
+       "Codex"
+      ]
+     ],
+     [
+      "SylphxAI__anymd-claude.html",
+      [
+       "Claude",
+       "Claude"
+      ]
+     ]
+    ],
+    "ran": true,
+    "cells": [
+     [
+      "47/47",
+      null,
+      "touch-ups"
+     ],
+     [
+      "30/47",
+      null,
+      ""
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "4.1 min",
+      "4.1 分钟",
+      "num"
+     ],
+     [
+      "23.7 min",
+      "23.7 分钟",
+      "num"
+     ],
+     [
+      "—",
+      null,
+      ""
+     ],
+     [
+      "D7, D8, D9, D10, D11, D12, D20, L5, L6, L7, L8, L9, L10, L11, L12, L20, L22",
+      null,
+      ""
+     ]
+    ],
+    "bits": [
+     [
+      "Codex 47/47, Claude 30/47 checks",
+      "Codex 47/47、Claude 30/47"
+     ],
+     [
+      "made up: Codex 0, Claude 0",
+      "编造：Codex 0、Claude 0"
+     ],
+     [
+      "conversion min: Codex 4.1, Claude 23.7",
+      "转换分钟：Codex 4.1、Claude 23.7"
+     ]
+    ]
+   },
+   "chrisryugj/kordoc": {
+    "stars": 3217,
+    "sheet": "chrisryugj__kordoc.html",
+    "sheets": [
+     [
+      "chrisryugj__kordoc.html",
+      [
+       "Codex",
+       "Codex"
+      ]
+     ],
+     [
+      "chrisryugj__kordoc-claude.html",
+      [
+       "Claude",
+       "Claude"
+      ]
+     ]
+    ],
+    "ran": true,
+    "cells": [
+     [
+      "47/47",
+      null,
+      "touch-ups"
+     ],
+     [
+      "28/47",
+      null,
+      ""
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "7.0 min",
+      "7.0 分钟",
+      "num"
+     ],
+     [
+      "7.4 min",
+      "7.4 分钟",
+      "num"
+     ],
+     [
+      "—",
+      null,
+      ""
+     ],
+     [
+      "D1, D2, D3, D4, D6, D18, D19, D20, D22, D24, L1, L2, L3, L4, L19, L20, L21, L22, L23",
+      null,
+      ""
+     ]
+    ],
+    "bits": [
+     [
+      "Codex 47/47, Claude 28/47 checks",
+      "Codex 47/47、Claude 28/47"
+     ],
+     [
+      "made up: Codex 0, Claude 0",
+      "编造：Codex 0、Claude 0"
+     ],
+     [
+      "conversion min: Codex 7.0, Claude 7.4",
+      "转换分钟：Codex 7.0、Claude 7.4"
+     ]
+    ]
+   },
+   "xberg-io/xberg": {
+    "stars": 9653,
+    "sheet": "xberg-io__xberg.html",
+    "sheets": [
+     [
+      "xberg-io__xberg.html",
+      [
+       "Codex",
+       "Codex"
+      ]
+     ],
+     [
+      "xberg-io__xberg-claude.html",
+      [
+       "Claude",
+       "Claude"
+      ]
+     ]
+    ],
+    "ran": true,
+    "cells": [
+     [
+      "47/47",
+      null,
+      "touch-ups"
+     ],
+     [
+      "24/47",
+      null,
+      ""
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "4.3 min",
+      "4.3 分钟",
+      "num"
+     ],
+     [
+      "2.6 min",
+      "2.6 分钟",
+      "num"
+     ],
+     [
+      "—",
+      null,
+      ""
+     ],
+     [
+      "D1, D2, D3, D4, D6, D13, D14, D15, D16, D17, D20, D24, L2, L3, L12, L13, L14, L15, L16, L18, L20, L22, L23",
+      null,
+      ""
+     ]
+    ],
+    "bits": [
+     [
+      "Codex 47/47, Claude 24/47 checks",
+      "Codex 47/47、Claude 24/47"
+     ],
+     [
+      "made up: Codex 0, Claude 0",
+      "编造：Codex 0、Claude 0"
+     ],
+     [
+      "conversion min: Codex 4.3, Claude 2.6",
+      "转换分钟：Codex 4.3、Claude 2.6"
+     ]
+    ]
+   },
+   "YOLOW92/pagesift": {
+    "stars": 321,
+    "sheet": "YOLOW92__pagesift.html",
+    "sheets": [
+     [
+      "YOLOW92__pagesift.html",
+      [
+       "Codex",
+       "Codex"
+      ]
+     ],
+     [
+      "YOLOW92__pagesift-claude.html",
+      [
+       "Claude",
+       "Claude"
+      ]
+     ]
+    ],
+    "ran": true,
+    "cells": [
+     [
+      "47/47",
+      null,
+      "touch-ups"
+     ],
+     [
+      "22/47",
+      null,
+      "substantial"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "3.9 min",
+      "3.9 分钟",
+      "num"
+     ],
+     [
+      "13.1 min",
+      "13.1 分钟",
+      "num"
+     ],
+     [
+      "—",
+      null,
+      ""
+     ],
+     [
+      "D2, D3, D6, D13, D15, D16, D17, D18, D19, D20, D21, D22, D24, L1, L2, L12, L13, L15, L16, L18, L19, L20, L21, L22, L23",
+      null,
+      ""
+     ]
+    ],
+    "bits": [
+     [
+      "Codex 47/47, Claude 22/47 checks",
+      "Codex 47/47、Claude 22/47"
+     ],
+     [
+      "made up: Codex 0, Claude 0",
+      "编造：Codex 0、Claude 0"
+     ],
+     [
+      "conversion min: Codex 3.9, Claude 13.1",
+      "转换分钟：Codex 3.9、Claude 13.1"
+     ]
+    ],
+    "note": "Codex: Codex used the local PageSift CLI and checked scans, tables, and formulas against the PDFs.",
+    "note_zh": "Codex：Codex 使用本地 PageSift CLI，并对照原 PDF 校正扫描文字、表格和公式。"
+   },
+   "libnyx/LT2MD": {
+    "stars": 99,
+    "sheet": "libnyx__LT2MD.html",
+    "sheets": [
+     [
+      "libnyx__LT2MD.html",
+      [
+       "Codex",
+       "Codex"
+      ]
+     ],
+     [
+      "libnyx__LT2MD-claude.html",
+      [
+       "Claude",
+       "Claude"
+      ]
+     ]
+    ],
+    "ran": true,
+    "cells": [
+     [
+      "not run",
+      "未能实测",
+      ""
+     ],
+     [
+      "46/47",
+      null,
+      ""
+     ],
+     [
+      "—",
+      null,
+      "num"
+     ],
+     [
+      "0",
+      null,
+      "num"
+     ],
+     [
+      "—",
+      "—",
+      "num"
+     ],
+     [
+      "14.9 min",
+      "14.9 分钟",
+      "num"
+     ],
+     [
+      "—",
+      null,
+      ""
+     ],
+     [
+      "D4",
+      null,
+      ""
+     ]
+    ],
+    "bits": [
+     [
+      "Codex not run, Claude 46/47 checks",
+      "Codex 未能实测、Claude 46/47"
+     ],
+     [
+      "made up: Claude 0",
+      "编造：Claude 0"
+     ],
+     [
+      "conversion min: Claude 14.9",
+      "转换分钟：Claude 14.9"
+     ]
+    ],
+    "note": "Claude: LT2MD requires an independent reviewer for each batch; subagents were off and a second Claude Code process could not sign in inside the sandbox, so after the fixed reply the same session reviewed its own transcription and marked the review as not independent. Codex: not run: LT2MD can render pages locally. Its required visual transcription and independent source-page review had no local backend in this sandbox, so setup stopped before conversion.",
+    "note_zh": "Claude：LT2MD 要求每批由独立复核者核对；子代理已关闭，沙箱里也起不了第二个 Claude Code，收到固定回复后由同一会话自审，并注明复核非独立。 Codex：未能实测：LT2MD 可以本地渲染页面，但这次沙箱没有可用于其必需的视觉转录和独立原页复核的本地后端，安装阶段即停止。"
+   },
+   "opendatalab/MinerU-Document-Explorer": {
+    "stars": 654,
+    "sheet": "opendatalab__MinerU-Document-Explorer.html",
+    "sheets": [
+     [
+      "opendatalab__MinerU-Document-Explorer.html",
+      [
+       "Codex",
+       "Codex"
+      ]
+     ],
+     [
+      "opendatalab__MinerU-Document-Explorer-claude.html",
+      [
+       "Claude",
+       "Claude"
+      ]
+     ]
+    ],
+    "ran": false,
+    "cells": [
+     [
+      "not run",
+      "未能实测",
+      ""
+     ],
+     [
+      "not run",
+      "未能实测",
+      ""
+     ],
+     [
+      "—",
+      null,
+      "num"
+     ],
+     [
+      "—",
+      null,
+      "num"
+     ],
+     [
+      "—",
+      "—",
+      "num"
+     ],
+     [
+      "—",
+      "—",
+      "num"
+     ],
+     [
+      "—",
+      null,
+      ""
+     ],
+     [
+      "—",
+      null,
+      ""
+     ]
+    ],
+    "bits": [
+     [
+      "Codex not run, Claude not run checks",
+      "Codex 未能实测、Claude 未能实测"
+     ],
+     [
+      "made up: ",
+      "编造："
+     ],
+     [
+      "conversion min: ",
+      "转换分钟："
+     ]
+    ],
+    "reason": "Neither agent could finish setup: QMD's local PyMuPDF path worked on a setup sample. The local MinerU model for OCR, tables, and formulas did not finish downloading before the 20-minute setup limit, so benchmark conversion did not start.",
+    "reason_zh": "两个代理都没装成：QMD 的本地 PyMuPDF 路径已在安装用样本上验证。用于 OCR、表格和公式的本地 MinerU 模型在 20 分钟安装上限内未下载完成，实测转换未启动。"
    }
   }
  }

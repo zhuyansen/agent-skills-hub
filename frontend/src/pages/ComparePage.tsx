@@ -34,10 +34,10 @@ export function ComparePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50 dark:bg-[#0a0e1a]">
         <SiteHeader breadcrumb={[{ label: t("compare.title") }]} />
         <div className="flex items-center justify-center py-32">
-          <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
         </div>
       </div>
     );
@@ -45,10 +45,10 @@ export function ComparePage() {
 
   if (skills.length < 2) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50 dark:bg-[#0a0e1a]">
         <SiteHeader breadcrumb={[{ label: t("compare.title") }]} />
         <div className="text-center py-32">
-          <p className="text-gray-500">{t("compare.needMore")}</p>
+          <p className="text-gray-500 dark:text-gray-400">{t("compare.needMore")}</p>
         </div>
         <SiteFooter />
       </div>
@@ -189,7 +189,7 @@ export function ComparePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#0a0e1a]">
       <Helmet>
         <title>{`Compare: ${skills.map((s) => s.repo_name).join(" vs ")} | Agent Skills Hub`}</title>
         <meta
@@ -202,8 +202,8 @@ export function ComparePage() {
 
       <main className="max-w-5xl mx-auto px-4 py-6">
         {/* Radar Charts */}
-        <div className="bg-white rounded-xl border border-gray-200 p-5 mb-6">
-          <h2 className="text-sm font-medium text-gray-400 uppercase tracking-wide mb-4">
+        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 mb-6">
+          <h2 className="text-sm font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-4">
             {t("detail.qualityAnalysis")}
           </h2>
           <div
@@ -224,7 +224,7 @@ export function ComparePage() {
                 </div>
                 <div className="flex items-center justify-center gap-2">
                   <ScoreBadge score={s.score} size="sm" />
-                  <span className="text-sm font-medium text-gray-900 truncate max-w-32">
+                  <span className="text-sm font-medium text-gray-900 dark:text-white truncate max-w-32">
                     {s.repo_name}
                   </span>
                 </div>
@@ -234,11 +234,11 @@ export function ComparePage() {
         </div>
 
         {/* Comparison Table */}
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden mb-6">
+        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden mb-6">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-200">
-                <th className="text-left px-4 py-3 text-xs font-medium text-gray-400 uppercase tracking-wide w-36">
+              <tr className="bg-gray-50 dark:bg-gray-950/60 border-b border-gray-200 dark:border-gray-800">
+                <th className="text-left px-4 py-3 text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wide w-36">
                   {t("compare.metric")}
                 </th>
                 {skills.map((s) => (
@@ -256,7 +256,7 @@ export function ComparePage() {
                         href={s.repo_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-medium text-gray-900 hover:text-blue-600 truncate max-w-28"
+                        className="text-sm font-medium text-gray-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 truncate max-w-28"
                       >
                         {s.repo_name}
                       </a>
@@ -271,9 +271,9 @@ export function ComparePage() {
                 return (
                   <tr
                     key={row.key}
-                    className="border-b border-gray-100 hover:bg-gray-50"
+                    className="border-b border-gray-100 dark:border-gray-800/80 hover:bg-gray-50 dark:hover:bg-gray-800/40"
                   >
-                    <td className="px-4 py-2.5 text-xs text-gray-500 font-medium">
+                    <td className="px-4 py-2.5 text-xs text-gray-500 dark:text-gray-400 font-medium">
                       {row.label}
                     </td>
                     {skills.map((s, i) => (
@@ -281,13 +281,13 @@ export function ComparePage() {
                         key={s.id}
                         className={`text-center px-4 py-2.5 text-sm ${
                           i === bestIdx
-                            ? "text-green-600 font-bold"
-                            : "text-gray-700"
+                            ? "text-emerald-600 dark:text-emerald-400 font-bold"
+                            : "text-gray-700 dark:text-gray-300"
                         }`}
                       >
                         {row.render(s)}
                         {i === bestIdx && bestIdx >= 0 && (
-                          <span className="ml-1 text-green-500 text-[10px]">
+                          <span className="ml-1 text-emerald-500 dark:text-emerald-400 text-[10px]">
                             &#9650;
                           </span>
                         )}
@@ -307,7 +307,7 @@ export function ComparePage() {
               clearCompare();
               window.history.back();
             }}
-            className="text-sm text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+            className="text-sm text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors cursor-pointer"
           >
             {t("compare.clearAndBack")}
           </button>

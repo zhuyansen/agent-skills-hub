@@ -77,7 +77,7 @@ export class AuditFailure extends Error {
 const INDEX_COLUMNS = [
   "category", "quality_score", "quality_completeness", "quality_clarity", "quality_specificity",
   "quality_examples", "quality_agent_readiness", "security_grade", "security_flags",
-  "stars", "description", "license", "repo_url", "author_name", "repo_status",
+  "stars", "description", "license", "repo_url", "author_name", "repo_status", "author_followers",
 ].join(",");
 
 interface IndexRow {
@@ -97,6 +97,8 @@ interface IndexRow {
   author_name: string | null;
   /** 'live' | 'gone' | 'unknown' (migration 022); a gone repo never gets the stored verdict. */
   repo_status: string | null;
+  /** Only the catalog knows it; the popularity check spares an author with an audience. */
+  author_followers: number | null;
 }
 
 type GitHubRepo = Awaited<ReturnType<typeof fetchGitHubRepo>>;
@@ -169,6 +171,7 @@ function liveResult(fullName: string, gh: GitHubRepo, row: IndexRow | null): Ful
   const scan = scanReadme(gh.readme, gh.author, gh.stars, gh.license, {
     repoFullName: fullName,
     homepage: gh.homepage,
+    project: gh.project && { ...gh.project, author_followers: row?.author_followers ?? null },
   });
   // No README came back (none, or its call hit the rate limit): the catalog's verdict stands in.
   const stored = gh.readme ? null : storedScan(row, gh.author, gh.stars, gh.license);

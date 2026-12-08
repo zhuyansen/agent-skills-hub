@@ -251,6 +251,62 @@
   "2026-11-22": {
    "count": 17,
    "uniques": 13
+  },
+  "2026-11-23": {
+   "count": 36,
+   "uniques": 23
+  },
+  "2026-11-24": {
+   "count": 38,
+   "uniques": 28
+  },
+  "2026-11-25": {
+   "count": 36,
+   "uniques": 26
+  },
+  "2026-11-26": {
+   "count": 46,
+   "uniques": 28
+  },
+  "2026-11-27": {
+   "count": 38,
+   "uniques": 22
+  },
+  "2026-11-28": {
+   "count": 40,
+   "uniques": 19
+  },
+  "2026-11-29": {
+   "count": 42,
+   "uniques": 25
+  },
+  "2026-11-30": {
+   "count": 60,
+   "uniques": 49
+  },
+  "2026-12-01": {
+   "count": 55,
+   "uniques": 39
+  },
+  "2026-12-02": {
+   "count": 66,
+   "uniques": 39
+  },
+  "2026-12-03": {
+   "count": 60,
+   "uniques": 30
+  },
+  "2026-12-04": {
+   "count": 31,
+   "uniques": 21
+  },
+  "2026-12-05": {
+   "count": 34,
+   "uniques": 23
+  },
+  "2026-12-06": {
+   "count": 40,
+   "uniques": 21
   }
  },
  "clones": {
@@ -505,6 +561,62 @@
   "2026-11-22": {
    "count": 27,
    "uniques": 19
+  },
+  "2026-11-23": {
+   "count": 25,
+   "uniques": 20
+  },
+  "2026-11-24": {
+   "count": 21,
+   "uniques": 18
+  },
+  "2026-11-25": {
+   "count": 21,
+   "uniques": 16
+  },
+  "2026-11-26": {
+   "count": 19,
+   "uniques": 15
+  },
+  "2026-11-27": {
+   "count": 26,
+   "uniques": 17
+  },
+  "2026-11-28": {
+   "count": 41,
+   "uniques": 26
+  },
+  "2026-11-29": {
+   "count": 20,
+   "uniques": 14
+  },
+  "2026-11-30": {
+   "count": 32,
+   "uniques": 23
+  },
+  "2026-12-01": {
+   "count": 16,
+   "uniques": 14
+  },
+  "2026-12-02": {
+   "count": 30,
+   "uniques": 21
+  },
+  "2026-12-03": {
+   "count": 35,
+   "uniques": 27
+  },
+  "2026-12-04": {
+   "count": 16,
+   "uniques": 13
+  },
+  "2026-12-05": {
+   "count": 38,
+   "uniques": 25
+  },
+  "2026-12-06": {
+   "count": 20,
+   "uniques": 16
   }
  },
  "referrers": {
@@ -725,6 +837,90 @@
    {
     "referrer": "l.meta.ai",
     "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "referrer": "Google",
+    "count": 208,
+    "uniques": 160
+   },
+   {
+    "referrer": "github.com",
+    "count": 21,
+    "uniques": 16
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 8,
+    "uniques": 6
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 5,
+    "uniques": 4
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 4,
+    "uniques": 2
+   },
+   {
+    "referrer": "Bing",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "instagram.com",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "yandex.ru",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "referrer": "Google",
+    "count": 308,
+    "uniques": 224
+   },
+   {
+    "referrer": "github.com",
+    "count": 23,
+    "uniques": 20
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 13,
+    "uniques": 10
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 12,
+    "uniques": 12
+   },
+   {
+    "referrer": "Bing",
+    "count": 8,
+    "uniques": 6
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 5,
+    "uniques": 3
+   },
+   {
+    "referrer": "DuckDuckGo",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 2,
     "uniques": 1
    }
   ]
@@ -1007,6 +1203,110 @@
    },
    {
     "path": "/zhuyansen/awesome-humanizer-skills/issues",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills",
+    "count": 343,
+    "uniques": 251
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/blob/main/README.zh-CN.md",
+    "count": 58,
+    "uniques": 38
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main/data",
+    "count": 6,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main/assets/previews",
+    "count": 5,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/blob/main/README.md",
+    "count": 5,
+    "uniques": 4
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main",
+    "count": 5,
+    "uniques": 4
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/blob/main/data/skills.json",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/issues",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/tos-cn-i-ik7evvg4ik/rc/supertask/6e881bc6f28d4625a5f777ab8287ce00~tplv-a9rns2rl98-image.image",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/branches",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills",
+    "count": 517,
+    "uniques": 352
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/blob/main/README.zh-CN.md",
+    "count": 75,
+    "uniques": 44
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main",
+    "count": 6,
+    "uniques": 4
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main/assets/previews",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main/data",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/issues",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main/.github/ISSUE_TEMPLATE",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/blob/main/assets/previews/marcosnovo__unslop-design.jpg",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/issues/2",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/tos-cn-i-ik7evvg4ik/rc/supertask/6e881bc6f28d4625a5f777ab8287ce00~tplv-a9rns2rl98-image.image",
     "count": 1,
     "uniques": 1
    }

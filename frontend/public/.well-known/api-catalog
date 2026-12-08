@@ -1,0 +1,59 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://agentskillshub.top/mcp",
+      "service-desc": [
+        {
+          "href": "https://agentskillshub.top/openapi.json",
+          "type": "application/openapi+json"
+        },
+        {
+          "href": "https://agentskillshub.top/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://agentskillshub.top/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://agentskillshub.top/search-index-meta.json",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://agentskillshub.top/.well-known/search",
+      "service-desc": [
+        {
+          "href": "https://agentskillshub.top/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://agentskillshub.top/llms.txt",
+          "type": "text/plain"
+        }
+      ]
+    },
+    {
+      "anchor": "https://agentskillshub.top/search-index.json",
+      "service-desc": [
+        {
+          "href": "https://agentskillshub.top/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://agentskillshub.top/llms.txt",
+          "type": "text/plain"
+        }
+      ]
+    }
+  ]
+}

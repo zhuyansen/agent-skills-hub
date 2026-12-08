@@ -1,5 +1,108 @@
 # Daily Report Archive
 
+## 2026-12-07
+1. wrong-nebula/forma — 🆕 用纯 Rust 无头引擎为智能体提供轻量 3D 建模与 MCP 服务（10947★ 2391.6/day）
+2. Eas00000n/persona-loop — 🆕 通过批量生成与盲审循环迭代调优 Claude Code 角色人设话术（65★ 65.0/day）
+3. Minglink/dsh-infinite-gen-5 — 集成反编译与自动脱壳工具，让编程智能体全自动完成逆向工程分析（4864★ 42.8/day）
+4. agnogad/ohmyrust — 🆕 加速 Rust 项目构建缓存与严格代码检查，提升智能体开发迭代效率（56★ 37.9/day）
+5. joeseesun/rockshot — 🆕 整合 macOS 截图美化、OCR、录屏与剪贴板历史，并配 AI 教程命令（35★ 21.2/day）
+6. joeseesun/qiaomu-3d — 🆕 生成可打印的水密 3D 模型并自动校验，一键导出图纸与交互网页（35★ 19.9/day）
+7. jinchenma94/jinchenma-ai-video-editing — 🆕 打通中文口播原片到字幕成片的一条龙 AI 视频剪辑自动化流程（86★ 18.2/day）
+8. Priyanshu-byte-coder/contributor-magnet — 🆕 提供十项开源运营技能，帮仓库自动完成文档审计、拉新与 PR 评审（55★ 15.5/day）
+9. Pi-in-Go/PiG — 用 Go 语言高保真移植 Pi 编程智能体，保持与上游一致的交互行为（940★ 11.7/day）
+10. AetherLabsAI/GameAnything — 🆕 驱动编程智能体将照片、小说等素材直接开发并试玩成可互动游戏（132★ 9.8/day）
+🎯 今日趋势：开发者正把智能体能力延伸到 **专业建模、逆向工程、视频剪辑与开源运营** 等细分工作流，纯 Rust 与 Go 等高性能底座也开始涌现。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 160 个日期段，比对 1,576 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 71 条、去重后 69 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 26 个。**代码硬规则剔除**：shiz81463/your-best-AIGC-end-to-end-Director：刷星嫌疑：203★ 却 0 个 fork。**模型排除项**：①CodeGeek04/agent-desktop-fleet（263★ 26.8/day）：作者其余 109 个仓库最高仅 3 星，该仓库却突然涨至 265 星且 0 个 open issue，符合刷星嫌疑特征；②DrCintas/quantum-safe（44★ 20.6/day）：作者其余仓库最高仅 1 星（[1, 0, 0]），该仓库却突然涨至 170 星，符合刷星嫌疑特征；③oaisofnaoeing/inra（4773★ 19.5/day）：拥有者抽查字段（owner_type、followers 等）均为 null，4774 星却 0 个 open issue 且描述空泛，存在明显异常；④Sakura-0311/Gemini-computeruse（34★ 18.1/day）：作者仅 7 粉且其余仓库最高仅 1 星，该仓库 35 星却只有 1 个 fork 且 0 个 open issue，符合刷星嫌疑特征；⑤arwidcool/BetterSPICE（498★ 16.7/day）：描述仅介绍电路仿真器而未体现 AI 智能体或 MCP 能力，且作者仅 13 粉、其余仓库最高 55 星却突然涨至 521 星；⑥gracelungu/cosprite（103★ 13.4/day）：描述空泛（仅一句 Cooperative sprite making with AI），且作者其余仓库最高仅 8 星、该仓库却达 106 星，疑似刷星；⑦wynneceles/ai-boot-animations（239★ 11.9/day）：作者近期建号、仅 3 粉且名下只有这 1 个仓库却达 245 星，且内容仅为应用开机动画，与智能体工具关联弱；⑧cbeeswax/software-factory（137★ 10.5/day）：作者仅 5 粉且其余 7 个仓库均为 0 星，该仓库却突然涨至 143 星，符合刷星嫌疑特征。**轻红旗**（保留）：Eas00000n/persona-loop：作者仅 7 粉且公开仓库只有 3 个，但账号注册于 2020 年且已有 13 个 fork；Priyanshu-byte-coder/contributor-magnet：62 星但 0 fork，不过有 8 个 open issue 且作者历史项目星数正常；Pi-in-Go/PiG：组织账号仅 3 粉，但有 84 个 fork 和 40 个 open issue，社区活跃度真实。🆕 判定＝created_at 距今 14 天内：forma（4.6 天）、persona-loop（0.9 天）、ohmyrust（1.5 天）、rockshot（1.7 天）、qiaomu-3d（1.8 天）、jinchenma-ai-video-editing（4.7 天）、contributor-magnet（3.5 天）、GameAnything（13.5 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
+## 2026-12-06
+1. JamesDimachkie/make-the-film — 🆕 用编程智能体根据创意简报制作音画同步短片和动态影像（522★ 74.3/day）
+2. ethanplusai/designtaste — 🆕 接入免鉴权网页设计灵感 MCP，帮智能体生成并分享情绪板（86★ 29.2/day）
+3. svetlovtech/capsa — 🆕 通过 MCP 接入 HelixDB 知识库，无需大模型即可语义检索记忆（46★ 13.4/day）
+4. Firmable/firmable-mcp-gtm-skills — 🆕 提供 22 项 B2B 增长技能，支持客户背调、相似客群与 CRM 核查（151★ 12.6/day）
+5. PriorLabs/autofit — 结合 TabPFN-4 在 Claude Code 内自动构建高精度表格预测模型（166★ 8.4/day）
+6. matheusmongarde/pagecraft — 🆕 可视化编辑 Claude Code 落地页，鼠标改版不耗 token 再按需唤起 AI（61★ 7.8/day）
+7. AIDotNet/Octopus — 集中调度 61 种编程智能体，提供工作树隔离、沙盒与端到端加密（181★ 7.5/day）
+8. EveningStudy/verre — 🆕 用 14MB 轻量原生界面统一操控 22 种编程智能体并支持手机遥控（90★ 7.0/day）
+9. 0xTaoZ/onebrain-rooms — 🆕 让多款编程智能体在 Mac 群聊协作并共享基于 Git 的增量记忆（63★ 6.0/day）
+10. floci-io/floci-ui — 提供 Web 控制台与 MCP 服务，本地模拟 AWS 等四大云环境供调试（554★ 2.6/day）
+🎯 今日趋势：去重后的 93 个候选里，**多智能体统一调度与共享记忆**持续升温，同时设计灵感、表格建模与本地云仿真正加速变成 MCP 与技能插件。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 159 个日期段，比对 1,566 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 97 条、去重后 93 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 27 个。**代码硬规则剔除**：Spymcconnector/hyperframes-studio-plus：名字或描述像破解 / 激活 / 外挂类诱饵；ammarkassabli/ai-site-cloner：刷星嫌疑：作者 0 粉、其余仓库最高 0★，94★ 只有 0 个 fork；guluguludog0-commits/officepals：刷星嫌疑：作者 1 粉、其余仓库最高 2★，69★ 只有 0 个 fork；5 个 security_grade 为 unknown。**模型排除项**：①okimesem1983/blender-ai-mcp-addon（232★ 138.7/day）：账号仅 1 个公开仓库且 0 粉，live_stars 高达 1209 却只有 3 个 fork，同时描述堆砌多个模型和工具名，刷星嫌疑高；②CityChampionBoutique/orca-community（210★ 91.3/day）：描述写明为 Orca 的社区 fork，且作者 0 粉、其余仓库全为 0 星（[0, 0, 0]）、0 个 issue，属搬运且有刷星嫌疑；③AvalancheTurkey/Claude-BugHunter-Lite（210★ 91.3/day）：描述写明为 Claude-BugHunter 的社区 fork，且作者 0 粉、其余仓库为 0 星、0 个 issue，与前项特征高度雷同；④Beingmogutter/t3code-extended（208★ 90.5/day）：描述写明为 t3code 的社区 fork，作者 0 粉、其余仓库全为 0 星（[0, 0, 0]）且 0 个 issue，搬运与刷星特征明显；⑤scrolltide/ai-studio-skill（554★ 43.7/day）：作者仅有 13 粉且其余仓库最高仅 4 星（[4, 2, 2]），此库在 12.7 天内涨至 662★，符合单一仓库突然爆星特征；⑥846652073ab-eng/agent-event-hooks（66★ 17.6/day）：作者仅 2 粉且其余仓库为 [1, 0] 星，0 个 issue 却有 85★ 和 50 fork，账号名与互动比例异常；⑦gracelungu/cosprite（103★ 15.5/day）：描述仅 5 个词过于空泛，且作者其余仓库最高仅 8 星（[8, 4, 3]），此库突然涨至 103★；⑧ArnasDon/wacrm（2944★ 12.6/day）：描述为自托管 WhatsApp CRM 模板，与 AI 智能体或 MCP 无关，且作者其余仓库仅 [2, 1, 1] 星却有 3345★；⑨ScienceGradient/shoal（67★ 11.7/day）：组织账号仅 2 粉且名下只有这 1 个仓库（无其他项目），同时项目描述过于笼统；⑩wc4440222/google-ai-offer-subscription（139★ 10.5/day）：用于在 root 安卓模拟器上通过 Play Billing 订阅 Google AI 隐藏优惠，涉及规避平台风控规则；11.isaiahagi/roblox-ai（315★ 6.4/day）：作者其余 50 个仓库最高仅 6 星（[6, 3, 3]），此库突然涨至 333★ 且 0 个 issue，存在刷星嫌疑；12.hazemdawahi/fewer（54★ 5.8/day）：作者仅 1 粉、其余仓库全为 0 星（[0, 0]）且 0 个 issue，缺乏可信的使用痕迹；13.fleetlayer/fleetlayer（37★ 3.6/day）：组织账号仅 1 粉且其余仓库最高仅 1 星（[1, 0, 0]），仅有 1 个 issue，刷星或冷启动虚高嫌疑较大；14.LittleChenLiya/teamlead（68★ 3.1/day）：作者仅 7 粉、其余 292 个仓库最高仅 1 星（[1, 1, 0]），68★ 下仅有 2 个 fork。**轻红旗**（保留）：JamesDimachkie/make-the-film：组织账号仅 7 粉且 0 个 issue，但有 62 个 fork 且名下另有 34★ 仓库；svetlovtech/capsa：仅 1 个 fork 且其余仓库个位数星，但 46★ 属正常体量且有 54 个 open issue、32 粉；Firmable/firmable-mcp-gtm-skills：165★ 下仅 2 个 fork 且组织仅 7 粉，但有 10 个 issue 且 2022 年建号另有 61★ 项目；EveningStudy/verre：作者仅 4 粉，但 2023 年老号另有 336★ 项目且本库有 13 fork、3 issue；0xTaoZ/onebrain-rooms：0 个 issue 且仅 3 个 fork，但作者有 55 个仓库且另有 23★ 项目。🆕 判定＝created_at 距今 14 天内：make-the-film（7.0 天）、designtaste（2.9 天）、capsa（3.4 天）、firmable-mcp-gtm-skills（11.9 天）、pagecraft（7.8 天）、verre（12.9 天）、onebrain-rooms（10.6 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
+## 2026-12-05
+1. simplexai-labs/linger — 运行全本地开源个人智能体，兼顾模型协同效率与数据自主掌控（6109★ 242.8/day）
+2. browser-use/video-use — 调用编程智能体自动化剪辑视频，大幅降低重复性成片制作成本（31929★ 134.6/day）
+3. alchaincyf/huashu-douyin-kit — 🆕 接入抖音开放 CLI 一站式拆解爆款、追踪对标账号并自动复盘发布（106★ 97.6/day）
+4. elie222/rakazo — 部署自选模型与沙箱的开源智能体，安全替代闭源 Grok Bot 服务（11015★ 96.6/day）
+5. microsoft/FreeHand — 精简提示词与工具束缚，让前沿模型自主决策并实时计量耗时成本（1715★ 95.6/day）
+6. xikhar/pixelcore — 🆕 赋予智能体像素画创作能力，高效生成像素风格游戏素材与动画（109★ 85.0/day）
+7. voyager-so/vork — 提供基于 Vulkan 与 Metal 的图形引擎，让智能体高速渲染三维特效（2384★ 81.2/day）
+8. goodnight000/api-anything — 转换任意网站为智能体可调 API，网页改版时还能自动修复接口（4225★ 61.4/day）
+9. EL4CTEO/rust-blender-mcp — 🆕 加速 Blender MCP 工具调用二十倍，以 Rust 实现智能体高效三维建模（86★ 57.2/day）
+10. HeyChengC/vibe-knowledge-film — 拆解抖音爆款知识短片并复刻画风，自动生成分镜配音实现一键出片（1768★ 29.6/day）
+🎯 今日趋势：智能体正快速向 **视频剪辑、三维渲染与内容创作** 延伸，同时 **本地化与轻量级底座** 也在同步提速。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 158 个日期段，比对 1,556 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 150 条、去重后 150 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 26 个。**代码硬规则剔除**：Spymcconnector/hyperframes-studio-plus：名字或描述像破解 / 激活 / 外挂类诱饵；ammarkassabli/ai-site-cloner：刷星嫌疑：作者 0 粉、其余仓库最高 0★，94★ 只有 0 个 fork；3 个 security_grade 为 unknown；1 个 security_grade 为 unsafe。**模型排除项**：①okimesem1983/blender-ai-mcp-addon（232★ 232.0/day）：刷星嫌疑：账号新建于 2026-11-13 且 0 粉丝、名下仅此 1 个仓库，live_stars 达 476 但只有 2 个 fork，描述存在模型名与 SEO 词堆砌。；②CityChampionBoutique/orca-community（210★ 160.5/day）：属于社区 fork 搬运项目，且作者 0 粉丝、其余仓库全为 0 星、0 open_issues，存在明显刷星嫌疑。；③AvalancheTurkey/Claude-BugHunter-Lite（210★ 160.5/day）：属于社区 fork 搬运项目，且作者 0 粉丝、其余仓库为 0 星、0 open_issues，与另一搬运账号创建日期及星数指标高度雷同。；④Beingmogutter/t3code-extended（208★ 159.0/day）：属于扩展版社区 fork 搬运项目，且账号新建于 2026-11-21、0 粉丝、其余仓库全为 0 星且 0 open_issues，有刷星嫌疑。；⑤Vincentwei1021/mg-styles-15（4507★ 70.5/day）：category 为 uncategorized，内容是 15 个动效设计样片与提示词源码展示，并非智能体技能或 AI 开发工具。；⑥openartifactsai/open-artifacts（1002★ 55.0/day）：组织新建于 2026-11-12 且 0 粉丝，名下其余仓库仅 2/1/1 星而单一项目达 1008 星，符合其余仓库个位数星突然爆星的疑点。；⑦scrolltide/ai-studio-skill（554★ 47.4/day）：账号新建于 2026-11-23 且仅 13 粉丝，名下其余仓库仅 4/2/2 星而单一项目达 608 星，存在其余仓库个位数星突然爆星的疑点。。🆕 判定＝created_at 距今 14 天内：huashu-douyin-kit（1.1 天）、pixelcore（1.3 天）、rust-blender-mcp（1.5 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
+## 2026-12-04
+1. kelvinkn17/skills — 为 Claude Code 和 Codex 提供免费 3D 粒子与等距图标动画技能，快速生成动效。（127★ 3.3/day）
+🎯 今日趋势：近 72 小时的 150 个候选中硬规则剔除 149 个后仅余本项，聚焦 **Claude Code 与 Codex 的免费前端动效技能**。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 157 个日期段，比对 1,555 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 109 条、去重后 109 条，过了硬规则的不足 20 个，放宽到 72h（去重后共 150 条）。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 1 个。**代码硬规则剔除**：nhadaututtheky/neural-memory：名字或描述像破解 / 激活 / 外挂类诱饵；148 个 security_grade 为 unknown。**模型排除项**：无。**轻红旗**（保留）：kelvinkn17/skills：作者其余仓库仅 0–1 星且无 open issue，但账号建于 2020 年并有 5 个 fork 及独立站点。🆕 判定＝created_at 距今 14 天内：无。security_grade：入选 1 仓为 safe。表中 stars 为数据库快照。
+
+---
+
+## 2026-12-03
+1. AlexjComeau/marmalade — 🆕 追踪品牌在 AI 回答中的推荐率，低成本替代付费监测工具（78★ 24.4/day）
+2. poliucode/antigravity-codex-mcp — 🆕 运行本地 Codex MCP 服务，实时监控 Antigravity 多智能体编排状态（48★ 13.1/day）
+3. Krocean/PPHTML-BD — 🆕 将动态网页嵌入 PowerPoint 幻灯片，用智能体生成可交互演示文稿（97★ 8.6/day）
+4. Mingo07-dev/Clean_your_phone — 🆕 授权 AI 安全清理安卓预装应用并审查隐私，每步操作均可逆（21★ 7.1/day）
+5. JK-Ai-Era/octopi — 将轻量级智能体引擎嵌入自有产品，直接获得自主任务执行能力（126★ 0.7/day）
+6. mrlegendary25/slopstream — 打通不同 MCP 智能体的加密直连对话，告别人工跨助手复制粘贴（30★ 0.6/day）
+7. RightNow-AI/local-kimi — 加速本地部署 Kimi-Linear-48B 服务，提供兼容接口与客户端桥接（47★ 0.4/day）
+8. illien-dev/svipall — 提供免费本地搜索与网页抓取 MCP，把任意网页转为大模型可读 Markdown（24★ 0.3/day）
+9. muhammadbalawal/cisco-pt-mcp — 连接 AI 客户端操控 Cisco Packet Tracer，自动完成网络仿真拓扑实验（39★ 0.2/day）
+10. pardeike/GABS — 搭建游戏与 AI 智能体之间的桥接服务，实现自动化游戏交互控制（41★ 0.1/day）
+🎯 今日趋势：入选项目高度聚焦 **MCP 跨工具桥接** 与 **本地化工作流**，从智能体互连、网页抓取到控制网络仿真器和手机，都在把 AI 深度接入实际工具链。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 156 个日期段，比对 1,545 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 145 条；切回 48h 剩 106 条、去重后 106 条，过了硬规则的不足 20 个，放宽到 72h（去重后共 137 条）。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 20 个。**代码硬规则剔除**：nhadaututtheky/neural-memory：名字或描述像破解 / 激活 / 外挂类诱饵；rickhayashi296/codex-executor-luau：名字或描述像破解 / 激活 / 外挂类诱饵；fuseairflow57/codex-executor：名字或描述像破解 / 激活 / 外挂类诱饵；SaiFuller/windsurf-editor-session-manager-win64：名字或描述像破解 / 激活 / 外挂类诱饵；Bjorn364/supermaven-pro-session-manager-v2-x64：名字或描述像破解 / 激活 / 外挂类诱饵；forthsaddle/cursor-ide-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；oLarson908/roo-code-session-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；auk530/claude-code-cli-pro-reset：名字或描述像破解 / 激活 / 外挂类诱饵；pixel-jetty/tabnine-local-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；sable3581/claude-code-cli-windows-machine-id-reset：名字或描述像破解 / 激活 / 外挂类诱饵；jVance673/cline-vscode-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；walnut58/lovable-local-machine-id-reset：名字或描述像破解 / 激活 / 外挂类诱饵；orval66666-source/myasus-gemini-benefit-tool：仓库已删除或不可访问；105 个 security_grade 为 unknown。**模型排除项**：①QwenAudio/Qwen-Audio-Jev（115★ 35.3/day）：category 为 uncategorized，实为音频条件概率决策模型而非 AI 智能体技能或开发工具（velocity 35.3，live_stars 167）。；②zoefix/claude-manager（118★ 32.0/day）：主打单机多开 Claude 账号的独立指纹与网络出口隔离，有规避平台风控嫌疑（live_stars 150，forks 16）。；③StarKnightt/golden-line（84★ 23.3/day）：虽标为 claude-skill，实为用 Claude 生成的 WebGPU 3D 火车浏览器演示，与智能体技能无关（live_stars 238，forks 49）。；④moglearn/pronunciada（46★ 2.8/day）：组织刚建且为 0 粉、名下仅此 1 个仓库（owner_followers 0，owner_public_repos 1），符合刷星排查特征（live_stars 48）。；⑤dac-plane/dac-plane（36★ 0.7/day）：组织为 0 粉、其余仓库 0 星且本项目 36 星却有 0 个 fork（owner_followers 0，forks 0），疑似缺乏真实使用。；⑥pixgt-ai/awesome-ecommerce-ai-tools（22★ 0.2/day）：仅为电商 AI 视觉工具导航列表，并非智能体技能或可运行工具，且组织仅 3 粉（live_stars 22，owner_followers 3）。；⑦dotaiz/AI-ML（76★ 0.1/day）：仅为 AI/ML 笔记本与资源合集，且仓库建于 964.7 天前但组织建于 2026-10-03 仅 2 粉（live_stars 76，owner_followers 2）。。**轻红旗**（保留）：AlexjComeau/marmalade：作者其余仓库均为 0 星，但本项目有 10 个 fork、5 个 open issue 及 112 粉丝；poliucode/antigravity-codex-mcp：作者仅 2 粉丝且其余仓库最高 2 星，但本项目有 9 个 fork 和 2 个 open issue；Krocean/PPHTML-BD：作者仅 1 粉丝且其余仓库最高 1 星，但有 14 个 fork 和在线示例主页；Mingo07-dev/Clean_your_phone：作者仅 6 粉丝且其余仓库最高 9 星，但本项目有 11 个 fork 且账号建于 2019 年；JK-Ai-Era/octopi：作者仅 7 粉丝且其余仓库最高 1 星，但有 10 个 fork 和独立项目官网；mrlegendary25/slopstream：作者仅 3 粉丝且其余仓库均为 0 星，但有 3 个 fork 和独立主页。🆕 判定＝created_at 距今 14 天内：marmalade（3.2 天）、antigravity-codex-mcp（3.7 天）、PPHTML-BD（11.3 天）、Clean_your_phone（3.0 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
+## 2026-12-01
+1. mocasus/unprompted — 🆕 提供反模板化前端设计规范与 UI 自动检查，让 AI 告别千篇一律。（460★ 226.0/day）
+2. joeseesun/qiaomu-ui-learn-agy — 🆕 内置万余张设计图库与视觉风格预设，辅助 Vibe Coding 高效复刻交互界面。（151★ 107.2/day）
+3. wieslawsoltes/LeanUI — 🆕 提供经过 Lean 4 形式化验证的 UI 框架与 54 项 MCP 工具，构建可信的 Agent 界面。（30★ 15.5/day）
+4. atuinsh/atuin — 同步并检索命令行历史与 AI Agent 会话，跨设备无缝恢复工作流。（32758★ 14.6/day）
+5. lynote-ai/local-ai-note-taker — 录制本地会议并调用 Whisper 离线转录，无需机器人入场即可生成纪要。（205★ 10.7/day）
+6. SpectrAI-Initiative/InnoScale — 搭建面向科学创新的 AI 研究智能体，自动化推进科研探索与实验验证。（400★ 1.5/day）
+7. antgroup/ai-vision — 追踪智能体会话、模型消耗与记忆状态，基于 OpenTelemetry 实现自托管诊断。（26★ 1.4/day）
+8. JeffLi1993/open-growth-skills — 集成一站式增长运营 AI 技能集，自动化完成获客推广与增长分析任务。（60★ 1.2/day）
+9. localixai/localix-code — 统一管理多个编程智能体终端会话，随时恢复上下文并集成 Git 与浏览器。（37★ 1.2/day）
+10. illien-dev/quiron — 去除 Claude Code 与 Cursor 生成文本的 AI 腔，并对照人类写作基线量化评估。（69★ 1.0/day）
+🎯 今日趋势：新收录的优质项目明显从泛化对话转向 **AI 编程界面质检** 与 **Agent 会话恢复及可观测性**，同时补齐了会议、科研与增长等垂直工作流技能。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 155 个日期段，比对 1,535 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 99 条、去重后 97 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 27 个。**代码硬规则剔除**：rickhayashi296/codex-executor-luau：名字或描述像破解 / 激活 / 外挂类诱饵；fuseairflow57/codex-executor：名字或描述像破解 / 激活 / 外挂类诱饵；Bjorn364/supermaven-pro-session-manager-v2-x64：名字或描述像破解 / 激活 / 外挂类诱饵；SaiFuller/windsurf-editor-session-manager-win64：名字或描述像破解 / 激活 / 外挂类诱饵；forthsaddle/cursor-ide-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；oLarson908/roo-code-session-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；pixel-jetty/tabnine-local-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；auk530/claude-code-cli-pro-reset：名字或描述像破解 / 激活 / 外挂类诱饵；jVance673/cline-vscode-manager-x64：名字或描述像破解 / 激活 / 外挂类诱饵；sable3581/claude-code-cli-windows-machine-id-reset：名字或描述像破解 / 激活 / 外挂类诱饵；walnut58/lovable-local-machine-id-reset：名字或描述像破解 / 激活 / 外挂类诱饵；orval66666-source/myasus-gemini-benefit-tool：仓库已删除或不可访问；fierceauditorgrasp/claude-account-switcher：名字或描述像破解 / 激活 / 外挂类诱饵；ianhequn/agent-home-robot-hub：刷星嫌疑：173★ 却 0 个 fork；nhadaututtheky/neural-memory：名字或描述像破解 / 激活 / 外挂类诱饵；29 个 security_grade 为 unknown；2 个 security_grade 为 caution。**模型排除项**：①itsthecsguy/ratchet（268★ 76.0/day）：作者仅 12 粉且其余仓库最高仅 5★（[5, 3, 1]），该仓库却在 3.5 天内暴涨至 308★，符合刷星嫌疑。；②zoefix/claude-manager（118★ 48.1/day）：主打多账号独立指纹与网络出口沙箱，涉及规避平台风控，且 0 issue、作者仅 14 粉。；③StarKnightt/golden-line（84★ 35.4/day）：属于 Three.js 与 WebGPU 浏览器火车动画演示，并非 AI 智能体技能或开发工具。；④QwenAudio/Qwen-Audio-Jev（67★ 33.0/day）：category 为 uncategorized，属于音频决策机器学习模型仓库，并非智能体技能或工具。；⑤AlexjComeau/marmalade（52★ 26.4/day）：作者其余 11 个仓库均为 0★，该仓库却在 2 天内涨至 69★，符合其余仓库低星而单仓突爆的刷星特征。；⑥feng082/fengge-cad-su（24★ 10.9/day）：作者仅 5 粉、0 issue，且其余仓库最高仅 1★（[1, 0, 0]），存在刷星嫌疑。；⑦Krocean/PPHTML-BD（88★ 8.7/day）：作者仅 1 粉、0 issue，其余仓库最高仅 1★（[1, 0, 0]），该仓库却达 90★，存在刷星嫌疑。；⑧liyupi/codefather（9122★ 4.4/day）：属于程序员学习路线图与面试教程合集，并非 AI 智能体技能或 MCP 工具。；⑨moglearn/pronunciada（42★ 2.8/day）：所属组织为 0 粉且名下仅此 1 个仓库（其余仓库列表为空），符合刷星嫌疑且仅为发音评测模型。。**轻红旗**（保留）：mocasus/unprompted：484★ 但仅 3 fork 且 0 issue，不过作者另有 211★ 等多个正常项目；illien-dev/quiron：作者仅 3 粉且 0 issue，但有 5 fork 且另有 24★ 等正常项目。🆕 判定＝created_at 距今 14 天内：unprompted（2.0 天）、qiaomu-ui-learn-agy（1.4 天）、LeanUI（1.9 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
+## 2026-11-30
+1. rotejin/Keshin2D — 🆕 将单张角色插画转化为浏览器可动的 2D 虚拟形象与专属模型（184★ 38.4/day）
+2. Zazel-pixel/skeptical-investigator — 🆕 赋予 Claude Code 审慎核查与严谨调研能力，确保高压下数据结论稳定（33★ 23.6/day）
+3. Rain-dust/paper-vinyl — 🆕 驱动 AI 生成唱片折纸微缩场景与双轨提示词并渲染 Blender 短片（68★ 21.0/day）
+4. LunarXuan/paper-deconstruction — 🆕 逆向拆解目标期刊论文语料特征，编译可追溯写作素材与专属 Skill（25★ 8.0/day）
+5. AlphaGBM/alphagbm-trading-skills — 提供财报分析、事件归因、证据复核与交易日志的只读投研工作流（118★ 6.3/day）
+6. Zfinix/another — 镜像并操控安卓手机，在 Mac 上提供 CLI 与智能体 MCP 控制接口（838★ 3.4/day）
+7. digitalhobbit/assetcat — 索引并检索本地游戏资产库，用纯文本记录授权与 AI 来源溯源（75★ 3.4/day）
+8. AlphaGBM/investment-masters — 内置 15 种投资大师方法论框架，辅助智能体对比研究并审视历史公告（637★ 2.7/day）
+9. cyberxiaowan/cyber-xiaowan — 构建个人智能体轻量化外挂大脑，辅助梳理工作、写作与商业决策（334★ 2.3/day）
+10. marckohlbrugge/skills — 复用作者实战沉淀的 Rails 与产品设计技能包，适配主流编程智能体（732★ 2.1/day）
+🎯 今日趋势：智能体技能正从通用编程走向**垂直领域方法论沉淀**与**跨端跨媒介工作流**，把投研、拆论文、设计到设备控制都封装成可复用能力。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 154 个日期段，比对 1,525 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 140 条；切回 48h 剩 101 条、去重后 97 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 38 个。**代码硬规则剔除**：baran6117/codex-luau-workspace：名字或描述像破解 / 激活 / 外挂类诱饵；Matteo886/codex-luau-workspace：名字或描述像破解 / 激活 / 外挂类诱饵；SwapnaliKanade/trion-protocol：名字或描述像破解 / 激活 / 外挂类诱饵；runeBl4z3/seedance-2-5-api-sdk：刷星嫌疑：212★ 却 0 个 fork；mouhaa221/supoclip-gateway-whisper：刷星嫌疑：211★ 却 0 个 fork；Birubhai1964/interview-copilot：刷星嫌疑：211★ 却 0 个 fork；thebodytheory01-commits/final-round-ai-desktop：刷星嫌疑：211★ 却 0 个 fork；vikramkathole23/exasol-agent-skills：刷星嫌疑：210★ 却 0 个 fork；MathewJames044/ai-api-proxy：刷星嫌疑：214★ 却 0 个 fork；khushitheonexai-cloud/events-tracker：刷星嫌疑：209★ 却 0 个 fork；vaibhav-shinde07/ai-text-detector：刷星嫌疑：212★ 却 0 个 fork；hassaanua01-cpu/build-html-ppt-skill：刷星嫌疑：210★ 却 0 个 fork；1lamech/ai-image-generator-prompts：刷星嫌疑：211★ 却 0 个 fork；fierceauditorgrasp/claude-account-switcher：名字或描述像破解 / 激活 / 外挂类诱饵；ianhequn/agent-home-robot-hub：刷星嫌疑：173★ 却 0 个 fork；shamilton67/native-instruments-flesh：刷星嫌疑：账号 2026-11-22 才注册、0 粉，0 个 fork；Asuta/dsh-cdx-plus：刷星嫌疑：103★ 却 0 个 fork；4 个 security_grade 为 caution。**模型排除项**：①lumtekvn/lumreels（103★ 39.5/day）：作者仅1个粉丝且其余仓库全部为0星（[0,0,0]），此仓库2.6天内突增至143星且0个issue，存在刷星嫌疑；②zgx949/ai-pojia（1081★ 29.1/day）：内容主打「破甲」绕过模型限制，属于规避风控/破解类不推荐内容，且作者其余仓库最高仅23星却突爆1115星；③asdfaedfae/fade（4768★ 20.1/day）：作者元数据全部缺失（owner_type与粉丝数均为null）、用户名乱码且4769星下0个issue，仓库数据明显异常；④alchaincyf/flip-for-x（32★ 11.1/day）：category为uncategorized，功能是X平台帖子中英互译与屏蔽谩骂，与AI智能体技能或开发者工具无关；⑤pavelphillips/native-instruments-battery-4（36★ 8.0/day）：冒充付费音频软件 Native Instruments Battery 4 的Windows插件包（疑似恶意软件诱饵），且新账号仅2粉、114星下0个fork；⑥souzayuri12/native-instruments-form（34★ 7.5/day）：冒充付费音频软件 Native Instruments Form 的Windows插件包（疑似恶意软件诱饵），且新账号名下仅此1个仓库、110星下0个fork；⑦Ruigrigoriev/native-instruments-maschine-3（32★ 7.1/day）：冒充付费音频软件 Native Instruments Maschine 3 的Windows安装包（疑似恶意软件诱饵），且新账号其余仓库均0星、112星下0个fork；⑧naheel0/dev-skills（66★ 5.7/day）：作者其余仓库最高仅6星（[6,2,2]），本仓库71星下仅1个fork且0个issue，存在刷星嫌疑；⑨meka-im/google-trends-for-agent（26★ 5.4/day）：作者0粉丝且其余仓库全部为0星（[0,0,0]），本仓库70星下仅1个fork、0个issue，存在刷星嫌疑；⑩token-hunter/CrewVela（23★ 5.2/day）：作者名下仅有此1个公开仓库、粉丝仅3人且0个issue，缺乏其他正常项目作真实性佐证；11.stefanoginella/herdr-powertools（39★ 4.7/day）：描述空泛（仅写Herdr桌面应用工具集），未说明具体功能及与AI智能体的关联；12.liyupi/codefather（9122★ 4.5/day）：实际为编程学习路线图与面试笔记合集且描述堆砌SEO关键词，并非AI智能体技能或MCP工具；13.evanl666/chiefofstaff（122★ 3.4/day）：作者其余2个仓库均为0星（[0,0]），此仓库却突然涨至123星，符合其余仓库极低星而单个爆星的特征；14.lucas9801/solo（42★ 2.9/day）：作者0粉丝且其余仓库全部为0星（[0,0,0]），本仓库43星下仅1个fork且0个issue，存在刷星嫌疑；15.dryforge-ai/dryforge-plugin（452★ 2.5/day）：组织账号刚建（2026-11-29）、0粉丝且名下只有这1个仓库，符合可疑组织刷星特征。**轻红旗**（保留）：rotejin/Keshin2D：作者粉丝数为0，但名下有多个高星项目且本仓库有17个fork与3个issue。🆕 判定＝created_at 距今 14 天内：Keshin2D（4.8 天）、skeptical-investigator（1.4 天）、paper-vinyl（3.2 天）、paper-deconstruction（3.1 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-11-29
 1. sybil-solutions/inference-optimisation-skill — 🆕 持续优化本地 LLM 推理速度，全面提升解码吞吐并降低首字延迟（2909★ 232.2/day）
 2. Haruhi764/OmniSolidWorks-Skill — 🆕 驱动 SolidWorks 自动建模，生成参数化零件、装配体与工程图纸（61★ 35.7/day）

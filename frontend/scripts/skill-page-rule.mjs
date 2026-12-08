@@ -11,6 +11,7 @@ import { readFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { MIN_STARS_FOR_PAGE, admittedByReview } from "./shared-utils.mjs";
+import { isPinnedTopSkill } from "./pinned-top-skills.mjs";
 import { reviewedOnlyRepos } from "./scenario-kinds.mjs";
 
 const SCENARIOS_PATH = join(dirname(fileURLToPath(import.meta.url)), "scenario-keywords.json");
@@ -31,6 +32,6 @@ export function skillPageRule(scenarioDefs = readScenarioDefs()) {
   return (skill) => {
     const name = skill.repo_full_name || "";
     if (name.split("/").length !== 2) return false;
-    return (skill.stars || 0) >= MIN_STARS_FOR_PAGE || admitted.has(name.toLowerCase());
+    return (skill.stars || 0) >= MIN_STARS_FOR_PAGE || admitted.has(name.toLowerCase()) || isPinnedTopSkill(name);
   };
 }

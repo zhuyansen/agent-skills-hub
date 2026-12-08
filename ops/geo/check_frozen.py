@@ -3,7 +3,7 @@
 GIGALinks 实验（ops/geo/experiments.json 的 gigalinks-agentskillshub）要在 12-01、12-15、2027-01-01 复测，
 到那之前所有 /best/ 页、/、/zh/、/how-we-grade/、/analyzer/、/agent-skills-directories/、/daily/、/stats/、
 /blog/securing-117k-ai-skills/ 都不改。下面 FROZEN 是只生成这些页面的源文件；所有 SPA 页共用的首页壳
-frontend/index.html 也在里面。几种页面共用的生成器（generate-static-pages.mjs、shell-meta.mjs 等）不在名单里，
+frontend/index.html 也在里面，首页 Home.tsx 只给首页用的组件（以及首页赞助侧栏）也在里面。几种页面共用的生成器（generate-static-pages.mjs、shell-meta.mjs 等）不在名单里，
 改它们时自己确认冻结页的 HTML 没变。
 
 不算违规的：
@@ -47,6 +47,51 @@ FROZEN = (
     "frontend/public/stats/*",
     "frontend/public/stats-page.css",
     "frontend/public/blog/securing-117k-ai-skills/index.html",   # 只有英文版冻结
+    # 首页（/、/zh/）的组件，2026-12-01 加：Home.tsx 一路 import 下去、别的页面和脚本都不用的文件（共 42 个），
+    # 外加首页赞助侧栏 HomepageSponsorRails.tsx（/submit/ 也用它，但改它首页一定跟着变；b238fcd8 就是改了它没被拦下）。
+    "frontend/src/components/HomepageSponsorRails.tsx",
+    "frontend/src/components/AuditBox.tsx",
+    "frontend/src/components/CategoryFilter.tsx",
+    "frontend/src/components/CuratedCollections.tsx",
+    "frontend/src/components/DashboardStats.tsx",
+    "frontend/src/components/EcosystemNav.tsx",
+    "frontend/src/components/FAQSection.tsx",
+    "frontend/src/components/FilterSidebar.tsx",
+    "frontend/src/components/HallOfFame.tsx",
+    "frontend/src/components/HeroSection.tsx",
+    "frontend/src/components/HomePromoCards.tsx",
+    "frontend/src/components/HowItWorksSection.tsx",
+    "frontend/src/components/InstallCliSection.tsx",
+    "frontend/src/components/InstallGuide.tsx",
+    "frontend/src/components/LazySection.tsx",
+    "frontend/src/components/NewThisWeek.tsx",
+    "frontend/src/components/NewsletterSubscribe.tsx",
+    "frontend/src/components/PlatformRecommendations.tsx",
+    "frontend/src/components/ProblemSection.tsx",
+    "frontend/src/components/RecentlyUpdated.tsx",
+    "frontend/src/components/ScenarioTagCloud.tsx",
+    "frontend/src/components/ScenarioWorkflows.tsx",
+    "frontend/src/components/ScrollToTop.tsx",
+    "frontend/src/components/SearchAssistNotes.tsx",
+    "frontend/src/components/SearchBar.tsx",
+    "frontend/src/components/SkillDetailPanel.tsx",
+    "frontend/src/components/SkillTable.tsx",
+    "frontend/src/components/SkillWorkflows.tsx",
+    "frontend/src/components/SkillsMasters.tsx",
+    "frontend/src/components/SortControls.tsx",
+    "frontend/src/components/SubcategoryChips.tsx",
+    "frontend/src/components/TopRatedSection.tsx",
+    "frontend/src/components/TrendingSection.tsx",
+    "frontend/src/components/VerifiedOrganizations.tsx",
+    "frontend/src/components/ViewToggle.tsx",
+    "frontend/src/data/platforms.ts",
+    "frontend/src/hooks/useLandingData.ts",
+    "frontend/src/hooks/useQuickSearch.ts",
+    "frontend/src/hooks/useRecentSearches.ts",
+    "frontend/src/hooks/useUrlParams.ts",
+    "frontend/src/lib/quickSearchState.mjs",
+    "frontend/src/utils/ecosystem.ts",
+    "frontend/src/utils/subcategories.ts",
 )
 TESTS = ("*.test.mjs", "*.test.ts", "*.test.tsx")
 
@@ -92,6 +137,10 @@ def selftest() -> int:
     assert not violations([c(["frontend/scripts/generate-static-pages.mjs", "ops/geo/entity_edges.py"])], d)   # 共用生成器不在名单
     assert not violations([c(["frontend/scripts/scenario-kinds.json"], author="github-actions[bot]")], d)
     assert not violations([c(["frontend/index.html"], msg="fix: 法律要求下线一段 [frozen-ok]")], d)
+    assert violations([c(["frontend/src/components/HomepageSponsorRails.tsx"])], d)                 # 首页赞助侧栏（b238fcd8）
+    assert violations([c(["frontend/src/components/HeroSection.tsx", "frontend/src/hooks/useQuickSearch.ts"])], d)[0]["frozen"] == [
+        "frontend/src/components/HeroSection.tsx", "frontend/src/hooks/useQuickSearch.ts"]               # 只有首页用的组件
+    assert not violations([c(["frontend/src/components/SiteHeader.tsx", "frontend/src/components/SkillCard.tsx"])], d)   # 多页共用
     assert violations([c(["frontend/index.html"])], FROZEN_UNTIL) and not violations([c(["frontend/index.html"])], date(2027, 1, 2))
     print("自测通过")
     return 0

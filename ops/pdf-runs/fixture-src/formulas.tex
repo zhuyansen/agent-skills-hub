@@ -1,0 +1,38 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx,array,multirow,multicol,fancyhdr,footmisc}
+\setCJKmainfont{NotoSerifCJK-Regular.ttc}[Path=FONT_DIR/, FontIndex=2, BoldFont=NotoSerifCJK-Bold.ttc, BoldFeatures={FontIndex=2}]
+\setCJKsansfont{NotoSansCJK-Regular.ttc}[Path=FONT_DIR/, FontIndex=2, BoldFont=NotoSansCJK-Bold.ttc, BoldFeatures={FontIndex=2}]
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
+\pagestyle{empty}
+\begin{document}
+\section*{附录 A\quad 调度模型中用到的公式}
+下面列出调度模型中用到的五个公式，编号与正文一致。
+
+一元二次方程 $ax^2+bx+c=0$ 的两个根：
+\begin{equation}
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+\end{equation}
+
+前 $n$ 个正整数的平方和：
+\begin{equation}
+\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}
+\end{equation}
+
+各时段调度权重用 softmax 计算：
+\begin{equation}
+\sigma(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}
+\end{equation}
+
+电池荷电状态（SOC）按安时积分估算，其中 $\eta$ 为库仑效率，$C_n$ 为额定容量：
+\begin{equation}
+\mathrm{SOC}(t) = \mathrm{SOC}(t_0) - \frac{1}{C_n} \int_{t_0}^{t} \eta \, I(\tau) \, \mathrm{d}\tau
+\end{equation}
+
+充放电功率的分段计价函数：
+\begin{equation}
+f(x) = \begin{cases} x^2, & x \geq 0 \\ -x, & x < 0 \end{cases}
+\end{equation}
+
+\end{document}

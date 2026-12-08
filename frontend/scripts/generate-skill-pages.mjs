@@ -25,14 +25,18 @@
 import { installCommands, installSectionHtml } from "./skill-install.mjs";
 import { skillPageRule } from "./skill-page-rule.mjs";
 import { testedEntries, testedHtml, testedMeta } from "./skill-tested.mjs";
+import { spotlightHtml } from "./skill-spotlight.mjs";
 import { guidesHtml, guidesIndex, guidesMeta } from "./skill-guides.mjs";
 import { catalogCounts, homeCountTexts, stampCatalogCounts, stampHomeCounts } from "./home-counts.mjs";
 import { homeListsHtml, stampHomeLists } from "./home-lists.mjs";
 import { skillPageLang, skillCopy, flagName, findingText } from "./skill-page-copy.mjs";
 import { SKILL_LINKS, buildDay, firstPicks, linkRing, randomPicks, recentByCategory } from "./related-links.mjs";
 import { browseFooter, relatedMeta, skillLinkBlocks } from "./related-links-html.mjs";
-import { skillTitle, headingClause, brandedHeading, skillDescription, fallbackTitle, TITLE_FALLBACK, DESCRIPTION_LIMIT } from "../src/lib/skillMeta.mjs";
+import { categoryMonetizationHtml } from "./category-partners.mjs";
+import { skillPageTitle, skillPageDescription, headingClause, brandedHeading, fallbackTitle, TITLE_FALLBACK, DESCRIPTION_LIMIT } from "../src/lib/skillMeta.mjs";
+import { comparisonsForRepo, comparisonsForCategory } from "../src/data/comparisonLinks.mjs";
 import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
+import { SHELL_CLOSE, THEME_SCRIPT, shellOpen } from "../src/lib/ssrShell.mjs";
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -189,11 +193,25 @@ function findAlternatives(skill, categoryIndex, topicIndex, limit = 6) {
 
 /* ── build HTML for one skill ──────────────────── */
 
-/** How many repos with a page share a name and description (filled in main()). */
+/** How many repos with a page share a rendered meta description (filled in main()). */
 const SHARED_DESCRIPTION = new Map();
-// Two pages collide when their meta descriptions would read the same: same repo name, and a
-// description that is equal, missing, or only differs past the cut at DESCRIPTION_LIMIT.
-const descriptionKey = (name, d) => skillDescription(name || "", d || "");
+const skillDescMeta = (skill, installs) => ({
+  grade: skill.security_grade,
+  quality: skill.quality_score,
+  score: skill.score,
+  hasInstall: installs.length > 0,
+});
+// Two pages collide when their meta descriptions would read the same: same display name,
+// grade/quality, and a description that is equal, missing, or only differs past DESCRIPTION_LIMIT.
+const descriptionKey = (skill) => {
+  const installs = skill.repo_status === "gone" ? [] : skill.install_commands || [];
+  return skillPageDescription(
+    displayName(skill.repo_full_name || "", skill.repo_name || ""),
+    skill.description || "",
+    installs,
+    skillDescMeta(skill, installs),
+  );
+};
 
 /**
  * The recently-added and random links of one page: indexable pages only, never the page itself
@@ -298,7 +316,8 @@ function buildSkillHtml(skill, assetTags, compositions, skillById, categoryIndex
   // 2026-10-18: the part that varies is the repo's own description (skillMeta.mjs),
   // the same function the React page uses for its <title>. Deleted repos keep the old
   // title: /skill/Manavarya09/design-extract/ earns its CTR with it.
-  const title = isGone ? fallbackTitle(repo_full_name) : skillTitle(repo_full_name, repo_name, description);
+  const serpMeta = { grade: security_grade, quality: quality_score, score };
+  const title = isGone ? fallbackTitle(repo_full_name) : skillPageTitle(repo_full_name, repo_name, description, serpMeta);
   const h1Clause = isGone ? "" : headingClause(repo_name, description);
   // A repo named "skills" or "mcp" is headed by its brand: "Remotion Skills (remotion-dev/skills)".
   const h1Branded = isGone ? null : brandedHeading(repo_full_name, repo_name, description);
@@ -372,14 +391,13 @@ function buildSkillHtml(skill, assetTags, compositions, skillById, categoryIndex
   // deleted repos shared one description (OpenSEO audit 2026-11-19). The name goes first.
   let metaDesc = isGone ? truncate(`${repo_full_name}: ${verdict}`, LIMIT - 3) : "";
   if (isGone && metaDesc.length + clause.length <= LIMIT) metaDesc += clause;
-  const descMeta = { grade: security_grade, quality: quality_score };
-  if (!isGone) metaDesc = skillDescription(displayName(repo_full_name, repo_name), description, installs, descMeta);
+  if (!isGone) metaDesc = skillPageDescription(displayName(repo_full_name, repo_name), description, installs, serpMeta);
   // Copies of a repo keep its name and description word for word, so their pages had the same
   // meta description (OpenSEO audit 2026-11-19: anthropics/claude-code and two copies). Which
   // one is the original cannot be told from stars (clone campaigns buy them), so every page in
   // such a group names its owner instead of the bare repo name.
-  if (!isGone && (SHARED_DESCRIPTION.get(descriptionKey(repo_name, description)) || 0) > 1) {
-    metaDesc = skillDescription(repo_full_name, description, installs, descMeta);
+  if (!isGone && (SHARED_DESCRIPTION.get(descriptionKey(skill)) || 0) > 1) {
+    metaDesc = skillPageDescription(repo_full_name, description, installs, serpMeta);
   }
 
   // README excerpt: a short summary below our own data (see the file header)
@@ -576,13 +594,14 @@ ${breadcrumbLd}
 
   <link rel="preconnect" href="https://vknzzecmzsfmohglpfgm.supabase.co" />
   <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
+  ${THEME_SCRIPT}
   ${scriptTags.join("\n  ")}
   ${linkTags.join("\n  ")}
 </head>
 <body>
   <div id="root">
     <!-- Static SEO content — replaced by React on hydration -->
-    <div style="max-width:800px;margin:40px auto;font-family:system-ui,-apple-system,sans-serif;padding:0 20px;color:#1e293b">
+    ${shellOpen("skill")}
       <!-- Breadcrumb -->
       <nav style="font-size:13px;color:#64748b;margin-bottom:16px">
         <a href="/" style="color:#4f46e5;text-decoration:none">${c.home}</a>
@@ -617,6 +636,7 @@ ${breadcrumbLd}
       ${installSectionHtml(repo_name, installs, hasAudit ? auditUrl : null, lang)}
       ${verdictBlock}
       ${testedHtml(tested, lang)}
+      ${isGone ? "" : spotlightHtml(repo_full_name, lang)}
       <!--sub-skills: generate-sub-skill-pages.mjs puts this repository's skill list here-->
 
       <!-- Topics -->
@@ -636,6 +656,19 @@ ${breadcrumbLd}
         <p style="line-height:1.6;color:#475569">${esc(excerpt)}</p>
       </section>
 
+      <!-- Head-to-Head Comparisons -->
+      ${(() => {
+        const pairs = isGone ? [] : comparisonsForRepo(repo_full_name);
+        if (!pairs.length) return "";
+        const heading = lang === "zh" ? "正面对比评测" : "Head-to-Head Comparisons";
+        const allLabel = lang === "zh" ? "查看全部对比 →" : "All comparisons →";
+        const items = pairs.map((p) => `<a href="/compare/${esc(p.slug)}/" style="display:inline-block;padding:6px 12px;margin:0 8px 8px 0;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500">${esc(lang === "zh" ? p.labelZh : p.labelEn)} &rarr;</a>`).join("\n        ");
+        return `<section style="margin:20px 0">
+        <h2 style="font-size:18px;color:#1e293b;margin-bottom:8px">${heading}</h2>
+        <div>${items}<a href="/compare/" style="display:inline-block;padding:6px 10px;color:#4f46e5;text-decoration:none;font-size:13px">${allLabel}</a></div>
+      </section>`;
+      })()}
+
       <!-- Compatible Skills -->
       ${compsHtml}
 
@@ -650,6 +683,9 @@ ${breadcrumbLd}
 
       <!-- Recently added + a daily random selection (related-links.mjs) -->
       ${skillLinkBlocks(rotating, c, catText)}
+
+      <!-- Category-matched SaaS/AI partner stack & featured sponsor slot -->
+      ${categoryMonetizationHtml({ slug: skill.repo_full_name, category, text: [skill.repo_name, skill.description, ...(parseJsonArray(skill.topics) || [])].filter(Boolean).join(" "), lang })}
 
       <!-- Trust / methodology (E-E-A-T: how the grade is made, who is responsible) -->
       ${trustBlock(lang)}
@@ -672,7 +708,7 @@ ${breadcrumbLd}
         <a href="/category/${esc(category)}/" style="display:inline-block;padding:8px 20px;background:#f0f0ff;color:#4f46e5;border-radius:8px;text-decoration:none;font-size:14px">${c.browseCat(catText)}</a>
       </div>
       ${browseFooter([c.browseAll, c.browseAudits])}
-    </div>
+    ${SHELL_CLOSE}
   </div>
   <noscript>
     <p style="text-align:center;padding:20px">${c.noscript}</p>
@@ -801,12 +837,13 @@ ${breadcrumbLd}
   </script>
 
   <link rel="preconnect" href="https://vknzzecmzsfmohglpfgm.supabase.co" />
+  ${THEME_SCRIPT}
   ${scriptTags.join("\n  ")}
   ${linkTags.join("\n  ")}
 </head>
 <body>
   <div id="root">
-    <div style="max-width:900px;margin:40px auto;font-family:system-ui,-apple-system,sans-serif;padding:0 20px;color:#1e293b">
+    ${shellOpen("category")}
       <nav style="font-size:13px;color:#64748b;margin-bottom:16px">
         <a href="/" style="color:#4f46e5;text-decoration:none">Home</a>
         <span style="margin:0 6px">&gt;</span>
@@ -827,6 +864,18 @@ ${breadcrumbLd}
         ${otherCats}
       </div>
 
+      ${(() => {
+        const pairs = comparisonsForCategory(catSlug);
+        if (!pairs.length) return "";
+        const chips = pairs.map((p) => `<a href="/compare/${esc(p.slug)}/" style="display:inline-block;padding:5px 12px;margin:0 8px 8px 0;background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe;border-radius:8px;text-decoration:none;font-size:13px;font-weight:500">${esc(p.labelEn)} &rarr;</a>`).join("\n        ");
+        return `<section style="margin:0 0 24px">
+        <h2 style="font-size:16px;color:#1e293b;margin:0 0 8px">Head-to-Head Comparisons</h2>
+        <div>${chips}<a href="/compare/" style="display:inline-block;padding:5px 10px;color:#4f46e5;text-decoration:none;font-size:13px">All comparisons &rarr;</a></div>
+      </section>`;
+      })()}
+
+      ${categoryMonetizationHtml({ slug: catSlug, category: catSlug, text: catLabel, lang: "en" })}
+
       <table style="width:100%;border-collapse:collapse">
         <thead>
           <tr style="border-bottom:2px solid #e2e8f0;text-align:left">
@@ -845,7 +894,7 @@ ${breadcrumbLd}
         <a href="/" style="display:inline-block;padding:10px 24px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-size:14px">Explore All Skills on Agent Skills Hub</a>
       </div>
       ${browseFooter(["Every skill page, A–Z", "Every security audit, A–Z"])}
-    </div>
+    ${SHELL_CLOSE}
   </div>
   <noscript>
     <p style="text-align:center;padding:20px">Enable JavaScript for the full interactive experience.</p>
@@ -925,8 +974,9 @@ async function main() {
   const hasPage = skillPageRule(scenarioDefs);
 
   for (const s of skills) {
-    const k = descriptionKey(s.repo_name, s.description);
-    if (hasPage(s)) SHARED_DESCRIPTION.set(k, (SHARED_DESCRIPTION.get(k) || 0) + 1);
+    if (s.repo_status === "gone" || !hasPage(s)) continue;
+    const k = descriptionKey(s);
+    SHARED_DESCRIPTION.set(k, (SHARED_DESCRIPTION.get(k) || 0) + 1);
   }
 
   // The pool the recently-added and random blocks draw from: pages this run writes without noindex.

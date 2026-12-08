@@ -47,7 +47,7 @@ test("the zh title falls back to the English one", () => {
 test("the static line shows the page's language and escapes titles", () => {
   const guides = [{ slug: "a", title: "A & B", titleZh: "甲" }];
   assert.match(guidesHtml(guides, "en", "Featured in:"), /Featured in: <a href="\/best\/a\/"[^>]*>A &amp; B<\/a>/);
-  assert.match(guidesHtml(guides, "zh", "入选精选页："), />甲<\/a>/);
+  assert.match(guidesHtml(guides, "zh", "入选精选页："), /href="\/best\/a\/zh\/"[^>]*>甲<\/a>/);
   assert.equal(guidesHtml([], "en", "Featured in:"), "");
 });
 

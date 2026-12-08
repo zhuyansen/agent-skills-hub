@@ -1,0 +1,12 @@
+# PDF benchmark. Each candidate installs its PDF-specific dependencies in a fresh container.
+FROM pptrun:1
+USER root
+RUN npm uninstall -g @anthropic-ai/claude-code \
+    && npm install -g @openai/codex@0.166.0 \
+    && apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pipx \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip3 install --break-system-packages uv
+USER runner
+RUN mkdir -m 700 /home/runner/.codex
+ENV PATH=/home/runner/.local/bin:$PATH

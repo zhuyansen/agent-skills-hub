@@ -1,12 +1,15 @@
 """Estimate token consumption for skills."""
 import logging
 
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.models.skill import Skill
-from app.services.skill_batches import commit_batch, skill_batches
+from app.services.skill_batches import bulk_update_skills, commit_batch, skill_batches
 
 logger = logging.getLogger(__name__)
+
+TOKEN_COLUMNS = (("estimated_tokens", "INTEGER"),)
 
 # Claude 200K context window
 CLAUDE_CONTEXT_WINDOW = 200_000
@@ -46,10 +49,20 @@ class TokenEstimator:
                      repo_names: list[str] | None = None) -> int:
         """Estimate tokens for skills. If repo_names given, only those."""
         seen = count = 0
+        use_bulk = hasattr(db, "execute")
         for batch in skill_batches(db, repo_names, batch_size):
-            for skill in batch:
-                skill.estimated_tokens = self._estimate(skill)
             seen += len(batch)
+            if use_bulk:
+                rows = [{"id": skill.id, "estimated_tokens": self._estimate(skill)} for skill in batch]
+                try:
+                    bulk_update_skills(db, TOKEN_COLUMNS, rows)
+                except SQLAlchemyError as exc:
+                    logger.error("Token estimation: batch at %d failed: %s", seen, exc)
+                    db.rollback()
+                    continue
+            else:
+                for skill in batch:
+                    skill.estimated_tokens = self._estimate(skill)
             if commit_batch(db, "Token estimation", seen):
                 count += len(batch)
         logger.info("Token estimation: %d skills", count)

@@ -14,10 +14,22 @@ import { esc } from "./shared-utils.mjs";
 // No repo was on more than three guides when this was written; the cap keeps the line short.
 const MAX_GUIDES = 3;
 
-// High-traffic archived/deleted repos linked to their relevant /best/ guide without
-// adding them into the guide's own repo list (keeps frozen /best/ pages untouched).
+// High-traffic repos linked to their relevant /best/ guide so their /skill/ page
+// carries upward guide links without bloating unrelated reviewed guide lists.
 const EXTRA_GUIDES = {
   "bodila51/gtavi-claudecode": ["claude-video-skills"],
+  "ethanplusai/sellbird": ["codex-skills"],
+  "openfilm/openfilm": ["claude-video-skills"],
+  "trycompai/crm": ["claude-code-skills", "multi-agent"],
+  "jakeschincariol/day-trader-skill": ["claude-code-skills"],
+  "zju-real/easel": ["content-syndication"],
+  "deadinternetstudios/100x-engineer-skill": ["claude-code-skills", "codex-skills"],
+  "qianyiai/kurocat": ["cli-tools"],
+  "heartleo/zlib": ["knowledge-base"],
+  "alexgreensh/anidoodle": ["animation-skills"],
+  "whitebr1ck/agy-powertools": ["skill-management-tools"],
+  "nexu-io/opengame": ["3d-mcp"],
+  "chaseai-yt/claudex-loop": ["code-review", "claude-code-skills"],
 };
 
 function guideOf(sc, zh) {
@@ -62,8 +74,9 @@ export function guidesIndex(scenarios, kinds, zh = {}) {
 /** The static line in the page's language; "" when no guide lists the skill. */
 export function guidesHtml(guides, lang, label) {
   if (!guides.length) return "";
+  const suffix = lang === "zh" ? "zh/" : "";
   const links = guides.slice(0, MAX_GUIDES).map((g) =>
-    `<a href="/best/${esc(g.slug)}/" style="color:#4f46e5;text-decoration:none">${esc(lang === "zh" ? g.titleZh : g.title)}</a>`);
+    `<a href="/best/${esc(g.slug)}/${suffix}" style="color:#4f46e5;text-decoration:none">${esc(lang === "zh" ? g.titleZh : g.title)}</a>`);
   return `<p style="margin:0 0 16px;font-size:14px;color:#475569">
         ${label} ${links.join(" &middot; ")}
       </p>`;

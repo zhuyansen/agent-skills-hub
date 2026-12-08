@@ -15,7 +15,8 @@ import { InstallCommand } from "../components/InstallCommand";
 import { RepoSubSkills } from "../components/SubSkillList";
 import { TestedByUs } from "../components/TestedByUs";
 import { FeaturedInGuides } from "../components/FeaturedInGuides";
-import { skillTitle, skillDescription, fallbackTitle } from "../lib/skillMeta.mjs";
+import { SkillComparisons } from "../components/SkillComparisons";
+import { skillPageTitle, skillPageDescription, fallbackTitle } from "../lib/skillMeta.mjs";
 import { displayName } from "../lib/repoBrand.mjs";
 import { goneCopy, matchGoneGuide } from "../lib/goneRepo.mjs";
 import {
@@ -30,16 +31,33 @@ import { BadgeEmbed } from "../components/BadgeEmbed";
 import { FavoriteButton } from "../components/FavoriteButton";
 import { ShareButtons } from "../components/ShareButtons";
 import { SiteHeader } from "../components/SiteHeader";
+import { StaticShell } from "../components/StaticShell";
+import { isSsrShell } from "../lib/ssrShell.mjs";
 import { SiteFooter } from "../components/SiteFooter";
 import { ComboRecommendation } from "../components/ComboRecommendation";
 import { RelatedSkills } from "../components/RelatedSkills";
 import { RotatingLinks } from "../components/RotatingLinks";
+import { CategoryMonetizationStrip } from "../components/CategoryMonetizationStrip";
 import { VerifiedBadge } from "../components/VerifiedBadge";
 import { ContactCreatorModal } from "../components/ContactCreatorModal";
 import {
   getVerifiedCreator,
   isVerifiedCreator,
 } from "../data/verifiedCreators";
+
+/**
+ * The pre-rendered page's content under the app's header, on the page's own background, so
+ * the header and the content stay where they are when the live page replaces this.
+ */
+function StaticPage({ shell, label }: { shell: string; label: string }) {
+  if (!isSsrShell(shell)) return <div dangerouslySetInnerHTML={{ __html: shell }} />;
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+      <SiteHeader breadcrumb={[{ label }]} />
+      <StaticShell html={shell} />
+    </div>
+  );
+}
 
 export function SkillDetailPage() {
   const { lang, t } = useI18n();
@@ -84,7 +102,7 @@ export function SkillDetailPage() {
             </Helmet>
           )}
           <div className="fixed top-0 left-0 right-0 h-0.5 bg-indigo-500/70 animate-pulse z-50" />
-          <div dangerouslySetInnerHTML={{ __html: shell }} />
+          <StaticPage shell={shell} label={repo ?? "..."} />
         </>
       );
     }
@@ -117,7 +135,7 @@ export function SkillDetailPage() {
               <meta name="description" content={description} />
             </Helmet>
           )}
-          <div dangerouslySetInnerHTML={{ __html: shell }} />
+          <StaticPage shell={shell} label={repo ?? "..."} />
         </>
       );
     }
@@ -177,16 +195,23 @@ export function SkillDetailPage() {
   // Google renders this page, so these are what it indexes; deleted repos keep the old
   // title on both. On a direct load the description is the static page's own (it has the
   // install command found in the README); after a client-side hop it is rebuilt without it.
+  const serpMeta = {
+    grade: detail.security_grade,
+    quality: detail.quality_score,
+    score: detail.score,
+  };
   const pageTitle =
     detail.repo_status === "gone"
       ? fallbackTitle(detail.repo_full_name)
-      : skillTitle(detail.repo_full_name, detail.repo_name, detail.description);
+      : skillPageTitle(detail.repo_full_name, detail.repo_name, detail.description, serpMeta);
   const metaDescription =
     prerenderedDescription() ??
-    skillDescription(displayName(detail.repo_full_name, detail.repo_name), detail.description, [], {
-      grade: detail.security_grade,
-      quality: detail.quality_score,
-    });
+    skillPageDescription(
+      displayName(detail.repo_full_name, detail.repo_name),
+      detail.description,
+      [],
+      serpMeta,
+    );
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
@@ -259,8 +284,9 @@ export function SkillDetailPage() {
               </div>
               <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">
                 {displayName(detail.repo_full_name, detail.repo_name)}
-                <span className="text-base font-normal text-gray-400 dark:text-gray-500 ml-2">
-                  — {detail.category} by {detail.author_name}
+                <span className="block sm:inline text-base font-normal text-gray-400 dark:text-gray-500 sm:ml-2">
+                  <span className="hidden sm:inline">— </span>
+                  {detail.category} by {detail.author_name}
                 </span>
               </h1>
               {detail.description && (
@@ -270,10 +296,16 @@ export function SkillDetailPage() {
               )}
 
               {/* Metadata badges */}
-              <div className="flex flex-wrap gap-2 mb-4">
-                <span className="px-2.5 py-1 text-xs rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800">
-                  {detail.category}
-                </span>
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                {/* A link: visitors click this badge to see the category (it did nothing). */}
+                {detail.category && (
+                  <Link
+                    to={`/category/${detail.category}/`}
+                    className="px-2.5 py-1 text-xs rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-800 hover:border-indigo-300 dark:hover:border-indigo-600 transition-colors"
+                  >
+                    {detail.category}
+                  </Link>
+                )}
                 <ProjectTypeBadge type={detail.project_type} />
                 {detail.language && (
                   <span className="px-2.5 py-1 text-xs rounded-full bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-100 dark:border-gray-700">
@@ -522,6 +554,11 @@ export function SkillDetailPage() {
           </div>
         </div>
 
+        {/* Head-to-Head Comparisons */}
+        {detail.repo_status !== "gone" && (
+          <SkillComparisons repoFullName={detail.repo_full_name} />
+        )}
+
         {/* Combo Recommendations */}
         <ComboRecommendation
           currentSkill={{
@@ -573,6 +610,13 @@ export function SkillDetailPage() {
           </div>
           );
         })()}
+
+        <CategoryMonetizationStrip
+          contextKey={detail.repo_full_name}
+          category={detail.category}
+          text={[detail.repo_name, detail.description, ...(detail.topics ?? [])].filter(Boolean).join(" ")}
+          pageType="skill"
+        />
 
         {/* Related Skills (same category) */}
         <RelatedSkills

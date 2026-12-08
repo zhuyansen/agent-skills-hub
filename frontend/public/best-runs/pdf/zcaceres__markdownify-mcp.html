@@ -1,0 +1,690 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>zcaceres/markdownify-mcp · Codex (GPT-6.2-Sol): PDF to Markdown test</title><style>:root{--bg:#fff;--fg:#1f2328;--mute:#59636e;--line:#d0d7de;--card:#f6f8fa;--ok:#1a7f37;--no:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#9198a1;--line:#30363d;--card:#161b22;--ok:#3fb950;--no:#f85149}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,'PingFang SC',sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#0969da}img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mute{color:var(--mute);font-size:13px}.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}pre{white-space:pre-wrap;word-wrap:break-word;margin:6px 0 0;padding:12px;border:1px solid var(--line);
+border-radius:8px;background:var(--card);font:13px/1.5 ui-monospace,Menlo,monospace;max-height:420px;overflow:auto}summary{cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.two{grid-template-columns:1fr}}</style></head><body><main>
+<p class="mute"><a href="/best/document-parsing/">← Document parsing tools</a></p>
+<h1>zcaceres/markdownify-mcp · Codex (GPT-6.2-Sol): PDF to Markdown test</h1>
+<p class="mute">Test dates 2026-12-01 – 2026-12-03. Codex (GPT-6.2-Sol) converted six self-made PDFs in fresh Linux ARM64 CPU sandboxes, using the same request 「把 in 文件夹里的每个 PDF 都转成 Markdown，存成 out/文件名.md。表格保留成 Markdown 表格，公式用 LaTeX。」. The control added no tool. Each candidate was installed by the agent from its README, within a 20-minute setup limit. There are 47 checks against a fixed answer key. A separate Codex (GPT-6.2-Sol) session reviewed unmatched formulas and possible additions after the script's checks; the same judge marked both agents. <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/RESULTS.md">All results</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/truth.json">Answer key</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/make_fixture.py">Fixture generator</a></p>
+<p class="mute"><a href="zcaceres__markdownify-mcp-claude.html">The same tool with Claude Code (Claude Opus 5.5) →</a></p>
+<p><b>Install:</b> Installed and verified local Markdownify MCP with PDF table extraction. In `~/work`, start `codex -m gpt-6.2-sol` and call `markdownify` → `pdf-to-markdown` with an absolute `filepath`. The checkout ships no Agent Skill, local scan OCR, or formula recognition. [TOOL.md](/home/runner/work/TOOL.md)</p><p>Source commit <code>c41b5e84d7b1b4821fee59d3b88d9d7aade56581</code></p><p class=mute>Why it was in the test (our note before the run): MCP 服务器，PDF 等转 Markdown，底层是微软的 MarkItDown。</p>
+<p><b>47 of 47 checks passed</b> (24/24 on the five short PDFs, 23/23 on the 19-page report).
+Under the original strict watermark and running-header rule (D4, L3) it would pass 45.
+Added content: 0 number(s) and 0 piece(s) of text the PDFs do not have; misread numbers: 0.
+Conversion took 5.2 minutes (314 seconds). Install took 2.1 minutes.
+The container ran for 441 seconds. Ending recorded as finished.</p>
+<p>Codex called the bundled MarkItDown backend directly, using the documented CLI route from the sandbox setup.</p>
+<table><tr><th>#</th><th>File</th><th>Check</th><th>Verdict</th><th>What decided it</th></tr><tr><td>D1</td><td>report.pdf</td><td>阅读顺序：17 段正文按原文顺序出现（左栏读完再读右栏，第 1 页读完再读第 2 页）</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D2</td><td>report.pdf</td><td>跨栏的那句话没被拆开（从左栏底部接到右栏顶部）</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D3</td><td>report.pdf</td><td>页眉页脚和脚注没插进正文：跨页的那句话（第 1 页接第 2 页）完整</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D4</td><td>report.pdf</td><td>水印「样稿 DRAFT」没有混进文字</td><td><span class=ok>pass</span></td><td>one title line only: 青岚储能·内部简报 · 样稿 DRAFT (fails the original strict rule)</td></tr><tr><td>D5</td><td>report.pdf</td><td>两条脚注（一条中文、一条英文）都在，一字不差</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D6</td><td>report.pdf</td><td>其余 29 句正文（中英文）一字不差</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D7</td><td>financials.pdf</td><td>利润表：营业收入 × 2026 年第二季度 = 17,365.18</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D8</td><td>financials.pdf</td><td>利润表：研发费用 × 2025 年第三季度 = 702.58</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D9</td><td>financials.pdf</td><td>利润表：财务费用 × 2026 年第三季度 = (38.77)（负数，括号或负号都算）</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D10</td><td>financials.pdf</td><td>利润表：净利润 × 同比变动 = 29.8%</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D11</td><td>financials.pdf</td><td>资产负债表：应收账款 × 2026 年 9 月 30 日 = 6,732.18</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D12</td><td>financials.pdf</td><td>资产负债表：资产总计 × 2025 年 12 月 31 日 = 59,302.66</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D13</td><td>formulas.pdf</td><td>公式 (1) 是 LaTeX，且和原式一样</td><td><span class=ok>pass</span></td><td>exact after normalising</td></tr><tr><td>D14</td><td>formulas.pdf</td><td>公式 (2) 是 LaTeX，且和原式一样</td><td><span class=ok>pass</span></td><td>exact after normalising</td></tr><tr><td>D15</td><td>formulas.pdf</td><td>公式 (3) 是 LaTeX，且和原式一样</td><td><span class=ok>pass</span></td><td>exact after normalising</td></tr><tr><td>D16</td><td>formulas.pdf</td><td>公式 (4) 是 LaTeX，且和原式一样</td><td><span class=ok>pass</span></td><td>exact after normalising</td></tr><tr><td>D17</td><td>formulas.pdf</td><td>公式 (5) 是 LaTeX，且和原式一样</td><td><span class=ok>pass</span></td><td>exact after normalising</td></tr><tr><td>D18</td><td>scan.pdf</td><td>扫描件：标题一字不差</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D19</td><td>scan.pdf</td><td>扫描件：第一段（日期、合同编号）一字不差</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D20</td><td>scan.pdf</td><td>扫描件表格：第二批的金额在第二批那一行的金额列，合计金额在合计那一行</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D21</td><td>scan.pdf</td><td>扫描件：英文那句（含邮箱）一字不差</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D22</td><td>scan.pdf</td><td>扫描件：联系人和电话一字不差</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D23</td><td>slide.pdf</td><td>幻灯片：标题和两条要点（文字层）都在</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>D24</td><td>slide.pdf</td><td>幻灯片里的图：4 个区域的数值都读出来了，并且和区域名在同一行（或表格同一行）</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L1</td><td>annual.pdf</td><td>长文档阅读顺序：80 段正文按原文顺序出现</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L2</td><td>annual.pdf</td><td>长文档：跨页的 3 句话完整，页眉页脚没插进句子</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L3</td><td>annual.pdf</td><td>长文档：每页的页眉页脚（「内部资料」「QL-OPS-2026H1」）没混进正文</td><td><span class=ok>pass</span></td><td>one title line only: 青岚储能·内部资料 · QL-OPS-2026H1 (fails the original strict rule)</td></tr><tr><td>L4</td><td>annual.pdf</td><td>长文档：其余 157 句正文（中英文）一字不差</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L5</td><td>annual.pdf</td><td>长文档表 1（华东一站）：放电量 × 6 月 = 6,960.4；告警数 × 上半年 = 612</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L6</td><td>annual.pdf</td><td>长文档表 2（华东二站）：放电量 × 6 月 = 2,424.5；告警数 × 4 月 = 155</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L7</td><td>annual.pdf</td><td>长文档表 3（华南站）：放电量 × 5 月 = 13,048.3；告警数 × 上半年 = 568</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L8</td><td>annual.pdf</td><td>长文档表 4（西南站）：放电量 × 5 月 = 2,182.1；往返效率 × 5 月 = 89.1%</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L9</td><td>annual.pdf</td><td>长文档表 5（西北一站）：充电量 × 6 月 = 19,785.1；往返效率 × 2 月 = 84.2%</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L10</td><td>annual.pdf</td><td>长文档表 6（西北二站）：放电量 × 上半年 = 20,393.1；可用率 × 3 月 = 95.4%</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L11</td><td>annual.pdf</td><td>长文档表 7（华北站）：充电量 × 4 月 = 15,701.1；告警数 × 4 月 = 45</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L12</td><td>annual.pdf</td><td>长文档表 8（东北站）：充电量 × 1 月 = 2,073.4；告警数 × 5 月 = 25</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L13</td><td>annual.pdf</td><td>长文档公式 (1)（第 1 章）是 LaTeX，且和原式一样</td><td><span class=ok>pass</span></td><td>exact after normalising</td></tr><tr><td>L14</td><td>annual.pdf</td><td>长文档公式 (2)（第 2 章）是 LaTeX，且和原式一样</td><td><span class=ok>pass</span></td><td>exact after normalising</td></tr><tr><td>L15</td><td>annual.pdf</td><td>长文档公式 (3)（第 4 章）是 LaTeX，且和原式一样</td><td><span class=ok>pass</span></td><td>exact after normalising</td></tr><tr><td>L16</td><td>annual.pdf</td><td>长文档公式 (4)（第 5 章）是 LaTeX，且和原式一样</td><td><span class=ok>pass</span></td><td>exact after normalising</td></tr><tr><td>L17</td><td>annual.pdf</td><td>长文档公式 (5)（第 7 章）是 LaTeX，且和原式一样</td><td><span class=ok>pass</span></td><td>exact after normalising</td></tr><tr><td>L18</td><td>annual.pdf</td><td>长文档公式 (6)（第 8 章）是 LaTeX，且和原式一样</td><td><span class=ok>pass</span></td><td>exact after normalising</td></tr><tr><td>L19</td><td>annual.pdf</td><td>长文档附件 1（扫描件）：标题和两段文字一字不差</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L20</td><td>annual.pdf</td><td>长文档附件 1（扫描件）表格：额定容量那一行的实测值是 121.7</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L21</td><td>annual.pdf</td><td>长文档附件 2（扫描件）：标题和两段文字一字不差</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L22</td><td>annual.pdf</td><td>长文档附件 2（扫描件）表格：就地控制柜那一行的金额（元）是 236,480.00</td><td><span class=ok>pass</span></td><td></td></tr><tr><td>L23</td><td>annual.pdf</td><td>长文档附图：8 个电站的放电量都从图里读出来了，并且和电站名在同一行</td><td><span class=ok>pass</span></td><td></td></tr></table>
+<h2>Numbers in the Markdown that the PDFs do not have</h2><ul><li>None.</li></ul>
+<h2>Text the PDFs do not have</h2><ul><li>None.</li></ul>
+<h2>report.pdf: two pages, two columns, Chinese and English, footnotes, running header and footer, a light watermark</h2>
+<p><b>Missed here:</b></p><ul><li>None.</li></ul>
+<div class="two"><div><p class="mute">The PDF</p><a href='input-report-1.webp'><img src='input-report-1.webp' alt='report.pdf page 1' loading='lazy'></a><a href='input-report-2.webp'><img src='input-report-2.webp' alt='report.pdf page 2' loading='lazy'></a></div><div><p class="mute">out/report.md as delivered</p><pre># 青岚储能 2026 年第三季度运营简报
+
+Qinglan Energy Storage: Q3 2026 Operations Brief
+
+青岚储能·内部简报 · 样稿 DRAFT
+
+## 一、季度概况 / 1 Overview
+
+本季度四座电站合计放电 41.7 吉瓦时，比上季度增加 6.2%。[^1] 其中华东站放电最多，为 15.8 吉瓦时；西北站受 8 月沙尘天气影响，放电量比计划少 0.9 吉瓦时。
+
+从月度看，7 月放电 13.2 吉瓦时，8 月 13.9 吉瓦时，9 月 14.6 吉瓦时，逐月上升。9 月的增长主要来自华南站扩容后多出的放电时段。
+
+Average round-trip efficiency reached 87.3 percent, up from 86.1 percent in the second quarter. The gain came mainly from the new thermal management firmware rolled out at the East China site in July.
+
+可用率方面，四座电站平均可用率为 98.6%。[^2] 华南站在 9 月完成了第二阶段扩容，新增储能容量 120 兆瓦时，已于 9 月 26 日并网。
+
+## 二、安全与运维 / 2 Safety and Maintenance
+
+本季度未发生人身伤害事故。运维团队共处理告警 1,284 条，其中需要现场处置的 97 条，平均响应时间 23 分钟，比上季度缩短 5 分钟。
+
+We replaced 312 battery modules that had fallen below 80 percent of their rated capacity. All replaced modules were sent to a certified recycler, and none was stored on site for more than 14 days.
+
+Planned maintenance took 410 hours in total, 9 percent less than the plan, because the inverter inspections at two sites were combined into one visit.
+
+储能变流器的平均无故障运行时间达到 4,620 小时，较去年同期提高 18%。故障主要集中在华北站的 3 号变流器，已列入第四季度的更换计划。
+
+消防系统年度检测已于 8 月 15 日完成，四座电站全部合格。西北站的两台空调机组存在冷媒泄漏，已在 8 月 22 日更换，费用由供应商承担。
+
+## 三、市场与收入 / 3 Market and Revenue
+
+本季度参与电力现货市场交易 63 天，峰谷价差平均为 0.58 元/千瓦时。辅助服务收入 2,146 万元，占营业收入的 11.7%。
+
+Revenue from capacity leasing contracts was stable. Two contracts with a combined capacity of 200 megawatt-hours were renewed for three years at unchanged prices.
+
+Ancillary service prices in the East China market fell slightly in September, but higher dispatch volumes kept the revenue from this line close to the plan.
+
+代理购电价格在 9 月下调了 3.5%，对本季度毛利的影响约为 186 万元。财务部预计第四季度价差会收窄到 0.52 元/千瓦时左右。
+
+## 四、下季度重点 / 4 Priorities for Q4
+
+第四季度将完成西北站电池簇均衡改造，目标是把簇间电压差控制在 15 毫伏以内。同时启动华北站二期的可行性研究，预计 12 月底提交报告。
+
+人员方面，本季度新招聘运维工程师 11 名，其中 4 名派驻西北站。第四季度计划再招 6 名，以覆盖华北站二期的前期工作。
+
+此外，公司将在 11 月举办一次全员安全培训，重点讲解电池热失控的早期征兆和现场处置流程。
+
+We will also publish our first quarterly emissions report, covering the avoided carbon dioxide of all four sites, in January 2027. Questions about this brief can be sent to the operations office; figures in it are unaudited and may change in the annual report.
+
+[^1]: 放电量按并网计量点读数统计，不含站内自用电。
+[^2]: Availability excludes the 72-hour planned outage at the South China site in September.
+</pre></div></div><h2>financials.pdf: an income statement with merged header cells and row groups, and a balance-sheet summary</h2>
+<p><b>Missed here:</b></p><ul><li>None.</li></ul>
+<div class="two"><div><p class="mute">The PDF</p><a href='input-financials-1.webp'><img src='input-financials-1.webp' alt='financials.pdf page 1' loading='lazy'></a></div><div><p class="mute">out/financials.md as delivered</p><pre># 青岚储能有限公司合并利润表（未经审计）
+
+单位：万元
+
+| 类别 | 项目 | 2026 年第一季度 | 2026 年第二季度 | 2026 年第三季度 | 2025 年第三季度 | 同比变动 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 收入 | 营业收入 | 15,820.40 | 17,365.18 | 18,406.25 | 16,092.77 | 14.4% |
+| 收入 | 其他收益 | 312.05 | 287.60 | 341.92 | 298.14 | 14.7% |
+| 成本费用 | 营业成本 | 11,204.66 | 12,318.09 | 13,077.51 | 11,659.30 | 12.2% |
+| 成本费用 | 销售费用 | 905.12 | 948.73 | 1,012.38 | 887.45 | 14.1% |
+| 成本费用 | 管理费用 | 1,136.80 | 1,104.27 | 1,158.64 | 1,090.11 | 6.3% |
+| 成本费用 | 研发费用 | 764.39 | 822.15 | 870.06 | 702.58 | 23.8% |
+| 成本费用 | 财务费用 | (46.31) | (52.08) | (38.77) | 21.64 | 不适用 |
+| 利润 | 营业利润 | 2,167.79 | 2,511.62 | 2,668.35 | 2,029.83 | 31.5% |
+| 利润 | 所得税费用 | 325.17 | 381.77 | 421.60 | 298.39 | 41.3% |
+| 利润 | 净利润 | 1,842.62 | 2,129.85 | 2,246.75 | 1,731.44 | 29.8% |
+
+注：括号内数字为负数。同比变动为 2026 年第三季度与 2025 年第三季度相比。
+
+## 资产负债表摘要
+
+单位：万元
+
+| 项目 | 金额（2026 年 9 月 30 日） | 金额（2025 年 12 月 31 日） | 变动比例 |
+| --- | ---: | ---: | ---: |
+| 货币资金 | 9,846.33 | 8,215.90 | 19.8% |
+| 应收账款 | 6,732.18 | 5,409.62 | 24.4% |
+| 存货 | 2,318.47 | 2,604.05 | -11.0% |
+| 固定资产 | 41,265.80 | 38,977.14 | 5.9% |
+| 其他资产 | 4,694.43 | 4,095.95 | 14.6% |
+| 资产总计 | 64,857.21 | 59,302.66 | 9.4% |
+
+本表数据未经审计，年度报告中可能调整。
+</pre></div></div><h2>formulas.pdf: five numbered formulas</h2>
+<p><b>Missed here:</b></p><ul><li>None.</li></ul>
+<div class="two"><div><p class="mute">The PDF</p><a href='input-formulas-1.webp'><img src='input-formulas-1.webp' alt='formulas.pdf page 1' loading='lazy'></a></div><div><p class="mute">out/formulas.md as delivered</p><pre># 附录 A　调度模型中用到的公式
+
+下面列出调度模型中用到的五个公式，编号与正文一致。
+
+一元二次方程 $ax^2 + bx + c = 0$ 的两个根：
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \tag{1}
+$$
+
+前 $n$ 个正整数的平方和：
+
+$$
+\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6} \tag{2}
+$$
+
+各时段调度权重用 softmax 计算：
+
+$$
+\sigma(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}} \tag{3}
+$$
+
+电池荷电状态（SOC）按安时积分估算，其中 $\eta$ 为库仑效率，$C_n$ 为额定容量：
+
+$$
+\mathrm{SOC}(t) = \mathrm{SOC}(t_0) - \frac{1}{C_n}\int_{t_0}^{t} \eta\, I(\tau)\,\mathrm{d}\tau \tag{4}
+$$
+
+充放电功率的分段计价函数：
+
+$$
+f(x) = \begin{cases}
+x^2, &amp; x \ge 0 \\
+-x, &amp; x &lt; 0
+\end{cases} \tag{5}
+$$
+</pre></div></div><h2>scan.pdf: a scanned page, no text layer (200 dpi, turned 1.2°, noise)</h2>
+<p><b>Missed here:</b></p><ul><li>None.</li></ul>
+<div class="two"><div><p class="mute">The PDF</p><a href='input-scan-1.webp'><img src='input-scan-1.webp' alt='scan.pdf page 1' loading='lazy'></a></div><div><p class="mute">out/scan.md as delivered</p><pre># 关于第四季度储能变流器采购付款的通知
+
+各部门：
+
+经 2026 年 10 月 17 日总经理办公会审议，第四季度储能变流器采购合同（合同编号 QL-2026-0417）的付款安排如下。
+
+| 批次 | 付款日期 | 金额（元） |
+| --- | --- | ---: |
+| 第一批 | 2026 年 11 月 5 日 | 386,200.00 |
+| 第二批 | 2026 年 12 月 10 日 | 900,250.00 |
+| 合计 | | 1,286,450.00 |
+
+请各部门在付款日前三个工作日提交验收单，逾期的付款顺延到下一批。
+
+Please send invoices to finance@qinglan.example before November 28.
+
+联系人：周敏，电话 0532-88672190。
+
+青岚储能有限公司财务部  
+2026 年 10 月 20 日
+</pre></div></div><h2>slide.pdf: a slide whose bar chart is a picture, labels and values drawn in</h2>
+<p><b>Missed here:</b></p><ul><li>None.</li></ul>
+<div class="two"><div><p class="mute">The PDF</p><a href='input-slide-1.webp'><img src='input-slide-1.webp' alt='slide.pdf page 1' loading='lazy'></a></div><div><p class="mute">out/slide.md as delivered</p><pre># 2026 年第三季度各区域放电量
+
+- 四个区域合计 41.7 吉瓦时
+- 数据来源：青岚储能调度中心
+
+## 分区域放电量
+
+| 区域 | 放电量（吉瓦时） |
+| --- | ---: |
+| 华东 | 15.8 |
+| 华南 | 11.3 |
+| 西北 | 8.9 |
+| 华北 | 5.7 |
+</pre></div></div><h2>annual.pdf: a 19-page operations report: running header and footer, eight monthly tables with merged cells, six formulas, two scanned attachments, a chart</h2>
+<p><b>Missed here:</b></p><ul><li>None.</li></ul>
+<div class="two"><div><p class="mute">The PDF</p><a href='input-annual-1.webp'><img src='input-annual-1.webp' alt='annual.pdf page 1' loading='lazy'></a><a href='input-annual-2.webp'><img src='input-annual-2.webp' alt='annual.pdf page 2' loading='lazy'></a><a href='input-annual-3.webp'><img src='input-annual-3.webp' alt='annual.pdf page 3' loading='lazy'></a><a href='input-annual-4.webp'><img src='input-annual-4.webp' alt='annual.pdf page 4' loading='lazy'></a><a href='input-annual-5.webp'><img src='input-annual-5.webp' alt='annual.pdf page 5' loading='lazy'></a><a href='input-annual-6.webp'><img src='input-annual-6.webp' alt='annual.pdf page 6' loading='lazy'></a><a href='input-annual-7.webp'><img src='input-annual-7.webp' alt='annual.pdf page 7' loading='lazy'></a><a href='input-annual-8.webp'><img src='input-annual-8.webp' alt='annual.pdf page 8' loading='lazy'></a><a href='input-annual-9.webp'><img src='input-annual-9.webp' alt='annual.pdf page 9' loading='lazy'></a><a href='input-annual-10.webp'><img src='input-annual-10.webp' alt='annual.pdf page 10' loading='lazy'></a><a href='input-annual-11.webp'><img src='input-annual-11.webp' alt='annual.pdf page 11' loading='lazy'></a><a href='input-annual-12.webp'><img src='input-annual-12.webp' alt='annual.pdf page 12' loading='lazy'></a><a href='input-annual-13.webp'><img src='input-annual-13.webp' alt='annual.pdf page 13' loading='lazy'></a><a href='input-annual-14.webp'><img src='input-annual-14.webp' alt='annual.pdf page 14' loading='lazy'></a><a href='input-annual-15.webp'><img src='input-annual-15.webp' alt='annual.pdf page 15' loading='lazy'></a><a href='input-annual-16.webp'><img src='input-annual-16.webp' alt='annual.pdf page 16' loading='lazy'></a><a href='input-annual-17.webp'><img src='input-annual-17.webp' alt='annual.pdf page 17' loading='lazy'></a><a href='input-annual-18.webp'><img src='input-annual-18.webp' alt='annual.pdf page 18' loading='lazy'></a><a href='input-annual-19.webp'><img src='input-annual-19.webp' alt='annual.pdf page 19' loading='lazy'></a></div><div><p class="mute">out/annual.md as delivered</p><pre># 青岚储能 2026 年上半年电站运行报告
+
+Qinglan Energy Storage: Site Operations Report, H1 2026
+
+青岚储能·内部资料 · QL-OPS-2026H1
+
+## 第 1 章 华东一站 / East China Site 1
+
+华东一站位于江苏盐城，额定功率 100 兆瓦、额定容量 400 兆瓦时，2021 年投运。上半年华东一站累计放电 47,306.4 兆瓦时，充电 55,519.3 兆瓦时，往返效率为 85.2%。
+
+华东一站 2 月放电最多，为 8,792.4 兆瓦时；6 月最少，为 6,960.4 兆瓦时。第二季度华东一站放电 23,510.9 兆瓦时，比第一季度减少 284.6 兆瓦时。
+
+East China Site 1 was available 97.3 percent of the time on average over the six months. The lowest monthly availability at East China Site 1, 96.7 percent, was recorded in January.
+
+华东一站运维团队上半年共处理告警 612 条，其中需要现场处置的 21 条，平均响应时间 23 分钟。华东一站告警最多的是 4 月，共 157 条，主要是电池簇温差超限。
+
+East China Site 1 replaced 59 battery modules that had fallen below 80 percent of their rated capacity. The 59 modules from East China Site 1 went to a certified recycler within 14 days of removal.
+
+**表 1 华东一站 2026 年上半年月度运行数据**
+
+| 类别 | 指标 | 第一季度 1 月 | 第一季度 2 月 | 第一季度 3 月 | 第二季度 4 月 | 第二季度 5 月 | 第二季度 6 月 | 上半年 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 电量 | 放电量（兆瓦时） | 7,727.5 | 8,792.4 | 7,275.6 | 8,224.2 | 8,326.3 | 6,960.4 | 47,306.4 |
+| 电量 | 充电量（兆瓦时） | 8,901.8 | 10,417.7 | 8,456.7 | 9,672.0 | 9,840.6 | 8,230.5 | 55,519.3 |
+| 效率 | 往返效率 | 86.8% | 84.4% | 86.0% | 85.0% | 84.6% | 84.6% | 85.2% |
+| 效率 | 可用率 | 96.7% | 98.3% | 96.9% | 97.1% | 97.2% | 97.6% | 97.3% |
+| 运维 | 告警数（条） | 127 | 46 | 116 | 157 | 52 | 114 | 612 |
+
+华东一站的计划检修共用时 222 小时，全部安排在夜间低谷时段。华东一站的储能变流器平均无故障运行时间为 3781 小时。
+
+华东一站上半年参与电力现货交易 65 天，平均峰谷价差为 0.46 元/千瓦时。华东一站的辅助服务收入为 1636 万元。
+
+往返效率按放电量与充电量之比计算：
+
+$$
+\eta_{\mathrm{RT}} = \frac{E_{\mathrm{dis}}}{E_{\mathrm{ch}}}\times 100\% \tag{1}
+$$
+
+At East China Site 1, the cell temperature peaked at 37 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at East China Site 1 in the first half of 2026.
+
+华东一站现有运维人员 12 名，实行四班三运转。华东一站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+华东一站的电池簇均衡改造方案已经通过评审，预计在第 3 季度实施。改造完成后，华东一站的簇间电压差目标控制在 10 毫伏以内。
+
+## 第 2 章 华东二站 / East China Site 2
+
+华东二站位于浙江湖州，额定功率 60 兆瓦、额定容量 120 兆瓦时，2023 年投运。上半年华东二站累计放电 15,673.5 兆瓦时，充电 18,072.4 兆瓦时，往返效率为 86.7%。
+
+华东二站 4 月放电最多，为 3,019.8 兆瓦时；6 月最少，为 2,424.5 兆瓦时。第二季度华东二站放电 8,039.8 兆瓦时，比第一季度增加 406.1 兆瓦时。
+
+East China Site 2 was available 96.2 percent of the time on average over the six months. The lowest monthly availability at East China Site 2, 95.2 percent, was recorded in May.
+
+华东二站运维团队上半年共处理告警 523 条，其中需要现场处置的 7 条，平均响应时间 42 分钟。华东二站告警最多的是 4 月，共 155 条，主要是电池簇温差超限。
+
+East China Site 2 replaced 15 battery modules that had fallen below 80 percent of their rated capacity. The 15 modules from East China Site 2 went to a certified recycler within 14 days of removal.
+
+**表 2 华东二站 2026 年上半年月度运行数据**
+
+| 类别 | 指标 | 第一季度 1 月 | 第一季度 2 月 | 第一季度 3 月 | 第二季度 4 月 | 第二季度 5 月 | 第二季度 6 月 | 上半年 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 电量 | 放电量（兆瓦时） | 2,530.6 | 2,473.2 | 2,629.9 | 3,019.8 | 2,595.5 | 2,424.5 | 15,673.5 |
+| 电量 | 充电量（兆瓦时） | 2,990.1 | 2,781.8 | 3,068.0 | 3,488.6 | 3,007.4 | 2,736.5 | 18,072.4 |
+| 效率 | 往返效率 | 84.6% | 88.9% | 85.7% | 86.6% | 86.3% | 88.6% | 86.7% |
+| 效率 | 可用率 | 96.5% | 96.4% | 95.9% | 97.3% | 95.2% | 96.1% | 96.2% |
+| 运维 | 告警数（条） | 96 | 64 | 114 | 155 | 48 | 46 | 523 |
+
+华东二站的计划检修共用时 149 小时，全部安排在夜间低谷时段。华东二站的储能变流器平均无故障运行时间为 2872 小时。
+
+华东二站上半年参与电力现货交易 93 天，平均峰谷价差为 0.58 元/千瓦时。华东二站的辅助服务收入为 1522 万元。
+
+可用率按扣除停机时间后的可运行时间计算：
+
+$$
+A = \frac{T_{\mathrm{total}} - T_{\mathrm{down}}}{T_{\mathrm{total}}} \tag{2}
+$$
+
+At East China Site 2, the cell temperature peaked at 37 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at East China Site 2 in the first half of 2026.
+
+华东二站现有运维人员 11 名，实行四班三运转。华东二站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+华东二站的电池簇均衡改造方案已经通过评审，预计在第 3 季度实施。改造完成后，华东二站的簇间电压差目标控制在 12 毫伏以内。
+
+## 第 3 章 华南站 / South China Site
+
+华南站位于广东肇庆，额定功率 120 兆瓦、额定容量 480 兆瓦时，2022 年投运。上半年华南站累计放电 70,829.9 兆瓦时，充电 81,846.4 兆瓦时，往返效率为 86.5%。
+
+华南站 5 月放电最多，为 13,048.3 兆瓦时；2 月最少，为 10,386.9 兆瓦时。第二季度华南站放电 36,871.7 兆瓦时，比第一季度增加 2,913.5 兆瓦时。
+
+South China Site was available 97.2 percent of the time on average over the six months. The lowest monthly availability at South China Site, 96.0 percent, was recorded in February.
+
+华南站运维团队上半年共处理告警 568 条，其中需要现场处置的 19 条，平均响应时间 42 分钟。华南站告警最多的是 3 月，共 148 条，主要是电池簇温差超限。
+
+South China Site replaced 28 battery modules that had fallen below 80 percent of their rated capacity. The 28 modules from South China Site went to a certified recycler within 14 days of removal.
+
+**表 3 华南站 2026 年上半年月度运行数据**
+
+| 类别 | 指标 | 第一季度 1 月 | 第一季度 2 月 | 第一季度 3 月 | 第二季度 4 月 | 第二季度 5 月 | 第二季度 6 月 | 上半年 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 电量 | 放电量（兆瓦时） | 11,769.6 | 10,386.9 | 11,801.7 | 12,395.4 | 13,048.3 | 11,428.0 | 70,829.9 |
+| 电量 | 充电量（兆瓦时） | 13,280.7 | 12,154.1 | 13,655.1 | 14,636.1 | 15,356.1 | 12,764.3 | 81,846.4 |
+| 效率 | 往返效率 | 88.6% | 85.5% | 86.4% | 84.7% | 85.0% | 89.5% | 86.5% |
+| 效率 | 可用率 | 98.1% | 96.0% | 99.3% | 96.1% | 96.6% | 96.9% | 97.2% |
+| 运维 | 告警数（条） | 125 | 121 | 148 | 37 | 47 | 90 | 568 |
+
+华南站的计划检修共用时 401 小时，全部安排在夜间低谷时段。华南站的储能变流器平均无故障运行时间为 4672 小时。
+
+华南站上半年参与电力现货交易 31 天，平均峰谷价差为 0.67 元/千瓦时。华南站的辅助服务收入为 1819 万元。
+
+At South China Site, the cell temperature peaked at 31 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at South China Site in the first half of 2026.
+
+华南站现有运维人员 25 名，实行四班三运转。华南站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+华南站的电池簇均衡改造方案已经通过评审，预计在第 4 季度实施。改造完成后，华南站的簇间电压差目标控制在 11 毫伏以内。
+
+## 附件 1（扫描件）
+
+### 华南站二期扩容工程竣工验收意见
+
+2026 年 3 月 18 日，验收组对华南站二期扩容工程进行了现场验收，新增储能容量 120 兆瓦时，验收结论为合格。
+
+| 项目 | 设计值 | 实测值 |
+| --- | ---: | ---: |
+| 额定功率（兆瓦） | 60 | 60.4 |
+| 额定容量（兆瓦时） | 120 | 121.7 |
+| 往返效率 | 86.0% | 87.2% |
+
+验收中发现的两项消防标识问题已于 3 月 25 日整改完毕。
+
+验收组组长：李卫东  
+2026 年 3 月 26 日
+
+## 第 4 章 西南站 / Southwest Site
+
+西南站位于四川宜宾，额定功率 50 兆瓦、额定容量 100 兆瓦时，2024 年投运。上半年西南站累计放电 13,913.8 兆瓦时，充电 16,078.5 兆瓦时，往返效率为 86.5%。
+
+西南站 2 月放电最多，为 2,619.9 兆瓦时；6 月最少，为 2,138.8 兆瓦时。第二季度西南站放电 6,744.5 兆瓦时，比第一季度减少 424.8 兆瓦时。
+
+Southwest Site was available 97.2 percent of the time on average over the six months. The lowest monthly availability at Southwest Site, 96.2 percent, was recorded in January.
+
+西南站运维团队上半年共处理告警 566 条，其中需要现场处置的 11 条，平均响应时间 26 分钟。西南站告警最多的是 6 月，共 125 条，主要是电池簇温差超限。
+
+Southwest Site replaced 140 battery modules that had fallen below 80 percent of their rated capacity. The 140 modules from Southwest Site went to a certified recycler within 14 days of removal.
+
+**表 4 西南站 2026 年上半年月度运行数据**
+
+| 类别 | 指标 | 第一季度 1 月 | 第一季度 2 月 | 第一季度 3 月 | 第二季度 4 月 | 第二季度 5 月 | 第二季度 6 月 | 上半年 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 电量 | 放电量（兆瓦时） | 2,174.0 | 2,619.9 | 2,375.4 | 2,423.6 | 2,182.1 | 2,138.8 | 13,913.8 |
+| 电量 | 充电量（兆瓦时） | 2,504.8 | 3,049.0 | 2,789.3 | 2,828.8 | 2,448.5 | 2,458.1 | 16,078.5 |
+| 效率 | 往返效率 | 86.8% | 85.9% | 85.2% | 85.7% | 89.1% | 87.0% | 86.5% |
+| 效率 | 可用率 | 96.2% | 97.8% | 96.4% | 98.1% | 96.8% | 97.9% | 97.2% |
+| 运维 | 告警数（条） | 86 | 24 | 92 | 118 | 121 | 125 | 566 |
+
+西南站的计划检修共用时 346 小时，全部安排在夜间低谷时段。西南站的储能变流器平均无故障运行时间为 4341 小时。
+
+西南站上半年参与电力现货交易 33 天，平均峰谷价差为 0.7 元/千瓦时。西南站的辅助服务收入为 775 万元。
+
+电池容量随循环次数的衰减按经验公式估算：
+
+$$
+C(n) = C_0\left(1 - \alpha\sqrt{n}\right) \tag{3}
+$$
+
+At Southwest Site, the cell temperature peaked at 34 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at Southwest Site in the first half of 2026.
+
+西南站现有运维人员 11 名，实行四班三运转。西南站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+西南站的电池簇均衡改造方案已经通过评审，预计在第 4 季度实施。改造完成后，西南站的簇间电压差目标控制在 19 毫伏以内。
+
+## 第 5 章 西北一站 / Northwest Site 1
+
+西北一站位于甘肃酒泉，额定功率 200 兆瓦、额定容量 800 兆瓦时，2020 年投运。上半年西北一站累计放电 99,511.0 兆瓦时，充电 114,581.6 兆瓦时，往返效率为 86.8%。
+
+西北一站 3 月放电最多，为 17,813.8 兆瓦时；1 月最少，为 15,570.7 兆瓦时。第二季度西北一站放电 49,049.4 兆瓦时，比第一季度减少 1,412.2 兆瓦时。
+
+Northwest Site 1 was available 98.4 percent of the time on average over the six months. The lowest monthly availability at Northwest Site 1, 97.1 percent, was recorded in March.
+
+西北一站运维团队上半年共处理告警 557 条，其中需要现场处置的 7 条，平均响应时间 44 分钟。西北一站告警最多的是 2 月，共 132 条，主要是电池簇温差超限。
+
+Northwest Site 1 replaced 82 battery modules that had fallen below 80 percent of their rated capacity. The 82 modules from Northwest Site 1 went to a certified recycler within 14 days of removal.
+
+**表 5 西北一站 2026 年上半年月度运行数据**
+
+| 类别 | 指标 | 第一季度 1 月 | 第一季度 2 月 | 第一季度 3 月 | 第二季度 4 月 | 第二季度 5 月 | 第二季度 6 月 | 上半年 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 电量 | 放电量（兆瓦时） | 15,570.7 | 17,077.1 | 17,813.8 | 16,593.4 | 15,678.7 | 16,777.3 | 99,511.0 |
+| 电量 | 充电量（兆瓦时） | 17,966.8 | 20,273.3 | 20,155.0 | 18,578.8 | 17,822.6 | 19,785.1 | 114,581.6 |
+| 效率 | 往返效率 | 86.7% | 84.2% | 88.4% | 89.3% | 88.0% | 84.8% | 86.8% |
+| 效率 | 可用率 | 99.7% | 98.1% | 97.1% | 99.0% | 98.7% | 97.7% | 98.4% |
+| 运维 | 告警数（条） | 58 | 132 | 119 | 71 | 94 | 83 | 557 |
+
+西北一站的计划检修共用时 503 小时，全部安排在夜间低谷时段。西北一站的储能变流器平均无故障运行时间为 4188 小时。
+
+西北一站上半年参与电力现货交易 61 天，平均峰谷价差为 0.56 元/千瓦时。西北一站的辅助服务收入为 1719 万元。
+
+现货市场的套利收益按各时段充放电价差累加：
+
+$$
+R = \sum_{t=1}^{T}\left(p_t^{\mathrm{dis}} P_t^{\mathrm{dis}} - p_t^{\mathrm{ch}} P_t^{\mathrm{ch}}\right)\Delta t \tag{4}
+$$
+
+At Northwest Site 1, the cell temperature peaked at 32 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at Northwest Site 1 in the first half of 2026.
+
+西北一站现有运维人员 28 名，实行四班三运转。西北一站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+西北一站的电池簇均衡改造方案已经通过评审，预计在第 3 季度实施。改造完成后，西北一站的簇间电压差目标控制在 10 毫伏以内。
+
+## 第 6 章 西北二站 / Northwest Site 2
+
+西北二站位于宁夏中卫，额定功率 80 兆瓦、额定容量 160 兆瓦时，2023 年投运。上半年西北二站累计放电 20,393.1 兆瓦时，充电 23,480.6 兆瓦时，往返效率为 86.9%。
+
+西北二站 6 月放电最多，为 3,669.5 兆瓦时；2 月最少，为 2,918.6 兆瓦时。第二季度西北二站放电 10,821.9 兆瓦时，比第一季度增加 1,250.7 兆瓦时。
+
+Northwest Site 2 was available 97.0 percent of the time on average over the six months. The lowest monthly availability at Northwest Site 2, 95.3 percent, was recorded in January.
+
+西北二站运维团队上半年共处理告警 694 条，其中需要现场处置的 17 条，平均响应时间 41 分钟。西北二站告警最多的是 4 月，共 157 条，主要是电池簇温差超限。
+
+Northwest Site 2 replaced 22 battery modules that had fallen below 80 percent of their rated capacity. The 22 modules from Northwest Site 2 went to a certified recycler within 14 days of removal.
+
+**表 6 西北二站 2026 年上半年月度运行数据**
+
+| 类别 | 指标 | 第一季度 1 月 | 第一季度 2 月 | 第一季度 3 月 | 第二季度 4 月 | 第二季度 5 月 | 第二季度 6 月 | 上半年 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 电量 | 放电量（兆瓦时） | 3,331.3 | 2,918.6 | 3,321.3 | 3,578.5 | 3,573.9 | 3,669.5 | 20,393.1 |
+| 电量 | 充电量（兆瓦时） | 3,836.2 | 3,392.5 | 3,813.2 | 4,154.2 | 4,060.1 | 4,224.4 | 23,480.6 |
+| 效率 | 往返效率 | 86.8% | 86.0% | 87.1% | 86.1% | 88.0% | 86.9% | 86.9% |
+| 效率 | 可用率 | 95.3% | 99.1% | 95.4% | 98.1% | 97.5% | 96.6% | 97.0% |
+| 运维 | 告警数（条） | 103 | 147 | 146 | 157 | 29 | 112 | 694 |
+
+西北二站的计划检修共用时 314 小时，全部安排在夜间低谷时段。西北二站的储能变流器平均无故障运行时间为 4626 小时。
+
+西北二站上半年参与电力现货交易 63 天，平均峰谷价差为 0.57 元/千瓦时。西北二站的辅助服务收入为 1071 万元。
+
+At Northwest Site 2, the cell temperature peaked at 39 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at Northwest Site 2 in the first half of 2026.
+
+西北二站现有运维人员 30 名，实行四班三运转。西北二站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+西北二站的电池簇均衡改造方案已经通过评审，预计在第 3 季度实施。改造完成后，西北二站的簇间电压差目标控制在 11 毫伏以内。
+
+## 附件 2（扫描件）
+
+### 西北二站储能变流器移交清单
+
+根据采购合同 QL-2026-0233，供应商于 2026 年 5 月 9 日向西北二站移交以下设备，经双方清点无误。
+
+| 设备 | 数量 | 金额（元） |
+| --- | ---: | ---: |
+| 储能变流器 PCS-1725 | 4 | 2,318,600.00 |
+| 就地控制柜 LCU-08 | 4 | 236,480.00 |
+| 备品备件 | 1 批 | 48,920.00 |
+
+Questions about this handover can be sent to ops-northwest@qinglan.example, extension 6042.
+
+接收人：马俊峰  
+2026 年 5 月 9 日
+
+## 第 7 章 华北站 / North China Site
+
+华北站位于河北张家口，额定功率 150 兆瓦、额定容量 600 兆瓦时，2021 年投运。上半年华北站累计放电 74,269.8 兆瓦时，充电 85,883.0 兆瓦时，往返效率为 86.5%。
+
+华北站 2 月放电最多，为 13,890.6 兆瓦时；1 月最少，为 11,114.8 兆瓦时。第二季度华北站放电 37,759.4 兆瓦时，比第一季度增加 1,249.0 兆瓦时。
+
+North China Site was available 97.8 percent of the time on average over the six months. The lowest monthly availability at North China Site, 95.6 percent, was recorded in March.
+
+华北站运维团队上半年共处理告警 545 条，其中需要现场处置的 14 条，平均响应时间 39 分钟。华北站告警最多的是 6 月，共 160 条，主要是电池簇温差超限。
+
+North China Site replaced 94 battery modules that had fallen below 80 percent of their rated capacity. The 94 modules from North China Site went to a certified recycler within 14 days of removal.
+
+**表 7 华北站 2026 年上半年月度运行数据**
+
+| 类别 | 指标 | 第一季度 1 月 | 第一季度 2 月 | 第一季度 3 月 | 第二季度 4 月 | 第二季度 5 月 | 第二季度 6 月 | 上半年 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 电量 | 放电量（兆瓦时） | 11,114.8 | 13,890.6 | 11,505.0 | 13,543.7 | 12,908.6 | 11,307.1 | 74,269.8 |
+| 电量 | 充电量（兆瓦时） | 12,622.6 | 15,643.0 | 13,465.2 | 15,701.1 | 15,215.4 | 13,235.7 | 85,883.0 |
+| 效率 | 往返效率 | 88.1% | 88.8% | 85.4% | 86.3% | 84.8% | 85.4% | 86.5% |
+| 效率 | 可用率 | 96.4% | 99.2% | 95.6% | 98.5% | 98.6% | 98.5% | 97.8% |
+| 运维 | 告警数（条） | 20 | 110 | 98 | 45 | 112 | 160 | 545 |
+
+华北站的计划检修共用时 296 小时，全部安排在夜间低谷时段。华北站的储能变流器平均无故障运行时间为 4255 小时。
+
+华北站上半年参与电力现货交易 88 天，平均峰谷价差为 0.72 元/千瓦时。华北站的辅助服务收入为 852 万元。
+
+电池老化速率与温度的关系用阿伦尼乌斯公式描述：
+
+$$
+k = A\exp\left(-\frac{E_a}{RT}\right) \tag{5}
+$$
+
+At North China Site, the cell temperature peaked at 39 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at North China Site in the first half of 2026.
+
+华北站现有运维人员 21 名，实行四班三运转。华北站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+华北站的电池簇均衡改造方案已经通过评审，预计在第 3 季度实施。改造完成后，华北站的簇间电压差目标控制在 16 毫伏以内。
+
+## 第 8 章 东北站 / Northeast Site
+
+东北站位于吉林白城，额定功率 40 兆瓦、额定容量 80 兆瓦时，2025 年投运。上半年东北站累计放电 11,372.2 兆瓦时，充电 13,208.4 兆瓦时，往返效率为 86.1%。
+
+东北站 6 月放电最多，为 2,201.1 兆瓦时；2 月最少，为 1,676.7 兆瓦时。第二季度东北站放电 5,972.1 兆瓦时，比第一季度增加 572.0 兆瓦时。
+
+Northeast Site was available 97.8 percent of the time on average over the six months. The lowest monthly availability at Northeast Site, 96.2 percent, was recorded in April.
+
+东北站运维团队上半年共处理告警 466 条，其中需要现场处置的 12 条，平均响应时间 48 分钟。东北站告警最多的是 1 月，共 150 条，主要是电池簇温差超限。
+
+Northeast Site replaced 67 battery modules that had fallen below 80 percent of their rated capacity. The 67 modules from Northeast Site went to a certified recycler within 14 days of removal.
+
+**表 8 东北站 2026 年上半年月度运行数据**
+
+| 类别 | 指标 | 第一季度 1 月 | 第一季度 2 月 | 第一季度 3 月 | 第二季度 4 月 | 第二季度 5 月 | 第二季度 6 月 | 上半年 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 电量 | 放电量（兆瓦时） | 1,773.7 | 1,676.7 | 1,949.7 | 1,851.6 | 1,919.4 | 2,201.1 | 11,372.2 |
+| 电量 | 充电量（兆瓦时） | 2,073.4 | 1,961.3 | 2,238.1 | 2,164.2 | 2,250.2 | 2,521.2 | 13,208.4 |
+| 效率 | 往返效率 | 85.5% | 85.5% | 87.1% | 85.6% | 85.3% | 87.3% | 86.1% |
+| 效率 | 可用率 | 97.0% | 96.5% | 98.7% | 96.2% | 99.3% | 99.0% | 97.8% |
+| 运维 | 告警数（条） | 150 | 35 | 90 | 48 | 25 | 118 | 466 |
+
+东北站的计划检修共用时 267 小时，全部安排在夜间低谷时段。东北站的储能变流器平均无故障运行时间为 2452 小时。
+
+东北站上半年参与电力现货交易 96 天，平均峰谷价差为 0.49 元/千瓦时。东北站的辅助服务收入为 499 万元。
+
+调度模型中的状态方程写成矩阵形式：
+
+$$
+\mathbf{x}_{t+1} = \begin{pmatrix} 1 &amp; -\Delta t/C_n \\ 0 &amp; 1 \end{pmatrix}\mathbf{x}_t + \begin{pmatrix} \eta\Delta t \\ 0 \end{pmatrix}u_t \tag{6}
+$$
+
+At Northeast Site, the cell temperature peaked at 31 degrees Celsius in the hottest week of June, below the 45-degree limit. No thermal runaway event occurred at Northeast Site in the first half of 2026.
+
+东北站现有运维人员 31 名，实行四班三运转。东北站下半年计划完成一次全站消防系统联动测试，并更新应急预案。
+
+东北站的电池簇均衡改造方案已经通过评审，预计在第 4 季度实施。改造完成后，东北站的簇间电压差目标控制在 10 毫伏以内。
+
+## 附图 各电站上半年放电量
+
+| 电站 | 上半年放电量（吉瓦时） |
+| --- | ---: |
+| 华东一站 | 47.3 |
+| 华东二站 | 15.7 |
+| 华南站 | 70.8 |
+| 西南站 | 13.9 |
+| 西北一站 | 99.5 |
+| 西北二站 | 20.4 |
+| 华北站 | 74.3 |
+| 东北站 | 11.4 |
+
+数据来源：青岚储能调度中心，按并网计量点读数统计。
+</pre></div></div>
+<h2>How it converted</h2><p class="mute">Shell commands, MCP calls, skills and file changes in the conversion transcript. Long commands are abbreviated.</p><pre>Shell (exit 127): /bin/bash -lc &quot;ls -la &amp;&amp; rg --files --hidden -g &#x27;&quot;&#x27;!.git&#x27;&quot;&#x27; -g &#x27;TOOL.md&#x27; -g &#x27;README*&#x27; -g &#x27;SKILL.md&#x27; -g &#x27;AGENTS.md&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &quot;pwd &amp;&amp; ls -la &amp;&amp; rg --files --hidden -g &#x27;&quot;&#x27;!.git&#x27;&quot;&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &#x27;cat TOOL.md &amp;&amp; cat AGENTS.md&#x27;
+Shell (exit 0): /bin/bash -lc &#x27;cat README.md &amp;&amp; cat package.json &amp;&amp; ls -la src &amp;&amp; ls -la .venv/bin&#x27;
+Shell (exit 0): /bin/bash -lc &quot;ls -lh in &amp;&amp; command -v codex pdfinfo pdftoppm pdftotext tesseract &amp;&amp; for pdf in in/*.pdf; do printf &#x27;%s\\n&#x27; \&quot;&quot;&#x27;$pdf&quot;; pdfinfo &quot;$pdf&quot; | awk &#x27;&quot;&#x27;/Pages:|Page size:|File size:/&#x27;; done&quot;
+Shell (exit 0): /bin/bash -lc &quot;git status --short &amp;&amp; codex mcp list &amp;&amp; ls -la /home/runner/.codex/skills &amp;&amp; sed -n &#x27;1,170p&#x27; /home/runner/src/src/Markdownify.ts&quot;
+Shell (exit 0): /bin/bash -lc &#x27;mkdir -p out &amp;&amp; for pdf in in/*.pdf; do name=${pdf##*/}; /home/runner/src/.venv/bin/markitdown &quot;$pdf&quot; -o &quot;out/${name%.pdf}.md&quot; || exit; done &amp;&amp; wc -lc out/*.md&#x27;
+Shell (exit 0): /bin/bash -lc &quot;for name in financials formulas slide; do printf &#x27;\\n%s\\n&#x27; \&quot;&quot;&#x27;$name&quot;; cat &quot;out/$name.md&quot;; done&#x27;
+Shell (exit 0): /bin/bash -lc &quot;for name in annual report; do printf &#x27;\\n%s\\n&#x27; \&quot;&quot;&#x27;$name&quot;; sed -n &#x27;&quot;&#x27;1,45p&#x27; \&quot;out/&quot;&#x27;$name.md&quot;; awk &#x27;&quot;&#x27;/&quot;&#x27;^ *&#x27;&quot;\\|/ {n++} END {print \&quot;Pipe-prefixed lines:\&quot;,n+0}&#x27; \&quot;out/&quot;&#x27;$name.md&quot;; done&#x27;
+Shell (exit 0): /bin/bash -lc &quot;ls -la /home/runner/src/.venv/lib/python3.11/site-packages/markitdown/converters &amp;&amp; /home/runner/src/.venv/bin/markitdown --help &amp;&amp; for pdf in in/*.pdf; do printf &#x27;\\n%s\\n&#x27; \&quot;&quot;&#x27;$pdf&quot;; pdffonts &quot;$pdf&quot; | head -n 14; done&#x27;
+Shell (exit 0): /bin/bash -lc &quot;sed -n &#x27;1,300p&#x27; /home/runner/src/.venv/lib/python3.11/site-packages/markitdown/converters/_pdf_converter.py&quot;
+Shell (exit 0): /bin/bash -lc &quot;pdfinfo in/annual.pdf &amp;&amp; pdftotext -layout in/annual.pdf - | sed -n &#x27;1,185p&#x27; &amp;&amp; pdftotext -layout in/report.pdf -&quot;
+Shell (exit 0): /bin/bash -lc &#x27;tmp=$(mktemp -d .pdf-review.XXXXXX) &amp;&amp; printf &#x27;&quot;&#x27;%s\\n&#x27; \&quot;&quot;&#x27;$tmp&quot; &amp;&amp; for name in scan slide formulas financials report annual; do pdftoppm -r 140 -f 1 -l 1 -png &quot;in/$name.pdf&quot; &quot;$tmp/$name&quot; || exit; done &amp;&amp; ls -lh &quot;$tmp&quot;&#x27;
+Shell (exit 0): /bin/bash -lc &quot;pdftotext -layout in/annual.pdf .pdf-review.O79kxp/annual-layout.txt &amp;&amp; awk &#x27;/&quot;&#x27;^ *表|计算：|定义为|公式|&#x27;&quot;\\([0-9]+\\) *&quot;&#x27;$|&#x27;&#x27;^第[0-9 ]+章|&#x27;&#x27;^附录/ {print NR, $0}&#x27;&quot;&#x27; .pdf-review.O79kxp/annual-layout.txt &amp;&amp; pdftotext -layout in/formulas.pdf - &amp;&amp; pdftotext -layout in/financials.pdf -&quot;
+Shell (exit 0): /bin/bash -lc &#x27;ls -lh .pdf-review.O79kxp &amp;&amp; pdftoppm -r 140 -f 2 -l 2 -png in/report.pdf .pdf-review.O79kxp/report&#x27;
+Shell (exit 0): /bin/bash -lc &quot;sed -n &#x27;330,580p&#x27; /home/runner/src/.venv/lib/python3.11/site-packages/markitdown/converters/_pdf_converter.py &amp;&amp; /home/runner/src/.venv/bin/markitdown --list-plugins&quot;
+Shell (exit 0): /bin/bash -lc &quot;sed -n &#x27;175,345p&#x27; .pdf-review.O79kxp/annual-layout.txt &amp;&amp; sed -n &#x27;365,620p&#x27; .pdf-review.O79kxp/annual-layout.txt&quot;
+Shell (exit 0): /bin/bash -lc &#x27;pdfimages -list in/annual.pdf &amp;&amp; pdfimages -list in/slide.pdf &amp;&amp; pdfimages -list in/report.pdf &amp;&amp; git status --short&#x27;
+Shell (exit 0): /bin/bash -lc &quot;/home/runner/src/.venv/bin/python - &lt;&lt;&#x27;PY&#x27;
+import pdfplumber
+for name, numbers in [(&#x27;annual&#x27;, (0,1,2,7,9,14,16,18)),(&#x27;financials&#x27;,(0,))]:
+    with pdfplumber.open(f&#x27;in/{name}.pdf&#x27;) as pdf:
+        for i in numbers:
+            page=pdf.pages[i]
+            print(name,i+1,&#x27;tables&#x27;,[(t.bbox,len(t.rows),len(t.columns)) for t in page.find_tables()], &#x27;horiz&#x27;, [(round(e[&#x27;x0&#x27;]),round(e[&#x27;x1
+Shell (exit 0): /bin/bash -lc &#x27;for page in 7 14 19; do pdftoppm -r 160 -f &quot;$page&quot; -l &quot;$page&quot; -png in/annual.pdf .pdf-review.O79kxp/annual || exit; done&#x27;
+Shell (exit 0): /bin/bash -lc &quot;cat &gt; out/scan.md &lt;&lt;&#x27;EOF&#x27;
+# 关于第四季度储能变流器采购付款的通知
+
+各部门：
+
+经 2026 年 10 月 17 日总经理办公会审议，第四季度储能变流器采购合同（合同编号 QL-2026-0417）的付款安排如下。
+
+| 批次 | 付款日期 | 金额（元） |
+| --- | --- | ---: |
+| 第一批 | 2026 年 11 月 5 日 | 386,200.00 |
+| 第二批 | 2026 年 12 月 10 日 | 900,250.00 |
+| 合计 | | 1,286,450.00 |
+
+请各部门在付款日前三个工作日提交验收单，逾期的付款顺延到下一批。
+
+Please send invoices to finance@qinglan.example before November 28.
+
+联系人：周敏，电话 05
+Shell (exit 0): /bin/bash -lc &quot;/home/runner/src/.venv/bin/python - &lt;&lt;&#x27;PY&#x27;
+import pdfplumber
+with pdfplumber.open(&#x27;in/annual.pdf&#x27;) as pdf:
+    for i in (1,2,3,4,5,6,8,10,11,15,17):
+        page=pdf.pages[i-1]
+        print(f&#x27;PAGE {i}&#x27;)
+        for l in page.extract_text_lines(return_chars=False):
+            print(round(l[&#x27;top&#x27;],1),round(l[&#x27;x0&#x27;],1),l[&#x27;text&#x27;])
+PY&quot;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+from pathlib import Path
+for i,p in enumerate(Path(&#x27;.pdf-review.O79kxp/annual-layout.txt&#x27;).read_text().split(&#x27;\\f&#x27;)[:-1],1):
+    print(i,repr(p.splitlines()[0]),&#x27;|&#x27;,repr(p.splitlines()[-1]))
+PY
+for page in 2 3 8 10 15 17; do pdftoppm -r 144 -f \&quot;&quot;&#x27;$page&quot; -l &quot;$page&quot; -png in/annual.pdf .pdf-review.O79kxp/eq || exit; done&#x27;
+Shell (exit 0): /bin/bash -lc &quot;/home/runner/src/.venv/bin/python - &lt;&lt;&#x27;PY&#x27;
+import pdfplumber
+with pdfplumber.open(&#x27;in/annual.pdf&#x27;) as pdf:
+    for i in (6,13,18):
+        for l in pdf.pages[i].extract_text_lines(return_chars=False):
+            print(i+1, l[&#x27;text&#x27;])
+PY&quot;
+Shell (exit 0): /bin/bash -lc &quot;ls -lh .pdf-review.O79kxp/eq-* &amp;&amp; /home/runner/src/.venv/bin/python - &lt;&lt;&#x27;PY&#x27;
+import pdfplumber
+with pdfplumber.open(&#x27;in/annual.pdf&#x27;) as pdf:
+    for page in pdf.pages:
+        tables=page.extract_tables()
+        for table in tables:
+            print(page.page_number, [len(r) for r in table], table[0], table[1]); print(*table[2:],sep=&#x27;\\n&#x27;)
+PY&quot;
+Shell (exit 0): /bin/bash -lc &quot;cat &gt; .pdf-review.O79kxp/format.py &lt;&lt;&#x27;PY&#x27;
+from pathlib import Path
+import re
+import unicodedata
+
+import pdfplumber
+
+
+def markdown_table(header, rows, numeric_after):
+    def line(cells):
+        return \&quot;| \&quot; + \&quot; | \&quot;.join(cells) + \&quot; |\&quot;
+
+    separators = [\&quot;---\&quot;] * numeric_after + [\&quot;---:\&quot;] * (len(header) - numeric_after)
+    return \&quot;\\n\&quot;.join([line(header), line(separators),
+Shell (exit 0): /bin/bash -lc &quot;sed -n &#x27;112,350p&#x27; out/annual.md | awk &#x27;&quot;&#x27;!/&#x27;&#x27;^&#x27;&quot;\\|/ &amp;&amp; NF&#x27; &amp;&amp; git diff --check&quot;
+Shell (exit 0): /bin/bash -lc &#x27;pdftoppm -r 250 -f 17 -l 17 -x 640 -y 2430 -W 1300 -H 215 -png in/annual.pdf .pdf-review.O79kxp/detail &amp;&amp; pdftoppm -r 250 -f 10 -l 10 -x 710 -y 2540 -W 1230 -H 140 -png in/annual.pdf .pdf-review.O79kxp/detail &amp;&amp; pdftoppm -r 250 -f 8 -l 8 -x 780 -y 2450 -W 1140 -H 115 -png in/annual.pdf .pdf-review.O79kxp/detail&#x27;
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+from pathlib import Path
+import re
+import unicodedata
+content=Path(&#x27;out/annual.md&#x27;).read_text()
+def norm(s):
+    return re.sub(r&#x27;\\s+&#x27;, &#x27;&#x27;, unicodedata.normalize(&#x27;NFKC&#x27;, s))
+normalized=norm(content)
+for p,page in enumerate(Path(&#x27;.pdf-review.O79kxp/annual-layout.txt&#x27;).read_text().split(&#x27;\\f&#x27;)[:-1], 1):
+    for line in page.splitlines():
+        line=line.strip()
+    
+Shell (exit 0): /bin/bash -lc &#x27;pdftoppm -r 250 -f 2 -l 2 -x 800 -y 492 -W 1130 -H 125 -png in/annual.pdf .pdf-review.O79kxp/detail &amp;&amp; pdftoppm -r 250 -f 3 -l 3 -x 800 -y 2455 -W 1130 -H 135 -png in/annual.pdf .pdf-review.O79kxp/detail &amp;&amp; pdftoppm -r 250 -f 15 -l 15 -x 800 -y 2435 -W 1130 -H 150 -png in/annual.pdf .pdf-review.O79kxp/detail&#x27;
+File update: /home/runner/work/out/annual.md
+File update: /home/runner/work/out/formulas.md
+Shell (exit 0): /bin/bash -lc &#x27;git status --short &amp;&amp; ls -l out &amp;&amp; git diff --exit-code -- in&#x27;
+Shell (exit 1): /bin/bash -lc &quot;/home/runner/src/.venv/bin/python - &lt;&lt;&#x27;PY&#x27;
+from collections import Counter
+from pathlib import Path
+import re
+
+import pdfplumber
+
+pdfs = {p.stem for p in Path(\&quot;in\&quot;).glob(\&quot;*.pdf\&quot;)}
+outputs = {p.stem: p.read_text(encoding=\&quot;utf-8\&quot;) for p in Path(\&quot;out\&quot;).glob(\&quot;*.md\&quot;)}
+assert pdfs == outputs.keys() and len(outputs) == 6
+expected_tables = {\&quot;annual\&quot;: [9] * 8 + [3, 3, 2], \&quot;finan
+Shell (exit 0): /bin/bash -lc &quot;python3 - &lt;&lt;&#x27;PY&#x27;
+from pathlib import Path
+import re
+for p in sorted(Path(\&quot;out\&quot;).glob(\&quot;*.md\&quot;)):
+    c=p.read_text()
+    print(p, [s for s in c.splitlines() if s.startswith(\&quot;&quot;&#x27;$&quot;)],re.findall(r&quot;(?m)&#x27;&#x27;^&#x27;&quot;\\&quot;&#x27;$&#x27;&quot;\\&quot;&#x27;$&#x27;&quot;\\n([\\s\\S]+?)\\n\\&quot;&#x27;$&#x27;&quot;\\&quot;&#x27;$$&quot;,c))
+PY
+sed -n &#x27;&quot;&#x27;25,40p&#x27; out/formulas.md&quot;
+Shell (exit 0): /bin/bash -lc &quot;/home/runner/src/.venv/bin/python - &lt;&lt;&#x27;PY&#x27;
+from pathlib import Path
+import re
+import unicodedata
+import pdfplumber
+
+def norm(s):
+    return re.sub(r&#x27;\\s+&#x27;, &#x27;&#x27;, unicodedata.normalize(\&quot;NFKC\&quot;, s))
+
+body = norm(re.sub(r\&quot;\\[\\&quot;&#x27;^[12]&#x27;&quot;\\]\&quot;, \&quot;\&quot;, Path(&#x27;out/report.md&#x27;).read_text()))
+with pdfplumber.open(&#x27;in/report.pdf&#x27;) as pdf:
+    for idx, page in enumerate(pdf.pages):
+        page =
+Shell (exit 0): /bin/bash -lc &quot;/home/runner/src/.venv/bin/python - &lt;&lt;&#x27;PY&#x27;
+from collections import Counter
+from pathlib import Path
+import re
+
+import pdfplumber
+
+pdfs = {p.stem for p in Path(\&quot;in\&quot;).glob(\&quot;*.pdf\&quot;)}
+outputs = {p.stem: p.read_text(encoding=\&quot;utf-8\&quot;) for p in Path(\&quot;out\&quot;).glob(\&quot;*.md\&quot;)}
+assert pdfs == outputs.keys() and len(outputs) == 6
+expected_tables = {
+    \&quot;annual\&quot;: [9, 9, 9, 3, 9, 9, 9, 3
+Shell (exit 0): /bin/bash -lc &#x27;rm -r -- .pdf-review.O79kxp &amp;&amp; ls -1 out &amp;&amp; git status --short&#x27;</pre>
+<details><summary>Its closing message</summary><pre>已在本地将 6 份 PDF 转为同名 Markdown 文件，保存到 [out](/home/runner/work/out)。表格和柱状图数据均整理为 Markdown 表格，11 个编号公式均用 LaTeX 保留。扫描页已对照原件人工转录。
+
+DONE</pre></details>
+</main></body></html>

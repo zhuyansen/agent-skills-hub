@@ -82,6 +82,7 @@ jobs:
           FLATROUTER_API_KEY: ${{ secrets.FLATROUTER_API_KEY }}
           FLATROUTER_BASE_URL: ${{ secrets.FLATROUTER_BASE_URL }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GLASSER_API_KEY: ${{ secrets.GLASSER_API_KEY }}
           AISA_API_KEY: ${{ secrets.AISA_API_KEY }}
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
         run: python ops/health/fetch_health.py || true

@@ -9,9 +9,18 @@
  */
 import { esc, starsK, CATEGORY_LABELS, CATEGORY_LABELS_ZH } from "./shared-utils.mjs";
 import { kindLabel, descEn, descZh } from "./scenario-kinds.mjs";
-import { displayName } from "../src/lib/repoBrand.mjs";
+import { displayName, listNames } from "../src/lib/repoBrand.mjs";
 
 export const INITIAL_CARDS = 20;
+
+/** What each card, or row of the comparison table, calls its repo: owner/repo where two repos on the list
+ *  share a name in any case (two "awesome-claude-skills", "kiln" and "Kiln"; 2026-12-05). A sub-skill keeps
+ *  its own name: its card already says which repo it is in. */
+export function cardNamer(cards) {
+  const base = (s) => displayName(s.repo_full_name, s.repo_name);
+  const names = listNames(cards.filter((s) => !s.sub_path).map((s) => [s.repo_full_name, base(s)]));
+  return (s) => (s.sub_path ? base(s) : names(s.repo_full_name, base(s)));
+}
 
 /** Splits cards into the initial static slice and the lazy-loaded overflow tail. */
 export function splitScenarioCards(cards, limit = INITIAL_CARDS) {
@@ -30,7 +39,7 @@ export function splitScenarioCards(cards, limit = INITIAL_CARDS) {
  */
 export function serializeOverflowCards(
   overflow,
-  { startIndex = INITIAL_CARDS, scenarioKinds = null, twoWeeksAgo = 0, runLines = null } = {},
+  { startIndex = INITIAL_CARDS, scenarioKinds = null, twoWeeksAgo = 0, runLines = null, nameOf = null } = {},
 ) {
   return overflow.map((s, offset) => {
     const idx = startIndex + offset;
@@ -46,7 +55,7 @@ export function serializeOverflowCards(
 
     const item = {
       i: idx,
-      n: displayName(s.repo_full_name, s.repo_name),
+      n: nameOf ? nameOf(s) : displayName(s.repo_full_name, s.repo_name),   // owner/repo where the list shares a name
       f: s.repo_full_name,
       a: s.author_name || "",
       s: s.sub_path ? 0 : Number(s.stars) || 0,

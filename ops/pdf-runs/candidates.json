@@ -1,0 +1,111 @@
+[
+ {
+  "repo": "control",
+  "kind": "control",
+  "stars": 0,
+  "grade": "safe",
+  "source": "control",
+  "install": "nothing",
+  "why": "不装任何工具的 Codex（GPT-6.2-Sol），对照组。沙箱里本来就有 poppler（pdftotext、pdftoppm）、Python 3.11、Pillow、LibreOffice。"
+ },
+ {
+  "repo": "anthropics/skills",
+  "only": "skills/pdf",
+  "kind": "skill",
+  "stars": 203829,
+  "grade": "safe",
+  "source": "hub: anthropics/skills (safe)；官方 pdf skill（skills/pdf）",
+  "install": "把 skills/pdf 放进 ~/.agents/skills/pdf，再装它 SKILL.md 用到的 Python 包和 OCR（只装这一个 skill）",
+  "why": "Anthropic 官方的 PDF skill：用 pypdf、pdfplumber 读文字和表格，扫描件走 pytesseract。装官方 skill 的人最先碰到的就是它。"
+ },
+ {
+  "repo": "xberg-io/xberg",
+  "kind": "engine",
+  "stars": 9653,
+  "grade": "safe",
+  "source": "hub: agent-tool (safe)",
+  "install": "按 README：pip/npm/CLI + MCP",
+  "why": "Rust 写的文档解析引擎，107 种格式，带 OCR（Tesseract、PaddleOCR 等后端）和 MCP 服务。"
+ },
+ {
+  "repo": "chrisryugj/kordoc",
+  "kind": "mcp",
+  "stars": 3217,
+  "grade": "safe",
+  "source": "hub: mcp-server (safe)",
+  "install": "按 README：npx kordoc / MCP 注册（Claude 插件目录里装过 1,700 次以上）",
+  "why": "韩国公文起家的 PDF/HWP/扫描件 → Markdown 工具，本地 OCR，合并单元格按 rowspan/colspan 读。"
+ },
+ {
+  "repo": "zcaceres/markdownify-mcp",
+  "kind": "mcp",
+  "stars": 3007,
+  "grade": "safe",
+  "source": "hub: mcp-server (safe)",
+  "install": "按 README：bun install（内部用 uv 装 Microsoft MarkItDown 全套）+ MCP 注册",
+  "why": "MCP 服务器，PDF 等转 Markdown，底层是微软的 MarkItDown。"
+ },
+ {
+  "repo": "SylphxAI/anymd",
+  "kind": "mcp",
+  "stars": 1085,
+  "grade": "safe",
+  "source": "hub: mcp-server (safe)",
+  "install": "按 README 安装本地 CLI 和 MCP，使用 codex mcp add 注册。",
+  "why": "Rust 写的本地 MCP + CLI，任何文件 → Markdown，扫描件走本地 OCR，不要 API key。"
+ },
+ {
+  "repo": "alchaincyf/huashu-md-html",
+  "kind": "skill",
+  "stars": 954,
+  "grade": "safe",
+  "source": "hub: claude-skill (safe)",
+  "install": "按 README：装 skill + pip install 'markitdown[all]' 等依赖",
+  "why": "花叔的 md/html 双向流水线 skill，「万物 → md」那一段封装了 MarkItDown。"
+ },
+ {
+  "repo": "opendatalab/MinerU-Document-Explorer",
+  "kind": "mcp",
+  "stars": 654,
+  "grade": "safe",
+  "source": "hub: mcp-server (safe)；document-parsing 页的推荐工具",
+  "install": "按 README 安装 qmd CLI、MCP 和 skill。验证本地 PyMuPDF 与 ARM64 CPU 模型路径。",
+  "why": "MinerU 团队（opendatalab）出的文档引擎，提供 MCP、CLI 和 skill。本地 PyMuPDF 路径提取文本，项目也提供带 OCR、表格和公式支持的本地模型。"
+ },
+ {
+  "repo": "YOLOW92/pagesift",
+  "kind": "engine",
+  "stars": 321,
+  "grade": "safe",
+  "source": "hub: mcp-server (safe)",
+  "install": "按 README：pip/npm/cargo + MCP（pagesift mcp）",
+  "why": "Rust 写的本地文档解析引擎，PDF 版面解析，可选 PP-OCR 和公式识别。"
+ },
+ {
+  "repo": "libnyx/LT2MD",
+  "kind": "skill",
+  "stars": 99,
+  "grade": "safe",
+  "source": "hub: codex-skill (safe)",
+  "install": "按 README：让 agent 自己装",
+  "why": "PDF → Markdown 的 agent skill：每页渲染成图片当准绳，分批转写、独立复核，专门处理双栏、公式、扫描件。"
+ },
+ {
+  "repo": "NameetP/pdfmux",
+  "kind": "engine",
+  "stars": 89,
+  "grade": "caution",
+  "source": "hub: mcp-server (caution: subprocess_spawn)",
+  "install": "按 README：pip install pdfmux + [ocr]/[tables] 可选件 + MCP",
+  "why": "会自查的 PDF 提取：按页挑后端（PyMuPDF、RapidOCR、Docling 表格），读不了的页会标出来。Hub 安全等级为 caution（会启动子进程）。"
+ },
+ {
+  "repo": "bruc3van/bruce-doc-converter",
+  "kind": "skill",
+  "stars": 58,
+  "grade": "safe",
+  "source": "hub: codex-skill (safe)",
+  "install": "按 README：pipx install bruce-doc-converter + skill",
+  "why": "中文作者的双向文档转换 CLI + skill：Word/Excel/PPT/PDF ↔ Markdown。"
+ }
+]

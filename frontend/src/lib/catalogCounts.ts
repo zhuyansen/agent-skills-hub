@@ -30,3 +30,17 @@ export function readCatalogCounts(): CatalogCounts | null {
     return null;
   }
 }
+
+/** Stand-in for a page with neither live stats nor the build's counts (the dev server). */
+const FALLBACK_TOTAL = 287_000;
+let buildCounts: CatalogCounts | null | undefined;
+
+/**
+ * The catalog size the site states: the live stats once they arrive, else this build's count,
+ * else the stand-in. The home page hero and /submit/ both read it (2026-12-05: /submit/ said
+ * "287K+", typed by hand, while the home page said 293,983).
+ */
+export function catalogTotal(liveTotal: number | null | undefined): number {
+  if (buildCounts === undefined) buildCounts = readCatalogCounts();
+  return liveTotal || buildCounts?.total || FALLBACK_TOTAL;
+}

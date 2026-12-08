@@ -3495,5 +3495,44 @@
    "tooling": 0.71
   },
   "kind": "collection"
+ },
+ {
+  "repo": "M4xSec/claude-code-token-counter",
+  "stars": 5,
+  "description": "A status line plugin for Claude Code that displays real-time rate limit usage and context window stats directly in your terminal.",
+  "scores": {
+   "hooks": 0.21,
+   "subagents": 0.02,
+   "statusline": 0.95,
+   "collection": 0.08,
+   "tooling": 0.93
+  },
+  "kind": "statusline"
+ },
+ {
+  "repo": "dr-jun/claude-statusline",
+  "stars": 223,
+  "description": "An aesthetic statusline for Claude Code by dr-jun",
+  "scores": {
+   "hooks": 0.06,
+   "subagents": 0.02,
+   "statusline": 0.92,
+   "collection": 0.27,
+   "tooling": 0.95
+  },
+  "kind": "tooling"
+ },
+ {
+  "repo": "sdcenter0/usage-line",
+  "stars": 5,
+  "description": "A Claude Code mod that adds one colored row under the prompt: context window, 5-hour and weekly plan usage, reset timers, git and session stats.",
+  "scores": {
+   "hooks": 0.12,
+   "subagents": 0.03,
+   "statusline": 0.83,
+   "collection": 0.37,
+   "tooling": 0.84
+  },
+  "kind": "tooling"
  }
 ]

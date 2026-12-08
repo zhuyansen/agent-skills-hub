@@ -2896,5 +2896,61 @@
    "general": 0.93
   },
   "kind": "general"
+ },
+ {
+  "repo": "broomva/skills",
+  "stars": 7,
+  "description": "Agent skills monorepo following the agentskills.io spec (120+ skills across 23 categories) for Claude Code, Codex, Cursor, Gemini CLI, Goose, and Copilot. Install: npx skills add broomva/skills --skill <name>.",
+  "scores": {
+   "cli": 0.3,
+   "sync": 0.79,
+   "app": 0.08,
+   "registry": 0.83,
+   "team": 0.24,
+   "general": 0.11
+  },
+  "kind": "registry"
+ },
+ {
+  "repo": "SoonIter/skills-package-manager",
+  "stars": 5,
+  "description": "A package manager for agent skills — manage, install, and link skills  `npx skills-package-manager`",
+  "scores": {
+   "cli": 0.96,
+   "sync": 0.75,
+   "app": 0.09,
+   "registry": 0.08,
+   "team": 0.16,
+   "general": 0.11
+  },
+  "kind": "cli"
+ },
+ {
+  "repo": "soulsteads/soulsteads-agent-skillstore",
+  "stars": 5,
+  "description": "Review, version, distribute, and roll back AI agent skills. Use a self-hosted registry or keep private local snapshots without one.",
+  "scores": {
+   "cli": 0.9,
+   "sync": 0.51,
+   "app": 0.18,
+   "registry": 0.8,
+   "team": 0.89,
+   "general": 0.1
+  },
+  "kind": "cli"
+ },
+ {
+  "repo": "ilang-ai/autocode",
+  "stars": 109,
+  "description": "You say it. AutoCode ships it. 11 skills across 7 stages from idea or product study to live URL. Native setup for Claude Code, Codex, Antigravity & Cursor, powered by iLang v5.0 judgment.",
+  "scores": {
+   "cli": 0.67,
+   "sync": 0.62,
+   "app": 0.05,
+   "registry": 0.07,
+   "team": 0.11,
+   "general": 0.41
+  },
+  "kind": "cli"
  }
 ]

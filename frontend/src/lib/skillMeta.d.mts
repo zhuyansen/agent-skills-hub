@@ -25,5 +25,23 @@ export declare function skillDescription(
   repoName: string,
   description: string | null | undefined,
   installs?: string[],
-  meta?: { grade?: string | null; quality?: number | null },
+  meta?: { grade?: string | null; quality?: number | null; hasInstall?: boolean },
+): string;
+export declare const SKILL_TITLE_MAX: number;
+export interface SkillSerpMeta {
+  grade?: string | null;
+  quality?: number | null;
+  score?: number | null;
+}
+export declare function skillPageTitle(
+  repoFullName: string,
+  repoName: string,
+  description: string | null | undefined,
+  meta?: SkillSerpMeta,
+): string;
+export declare function skillPageDescription(
+  repoName: string,
+  description: string | null | undefined,
+  installs?: string[],
+  meta?: SkillSerpMeta,
 ): string;

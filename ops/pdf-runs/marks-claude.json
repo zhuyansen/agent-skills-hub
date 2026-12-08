@@ -1,0 +1,19 @@
+{
+ "_aborted": {
+  "claude-control-restart-workflow-tool": "Stopped by hand about a minute in, before the Workflow tool (multi-agent) was disabled; restarted.",
+  "claude-control-relaunch-detached": "Stopped seconds in to relaunch the harness as a detached process; restarted.",
+  "claude-xberg-io__xberg-slow-download": "Setup reached the 20-minute limit while Hugging Face model downloads ran at about 0.45 MB/s. Rerun with the download cache pre-fetched (prefetch.sh).",
+  "claude-SylphxAI__anymd-slow-download": "Setup reached the 20-minute limit: `anymd setup ocr` (~2 GB from Hugging Face) ran at about 240 KB/s. Rerun with the download cache pre-fetched (prefetch.sh).",
+  "claude-NameetP__pdfmux-slow-download": "Setup reached the 20-minute limit during `pipx install` with the OCR and Docling extras (PyPI at about 0.4 MB/s). Rerun with the download cache pre-fetched (prefetch.sh)."
+ },
+ "opendatalab__MinerU-Document-Explorer": {
+  "not_run": "Claude Code installed QMD and its Python tiers, but the local MinerU2.5 model (about 1.2 GB) for OCR, tables and formulas was still downloading at the 20-minute setup limit, so benchmark conversion did not start. Same outcome as the Codex run.",
+  "not_run_zh": "Claude Code 装好了 QMD 和 Python 依赖，但用于 OCR、表格和公式的本地 MinerU2.5 模型（约 1.2 GB）在 20 分钟安装上限内没下完，实测转换未启动。与 Codex 结果相同。"
+ },
+ "libnyx__LT2MD": {
+  "note": "LT2MD requires an independent reviewer for each batch; subagents were off and a second Claude Code process could not sign in inside the sandbox, so after the fixed reply the same session reviewed its own transcription and marked the review as not independent.",
+  "note_zh": "LT2MD 要求每批由独立复核者核对；子代理已关闭，沙箱里也起不了第二个 Claude Code，收到固定回复后由同一会话自审，并注明复核非独立。",
+  "added_text": [],
+  "added_text_by_hand": "The Codex judge listed 16 phrases from LT2MD's descriptions of the two bar charts (slide.pdf and annual.pdf page 19): position on the slide, title above the chart, horizontal gridlines, values on top of the bars, the bar colours, vertical bars, no axis title, ticks 0-100, no legend. The judge sees only the source text, which has no visual information. Checked against the rendered pages on 2026-12-03: all 16 are accurate, so they restate what the PDF shows and are not counted as made up."
+ }
+}

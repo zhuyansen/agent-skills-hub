@@ -1,4 +1,12 @@
 {
+ "085410/loreferry": {
+  "repo": "085410/loreferry",
+  "url": "https://raw.githubusercontent.com/085410/loreferry/HEAD/docs/assets/screenshots/06-pdf-ocr.png",
+  "alt": "OCR output",
+  "score": 1.45,
+  "type": "image/png",
+  "bytes": 145908
+ },
  "0x7067/jev-browse": {
   "repo": "0x7067/jev-browse",
   "url": "https://raw.githubusercontent.com/0x7067/jev-browse/HEAD/docs/demo.gif",
@@ -86,6 +94,14 @@
   "score": 1.6,
   "type": "image/png",
   "bytes": 187568
+ },
+ "2boysfromtown/hyperframes-motion": {
+  "repo": "2boysfromtown/hyperframes-motion",
+  "url": "https://raw.githubusercontent.com/2boysfromtown/hyperframes-motion/HEAD/media/cover.png",
+  "alt": "hyperframes-motion — After Effects-style motion graphics in HTML + GSAP",
+  "score": -0.5,
+  "type": "image/png",
+  "bytes": 1798771
  },
  "2slides/mcp-2slides": {
   "repo": "2slides/mcp-2slides",
@@ -367,6 +383,14 @@
   "type": "image/gif",
   "bytes": 4118326
  },
+ "AlexjComeau/marmalade": {
+  "repo": "AlexjComeau/marmalade",
+  "url": "https://raw.githubusercontent.com/AlexjComeau/marmalade/HEAD/docs/demo.gif",
+  "alt": "One command builds a sample project, then the report opens: scores, a trend line",
+  "score": 2.15,
+  "type": "image/gif",
+  "bytes": 2749335
+ },
  "Algorythm-Canada/OpenJevSwift": {
   "repo": "Algorythm-Canada/OpenJevSwift",
   "url": "https://raw.githubusercontent.com/Algorythm-Canada/OpenJevSwift/HEAD/docs/assets/triage-demo.gif",
@@ -415,6 +439,14 @@
   "type": "image/gif",
   "bytes": 242311
  },
+ "AmirS2411/agentcut": {
+  "repo": "AmirS2411/agentcut",
+  "url": "https://raw.githubusercontent.com/AmirS2411/agentcut/HEAD/docs/live-render.jpg",
+  "alt": "AgentCut render",
+  "score": -0.1,
+  "type": "image/jpeg",
+  "bytes": 114135
+ },
  "AmirSbss/spotlight": {
   "repo": "AmirSbss/spotlight",
   "url": "https://raw.githubusercontent.com/AmirSbss/spotlight/HEAD/examples/demo/preview.gif",
@@ -446,6 +478,14 @@
   "score": -2.5,
   "type": "image/png",
   "bytes": 557408
+ },
+ "AndersonBY/open-livex-wiki": {
+  "repo": "AndersonBY/open-livex-wiki",
+  "url": "https://raw.githubusercontent.com/AndersonBY/open-livex-wiki/HEAD/docs/media/olw-demo-en.webp",
+  "alt": "16-second product walkthrough: fragmented RAG snippets structured into an OKF gr",
+  "score": -0.7,
+  "type": "image/webp",
+  "bytes": 1085984
  },
  "Angel-Gril/Kimi-PPT-Skills": {
   "repo": "Angel-Gril/Kimi-PPT-Skills",
@@ -486,6 +526,14 @@
   "score": -0.05,
   "type": "image/jpeg",
   "bytes": 137336
+ },
+ "AntonioCardenas/unmistakable": {
+  "repo": "AntonioCardenas/unmistakable",
+  "url": "https://raw.githubusercontent.com/AntonioCardenas/unmistakable/HEAD/assets/unmistakable-showcase.png",
+  "alt": "Hand-drafted specification sheet on graph paper: the Unmistakable wordmark over ",
+  "score": 1.65,
+  "type": "image/png",
+  "bytes": 1491042
  },
  "Arekejoker/qwen21-nsfw-pose-skill": {
   "repo": "Arekejoker/qwen21-nsfw-pose-skill",
@@ -567,6 +615,14 @@
   "type": "image/gif",
   "bytes": 2989829
  },
+ "BaselAshraf81/celshorts": {
+  "repo": "BaselAshraf81/celshorts",
+  "url": "https://raw.githubusercontent.com/BaselAshraf81/celshorts/HEAD/docs/preview.webp",
+  "alt": "celshorts example: The Bell Seller, an 11 second test scene",
+  "score": 1.85,
+  "type": "image/webp",
+  "bytes": 2377400
+ },
  "BayramAnnakov/remotion-video-director": {
   "repo": "BayramAnnakov/remotion-video-director",
   "url": "https://raw.githubusercontent.com/BayramAnnakov/remotion-video-director/HEAD/promo.gif",
@@ -615,6 +671,14 @@
   "type": "image/png",
   "bytes": 167752
  },
+ "Bruce-7/douyin-science-video": {
+  "repo": "Bruce-7/douyin-science-video",
+  "url": "https://raw.githubusercontent.com/Bruce-7/douyin-science-video/HEAD/demo/whiteboard-showcase.png",
+  "alt": "淡彩线描展示奉天殿和两方官印，说明北京和南京官署如何区分",
+  "score": -0.5,
+  "type": "image/png",
+  "bytes": 1016360
+ },
  "Bubblegunn/ai-slop-linter": {
   "repo": "Bubblegunn/ai-slop-linter",
   "url": "https://raw.githubusercontent.com/Bubblegunn/ai-slop-linter/HEAD/docs/demo.gif",
@@ -630,6 +694,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 1489086
+ },
+ "CBRR38/learningskill-ppt-html": {
+  "repo": "CBRR38/learningskill-ppt-html",
+  "url": "https://raw.githubusercontent.com/CBRR38/learningskill-ppt-html/HEAD/assets/screenshots/demo-slide-1.png",
+  "alt": "幻灯片示例",
+  "score": 1.8,
+  "type": "image/png",
+  "bytes": 91209
  },
  "Canonry/agent-readiness": {
   "repo": "Canonry/agent-readiness",
@@ -702,6 +774,14 @@
   "score": 4.1,
   "type": "image/gif",
   "bytes": 135208
+ },
+ "ChenxiZeng930/editable-ppt-master-skill": {
+  "repo": "ChenxiZeng930/editable-ppt-master-skill",
+  "url": "https://raw.githubusercontent.com/ChenxiZeng930/editable-ppt-master-skill/HEAD/assets/examples/editable-embodied-harness.png",
+  "alt": "Embodied Harness 的可编辑对象",
+  "score": -0.1,
+  "type": "image/png",
+  "bytes": 765620
  },
  "CheshireJCat/blender": {
   "repo": "CheshireJCat/blender",
@@ -782,6 +862,14 @@
   "score": 4.85,
   "type": "image/gif",
   "bytes": 2222269
+ },
+ "CoraEJones/research_ppt_skill": {
+  "repo": "CoraEJones/research_ppt_skill",
+  "url": "https://raw.githubusercontent.com/CoraEJones/research_ppt_skill/HEAD/assets/showcase-stereo-field-scan.gif",
+  "alt": "双目和单目视场的循环动画，扫描线从近处移向远处并显示各自宽度",
+  "score": 4.85,
+  "type": "image/gif",
+  "bytes": 98945
  },
  "Cuongyd196/remotion-cuongit-template": {
   "repo": "Cuongyd196/remotion-cuongit-template",
@@ -887,6 +975,14 @@
   "type": "image/png",
   "bytes": 962156
  },
+ "DirectorKun/character-sheet-skill": {
+  "repo": "DirectorKun/character-sheet-skill",
+  "url": "https://raw.githubusercontent.com/DirectorKun/character-sheet-skill/HEAD/images/04-gas-station-clerk.webp",
+  "alt": "拉丁裔加油站店员 35 岁人物三视图",
+  "score": 0.0,
+  "type": "image/webp",
+  "bytes": 191444
+ },
  "DmitriyGolub/threejs-devtools-mcp": {
   "repo": "DmitriyGolub/threejs-devtools-mcp",
   "url": "https://raw.githubusercontent.com/DmitriyGolub/threejs-devtools-mcp/HEAD/docs/images/example.png",
@@ -934,6 +1030,22 @@
   "score": 1.95,
   "type": "image/jpeg",
   "bytes": 63326
+ },
+ "EL4CTEO/rust-blender-mcp": {
+  "repo": "EL4CTEO/rust-blender-mcp",
+  "url": "https://raw.githubusercontent.com/EL4CTEO/rust-blender-mcp/main/docs/speed.gif",
+  "alt": "Startup 15 ms against 1.0 s, a line of Python 2.6 ms against 53 ms, reading the ",
+  "score": 2.2,
+  "type": "image/gif",
+  "bytes": 138542
+ },
+ "EVEDensity/Density-video": {
+  "repo": "EVEDensity/Density-video",
+  "url": "https://raw.githubusercontent.com/EVEDensity/Density-video/HEAD/docs/demo/five-act-preview.jpg",
+  "alt": "Five frames from the 2026 demo, showing the letter mask, title impact, telemetry",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 46195
  },
  "EYamanS/chisel": {
   "repo": "EYamanS/chisel",
@@ -1022,6 +1134,14 @@
   "score": 1.75,
   "type": "image/png",
   "bytes": 220303
+ },
+ "FenomanSKY/Gainmotion": {
+  "repo": "FenomanSKY/Gainmotion",
+  "url": "https://raw.githubusercontent.com/FenomanSKY/Gainmotion/HEAD/skills/motion-text/showcase/preview_hero.jpg",
+  "alt": "Gainmotion Skill #01 — Motion Text Preview",
+  "score": -0.5,
+  "type": "image/jpeg",
+  "bytes": 119977
  },
  "Finderchangchang/promo-video-skill": {
   "repo": "Finderchangchang/promo-video-skill",
@@ -1126,6 +1246,14 @@
   "score": 1.8,
   "type": "image/png",
   "bytes": 490251
+ },
+ "Gingiris-1031/gingiris-skills": {
+  "repo": "Gingiris-1031/gingiris-skills",
+  "url": "https://raw.githubusercontent.com/Gingiris-1031/gingiris-skills/HEAD/docs/assets/gingiris-skills-en.png",
+  "alt": "Gingiris Skills — Make your next move.",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 50099
  },
  "Glade-tool/glade-mcp": {
   "repo": "Glade-tool/glade-mcp",
@@ -1319,6 +1447,14 @@
   "type": "image/gif",
   "bytes": 1621163
  },
+ "HeyChengC/bighead-collage": {
+  "repo": "HeyChengC/bighead-collage",
+  "url": "https://raw.githubusercontent.com/HeyChengC/bighead-collage/HEAD/anchors/own_taste_board.jpg",
+  "alt": "用这个 skill 做出来的画面",
+  "score": -2.75,
+  "type": "image/jpeg",
+  "bytes": 431768
+ },
  "HeyChengC/wallstreet-explainer": {
   "repo": "HeyChengC/wallstreet-explainer",
   "url": "https://raw.githubusercontent.com/HeyChengC/wallstreet-explainer/HEAD/examples/ai-burn-money/sample.gif",
@@ -1463,6 +1599,14 @@
   "type": "image/png",
   "bytes": 215151
  },
+ "JaySpiffy/GameAssetStudio": {
+  "repo": "JaySpiffy/GameAssetStudio",
+  "url": "https://raw.githubusercontent.com/JaySpiffy/GameAssetStudio/HEAD/docs/evidence/slice9b/moss_knight_walk_e.gif",
+  "alt": "Moss Knight Walk",
+  "score": 2.7,
+  "type": "image/gif",
+  "bytes": 119539
+ },
  "JimLiu/open-artifacts": {
   "repo": "JimLiu/open-artifacts",
   "url": "https://raw.githubusercontent.com/JimLiu/open-artifacts/HEAD/assets/screenshots/claude-motion-player.webp",
@@ -1518,6 +1662,14 @@
   "score": -0.1,
   "type": "image/jpeg",
   "bytes": 297994
+ },
+ "JosuaZxz/ricks-clip-skill": {
+  "repo": "JosuaZxz/ricks-clip-skill",
+  "url": "https://raw.githubusercontent.com/JosuaZxz/ricks-clip-skill/HEAD/docs/showcase-v5.1.png",
+  "alt": "Rendered 9:16 Showcase Frames v5.1.0",
+  "score": 1.7,
+  "type": "image/png",
+  "bytes": 1208601
  },
  "JulienSnsnCode/anti-slop-fr": {
   "repo": "JulienSnsnCode/anti-slop-fr",
@@ -1591,6 +1743,14 @@
   "type": "image/png",
   "bytes": 230687
  },
+ "Kianzzz/zhouxing-ip-ppt": {
+  "repo": "Kianzzz/zhouxing-ip-ppt",
+  "url": "https://raw.githubusercontent.com/Kianzzz/zhouxing-ip-ppt/HEAD/docs/images/01-number-and-content.jpg",
+  "alt": "大数字与三组内容",
+  "score": -0.05,
+  "type": "image/jpeg",
+  "bytes": 167937
+ },
  "Kimeur/motion-launch-videos": {
   "repo": "Kimeur/motion-launch-videos",
   "url": "https://raw.githubusercontent.com/Kimeur/motion-launch-videos/HEAD/examples/crux-launch/preview.gif",
@@ -1598,6 +1758,14 @@
   "score": 5.0,
   "type": "image/gif",
   "bytes": 1463389
+ },
+ "Krocean/PPHTML-BD": {
+  "repo": "Krocean/PPHTML-BD",
+  "url": "https://raw.githubusercontent.com/Krocean/PPHTML-BD/HEAD/assets/demo.gif",
+  "alt": "PowerPoint 편집 화면에서 슬라이드 쇼를 시작하면 슬라이드마다 웹 페이지가 그 자리에서 움직이는 실제 녹화 화면",
+  "score": 4.8,
+  "type": "image/gif",
+  "bytes": 4421998
  },
  "KunalKumarkkr01/design-system-extractor": {
   "repo": "KunalKumarkkr01/design-system-extractor",
@@ -1638,6 +1806,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 21811
+ },
+ "LiGonghao3/jnu-academic-ppt-skill": {
+  "repo": "LiGonghao3/jnu-academic-ppt-skill",
+  "url": "https://raw.githubusercontent.com/LiGonghao3/jnu-academic-ppt-skill/HEAD/examples/attention-is-all-you-need/preview/teal-s07.jpg",
+  "alt": "示例：Transformer 结构页",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 157281
  },
  "LiShengYang-yiyi/YIUI-UnityMCP": {
   "repo": "LiShengYang-yiyi/YIUI-UnityMCP",
@@ -1903,6 +2079,14 @@
   "type": "image/jpeg",
   "bytes": 80818
  },
+ "NB-Corp/gpt-with-taste": {
+  "repo": "NB-Corp/gpt-with-taste",
+  "url": "https://raw.githubusercontent.com/NB-Corp/gpt-with-taste/HEAD/assets/case-first-use-en.png",
+  "alt": "Codex default vs. GPT with Taste: representative excerpts, with unnecessary self",
+  "score": -0.1,
+  "type": "image/png",
+  "bytes": 299402
+ },
  "NPGameDev/godot-mcp-toolkit": {
   "repo": "NPGameDev/godot-mcp-toolkit",
   "url": "https://raw.githubusercontent.com/NPGameDev/godot-mcp-toolkit/HEAD/docs/media/editor-dock-brick-breaker.png",
@@ -1959,6 +2143,14 @@
   "type": "image/webp",
   "bytes": 21594
  },
+ "NicoSKOOL/rea-seo": {
+  "repo": "NicoSKOOL/rea-seo",
+  "url": "https://raw.githubusercontent.com/NicoSKOOL/rea-seo/HEAD/docs/report.jpg",
+  "alt": "The report",
+  "score": -2.5,
+  "type": "image/jpeg",
+  "bytes": 260074
+ },
  "NomiciAI/mbb-page-maker": {
   "repo": "NomiciAI/mbb-page-maker",
   "url": "https://raw.githubusercontent.com/NomiciAI/mbb-page-maker/HEAD/assets/media/readme/ai-erp-saas-lop.gif",
@@ -2006,6 +2198,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 65086
+ },
+ "OuterSpacee/claykit": {
+  "repo": "OuterSpacee/claykit",
+  "url": "https://raw.githubusercontent.com/OuterSpacee/claykit/HEAD/docs/images/bracket.png",
+  "alt": "Wall bracket with fillets, chamfers and holes",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 18150
  },
  "PHANTOMTONYT/motion-design-skills": {
   "repo": "PHANTOMTONYT/motion-design-skills",
@@ -2063,6 +2263,14 @@
   "type": "image/webp",
   "bytes": 26312
  },
+ "PopostAI/popost": {
+  "repo": "PopostAI/popost",
+  "url": "https://static.popost.ai/readme/video-showcase-20261129/homepage-three-tabs-ebd8886eb167.gif",
+  "alt": "Website demo: remake videos, remake carousels, save inspiration",
+  "score": 4.45,
+  "type": "image/gif",
+  "bytes": 2287700
+ },
  "PotionUI/PotionUI": {
   "repo": "PotionUI/PotionUI",
   "url": "https://raw.githubusercontent.com/PotionUI/PotionUI/HEAD/docs/media/readme-generate-video.webp",
@@ -2086,6 +2294,14 @@
   "score": 1.95,
   "type": "image/png",
   "bytes": 4094828
+ },
+ "Rain-dust/paper-vinyl": {
+  "repo": "Rain-dust/paper-vinyl",
+  "url": "https://raw.githubusercontent.com/Rain-dust/paper-vinyl/HEAD/docs/sidewalk-groove.jpg",
+  "alt": "《街角开舞》中的纸电车与折纸鲸。两幅画面均由仓库模板渲染。",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 114467
  },
  "Raines-01/ai-image-studio": {
   "repo": "Raines-01/ai-image-studio",
@@ -2158,6 +2374,14 @@
   "score": -0.35,
   "type": "image/webp",
   "bytes": 385030
+ },
+ "Ryze-AI-Adgent/ads-seo-cursor-plugin": {
+  "repo": "Ryze-AI-Adgent/ads-seo-cursor-plugin",
+  "url": "https://raw.githubusercontent.com/Ryze-AI-Adgent/ads-seo-cursor-plugin/HEAD/assets/features/skill-and-ryze.gif",
+  "alt": "Ryze AI: Google Ads, Meta Ads, SEO - Cursor Plugin workflow comparison",
+  "score": 0.35,
+  "type": "image/gif",
+  "bytes": 101594
  },
  "S4US/Roqer": {
   "repo": "S4US/Roqer",
@@ -2327,6 +2551,14 @@
   "type": "image/jpeg",
   "bytes": 138768
  },
+ "SoberAming/presentation-director": {
+  "repo": "SoberAming/presentation-director",
+  "url": "https://raw.githubusercontent.com/SoberAming/presentation-director/HEAD/docs/media/pottery-powerpoint-key-pages.jpg",
+  "alt": "陶器修补夜场的两个六页稿。图中比较照片叠字、收件条件、接缝细节和加场门槛。",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 632281
+ },
  "SomeStay07/code-review-agent": {
   "repo": "SomeStay07/code-review-agent",
   "url": "https://raw.githubusercontent.com/SomeStay07/code-review-agent/HEAD/assets/demo.gif",
@@ -2454,6 +2686,14 @@
   "score": 1.35,
   "type": "image/png",
   "bytes": 300588
+ },
+ "Tao-of-Sailing/rea-video-free": {
+  "repo": "Tao-of-Sailing/rea-video-free",
+  "url": "https://raw.githubusercontent.com/Tao-of-Sailing/rea-video-free/HEAD/docs/editorial_original_showcase.gif",
+  "alt": "Original editorial showcase preview of Fourier epicycles and harmonic spectrum",
+  "score": 2.15,
+  "type": "image/gif",
+  "bytes": 1705519
  },
  "Tejashmakwana/motionmaxxing": {
   "repo": "Tejashmakwana/motionmaxxing",
@@ -2615,6 +2855,14 @@
   "type": "image/gif",
   "bytes": 301877
  },
+ "WoYun520/codefilm-studio": {
+  "repo": "WoYun520/codefilm-studio",
+  "url": "https://raw.githubusercontent.com/WoYun520/codefilm-studio/HEAD/assets/readme/examples/saas-zoom.webp",
+  "alt": "07-elastic-zoom-demo",
+  "score": 1.6,
+  "type": "image/webp",
+  "bytes": 174408
+ },
  "WoYun520/pixel-gif-sticker-pack": {
   "repo": "WoYun520/pixel-gif-sticker-pack",
   "url": "https://raw.githubusercontent.com/WoYun520/pixel-gif-sticker-pack/HEAD/examples/whale-maid/preview.gif",
@@ -2743,6 +2991,14 @@
   "type": "image/gif",
   "bytes": 2107654
  },
+ "aboutai-lab/guoqi-report-ppt-skill": {
+  "repo": "aboutai-lab/guoqi-report-ppt-skill",
+  "url": "https://raw.githubusercontent.com/aboutai-lab/guoqi-report-ppt-skill/HEAD/assets/preview/problem-analysis.png",
+  "alt": "问题分析页示例",
+  "score": 1.95,
+  "type": "image/png",
+  "bytes": 1486655
+ },
  "absolument-ai/trop": {
   "repo": "absolument-ai/trop",
   "url": "https://raw.githubusercontent.com/absolument-ai/trop/HEAD/assets/results/blink.webp",
@@ -2807,6 +3063,14 @@
   "type": "image/png",
   "bytes": 64211
  },
+ "addsumtech/topic-to-video": {
+  "repo": "addsumtech/topic-to-video",
+  "url": "https://raw.githubusercontent.com/addsumtech/topic-to-video/HEAD/docs/assets/how-it-works.jpg",
+  "alt": "One sentence goes in; research, script, voice, design, build, sound and checks r",
+  "score": 1.25,
+  "type": "image/jpeg",
+  "bytes": 358335
+ },
  "adityajha2005/decisionkit": {
   "repo": "adityajha2005/decisionkit",
   "url": "https://raw.githubusercontent.com/adityajha2005/decisionkit/HEAD/docs/media/demo-claude-code.gif",
@@ -2854,6 +3118,14 @@
   "score": -0.6,
   "type": "image/png",
   "bytes": 401073
+ },
+ "aiwalakapil/awk-studio": {
+  "repo": "aiwalakapil/awk-studio",
+  "url": "https://raw.githubusercontent.com/aiwalakapil/awk-studio/HEAD/docs/hero.gif",
+  "alt": "Hindi + English word-highlight captions, then effects: checklist, ₹ counter and ",
+  "score": 0.5,
+  "type": "image/gif",
+  "bytes": 4538836
  },
  "alanhuangyoo/OpenJev": {
   "repo": "alanhuangyoo/OpenJev",
@@ -3015,6 +3287,14 @@
   "type": "image/png",
   "bytes": 165895
  },
+ "ankurmans/caldrin-search-oss": {
+  "repo": "ankurmans/caldrin-search-oss",
+  "url": "https://raw.githubusercontent.com/ankurmans/caldrin-search-oss/HEAD/docs/screenshots/perception.png",
+  "alt": "Heatmap of recommended, neutral and negative mentions by topic and brand",
+  "score": -0.65,
+  "type": "image/png",
+  "bytes": 372590
+ },
  "anteloc/ldraw-nova": {
   "repo": "anteloc/ldraw-nova",
   "url": "https://raw.githubusercontent.com/anteloc/ldraw-nova/HEAD/img/ldraw-nova-yt-thumb.jpg",
@@ -3046,6 +3326,22 @@
   "score": 2.0,
   "type": "image/jpeg",
   "bytes": 69249
+ },
+ "appleweiping/Aletheia": {
+  "repo": "appleweiping/Aletheia",
+  "url": "https://raw.githubusercontent.com/appleweiping/Aletheia/HEAD/assets/aletheia-studio-demo.gif",
+  "alt": "Aletheia Compiler Studio Interactive Demo",
+  "score": 4.65,
+  "type": "image/gif",
+  "bytes": 2551559
+ },
+ "appleweiping/VeriWiki": {
+  "repo": "appleweiping/VeriWiki",
+  "url": "https://raw.githubusercontent.com/appleweiping/VeriWiki/HEAD/assets/veriwiki-framework.png",
+  "alt": "VeriWiki Framework Architecture",
+  "score": -0.75,
+  "type": "image/png",
+  "bytes": 1138110
  },
  "archlizheng/frontend-slides-editable": {
   "repo": "archlizheng/frontend-slides-editable",
@@ -3311,6 +3607,14 @@
   "type": "image/jpeg",
   "bytes": 292118
  },
+ "bhesaniaaarish/glass-design-skills": {
+  "repo": "bhesaniaaarish/glass-design-skills",
+  "url": "https://raw.githubusercontent.com/bhesaniaaarish/glass-design-skills/HEAD/docs/roulette.gif",
+  "alt": "Theme roulette: the same layout in all sixteen glass themes",
+  "score": 2.55,
+  "type": "image/gif",
+  "bytes": 2608011
+ },
  "bibinprathap/VeritasGraph": {
   "repo": "bibinprathap/VeritasGraph",
   "url": "https://raw.githubusercontent.com/bibinprathap/VeritasGraph/restored-main/demos/policy-compliance/demo.gif",
@@ -3439,6 +3743,14 @@
   "type": "image/jpeg",
   "bytes": 56840
  },
+ "byungjunjang/motion-graphic-video": {
+  "repo": "byungjunjang/motion-graphic-video",
+  "url": "https://raw.githubusercontent.com/byungjunjang/motion-graphic-video/HEAD/docs/media/promo.gif",
+  "alt": "30초 홍보 영상",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 6918863
+ },
  "caikankan/cyberbin-ppt-skill": {
   "repo": "caikankan/cyberbin-ppt-skill",
   "url": "https://raw.githubusercontent.com/caikankan/cyberbin-ppt-skill/HEAD/assets/preview/cyberbin-pinboard-preview.png",
@@ -3471,6 +3783,14 @@
   "type": "image/gif",
   "bytes": 2885038
  },
+ "cclank/lanshu-sticker-presenter-video": {
+  "repo": "cclank/lanshu-sticker-presenter-video",
+  "url": "https://raw.githubusercontent.com/cclank/lanshu-sticker-presenter-video/HEAD/docs/assets/preview.gif",
+  "alt": "贴纸拼贴人物口播：静音片段预览",
+  "score": 4.35,
+  "type": "image/gif",
+  "bytes": 1417986
+ },
  "changemaner/design-taste-frontend": {
   "repo": "changemaner/design-taste-frontend",
   "url": "https://raw.githubusercontent.com/changemaner/design-taste-frontend/HEAD/showcase/gallery/air/slide-0.png",
@@ -3486,6 +3806,14 @@
   "score": 4.7,
   "type": "image/gif",
   "bytes": 4962226
+ },
+ "chaudharyvivek1/forge3d": {
+  "repo": "chaudharyvivek1/forge3d",
+  "url": "https://raw.githubusercontent.com/chaudharyvivek1/forge3d/HEAD/docs/demo/flow.gif",
+  "alt": "The forge3d flow: a prompt becomes a model, the model turns, and a viewer page i",
+  "score": 0.5,
+  "type": "image/gif",
+  "bytes": 352892
  },
  "chenchaoge/seo-ai-link": {
   "repo": "chenchaoge/seo-ai-link",
@@ -3510,6 +3838,14 @@
   "score": -0.65,
   "type": "image/png",
   "bytes": 391872
+ },
+ "chenxupeng1990-eng/qifei-proposal-skill": {
+  "repo": "chenxupeng1990-eng/qifei-proposal-skill",
+  "url": "https://raw.githubusercontent.com/chenxupeng1990-eng/qifei-proposal-skill/HEAD/docs/readme-assets/v033/motion-showcase-reel.webp",
+  "alt": "42秒演示：离线 HTML 讲解台、分层动效、3D 展厅与双屏投屏（点击查看完整 1080p 有声 MP4）",
+  "score": 1.55,
+  "type": "image/webp",
+  "bytes": 3912840
  },
  "chenyangji666/html-ppt-skill": {
   "repo": "chenyangji666/html-ppt-skill",
@@ -3727,6 +4063,14 @@
   "type": "image/gif",
   "bytes": 4145861
  },
+ "cth9191/blender-to-web": {
+  "repo": "cth9191/blender-to-web",
+  "url": "https://raw.githubusercontent.com/cth9191/blender-to-web/HEAD/docs/img/hero.gif",
+  "alt": "A jet engine turning: wireframe wiping into one colour per part",
+  "score": 2.5,
+  "type": "image/gif",
+  "bytes": 5195727
+ },
  "ctskool/claude-edit": {
   "repo": "ctskool/claude-edit",
   "url": "https://raw.githubusercontent.com/ctskool/claude-edit/HEAD/media/longform.webp",
@@ -3774,6 +4118,14 @@
   "score": 0.0,
   "type": "image/png",
   "bytes": 3783814
+ },
+ "dacnay816y62-hub/cinema-dna-21x9x3": {
+  "repo": "dacnay816y62-hub/cinema-dna-21x9x3",
+  "url": "https://raw.githubusercontent.com/dacnay816y62-hub/cinema-dna-21x9x3/HEAD/examples/apartment-family-table-triptych.jpg",
+  "alt": "家庭餐桌三联：房间关系、门边人物与餐桌上的手",
+  "score": -0.05,
+  "type": "image/jpeg",
+  "bytes": 138940
  },
  "daiyixiang666/hat9-motion": {
   "repo": "daiyixiang666/hat9-motion",
@@ -3943,6 +4295,14 @@
   "type": "image/gif",
   "bytes": 2887139
  },
+ "designeraashish/skills": {
+  "repo": "designeraashish/skills",
+  "url": "https://raw.githubusercontent.com/designeraashish/skills/HEAD/assets/storyboard.png",
+  "alt": "Storyboard of the five acts of promo-teaser",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 1449339
+ },
  "devagrawal09/jev-review": {
   "repo": "devagrawal09/jev-review",
   "url": "https://raw.githubusercontent.com/devagrawal09/jev-review/HEAD/docs/dashboard.png",
@@ -4007,6 +4367,14 @@
   "type": "image/jpeg",
   "bytes": 504155
  },
+ "dodo-labs-ai/apive": {
+  "repo": "dodo-labs-ai/apive",
+  "url": "https://raw.githubusercontent.com/dodo-labs-ai/apive/main/.github/assets/demo-light.gif",
+  "alt": "On day one, a new hire asks a coding agent how to fix a ticket about a customer ",
+  "score": 4.8,
+  "type": "image/gif",
+  "bytes": 4941534
+ },
  "domvwt/chatgpt-code-review": {
   "repo": "domvwt/chatgpt-code-review",
   "url": "https://raw.githubusercontent.com/domvwt/chatgpt-code-review/main/media/example.png",
@@ -4014,6 +4382,14 @@
   "score": 1.95,
   "type": "image/png",
   "bytes": 640471
+ },
+ "dongliang1993/3d-card-master": {
+  "repo": "dongliang1993/3d-card-master",
+  "url": "https://raw.githubusercontent.com/dongliang1993/3d-card-master/HEAD/assets/previews/inside-open.jpg",
+  "alt": "翻开内页：三槽手写排版与压印徽章",
+  "score": -0.25,
+  "type": "image/jpeg",
+  "bytes": 73586
  },
  "dongxinsuperman/jev-phone": {
   "repo": "dongxinsuperman/jev-phone",
@@ -4038,6 +4414,22 @@
   "score": 2.8,
   "type": "image/gif",
   "bytes": 2030632
+ },
+ "dr-jun/claude-statusline": {
+  "repo": "dr-jun/claude-statusline",
+  "url": "https://raw.githubusercontent.com/dr-jun/claude-statusline/HEAD/assets/presets/xsmall.png",
+  "alt": "xsmall: emoji style",
+  "score": 1.3,
+  "type": "image/png",
+  "bytes": 46384
+ },
+ "droppedoutofcontext/claude-3d-character-skill": {
+  "repo": "droppedoutofcontext/claude-3d-character-skill",
+  "url": "https://raw.githubusercontent.com/droppedoutofcontext/claude-3d-character-skill/HEAD/docs/demo.gif",
+  "alt": "Hoodling: run, jump, gestures",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 6919806
  },
  "dtunai/cu-Jev": {
   "repo": "dtunai/cu-Jev",
@@ -4102,6 +4494,22 @@
   "score": 1.8,
   "type": "image/webp",
   "bytes": 1355968
+ },
+ "eduardo-de-bastiani/slideshow-skill": {
+  "repo": "eduardo-de-bastiani/slideshow-skill",
+  "url": "https://raw.githubusercontent.com/eduardo-de-bastiani/slideshow-skill/128d968fa1681b363bafdfbc70bc32016a7f3b20/docs/previews/orbit-grid.gif",
+  "alt": "Six slides showing how a satellite reaches a higher circular orbit with two burn",
+  "score": 2.85,
+  "type": "image/gif",
+  "bytes": 238088
+ },
+ "edwardjones7/keepos": {
+  "repo": "edwardjones7/keepos",
+  "url": "https://raw.githubusercontent.com/edwardjones7/keepos/HEAD/brain-graph/docs/preview.jpg",
+  "alt": "A brain-shaped 3D graph of notes and links",
+  "score": 1.95,
+  "type": "image/jpeg",
+  "bytes": 216601
  },
  "egma-ai/jev-code-reviewer": {
   "repo": "egma-ai/jev-code-reviewer",
@@ -4190,6 +4598,14 @@
   "score": 4.65,
   "type": "image/gif",
   "bytes": 4536200
+ },
+ "erimburak/claude-video-studio": {
+  "repo": "erimburak/claude-video-studio",
+  "url": "https://raw.githubusercontent.com/erimburak/claude-video-studio/HEAD/docs/review.png",
+  "alt": "Review screen: a pinned note on a frame, waveform and words on the timeline",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 303665
  },
  "erkamyaman/unslop-anything": {
   "repo": "erkamyaman/unslop-anything",
@@ -4407,6 +4823,14 @@
   "type": "image/png",
   "bytes": 2174610
  },
+ "flaviomartil/herdr-jev": {
+  "repo": "flaviomartil/herdr-jev",
+  "url": "https://raw.githubusercontent.com/flaviomartil/herdr-jev/HEAD/docs/screenshots/cli-and-statusline.png",
+  "alt": "Real herdr-jev --help (8 everyday commands), fast-path route-turn JSON (~250ms w",
+  "score": 1.95,
+  "type": "image/png",
+  "bytes": 492979
+ },
  "floflo11/mbb-decks": {
   "repo": "floflo11/mbb-decks",
   "url": "https://raw.githubusercontent.com/floflo11/mbb-decks/HEAD/examples/data-center-landscape/compare-agenda.png",
@@ -4494,6 +4918,14 @@
   "score": -0.2,
   "type": "image/png",
   "bytes": 1278047
+ },
+ "gehtalexey/claude-video-studio": {
+  "repo": "gehtalexey/claude-video-studio",
+  "url": "https://raw.githubusercontent.com/gehtalexey/claude-video-studio/HEAD/assets/preview-old-way.gif",
+  "alt": "The old way: a mass email goes out as Hi {{FirstName}}",
+  "score": 4.7,
+  "type": "image/gif",
+  "bytes": 4430297
  },
  "generalizingai/claude-animated-documentary-skill": {
   "repo": "generalizingai/claude-animated-documentary-skill",
@@ -4654,6 +5086,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 36296
+ },
+ "gzimmerdev/consulting-slide-skill": {
+  "repo": "gzimmerdev/consulting-slide-skill",
+  "url": "https://raw.githubusercontent.com/gzimmerdev/consulting-slide-skill/HEAD/docs/images/example-mix_olive.png",
+  "alt": "mix_olive",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 72643
  },
  "hahadu4520/newcut-video-clipping-skill": {
   "repo": "hahadu4520/newcut-video-clipping-skill",
@@ -4959,6 +5399,14 @@
   "type": "image/gif",
   "bytes": 1959389
  },
+ "hyeonsangjeon/AIsketcher": {
+  "repo": "hyeonsangjeon/AIsketcher",
+  "url": "https://raw.githubusercontent.com/hyeonsangjeon/AIsketcher/main/docs/assets/aisketcher-v05-demo.gif",
+  "alt": "18-second animated AIsketcher v0.5 demo showing Prepare, 4-Seed Scout, Structure",
+  "score": 2.35,
+  "type": "image/gif",
+  "bytes": 1561037
+ },
  "hyhmrright/brooks-lint": {
   "repo": "hyhmrright/brooks-lint",
   "url": "https://raw.githubusercontent.com/hyhmrright/brooks-lint/HEAD/assets/demo.gif",
@@ -4998,6 +5446,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 436129
+ },
+ "iamredmh/rushes": {
+  "repo": "iamredmh/rushes",
+  "url": "https://raw.githubusercontent.com/iamredmh/rushes/HEAD/docs/assets/chat-vs-rushes.jpg",
+  "alt": "On the left, a chat where a vague note about a logo gets the reply",
+  "score": -0.3,
+  "type": "image/jpeg",
+  "bytes": 184102
  },
  "iart-ai/ad-video-skills": {
   "repo": "iart-ai/ad-video-skills",
@@ -5151,6 +5607,22 @@
   "type": "image/png",
   "bytes": 1900744
  },
+ "ilang-ai/autocode": {
+  "repo": "ilang-ai/autocode",
+  "url": "https://raw.githubusercontent.com/ilang-ai/autocode/HEAD/assets/autocode-banner.png",
+  "alt": "AutoCode · You say it. AutoCode ships it.",
+  "score": -2.55,
+  "type": "image/png",
+  "bytes": 288301
+ },
+ "illien-dev/quiron": {
+  "repo": "illien-dev/quiron",
+  "url": "https://raw.githubusercontent.com/illien-dev/quiron/HEAD/assets/demo/quiron-demo-light.gif",
+  "alt": "Animation: an AI-written Stripe tutorial scores 13 of 23 features in the human b",
+  "score": 4.7,
+  "type": "image/gif",
+  "bytes": 271619
+ },
  "ilyautov/humanizer-it": {
   "repo": "ilyautov/humanizer-it",
   "url": "https://raw.githubusercontent.com/ilyautov/humanizer-it/HEAD/assets/social-preview.png",
@@ -5174,6 +5646,14 @@
   "score": 4.55,
   "type": "image/gif",
   "bytes": 731994
+ },
+ "imagine-art/cli": {
+  "repo": "imagine-art/cli",
+  "url": "https://raw.githubusercontent.com/imagine-art/cli/HEAD/assets/demo.gif",
+  "alt": "The ImagineArt CLI turning a prompt into an image: imagine image queues the rend",
+  "score": 4.9,
+  "type": "image/gif",
+  "bytes": 405174
  },
  "imbue-ai/vet": {
   "repo": "imbue-ai/vet",
@@ -5214,6 +5694,14 @@
   "score": 1.95,
   "type": "image/jpeg",
   "bytes": 94096
+ },
+ "inematds/hyperframes-student-kit": {
+  "repo": "inematds/hyperframes-student-kit",
+  "url": "https://raw.githubusercontent.com/inematds/hyperframes-student-kit/HEAD/docs/images/capa-acabou.jpg",
+  "alt": "Acabou. É o fim de uma era: edição complexa, horas de trabalho e softwares tradi",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 262443
  },
  "instruktlabs/kiln": {
   "repo": "instruktlabs/kiln",
@@ -5279,6 +5767,14 @@
   "type": "image/gif",
   "bytes": 5594680
  },
+ "itwanger/chao-remotion": {
+  "repo": "itwanger/chao-remotion",
+  "url": "https://raw.githubusercontent.com/itwanger/chao-remotion/HEAD/media/chao-knowledge-in-action.gif",
+  "alt": "用户中途取消，Agent 任务怎么停下来？",
+  "score": 2.7,
+  "type": "image/gif",
+  "bytes": 215232
+ },
  "itwanger/one-minute-remotion": {
   "repo": "itwanger/one-minute-remotion",
   "url": "https://raw.githubusercontent.com/itwanger/one-minute-remotion/HEAD/docs/media/science/newton-first-law.gif",
@@ -5310,6 +5806,14 @@
   "score": -0.45,
   "type": "image/gif",
   "bytes": 7492002
+ },
+ "jackylk/huawei-ppt-skills": {
+  "repo": "jackylk/huawei-ppt-skills",
+  "url": "https://raw.githubusercontent.com/jackylk/huawei-ppt-skills/HEAD/skills/huawei-style-ppt/assets/lively-examples.jpg",
+  "alt": "生动版：总览、机制与详细表格",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 320546
  },
  "jakob-meyer/unaverage": {
   "repo": "jakob-meyer/unaverage",
@@ -5479,6 +5983,14 @@
   "type": "image/webp",
   "bytes": 2123250
  },
+ "joeseesun/qiaomu-3d": {
+  "repo": "joeseesun/qiaomu-3d",
+  "url": "https://raw.githubusercontent.com/joeseesun/qiaomu-3d/HEAD/examples/recipes/flange.png",
+  "alt": "五孔法兰",
+  "score": -0.3,
+  "type": "image/png",
+  "bytes": 25671
+ },
  "joeseesun/qiaomu-bento-ppt": {
   "repo": "joeseesun/qiaomu-bento-ppt",
   "url": "https://raw.githubusercontent.com/joeseesun/qiaomu-bento-ppt/HEAD/docs/assets/qiaomu-bento-ppt-hero.png",
@@ -5566,6 +6078,14 @@
   "score": -0.35,
   "type": "image/png",
   "bytes": 82651
+ },
+ "kaomei/explainer-video": {
+  "repo": "kaomei/explainer-video",
+  "url": "https://kaomei.github.io/explainer-video/cards/macbook-3d-showcase.webp",
+  "alt": "Titanium Laptop Reveal",
+  "score": 1.4,
+  "type": "image/webp",
+  "bytes": 268336
  },
  "kaomei/stickman-video-director": {
   "repo": "kaomei/stickman-video-director",
@@ -5759,6 +6279,14 @@
   "type": "image/png",
   "bytes": 382873
  },
+ "kyleherbel/Longplay": {
+  "repo": "kyleherbel/Longplay",
+  "url": "https://raw.githubusercontent.com/kyleherbel/Longplay/HEAD/docs/images/gallery.jpg",
+  "alt": "Frames from the example edit",
+  "score": 1.65,
+  "type": "image/jpeg",
+  "bytes": 588601
+ },
  "lainshao/modern-ppt": {
   "repo": "lainshao/modern-ppt",
   "url": "https://raw.githubusercontent.com/lainshao/modern-ppt/HEAD/assets/demo.gif",
@@ -5774,6 +6302,14 @@
   "score": 0.0,
   "type": "image/png",
   "bytes": 294125
+ },
+ "landie3310-bot/Design-master": {
+  "repo": "landie3310-bot/Design-master",
+  "url": "https://raw.githubusercontent.com/landie3310-bot/Design-master/HEAD/assets/showcase/apple-keynote-3d.png",
+  "alt": "Apple Keynote 3D Film",
+  "score": 1.7,
+  "type": "image/png",
+  "bytes": 369887
  },
  "latent-variable/deep-learning-birthday": {
   "repo": "latent-variable/deep-learning-birthday",
@@ -5975,6 +6511,14 @@
   "type": "image/png",
   "bytes": 1012817
  },
+ "logicore-code/TraceCell": {
+  "repo": "logicore-code/TraceCell",
+  "url": "https://raw.githubusercontent.com/logicore-code/TraceCell/HEAD/docs/images/workbench.png",
+  "alt": "TraceCell 证据账本工作台：五类单据的证据账本",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 582261
+ },
  "lohani-mohit/shipcheck": {
   "repo": "lohani-mohit/shipcheck",
   "url": "https://raw.githubusercontent.com/lohani-mohit/shipcheck/HEAD/assets/demo.gif",
@@ -6039,6 +6583,38 @@
   "type": "image/gif",
   "bytes": 4534820
  },
+ "mahaonanStart/novel-anti-ai-polish": {
+  "repo": "mahaonanStart/novel-anti-ai-polish",
+  "url": "https://raw.githubusercontent.com/mahaonanStart/novel-anti-ai-polish/HEAD/docs/images/zhuque_before.png",
+  "alt": "精修前朱雀AI检测结果：100% AI特征",
+  "score": -0.25,
+  "type": "image/png",
+  "bytes": 525017
+ },
+ "makim-414/taster": {
+  "repo": "makim-414/taster",
+  "url": "https://raw.githubusercontent.com/makim-414/taster/HEAD/apps/web/public/compare/after-780.jpg",
+  "alt": "Acme Ledger after: the same headline, text and actions in a two column hero on a",
+  "score": -2.8,
+  "type": "image/jpeg",
+  "bytes": 30056
+ },
+ "malachi-user/whiteboard-video": {
+  "repo": "malachi-user/whiteboard-video",
+  "url": "https://raw.githubusercontent.com/malachi-user/whiteboard-video/HEAD/docs/media/english.gif",
+  "alt": "יד כותבת Your Monday without a system ומציירת טלפון מוצף בהודעות",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 1724326
+ },
+ "manfye/blender-film-making": {
+  "repo": "manfye/blender-film-making",
+  "url": "https://raw.githubusercontent.com/manfye/blender-film-making/HEAD/docs/media/ember_ring_sun.gif",
+  "alt": "Ember and the Ring Sun",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 1658389
+ },
  "manoletre/explainer-video": {
   "repo": "manoletre/explainer-video",
   "url": "https://raw.githubusercontent.com/manoletre/explainer-video/HEAD/docs/search.jpg",
@@ -6063,6 +6639,14 @@
   "type": "image/gif",
   "bytes": 305272
  },
+ "maszam31/cartoon-3d-shorts": {
+  "repo": "maszam31/cartoon-3d-shorts",
+  "url": "https://raw.githubusercontent.com/maszam31/cartoon-3d-shorts/HEAD/docs/sampul.jpg",
+  "alt": "Frame dari enam video yang dibuat dengan skill ini",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 177661
+ },
  "matheusfillipe/diffler": {
   "repo": "matheusfillipe/diffler",
   "url": "https://raw.githubusercontent.com/matheusfillipe/diffler/HEAD/assets/demo.gif",
@@ -6086,6 +6670,14 @@
   "score": 2.8,
   "type": "image/gif",
   "bytes": 5194524
+ },
+ "maxeffortyt/style-from-one-video": {
+  "repo": "maxeffortyt/style-from-one-video",
+  "url": "https://raw.githubusercontent.com/maxeffortyt/style-from-one-video/HEAD/examples/four-styles.jpg",
+  "alt": "Four animations Claude made, each from one reference video",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 215212
  },
  "maxritter/open-claude-artifacts": {
   "repo": "maxritter/open-claude-artifacts",
@@ -6150,6 +6742,14 @@
   "score": -2.6,
   "type": "image/png",
   "bytes": 712264
+ },
+ "michaelrubloff/splat-walkthrough": {
+  "repo": "michaelrubloff/splat-walkthrough",
+  "url": "https://raw.githubusercontent.com/michaelrubloff/splat-walkthrough/HEAD/media/graphics-passage.gif",
+  "alt": "Animated posters along a passage",
+  "score": 4.45,
+  "type": "image/gif",
+  "bytes": 2867873
  },
  "miguelcotrinaia/claude-skills-shorts-animados": {
   "repo": "miguelcotrinaia/claude-skills-shorts-animados",
@@ -6238,6 +6838,14 @@
   "score": -2.7,
   "type": "image/png",
   "bytes": 155448
+ },
+ "mocasus/unprompted": {
+  "repo": "mocasus/unprompted",
+  "url": "https://raw.githubusercontent.com/mocasus/unprompted/HEAD/assets/compare/ui/without.png",
+  "alt": "Before: dark slate landing page with purple-pink neon gradients, glowing blur or",
+  "score": 1.65,
+  "type": "image/png",
+  "bytes": 742133
  },
  "mografy/mografy": {
   "repo": "mografy/mografy",
@@ -6559,6 +7167,14 @@
   "type": "image/webp",
   "bytes": 109066
  },
+ "okimesem1983/blender-ai-mcp-addon": {
+  "repo": "okimesem1983/blender-ai-mcp-addon",
+  "url": "https://raw.githubusercontent.com/okimesem1983/blender-ai-mcp-addon/HEAD/docs/images/studio.png",
+  "alt": "AI chat workspace with a live Blender scene preview",
+  "score": 1.8,
+  "type": "image/png",
+  "bytes": 136874
+ },
  "omerbatutandogan/seekwide": {
   "repo": "omerbatutandogan/seekwide",
   "url": "https://raw.githubusercontent.com/omerbatutandogan/seekwide/HEAD/docs/images/report-overview.png",
@@ -6598,6 +7214,14 @@
   "score": -0.3,
   "type": "image/jpeg",
   "bytes": 98175
+ },
+ "open-deck-org/opendeck": {
+  "repo": "open-deck-org/opendeck",
+  "url": "https://raw.githubusercontent.com/open-deck-org/opendeck/HEAD/docs/screenshots/thumbnail-rail.png",
+  "alt": "The thumbnail rail showing all five slides",
+  "score": 1.8,
+  "type": "image/png",
+  "bytes": 75897
  },
  "openqa-cn/codexqa": {
   "repo": "openqa-cn/codexqa",
@@ -6671,6 +7295,14 @@
   "type": "image/gif",
   "bytes": 563227
  },
+ "ozguryrr-design/map-shorts": {
+  "repo": "ozguryrr-design/map-shorts",
+  "url": "https://raw.githubusercontent.com/ozguryrr-design/map-shorts/HEAD/docs/media/macellan_frames.jpg",
+  "alt": "Macellan örnek kareler",
+  "score": 1.8,
+  "type": "image/jpeg",
+  "bytes": 249973
+ },
  "pascalorg/editor": {
   "repo": "pascalorg/editor",
   "url": "https://raw.githubusercontent.com/pascalorg/editor/HEAD/docs/media/next-demo/cutview.gif",
@@ -6694,6 +7326,14 @@
   "score": 1.55,
   "type": "image/webp",
   "bytes": 1473454
+ },
+ "pddamq/ReelFlow": {
+  "repo": "pddamq/ReelFlow",
+  "url": "https://raw.githubusercontent.com/pddamq/ReelFlow/HEAD/docs/images/preview-douyin-cli.png",
+  "alt": "ReelFlow Douyin CLI Center",
+  "score": -0.75,
+  "type": "image/png",
+  "bytes": 185171
  },
  "pedroxcardoso/maquina-cortes-gta": {
   "repo": "pedroxcardoso/maquina-cortes-gta",
@@ -6751,6 +7391,14 @@
   "type": "image/jpeg",
   "bytes": 21034
  },
+ "playlikemen/roblox-reels-skill": {
+  "repo": "playlikemen/roblox-reels-skill",
+  "url": "https://raw.githubusercontent.com/playlikemen/roblox-reels-skill/HEAD/docs/demo.gif",
+  "alt": "Clip from Hat Town: the camera climbs a tower of hat blocks to a clock",
+  "score": 4.85,
+  "type": "image/gif",
+  "bytes": 2694995
+ },
  "poco-ai/Agentero": {
   "repo": "poco-ai/Agentero",
   "url": "https://raw.githubusercontent.com/poco-ai/Agentero/HEAD/docs/assets/agent.png",
@@ -6758,6 +7406,14 @@
   "score": -0.35,
   "type": "image/png",
   "bytes": 1390837
+ },
+ "popokole/powerpoint-ai-pptx-skill": {
+  "repo": "popokole/powerpoint-ai-pptx-skill",
+  "url": "https://raw.githubusercontent.com/popokole/powerpoint-ai-pptx-skill/HEAD/docs/images/four-styles.jpg",
+  "alt": "Four covers for the same student podcast: music collage, paper zine, purple voxe",
+  "score": -0.5,
+  "type": "image/jpeg",
+  "bytes": 255035
  },
  "pr-pm/prpm": {
   "repo": "pr-pm/prpm",
@@ -6911,6 +7567,14 @@
   "type": "image/gif",
   "bytes": 4592132
  },
+ "raydocs/egolite-jev": {
+  "repo": "raydocs/egolite-jev",
+  "url": "https://raw.githubusercontent.com/raydocs/egolite-jev/HEAD/docs/compare.png",
+  "alt": "Chrome vs Playwright vs ego-lite vs ego-lite + Jev",
+  "score": -0.15,
+  "type": "image/png",
+  "bytes": 83230
+ },
  "raye-deng/open-code-review": {
   "repo": "raye-deng/open-code-review",
   "url": "https://raw.githubusercontent.com/raye-deng/open-code-review/HEAD/docs/images/l2-html-report-screenshot.png",
@@ -6934,6 +7598,14 @@
   "score": 2.5,
   "type": "image/gif",
   "bytes": 2423909
+ },
+ "reelstyles/reelstyles-free": {
+  "repo": "reelstyles/reelstyles-free",
+  "url": "https://raw.githubusercontent.com/reelstyles/reelstyles-free/HEAD/previews/doodle-film.webp",
+  "alt": "Doodle film",
+  "score": 1.9,
+  "type": "image/webp",
+  "bytes": 540042
  },
  "renthelautomations/app-launch-video": {
   "repo": "renthelautomations/app-launch-video",
@@ -7039,6 +7711,14 @@
   "type": "image/gif",
   "bytes": 1117575
  },
+ "run58669-maker/lowpoly-photo-collage": {
+  "repo": "run58669-maker/lowpoly-photo-collage",
+  "url": "https://raw.githubusercontent.com/run58669-maker/lowpoly-photo-collage/HEAD/examples/newspaper.gif",
+  "alt": "newspaper",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 3680418
+ },
  "runreal/unreal-mcp": {
   "repo": "runreal/unreal-mcp",
   "url": "https://raw.githubusercontent.com/runreal/unreal-mcp/refs/heads/main/mcp.gif",
@@ -7046,6 +7726,22 @@
   "score": 2.95,
   "type": "image/gif",
   "bytes": 5350940
+ },
+ "ryanmhildan/cartoon-3d-shorts": {
+  "repo": "ryanmhildan/cartoon-3d-shorts",
+  "url": "https://raw.githubusercontent.com/ryanmhildan/cartoon-3d-shorts/HEAD/docs/sampul.jpg",
+  "alt": "Frame dari enam video yang dibuat dengan skill ini",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 177661
+ },
+ "sakuraoxo-clio/weiyu-vibevideo-skills": {
+  "repo": "sakuraoxo-clio/weiyu-vibevideo-skills",
+  "url": "https://raw.githubusercontent.com/sakuraoxo-clio/weiyu-vibevideo-skills/HEAD/docs/showcase/01-account.jpg",
+  "alt": "",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 171575
  },
  "sammyteng/illustration-studio": {
   "repo": "sammyteng/illustration-studio",
@@ -7110,6 +7806,14 @@
   "score": 1.75,
   "type": "image/jpeg",
   "bytes": 150881
+ },
+ "sdcenter0/usage-line": {
+  "repo": "sdcenter0/usage-line",
+  "url": "https://raw.githubusercontent.com/sdcenter0/usage-line/HEAD/screenshots/command.png",
+  "alt": "Output of a /usage-line command",
+  "score": 1.85,
+  "type": "image/png",
+  "bytes": 266514
  },
  "sedum-dev/sedum": {
   "repo": "sedum-dev/sedum",
@@ -7399,6 +8103,14 @@
   "type": "image/jpeg",
   "bytes": 300060
  },
+ "struqapp/struq-design": {
+  "repo": "struqapp/struq-design",
+  "url": "https://raw.githubusercontent.com/struqapp/struq-design/HEAD/assets/readme/showcase/vuur.webp",
+  "alt": "Vuur, a restaurant site built with the Struq skill, playing its opening and firs",
+  "score": 1.7,
+  "type": "image/webp",
+  "bytes": 2471614
+ },
  "sturdy-dev/codeball-action": {
   "repo": "sturdy-dev/codeball-action",
   "url": "https://user-images.githubusercontent.com/47952/173048697-d3d39fc3-6238-4fc3-9baf-ccbbb3b4258c.png",
@@ -7574,6 +8286,14 @@
   "score": -0.15,
   "type": "image/png",
   "bytes": 163366
+ },
+ "thePlannerIvan/planners-board": {
+  "repo": "thePlannerIvan/planners-board",
+  "url": "https://raw.githubusercontent.com/thePlannerIvan/planners-board/HEAD/assets/showcase/board-demo.gif",
+  "alt": "Planner",
+  "score": 2.35,
+  "type": "image/gif",
+  "bytes": 2561319
  },
  "theolundqvist/justshowme": {
   "repo": "theolundqvist/justshowme",
@@ -7855,6 +8575,14 @@
   "type": "image/gif",
   "bytes": 4221878
  },
+ "vaddisrinivas/framecraft": {
+  "repo": "vaddisrinivas/framecraft",
+  "url": "https://raw.githubusercontent.com/vaddisrinivas/framecraft/HEAD/output/framecraft-demo-preview.gif",
+  "alt": "framecraft demo",
+  "score": 4.95,
+  "type": "image/gif",
+  "bytes": 1719550
+ },
  "vamsireddy4/search-os": {
   "repo": "vamsireddy4/search-os",
   "url": "https://raw.githubusercontent.com/vamsireddy4/search-os/HEAD/assets/demo-files.png",
@@ -7958,6 +8686,14 @@
   "score": 1.95,
   "type": "image/jpeg",
   "bytes": 145485
+ },
+ "voyager-so/vork": {
+  "repo": "voyager-so/vork",
+  "url": "https://raw.githubusercontent.com/voyager-so/vork/HEAD/docs/images/readme-header-light.png",
+  "alt": "vork by Voyager",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 55711
  },
  "w1163222589-coder/slide-image-to-editable-pptx": {
   "repo": "w1163222589-coder/slide-image-to-editable-pptx",
@@ -8095,6 +8831,14 @@
   "type": "image/png",
   "bytes": 130976
  },
+ "wrong-nebula/forma": {
+  "repo": "wrong-nebula/forma",
+  "url": "https://raw.githubusercontent.com/wrong-nebula/forma/HEAD/assets/readme_benchmarks.png",
+  "alt": "12-Model Benchmark Results: Forma vs Stock Blender 5.3",
+  "score": 1.85,
+  "type": "image/png",
+  "bytes": 500265
+ },
  "wuyoscar/GPT-Image2-Skill": {
   "repo": "wuyoscar/GPT-Image2-Skill",
   "url": "https://raw.githubusercontent.com/wuyoscar/GPT-Image2-Skill/HEAD/docs/illustration/get-prompt-from-image-result.png",
@@ -8118,6 +8862,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 1526501
+ },
+ "wzwailr/creating-explainer-videos-skill": {
+  "repo": "wzwailr/creating-explainer-videos-skill",
+  "url": "https://raw.githubusercontent.com/wzwailr/creating-explainer-videos-skill/main/docs/assets/showcase/s02e17-softmax-explanation.webp",
+  "alt": "Softmax 数值演算的真实生成画面",
+  "score": -0.25,
+  "type": "image/webp",
+  "bytes": 29286
  },
  "wzyn20051216/solidworks-automation-skill": {
   "repo": "wzyn20051216/solidworks-automation-skill",
@@ -8182,6 +8934,14 @@
   "score": 1.5,
   "type": "image/png",
   "bytes": 71764
+ },
+ "xwen111/kinetic-product-commercial": {
+  "repo": "xwen111/kinetic-product-commercial",
+  "url": "https://raw.githubusercontent.com/xwen111/kinetic-product-commercial/HEAD/assets/demo-cocacola.gif",
+  "alt": "Coca-Cola Kinetic Commercial Demo",
+  "score": 4.85,
+  "type": "image/gif",
+  "bytes": 6804599
  },
  "xxxd666/special-achievement-report": {
   "repo": "xxxd666/special-achievement-report",
@@ -8255,6 +9015,14 @@
   "type": "image/jpeg",
   "bytes": 137955
  },
+ "yigitozbahar/reels-motion-kit": {
+  "repo": "yigitozbahar/reels-motion-kit",
+  "url": "https://raw.githubusercontent.com/yigitozbahar/reels-motion-kit/HEAD/docs/apartment-p1-tr.gif",
+  "alt": "13 seconds of Apartman: the doorbell, the peephole, the neighbour with your key",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 1903598
+ },
  "ymybxx/SoloMCN": {
   "repo": "ymybxx/SoloMCN",
   "url": "https://raw.githubusercontent.com/ymybxx/SoloMCN/HEAD/docs/images/x-feed.png",
@@ -8286,6 +9054,22 @@
   "score": -2.5,
   "type": "image/png",
   "bytes": 760459
+ },
+ "z1fex/3D-Cartoon-Style-Animation-Claude-Skill": {
+  "repo": "z1fex/3D-Cartoon-Style-Animation-Claude-Skill",
+  "url": "https://raw.githubusercontent.com/z1fex/3D-Cartoon-Style-Animation-Claude-Skill/HEAD/brand/style-sheet.png",
+  "alt": "The style",
+  "score": 1.95,
+  "type": "image/png",
+  "bytes": 292572
+ },
+ "zahT3/china": {
+  "repo": "zahT3/china",
+  "url": "https://raw.githubusercontent.com/zahT3/china/HEAD/docs/contact-sheet.jpg",
+  "alt": "《China》的 36 个镜头，每个镜头取中间一帧",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 564244
  },
  "zairuilab/consulting-deck": {
   "repo": "zairuilab/consulting-deck",
@@ -8350,6 +9134,14 @@
   "score": 1.9,
   "type": "image/jpeg",
   "bytes": 29518
+ },
+ "zhicwan/manifold3d-mcp": {
+  "repo": "zhicwan/manifold3d-mcp",
+  "url": "https://raw.githubusercontent.com/zhicwan/manifold3d-mcp/HEAD/docs/assets/phone-stand-canvas.png",
+  "alt": "Copilot Canvas showing a parametric phone stand with a tilted backrest and widen",
+  "score": -0.15,
+  "type": "image/png",
+  "bytes": 383020
  },
  "zhouwei713/luobo-ppt": {
   "repo": "zhouwei713/luobo-ppt",

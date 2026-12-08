@@ -30,11 +30,11 @@ const TOPIC_CLUSTERS = [
   {
     id: "visual-media",
     slugs: [
-      "ai-design", "ppt-presentation", "claude-video-skills", "animation-skills",
+      "ai-design", "ppt-presentation", "claude-video-skills", "remotion-skills", "animation-skills",
       "claude-motion-alternatives", "image-generation", "3d-mcp",
     ],
     bridges: ["claude-code-skills", "codex-skills", "anti-slop", "skill-management-tools"],
-    comparisons: ["openmotion-vs-hyperframes", "openmotion-vs-remotion", "hyperframes-vs-remotion", "claude-code-vs-claude-skills"],
+    comparisons: ["openmotion-vs-hyperframes", "openmotion-vs-remotion", "hyperframes-vs-remotion", "openai-slides-vs-codex-ppt-skill", "claude-code-vs-claude-skills"],
   },
   {
     id: "mcp-data",
@@ -48,7 +48,7 @@ const TOPIC_CLUSTERS = [
   {
     id: "writing-growth",
     slugs: [
-      "anti-slop", "seo-tools", "content-writing", "content-syndication", "summarization",
+      "anti-slop", "seo-tools", "content-writing", "content-syndication", "summarization", "document-parsing",
     ],
     bridges: ["claude-code-skills", "ai-design", "ppt-presentation", "image-generation", "prompt-engineering", "knowledge-base"],
     comparisons: ["claude-code-vs-claude-skills", "official-mcp-vs-awesome-mcp"],
@@ -89,7 +89,7 @@ export const BLOG_GUIDES = [
     href: "/blog/make-claude-animations-that-dont-look-alike/",
     en: "How to Make Claude Animations That Don't All Look Alike",
     zh: "如何用 Claude 做出不千篇一律的动画",
-    slugs: ["animation-skills", "claude-video-skills", "claude-motion-alternatives", "ai-design", "3d-mcp", "image-generation"],
+    slugs: ["animation-skills", "claude-video-skills", "remotion-skills", "claude-motion-alternatives", "ai-design", "3d-mcp", "image-generation"],
     clusters: ["visual-media"],
   },
   {

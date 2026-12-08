@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
+import { trackEvent } from "../lib/analytics";
 import { retargetKind, retargetedSlug, rewriteMirrorCommand } from "../lib/goneRepo.mjs";
+import { withMethod } from "../lib/installLabels.mjs";
 import type { Skill } from "../types/skill";
 
 interface Props {
@@ -11,6 +13,8 @@ interface Props {
 
 export interface InstallOption {
   label: string;
+  /** The label before numbering: "Claude Code 1/2" and "Claude Code 2/2" share "Claude Code". */
+  method: string;
   command: string;
   primary?: boolean;
   fromReadme?: boolean;
@@ -53,7 +57,7 @@ export function getInstallCommands(
     retargetKind(skill.repo_full_name, skill.repo_url) === "mirror";
   const mirrorSlug = isMirror ? retargetedSlug(skill.repo_full_name, skill.repo_url) : null;
   const name = mirrorSlug ?? skill.repo_full_name;
-  const options: InstallOption[] = readmeCommands.map((raw) => {
+  const options: Omit<InstallOption, "method">[] = readmeCommands.map((raw) => {
     const command = mirrorSlug ? rewriteMirrorCommand(raw, skill.repo_full_name, mirrorSlug) : raw;
     return {
       label: labelOf(command),
@@ -70,14 +74,53 @@ export function getInstallCommands(
   if (!taken("Git Clone")) {
     options.push({ label: "Git Clone", command: `git clone https://github.com/${name}.git` });
   }
-  return options.map((o, i) => ({ ...o, primary: i === 0 }));
+  return withMethod(options).map((o, i) => ({ ...o, primary: i === 0 }));
+}
+
+/** How long the button says the command was copied. */
+const COPIED_MS = 2000;
+
+/**
+ * Puts text on the clipboard; without clipboard permission, the old way through a selection.
+ * False when neither worked, so the button does not claim a copy that did not happen.
+ */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    const copied = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    return copied;
+  }
+}
+
+/**
+ * Whether something was just copied, for COPIED_MS after the last copy. One timer, restarted
+ * by each copy: two quick clicks used to leave two, and the first one hid the confirmation
+ * of the second.
+ */
+function useCopied(): [boolean, (on: boolean) => void] {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const mark = (on: boolean) => {
+    window.clearTimeout(timer.current);
+    setCopied(on);
+    if (on) timer.current = window.setTimeout(() => setCopied(false), COPIED_MS);
+  };
+  return [copied, mark];
 }
 
 export function InstallCommand({ skill, readmeCommands = [] }: Props) {
   const { lang, t } = useI18n();
   const commands = getInstallCommands(skill, readmeCommands);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [copied, setCopied] = useState(false);
+  const [copied, markCopied] = useCopied();
   const isMirror =
     skill.repo_status === "gone" &&
     retargetKind(skill.repo_full_name, skill.repo_url) === "mirror";
@@ -86,21 +129,19 @@ export function InstallCommand({ skill, readmeCommands = [] }: Props) {
   const active = commands[activeIdx];
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(active.command);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback
-      const textarea = document.createElement("textarea");
-      textarea.value = active.command;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
+    const copied = await copyText(active.command);
+    markCopied(copied);
+    // The event the /best/ pages send for their Copy buttons, so a copy counts the same on
+    // both; `surface` tells them apart (the /best/ script sends none). This button reported
+    // nothing until 2026-12-06, while it took twice the clicks of the /best/ ones.
+    // `method` is the tool; `tab` is the tab as shown, numbered when one tool has two commands.
+    trackEvent("copy_install", {
+      repo: skill.repo_full_name,
+      surface: "skill_detail",
+      method: active.method,
+      tab: active.label,
+      copied,
+    });
   };
 
   return (
@@ -119,12 +160,15 @@ export function InstallCommand({ skill, readmeCommands = [] }: Props) {
       )}
       {/* Tab selector for multiple install methods */}
       {commands.length > 1 && (
-        <div className="flex items-center gap-1 mb-2">
+        <div className="flex flex-wrap items-center gap-1 mb-2">
           {commands.map((cmd, i) => (
             <button
               key={cmd.label}
-              onClick={() => setActiveIdx(i)}
-              className={`px-2.5 py-1 text-xs rounded-md transition-colors cursor-pointer ${
+              onClick={() => {
+                setActiveIdx(i);
+                markCopied(false);
+              }}
+              className={`px-2.5 py-1 text-xs rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                 i === activeIdx
                   ? "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 font-medium"
                   : "text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800"
@@ -138,29 +182,37 @@ export function InstallCommand({ skill, readmeCommands = [] }: Props) {
 
       {/* Command display with copy button */}
       <div className="flex items-center gap-2 bg-gray-900 dark:bg-gray-950 rounded-lg pl-4 pr-2 py-2.5 group">
-        <code className="flex-1 text-sm text-green-400 font-mono truncate select-all">
+        <code className="flex-1 min-w-0 text-sm text-green-400 font-mono whitespace-nowrap overflow-x-auto select-all">
           {active.command}
         </code>
+        {/* The check alone was easy to miss (2026-12: repeated clicks on this button, with
+            the command already copied), so the button also says so, to screen readers too. */}
         <button
           onClick={handleCopy}
-          className="shrink-0 w-8 h-8 flex items-center justify-center rounded-md hover:bg-gray-700 transition-colors text-gray-400 hover:text-white cursor-pointer"
-          aria-label={t("detail.copyCommand")}
+          className={`shrink-0 h-8 flex items-center justify-center gap-1 rounded-md hover:bg-gray-700 transition-colors text-gray-400 hover:text-white cursor-pointer ${copied ? "px-2" : "w-8"}`}
+          aria-label={copied ? t("detail.copied") : t("detail.copyCommand")}
           title={t("detail.copyCommand")}
         >
           {copied ? (
-            <svg
-              className="w-4 h-4 text-green-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
+            <>
+              <svg
+                className="w-4 h-4 text-green-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+              <span className="text-xs font-medium text-green-400 whitespace-nowrap">
+                {t("detail.copied")}
+              </span>
+            </>
           ) : (
             <svg
               className="w-4 h-4"
@@ -177,6 +229,9 @@ export function InstallCommand({ skill, readmeCommands = [] }: Props) {
             </svg>
           )}
         </button>
+        <span className="sr-only" role="status">
+          {copied ? t("detail.copied") : ""}
+        </span>
       </div>
       {active.fromReadme && (
         <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">

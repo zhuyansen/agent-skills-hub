@@ -4,10 +4,10 @@ interface Props {
 }
 
 const SIZE_CONFIG: Record<string, { label: string; color: string; bg: string; border: string }> = {
-  micro: { label: "Micro", color: "text-emerald-700", bg: "bg-emerald-50", border: "border-emerald-200" },
-  small: { label: "Small", color: "text-blue-700", bg: "bg-blue-50", border: "border-blue-200" },
-  medium: { label: "Medium", color: "text-amber-700", bg: "bg-amber-50", border: "border-amber-200" },
-  large: { label: "Large", color: "text-red-700", bg: "bg-red-50", border: "border-red-200" },
+  micro: { label: "Micro", color: "text-emerald-700 dark:text-emerald-300", bg: "bg-emerald-50 dark:bg-emerald-950/50", border: "border-emerald-200 dark:border-emerald-800/60" },
+  small: { label: "Small", color: "text-blue-700 dark:text-blue-300", bg: "bg-blue-50 dark:bg-blue-950/50", border: "border-blue-200 dark:border-blue-800/60" },
+  medium: { label: "Medium", color: "text-amber-700 dark:text-amber-300", bg: "bg-amber-50 dark:bg-amber-950/50", border: "border-amber-200 dark:border-amber-800/60" },
+  large: { label: "Large", color: "text-red-700 dark:text-red-300", bg: "bg-red-50 dark:bg-red-950/50", border: "border-red-200 dark:border-red-800/60" },
 };
 
 function formatSize(kb: number): string {

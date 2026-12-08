@@ -1,0 +1,1 @@
+把 in 文件夹里的每个 PDF 都转成 Markdown，存成 out/文件名.md。表格保留成 Markdown 表格，公式用 LaTeX。

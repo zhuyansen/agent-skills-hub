@@ -4450,5 +4450,201 @@
    "rules": 0.14
   },
   "kind": "detector"
+ },
+ {
+  "repo": "NB-Corp/gpt-with-taste",
+  "stars": 938,
+  "description": "Make GPT-6.2 (Sol & Astra) speak plain human language and ship tasteful code — standing prompt + runtime Steer hooks for Codex, Cursor, Claude Code, Grok Build, Kiki & 7 more harnesses.",
+  "scores": {
+   "writing": 0.27,
+   "detector": 0.2,
+   "chinese": 0.13,
+   "code": 0.48,
+   "design": 0.31,
+   "rules": 0.79
+  },
+  "kind": "rules"
+ },
+ {
+  "repo": "mocasus/unprompted",
+  "stars": 460,
+  "description": "Universal anti-slop web design skill, rules, reference tokens, and automated UI linter for AI coding agents",
+  "scores": {
+   "writing": 0.54,
+   "detector": 0.92,
+   "chinese": 0.04,
+   "code": 0.81,
+   "design": 0.96,
+   "rules": 0.82
+  },
+  "kind": "design"
+ },
+ {
+  "repo": "illien-dev/quiron",
+  "stars": 69,
+  "description": "AI humanizer skill for Claude Code, Codex and Cursor. Removes AI slop and the signs of AI writing, then measures the rewrite against human baselines.",
+  "scores": {
+   "writing": 0.91,
+   "detector": 0.97,
+   "chinese": 0.02,
+   "code": 0.09,
+   "design": 0.07,
+   "rules": 0.36
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "meikis/remove-ai-flavor-writing-skill",
+  "stars": 5,
+  "description": "去AI味 skill for Codex: a compact Chinese AI writing humanizer for AI味清理, template sentence shells, and fake engagement endings.",
+  "scores": {
+   "writing": 0.93,
+   "detector": 0.62,
+   "chinese": 0.98,
+   "code": 0.08,
+   "design": 0.04,
+   "rules": 0.93
+  },
+  "kind": "chinese"
+ },
+ {
+  "repo": "fengxingxuerong/quaiwei",
+  "stars": 5,
+  "description": "趣AI味 QuAiWei —— 本地离线的「去 AI 味」工具：把 AI 写的中文改得更像人写的。纯 TypeScript 确定性引擎，默认不联网、不花钱、不泄露原文、不新增事实；可选接 LLM 深度改写与 PPL 困惑度检测。Web / Windows 免安装桌面版 / CLI / MCP / Agent Skill 五端。",
+  "scores": {
+   "writing": 0.88,
+   "detector": 0.75,
+   "chinese": 0.98,
+   "code": 0.08,
+   "design": 0.06,
+   "rules": 0.23
+  },
+  "kind": "chinese"
+ },
+ {
+  "repo": "AntonioCardenas/unmistakable",
+  "stars": 5,
+  "description": "Anti-slop frontend design skill for coding agents: bans purple gradients, neon glows, glass cards, heavy shadows, and mixed icon sets, keeps micrographics in one graphic language, with a 57-rule offline scanner, living design systems",
+  "scores": {
+   "writing": 0.07,
+   "detector": 0.65,
+   "chinese": 0.03,
+   "code": 0.18,
+   "design": 0.97,
+   "rules": 0.89
+  },
+  "kind": "design"
+ },
+ {
+  "repo": "monologg/humanizer-kr",
+  "stars": 5,
+  "description": "Skill that removes signs of AI-generated writing from text (for korean)",
+  "scores": {
+   "writing": 0.91,
+   "detector": 0.87,
+   "chinese": 0.01,
+   "code": 0.11,
+   "design": 0.07,
+   "rules": 0.86
+  },
+  "kind": "writing"
+ },
+ {
+  "repo": "ruijayfeng/zh-writing-humanizer",
+  "stars": 5,
+  "description": "凯冰的中文写作辅助 Skill：去除 AI 痕迹，支持技术文章、公众号长文与知乎适配，可按个人风格定制。",
+  "scores": {
+   "writing": 0.9,
+   "detector": 0.66,
+   "chinese": 0.98,
+   "code": 0.11,
+   "design": 0.07,
+   "rules": 0.89
+  },
+  "kind": "chinese"
+ },
+ {
+  "repo": "zomss/osdi-paper-audit",
+  "stars": 5,
+  "description": "4-lens OSDI/SOSP systems paper audit Agent Skill (Levin & Redell, Gopen & Swan, OSDI PC reviewer, Humanizer v4) with LaTeX linter",
+  "scores": {
+   "writing": 0.45,
+   "detector": 0.94,
+   "chinese": 0.04,
+   "code": 0.22,
+   "design": 0.1,
+   "rules": 0.36
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "landie3310-bot/Design-master",
+  "stars": 5,
+  "description": "Stop AI slop: 30 curated open-source design skill collections (297 skills) + lean orchestrator & graph.json for Claude Code, Cursor, Codex, Windsurf & Gemini CLI",
+  "scores": {
+   "writing": 0.08,
+   "detector": 0.55,
+   "chinese": 0.02,
+   "code": 0.43,
+   "design": 0.94,
+   "rules": 0.63
+  },
+  "kind": "design"
+ },
+ {
+  "repo": "makim-414/taster",
+  "stars": 5,
+  "description": "Find AI slop in a frontend, swap it for better patterns, or build without it. Skill, MCP and component registry for coding agents.",
+  "scores": {
+   "writing": 0.07,
+   "detector": 0.82,
+   "chinese": 0.03,
+   "code": 0.29,
+   "design": 0.93,
+   "rules": 0.5
+  },
+  "kind": "design"
+ },
+ {
+  "repo": "andyluu98/vn-humanize",
+  "stars": 6,
+  "description": "Skill viết lại văn tiếng Việt cho bớt giọng AI, giữ nguyên nội dung (phát triển từ blader/humanizer)",
+  "scores": {
+   "writing": 0.95,
+   "detector": 0.65,
+   "chinese": 0.02,
+   "code": 0.09,
+   "design": 0.06,
+   "rules": 0.81
+  },
+  "kind": "writing"
+ },
+ {
+  "repo": "mahaonanStart/novel-anti-ai-polish",
+  "stars": 14,
+  "description": "小说去AI味 / 朱雀AI检测优化 / 网文精修通用 Agent Skill（650部经典网文统计语言模型 · 零依赖~15ms本地体检 · 快速/深度/朱雀报告定点微调）— 墨灵团队 InkSpire 开源",
+  "scores": {
+   "writing": 0.5,
+   "detector": 0.97,
+   "chinese": 0.98,
+   "code": 0.07,
+   "design": 0.06,
+   "rules": 0.68
+  },
+  "kind": "chinese"
+ },
+ {
+  "repo": "YefimovNikita/writing-skills-ru",
+  "stars": 8,
+  "description": "Скиллы для русских текстов: humanizer-ru убирает признаки нейросети, copywriting-ru пишет тексты для людей. Claude Code и Codex.",
+  "scores": {
+   "writing": 0.93,
+   "detector": 0.92,
+   "chinese": 0.01,
+   "code": 0.06,
+   "design": 0.1,
+   "rules": 0.56
+  },
+  "kind": "writing"
  }
 ]

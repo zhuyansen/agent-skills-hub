@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { isFrozenSpaPath } from "../lib/frozenPages";
 import { BrowseMenu } from "./BrowseMenu";
 import { LanguageToggle } from "./LanguageToggle";
 import { ThemeToggle } from "./ThemeToggle";
@@ -20,6 +21,8 @@ interface Props {
 
 export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
   const { t, lang } = useI18n();
+  const { pathname } = useLocation();
+  const showCompareNav = !isFrozenSpaPath(pathname);
   const [showNewsletterPopup, setShowNewsletterPopup] = useState(false);
   const [nlEmail, setNlEmail] = useState("");
   const [nlStatus, setNlStatus] = useState<
@@ -78,13 +81,13 @@ export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
   const isExternalBanner = /^https?:\/\//i.test(banner.url);
   const bannerInner = (
     <div className="max-w-[1680px] mx-auto px-4 py-1.5 flex items-center justify-center gap-2 text-xs font-medium text-gray-200">
-      <span className="text-gray-400 hidden sm:inline">
+      <span className="text-gray-400 hidden sm:inline whitespace-nowrap">
         {lang === "zh" ? banner.prefixZh : banner.prefix}
       </span>
-      <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-white/10 text-white text-[11px] font-semibold">
+      <span className="inline-flex shrink-0 items-center px-1.5 py-0.5 rounded bg-white/10 text-white text-[11px] font-semibold whitespace-nowrap">
         {lang === "zh" ? banner.badgeZh : banner.badge}
       </span>
-      <span className="truncate text-gray-200">
+      <span className="min-w-0 truncate text-gray-200">
         {lang === "zh" ? banner.taglineZh : banner.tagline}
       </span>
       <span aria-hidden="true" className="text-gray-400 shrink-0">→</span>
@@ -170,6 +173,19 @@ export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {/* Browse-by-type megamenu — desktop only */}
             <BrowseMenu />
+            {showCompareNav && (
+              <a
+                href="/compare/"
+                className="hidden lg:inline-flex items-center px-2.5 py-1 text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-50 dark:hover:bg-white/[0.05] rounded-lg transition-colors font-medium"
+                title={
+                  lang === "zh"
+                    ? "AI Agent 工具与 MCP 服务器正面对比评测"
+                    : "Head-to-head comparisons of AI agent tools & MCP servers"
+                }
+              >
+                {lang === "zh" ? "对比评测" : "Comparisons"}
+              </a>
+            )}
             <Link
               to="/enterprise/"
               className="hidden lg:inline-flex items-center px-2.5 py-1 text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-50 dark:hover:bg-white/[0.05] rounded-lg transition-colors font-medium"

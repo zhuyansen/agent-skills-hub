@@ -52,6 +52,7 @@ ops/posthog/.api_key
 ops/posthog/.project_id
 ops/posthog/.host
 ops/posthog/proxy/.wrangler/
+ops/edge-proxy/.wrangler/
 
 ops/smithery/.api_key
 ops/research/out/

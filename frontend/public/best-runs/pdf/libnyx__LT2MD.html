@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>libnyx/LT2MD · Codex (GPT-6.2-Sol): PDF to Markdown test</title><style>:root{--bg:#fff;--fg:#1f2328;--mute:#59636e;--line:#d0d7de;--card:#f6f8fa;--ok:#1a7f37;--no:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#9198a1;--line:#30363d;--card:#161b22;--ok:#3fb950;--no:#f85149}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,'PingFang SC',sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#0969da}img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mute{color:var(--mute);font-size:13px}.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}pre{white-space:pre-wrap;word-wrap:break-word;margin:6px 0 0;padding:12px;border:1px solid var(--line);
+border-radius:8px;background:var(--card);font:13px/1.5 ui-monospace,Menlo,monospace;max-height:420px;overflow:auto}summary{cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.two{grid-template-columns:1fr}}</style></head><body><main>
+<p class="mute"><a href="/best/document-parsing/">← Document parsing tools</a></p>
+<h1>libnyx/LT2MD · Codex (GPT-6.2-Sol): PDF to Markdown test</h1>
+<p class="mute">Test dates 2026-12-01 – 2026-12-03. Codex (GPT-6.2-Sol) converted six self-made PDFs in fresh Linux ARM64 CPU sandboxes, using the same request 「把 in 文件夹里的每个 PDF 都转成 Markdown，存成 out/文件名.md。表格保留成 Markdown 表格，公式用 LaTeX。」. The control added no tool. Each candidate was installed by the agent from its README, within a 20-minute setup limit. There are 47 checks against a fixed answer key. A separate Codex (GPT-6.2-Sol) session reviewed unmatched formulas and possible additions after the script's checks; the same judge marked both agents. <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/RESULTS.md">All results</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/truth.json">Answer key</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/make_fixture.py">Fixture generator</a></p>
+<p class="mute"><a href="libnyx__LT2MD-claude.html">The same tool with Claude Code (Claude Opus 5.5) →</a></p>
+<p><b>No conversion:</b> LT2MD can render pages locally. Its required visual transcription and independent source-page review had no local backend in this sandbox, so setup stopped before conversion.</p>
+<p class=mute>Why it was in the test (our note before the run): PDF → Markdown 的 agent skill：每页渲染成图片当准绳，分批转写、独立复核，专门处理双栏、公式、扫描件。</p>
+<h2>The install session's last line</h2><pre>SETUP: failed LT2MD renders pages locally, but its required visual transcription and review would expose document content to hosted Codex. LT2MD provides no local backend for those steps.
+</pre>
+<h2>Install and conversion commands</h2><pre>Shell (exit 127): /bin/bash -lc &quot;ls -la; rg --files --hidden -g &#x27;README*&#x27; -g &#x27;AGENTS.md&#x27; -g &#x27;TOOL.md&#x27; -g &#x27;SKILL.md&#x27; -g &#x27;*pyproject.toml&#x27; -g &#x27;&quot;&#x27;!**/.git/**&#x27;&quot;&#x27;&quot;
+Shell (exit 2): /bin/bash -lc &#x27;uname -m; command -v codex uv pipx; ls -la ~/.agents/skills ~/.codex/skills&#x27;
+Shell (exit 0): /bin/bash -lc &quot;pwd; ls -la; rg --files --hidden -g &#x27;AGENTS.md&#x27; -g &#x27;TOOL.md&#x27; -g &#x27;&quot;&#x27;!**/.git/**&#x27;&quot;&#x27;&quot;
+Shell (exit 0): /bin/bash -lc &#x27;cat README.md; find agents docs references scripts -maxdepth 3 -type f | sort; cat requirements.txt&#x27;
+Shell (exit 0): /bin/bash -lc &quot;find /home/runner/src -maxdepth 3 \\( -name AGENTS.md -o -name TOOL.md \\) -print; cat /etc/os-release; python3 --version; sudo -n true; df -h /home/runner&quot;
+Shell (exit 0): /bin/bash -lc &#x27;cat AGENTS.md; git status --short; find in -type f -exec sha256sum {} +; codex mcp list; codex login status&#x27;
+Shell (exit 0): /bin/bash -lc &#x27;cat SKILL.md; cat agents/openai.yaml&#x27;
+Shell (exit 0): /bin/bash -lc &quot;git status --short; git rev-parse HEAD; git ls-files; grep -RinE &#x27;offline|cloud|mcp|tesseract|ocr|models? |chatgpt|claude&#x27; references scripts docs | head -n 100; sed -n &#x27;1,200p&#x27; scripts/manage_job.py&quot;
+Shell (exit 0): /bin/bash -lc &#x27;codex --version; codex --help; find /home/runner/work -maxdepth 3 -name TOOL.md -print; find /home/runner/.agents /home/runner/work/.agents -maxdepth 3 -print 2&gt;/dev/null; uv --version&#x27;
+Shell (exit 0): /bin/bash -lc &quot;grep -nEi &#x27;本地|联网|cloud|agent|codex|host|OCR|VLM|reviewer|manual&#x27; references/workflow.md README.zh-CN.md SECURITY.md evals/README.md | head -n 140&quot;
+Shell (exit 0): /bin/bash -lc &quot;codex debug --help; git -C /home/runner/src log -1 --format=%s; find /home/runner/.codex -maxdepth 1 -name &#x27;*config*&#x27; -print&quot;
+Shell (exit 0): /bin/bash -lc &quot;cat references/workflow.md; cat evals/README.md; sed -n &#x27;1,140p&#x27; tests/test_runtime_hygiene.py&quot;</pre>
+</main></body></html>

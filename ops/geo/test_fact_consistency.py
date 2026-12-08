@@ -134,3 +134,20 @@ class SummaryAndFieldTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StandardDescriptionTests(unittest.TestCase):
+    """The 2026-12-01 standard descriptions are a reference: reported where found, never a conflict."""
+
+    def test_the_sentences_pass_the_existing_rules(self):
+        std = LEDGER["standard_descriptions"]
+        text = " ".join(v for who, langs in std.items() if not who.startswith("_") for v in langs.values())
+        r = check_texts({"site_home": ("u", "287,000+ AI agent tools indexed"), "x": ("u", text)}, LEDGER)
+        self.assertEqual([c for c in r["conflicts"] if c["source"] == "x"], [])
+        self.assertEqual(r["reference_sentences"]["agent_skills_hub.en"], ["x"])
+        self.assertEqual(r["reference_sentences"]["company.zh"], ["x"])
+
+    def test_a_source_without_them_is_not_a_conflict(self):
+        r = check_texts({"site_home": ("u", "287,000+ AI agent tools indexed")}, LEDGER)
+        self.assertEqual(r["conflicts"], [])
+        self.assertEqual(r["reference_sentences"]["founder.en"], [])

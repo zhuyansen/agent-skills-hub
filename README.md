@@ -155,6 +155,12 @@ ADMIN_TOKEN=sk-xxx             # Admin API auth
 SYNC_INTERVAL_HOURS=8          # Sync frequency
 ```
 
+## Dataset
+
+**AI Agent Skills Security Grades (130K)**: a July 2026 snapshot of the catalog with each entry's security grade and red flags, CC BY 4.0, on Zenodo: DOI [10.5281/zenodo.21292798](https://doi.org/10.5281/zenodo.21292798) (see [CITATION.cff](CITATION.cff)).
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zhuyansen/agent-skills-hub/blob/main/notebooks/agent-skills-security-grades-reproduce.ipynb) [notebooks/agent-skills-security-grades-reproduce.ipynb](notebooks/agent-skills-security-grades-reproduce.ipynb) loads the file from Zenodo and recomputes the headline counts (graded share, grade split, top red flags, grades by kind).
+
 ## Docs
 
 - [Scoring Algorithm](docs/scoring-algorithm.md) — Full scoring design

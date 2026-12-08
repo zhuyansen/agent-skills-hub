@@ -5,6 +5,9 @@ import { supabase } from "../lib/supabase";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { useI18n } from "../i18n/I18nContext";
+import { useProOffer } from "../hooks/useProOffer";
+import { zhPrice } from "../lib/pricing.mjs";
+import { readStored, writeStored } from "../lib/safeStorage.mjs";
 
 const KEY_STORAGE = "pro_key";
 
@@ -32,9 +35,10 @@ function medal(rank: number): string {
 
 export default function ProBoardPage() {
   const { lang } = useI18n();
+  const { price: proPrice } = useProOffer();   // the live price: the early bird ends after 100 orders
   const zh = lang === "zh";
   const [memberKey, setMemberKey] = useState(
-    () => localStorage.getItem(KEY_STORAGE) ?? "",
+    () => readStored(KEY_STORAGE) ?? "",
   );
   const [rows, setRows] = useState<BoardRow[]>([]);
   const [repo, setRepo] = useState("");
@@ -44,7 +48,7 @@ export default function ProBoardPage() {
 
   const saveKey = (v: string) => {
     setMemberKey(v);
-    localStorage.setItem(KEY_STORAGE, v);
+    writeStored(KEY_STORAGE, v);
   };
 
   const loadBoard = useCallback(async () => {
@@ -156,7 +160,7 @@ export default function ProBoardPage() {
                 to="/pro/"
                 className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
               >
-                {zh ? "开通 Pro（$29/yr）→" : "Go Pro ($29/yr) →"}
+                {zh ? `开通 Pro（${zhPrice(proPrice)}）→` : `Go Pro (${proPrice}) →`}
               </Link>
             </p>
           )}

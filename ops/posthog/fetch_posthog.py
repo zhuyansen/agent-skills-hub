@@ -41,6 +41,31 @@ LIVE_PURCHASES_ONLY = (
 )
 
 
+# Where install commands are copied. copy_install comes from the Copy buttons on /best/ pages
+# (inline script, sends no `surface`) and, since 2026-12-06, from the skill page's button
+# (surface = skill_detail), which took about twice the clicks before it reported anything.
+# install_command_copied is the home page CLI card. The funnel row adds the first two together,
+# so without this split the total would read as growth the day skill pages started reporting.
+COPY_SURFACES_SQL = """
+    SELECT
+        multiIf(
+            event = 'install_command_copied', 'home_cli',
+            properties.surface = 'skill_detail', 'skill_detail',
+            properties.$pathname LIKE '/best/%', 'best',
+            'other'
+        ) AS surface,
+        count() AS events_28d,
+        uniqExact(distinct_id) AS users_28d,
+        countIf(timestamp >= now() - INTERVAL 7 DAY) AS events_7d,
+        uniqExactIf(distinct_id, timestamp >= now() - INTERVAL 7 DAY) AS users_7d
+    FROM events
+    WHERE timestamp >= now() - INTERVAL {days} DAY
+      AND event IN ('install_command_copied', 'copy_install')
+    GROUP BY surface
+    ORDER BY events_28d DESC
+"""
+
+
 def arg(flag, default):
     return type(default)(sys.argv[sys.argv.index(flag) + 1]) if flag in sys.argv else default
 
@@ -239,11 +264,19 @@ def main():
                 'pro_upgrade_viewed',
                 'pro_checkout_click',
                 'cigate_checkout_click',
+                'fasttrack_lane_select',
                 'fasttrack_checkout_click',
+                'top_banner_click',
+                'sponsor_slot_click',
+                'sponsor_rail_advertise_click',
+                'sponsor_checkout_click',
                 'ci_gate_hero_cta',
                 'ci_gate_copy_snippet',
                 'org_audit_run',
                 'org_audit_pro_click',
+                'best_pro_cta_click',
+                'best_cigate_cta_click',
+                'best_analyzer_cta_click',
                 'purchase_completed',
                 'b2b_deal_won'
               )
@@ -254,6 +287,7 @@ def main():
             name="funnel",
         )
         save("funnel", rows)
+        save("copy_surfaces", hogql(sess, COPY_SURFACES_SQL.format(days=days), name="copy_surfaces"))
 
 
 if __name__ == "__main__":

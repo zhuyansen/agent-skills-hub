@@ -19,6 +19,8 @@
 
 ## 2. P0-2 External Action: Wikidata `Q141986406` Reinforcement (Registered Account)
 
+> **Void since 2026-12-06.** Wikidata deleted `Q141986406` and the dataset item `Q141735092` on 2026-12-05 (00:32 UTC, "Does not meet the notability policy"). Do not re-create or reinforce either item until there is independent coverage (jasonzhu.ai `ops/geo/entity-consistency-sop.md`, Phase 3). The steps below are kept as a record only.
+
 Log in with a **permanent registered Wikidata account** (do NOT use anonymous/temp accounts) and add to [`Q141986406`](https://www.wikidata.org/wiki/Q141986406):
 - `P112` (founded by) → Jason Zhu (`P2093` string or Jason Zhu QID once created), reference URL: `https://agentskillshub.top/ai-info/`
 - `P2037` (GitHub username) → `zhuyansen`
@@ -73,4 +75,4 @@ Open lightweight GitHub Discussions / PRs on top `Safe`-graded repos (`>500★`)
 ```markdown
 [![Security-graded by Agent Skills Hub](https://agentskillshub.top/badge/{owner}/{repo}.svg)](https://agentskillshub.top/audit/{owner}/{repo}/)
 ```
-Track GitHub adoption monthly via `python3 ops/geo/entity_audit.py --mode full` (`github_badge_adoption` probe).
+Track GitHub adoption by hand (search GitHub for `agentskillshub.top/badge/`): the `github_badge_adoption` probe in `entity_audit.py --mode full` went with Layer B, retired on 2026-12-01 (its GoAnyAPI calls failed on every run).

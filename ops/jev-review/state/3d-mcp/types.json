@@ -3582,5 +3582,293 @@
    "gen3d": 0.09
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "StarKnightt/world-taste",
+  "stars": 92,
+  "description": "Gives your coding agent taste for 3D worlds. Art direction, real references and a browser check for Three.js builds.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.98,
+   "gen3d": 0.14
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "Rain-dust/paper-vinyl",
+  "stars": 79,
+  "description": "唱片折纸 · A renderable Agent Skill for stylus-triggered paper dioramas, dual-track cues, and Blender shorts.",
+  "scores": {
+   "blender": 0.76,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.03,
+   "gen3d": 0.09
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "chaudharyvivek1/forge3d",
+  "stars": 5,
+  "description": "3D model creation for AI agents — MCP server + agent skill: 6 geometry engines (procedural, image, OpenSCAD, Blender, CadQuery, hosted), 15 equation-defined shape families, a procedural planet generator, profile-based validation, and a single-file Three.js viewer. Text-to-3D providers: Meshy, Tripo, Rodin.",
+  "scores": {
+   "blender": 0.06,
+   "unity": 0.03,
+   "godot": 0.03,
+   "unreal": 0.03,
+   "cad": 0.45,
+   "dcc": 0.04,
+   "web3d": 0.21,
+   "gen3d": 0.47
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "zhicwan/manifold3d-mcp",
+  "stars": 5,
+  "description": "Text-to-CAD and AI 3D modeling for 3D printing. Create editable parametric models with GitHub Copilot or Claude Code, then preview and export 3MF/GLB.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.98,
+   "dcc": 0.03,
+   "web3d": 0.1,
+   "gen3d": 0.45
+  },
+  "kind": "cad"
+ },
+ {
+  "repo": "dongliang1993/3d-card-master",
+  "stars": 5,
+  "description": "Offline 3D paper-cut greeting card skill for Claude Code / Codex (Three.js, cold-press relief & gold foil). PolyForm Noncommercial 1.0.0",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.95,
+   "gen3d": 0.17
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "run58669-maker/lowpoly-photo-collage",
+  "stars": 5,
+  "description": "Agent skill (Claude Code, Codex, Muse, any agent): low-poly models textured with tiny real-photo crops (three.js), turnaround GIFs and wallpapers",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.03,
+   "web3d": 0.9,
+   "gen3d": 0.26
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "voyager-so/vork",
+  "stars": 2384,
+  "description": "3D, VFX and motion graphics engine for AI agents. Written in Rust on Vulkan and Metal to render fast on your GPU.",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.02,
+   "dcc": 0.03,
+   "web3d": 0.03,
+   "gen3d": 0.09
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "Aaryan1524/Visualize",
+  "stars": 246,
+  "description": "An Agent Skill that turns a one-line request into a step-through visual explanation: a figure checked against a running model, a voice that explains it, and a reader who predicts and practises.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.2,
+   "dcc": 0.03,
+   "web3d": 0.92,
+   "gen3d": 0.29
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "cth9191/blender-to-web",
+  "stars": 231,
+  "description": "Two agent skills: build a detailed Blender model from a file of numbers with a team of agents, then take it to a live Three.js web page and keep the look.",
+  "scores": {
+   "blender": 0.71,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.09,
+   "dcc": 0.02,
+   "web3d": 0.54,
+   "gen3d": 0.18
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "EL4CTEO/rust-blender-mcp",
+  "stars": 56,
+  "description": "Blender MCP, in Rust. 20x faster tool calls.",
+  "scores": {
+   "blender": 0.98,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.05,
+   "dcc": 0.01,
+   "web3d": 0.02,
+   "gen3d": 0.08
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "laszapens/Atta",
+  "stars": 53,
+  "description": "Parametric CAD kernel for LLMs: spec-driven geometry, measured facts, three-state verification, Blender-backed delivery",
+  "scores": {
+   "blender": 0.09,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.96,
+   "dcc": 0.05,
+   "web3d": 0.03,
+   "gen3d": 0.19
+  },
+  "kind": "cad"
+ },
+ {
+  "repo": "droppedoutofcontext/claude-3d-character-skill",
+  "stars": 5,
+  "description": "Claude Code skill for stylized 3D game characters from concept art: Blender script or image-to-3D, reviewer loop with numeric fixes, three.js secondary motion. Example: Hoodling.",
+  "scores": {
+   "blender": 0.41,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.03,
+   "dcc": 0.03,
+   "web3d": 0.38,
+   "gen3d": 0.43
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "okimesem1983/blender-ai-mcp-addon",
+  "stars": 232,
+  "description": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.",
+  "scores": {
+   "blender": 0.98,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.01,
+   "web3d": 0.02,
+   "gen3d": 0.1
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "manfye/blender-film-making",
+  "stars": 16,
+  "description": "Claude Code skills that make path-traced, scored animated shorts entirely from Python in headless Blender",
+  "scores": {
+   "blender": 0.96,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.01,
+   "gen3d": 0.14
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "wrong-nebula/forma",
+  "stars": 10350,
+  "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
+  "scores": {
+   "blender": 0.06,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.92,
+   "dcc": 0.04,
+   "web3d": 0.06,
+   "gen3d": 0.11
+  },
+  "kind": "cad"
+ },
+ {
+  "repo": "joeseesun/qiaomu-3d",
+  "stars": 30,
+  "description": "用内置的 Forma 引擎（纯 Rust 无头 3D 建模，原生 + WASM，已打包，无需安装 Blender）把一句话描述变成水密 3D 模型：参数化建模、自动水密校验、4 视图 PNG 渲染、导出 GLB/STL/3MF/STEP/OBJ/SVG 图纸，并一键生成可拖动旋转的 3D 网页。 触发：用户说 做个 3D 模型、建模、生成 3D、3D 打印零件、画个齿轮/外壳/支架/螺栓/杯子/纸飞机、导出 STL/GLB/3MF/STEP、渲染 3D 预览图、做一个 3D 网页/3D 展示页、headless Blender 替代、create a 3D model, CAD part, m",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.04,
+   "godot": 0.04,
+   "unreal": 0.03,
+   "cad": 0.94,
+   "dcc": 0.03,
+   "web3d": 0.17,
+   "gen3d": 0.53
+  },
+  "kind": "cad"
+ },
+ {
+  "repo": "kaomei/explainer-video",
+  "stars": 32,
+  "description": "Turn one prompt into 1080p 3D launch videos & faceless YouTube explainers at $0 API cost — 100 pure-code styles (Three.js, WebGL, Canvas) for Claude Code, Codex, Antigravity & Cursor.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.9,
+   "gen3d": 0.19
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "OuterSpacee/claykit",
+  "stars": 18,
+  "description": "Headless 3D modeling for scripts and AI agents: exact solid booleans, previews, STL/OBJ/GLB/3MF/STEP export. One small Rust binary, also WebAssembly and an MCP server.",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.95,
+   "dcc": 0.03,
+   "web3d": 0.04,
+   "gen3d": 0.15
+  },
+  "kind": "cad"
  }
 ]

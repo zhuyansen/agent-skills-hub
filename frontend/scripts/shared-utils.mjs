@@ -6,6 +6,7 @@
 import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
 import { isFeaturedRepo } from "./featured-repos.mjs";
 import { withoutCloneCampaigns } from "./clone-campaigns.mjs";
+import { withAuditDate } from "./audit-meta.mjs";
 
 export const SUPABASE_URL = "https://vknzzecmzsfmohglpfgm.supabase.co";
 export const SUPABASE_ANON_KEY =
@@ -158,6 +159,24 @@ export function buildStaticHeader({ active = null, compare = false, x = false } 
   ${PREFS_SCRIPT}`;
 }
 
+/** Compact footer for standalone static pages (/for/, /browse/): section links and the
+ *  operator line. It reads the --bp-* tokens, so the page must link best-pages.css. */
+export function buildCompactFooter(year = new Date().getFullYear()) {
+  const link = (href, en, zh) => `<a href="${href}" style="color:var(--bp-text-secondary);text-decoration:none" ${biAttrs(en, zh)}>${en}</a>`;
+  return `<footer style="margin-top:48px;padding:24px 0;border-top:1px solid var(--bp-border);text-align:center;font-size:13px;color:var(--bp-text-secondary)">
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:8px">
+        ${link("/browse/", "Browse Explorer", "多维探索")}
+        ${link("/for/", "Role Stacks", "角色套装")}
+        ${link("/best/", "Best Tools", "最佳工具")}
+        ${link("/compare/", "Comparisons", "对比")}
+        ${link("/how-we-grade/", "Security Grading", "安全评级")}
+        ${link("/about/", "About", "关于")}
+        <a href="https://github.com/ZhuYansen/agent-skills-hub" style="color:var(--bp-text-secondary);text-decoration:none">GitHub</a>
+      </div>
+      <p style="margin:0">&copy; ${year} Agent Skills Hub, operated by GoSailGlobal LLC. Open-source project.</p>
+    </footer>`;
+}
+
 export function formatDate(iso) {
   if (!iso) return "";
   return iso.split("T")[0];
@@ -240,8 +259,8 @@ export function trustBlock(lang = "en") {
   // The visible text: English as written below, or the Chinese of the same pair (a /skill/
   // page for a repo that describes itself in Chinese, skill-page-copy.mjs).
   const t = (en, zh) => (lang === "zh" ? esc(zh) : en);
-  return `<section style="margin:28px 0;padding:16px 18px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;font-size:13px;line-height:1.65;color:#475569">
-    <h2 style="font-size:14px;color:#334155;margin:0 0 8px" ${b("How this security grade is produced", "这个安全评级是怎么来的")}>${t("How this security grade is produced", "这个安全评级是怎么来的")}</h2>
+  return `<section style="margin:28px 0;padding:16px 18px;border:1px solid var(--bp-border,#e2e8f0);background:var(--bp-bg-alt,#f8fafc);border-radius:12px;font-size:13px;line-height:1.65;color:var(--bp-text-slate,#475569)">
+    <h2 style="font-size:14px;color:var(--bp-text-dark,#334155);margin:0 0 8px" ${b("How this security grade is produced", "这个安全评级是怎么来的")}>${t("How this security grade is produced", "这个安全评级是怎么来的")}</h2>
     <p style="margin:0 0 8px" ${b(
       `Grades come from a rule-based scan built on the SlowMist agent-security taxonomy: ${RULE_COUNT} published rules, covering credential harvesting, data exfiltration, curl | sh installers and more. It is a first-layer scan, not a manual audit — we say so rather than overstate it.`,
       `评级来自基于 SlowMist agent 安全分类法的规则扫描：${RULE_COUNT} 条公开规则，覆盖凭证窃取、数据外泄、curl | sh 安装等。它是第一层扫描，不是人工审计 — 我们如实说明，不夸大。`,
@@ -254,11 +273,11 @@ export function trustBlock(lang = "en") {
       "问题规模有独立研究佐证：Liu et al. (2026) 对 31,132 个 agent skill 的研究发现，26.1% 含有安全漏洞。我们自己的全目录普查已作为可引用的开放数据集发布。")}</p>
     <p style="margin:0" ${b("Sources & who's responsible:", "信源与负责人：")}>${t("Sources &amp; who's responsible:", "信源与负责人：")}</p>
     <ul style="margin:6px 0 0;padding-left:18px">
-      <li><a href="https://github.com/slowmist/Knowledge-Base" rel="noopener" style="color:#4f46e5">${t("SlowMist agent-security taxonomy", "慢雾（SlowMist）agent 安全分类法")}</a></li>
-      <li><a href="https://arxiv.org/abs/2601.10338" rel="noopener" style="color:#4f46e5">Liu et al., An Empirical Study of Agent Skill Security (2026)</a></li>
-      <li><a href="https://doi.org/10.5281/zenodo.21292799" rel="noopener" style="color:#4f46e5">${t("Our census dataset (DOI 10.5281/zenodo.21292799)", "我们的普查数据集（DOI 10.5281/zenodo.21292799）")}</a> · <a href="https://huggingface.co/datasets/jasonzhuyansen/agent-skills-security-grades" rel="noopener" style="color:#4f46e5">${t("Hugging Face mirror", "Hugging Face 镜像")}</a></li>
-      <li><a href="${HOW_WE_GRADE_PATH}" style="color:#4f46e5" ${b(`How we grade: all ${RULE_COUNT} rules, the source tiers and known limits`, `评级方法：全部 ${RULE_COUNT} 条规则、来源分档和已知局限`)}>${t(`How we grade: all ${RULE_COUNT} rules, the source tiers and known limits`, `评级方法：全部 ${RULE_COUNT} 条规则、来源分档和已知局限`)}</a></li>
-      <li><a href="/about/" style="color:#4f46e5" ${b("Full methodology & the person behind Agent Skills Hub", "完整方法论与 Agent Skills Hub 背后的人")}>${t("Full methodology &amp; who runs this", "完整方法论与 Agent Skills Hub 背后的人")}</a></li>
+      <li><a href="https://github.com/slowmist/Knowledge-Base" rel="noopener" style="color:var(--bp-link,#4f46e5)">${t("SlowMist agent-security taxonomy", "慢雾（SlowMist）agent 安全分类法")}</a></li>
+      <li><a href="https://arxiv.org/abs/2601.10338" rel="noopener" style="color:var(--bp-link,#4f46e5)">Liu et al., An Empirical Study of Agent Skill Security (2026)</a></li>
+      <li><a href="https://doi.org/10.5281/zenodo.21292799" rel="noopener" style="color:var(--bp-link,#4f46e5)">${t("Our census dataset (DOI 10.5281/zenodo.21292799)", "我们的普查数据集（DOI 10.5281/zenodo.21292799）")}</a> · <a href="https://huggingface.co/datasets/jasonzhuyansen/agent-skills-security-grades" rel="noopener" style="color:var(--bp-link,#4f46e5)">${t("Hugging Face mirror", "Hugging Face 镜像")}</a></li>
+      <li><a href="${HOW_WE_GRADE_PATH}" style="color:var(--bp-link,#4f46e5)" ${b(`How we grade: all ${RULE_COUNT} rules, the source tiers and known limits`, `评级方法：全部 ${RULE_COUNT} 条规则、来源分档和已知局限`)}>${t(`How we grade: all ${RULE_COUNT} rules, the source tiers and known limits`, `评级方法：全部 ${RULE_COUNT} 条规则、来源分档和已知局限`)}</a></li>
+      <li><a href="/about/" style="color:var(--bp-link,#4f46e5)" ${b("Full methodology & the person behind Agent Skills Hub", "完整方法论与 Agent Skills Hub 背后的人")}>${t("Full methodology &amp; who runs this", "完整方法论与 Agent Skills Hub 背后的人")}</a></li>
     </ul>
   </section>`;
 }
@@ -496,8 +515,9 @@ export async function fetchAllSkills() {
     "last_commit_at", "created_at", "topics", "tags",
     "quality_score", "platforms", "star_momentum", "estimated_tokens",
     "open_issues", "total_commits", "security_grade", "security_flags",
-    // When the grade was last computed: the audit page's "Audited:" date.
-    "security_scanned_at",
+    // When the grade was last computed, and the grader's last look since (049): the audit page's
+    // "Audited:" date is the later of the two (withAuditDate).
+    "security_scanned_at", "security_checks(checked_at)",
     // Why a row is ungraded (see gradeState below); the marker is written by the sync and the backfill.
     "readme_size", "readme_fetched_at",
   ].join(",");
@@ -515,7 +535,7 @@ export async function fetchAllSkills() {
     });
     if (!data.length) break;
     for (const row of data) {
-      skills.push(row);
+      skills.push(withAuditDate(row));
     }
     lastId = data[data.length - 1].id;
     if (data.length < limit) break;

@@ -259,6 +259,62 @@
   "2026-11-22": {
    "count": 45,
    "uniques": 24
+  },
+  "2026-11-23": {
+   "count": 50,
+   "uniques": 38
+  },
+  "2026-11-24": {
+   "count": 44,
+   "uniques": 30
+  },
+  "2026-11-25": {
+   "count": 56,
+   "uniques": 37
+  },
+  "2026-11-26": {
+   "count": 47,
+   "uniques": 40
+  },
+  "2026-11-27": {
+   "count": 41,
+   "uniques": 29
+  },
+  "2026-11-28": {
+   "count": 49,
+   "uniques": 34
+  },
+  "2026-11-29": {
+   "count": 43,
+   "uniques": 33
+  },
+  "2026-11-30": {
+   "count": 47,
+   "uniques": 34
+  },
+  "2026-12-01": {
+   "count": 47,
+   "uniques": 33
+  },
+  "2026-12-02": {
+   "count": 55,
+   "uniques": 34
+  },
+  "2026-12-03": {
+   "count": 53,
+   "uniques": 41
+  },
+  "2026-12-04": {
+   "count": 39,
+   "uniques": 31
+  },
+  "2026-12-05": {
+   "count": 48,
+   "uniques": 33
+  },
+  "2026-12-06": {
+   "count": 49,
+   "uniques": 31
   }
  },
  "clones": {
@@ -521,6 +577,62 @@
   "2026-11-22": {
    "count": 231,
    "uniques": 65
+  },
+  "2026-11-23": {
+   "count": 147,
+   "uniques": 46
+  },
+  "2026-11-24": {
+   "count": 87,
+   "uniques": 28
+  },
+  "2026-11-25": {
+   "count": 217,
+   "uniques": 92
+  },
+  "2026-11-26": {
+   "count": 263,
+   "uniques": 55
+  },
+  "2026-11-27": {
+   "count": 318,
+   "uniques": 61
+  },
+  "2026-11-28": {
+   "count": 434,
+   "uniques": 60
+  },
+  "2026-11-29": {
+   "count": 171,
+   "uniques": 65
+  },
+  "2026-11-30": {
+   "count": 211,
+   "uniques": 62
+  },
+  "2026-12-01": {
+   "count": 243,
+   "uniques": 85
+  },
+  "2026-12-02": {
+   "count": 163,
+   "uniques": 63
+  },
+  "2026-12-03": {
+   "count": 103,
+   "uniques": 43
+  },
+  "2026-12-04": {
+   "count": 166,
+   "uniques": 71
+  },
+  "2026-12-05": {
+   "count": 353,
+   "uniques": 108
+  },
+  "2026-12-06": {
+   "count": 219,
+   "uniques": 59
   }
  },
  "referrers": {
@@ -963,6 +1075,90 @@
    },
    {
     "referrer": "youtube.com",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "referrer": "github.com",
+    "count": 143,
+    "uniques": 116
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 53,
+    "uniques": 32
+   },
+   {
+    "referrer": "t.co",
+    "count": 25,
+    "uniques": 22
+   },
+   {
+    "referrer": "Bing",
+    "count": 9,
+    "uniques": 6
+   },
+   {
+    "referrer": "Google",
+    "count": 5,
+    "uniques": 5
+   },
+   {
+    "referrer": "Baidu",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "referrer": "github-com.translate.goog",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "youtube.com",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "referrer": "github.com",
+    "count": 179,
+    "uniques": 131
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 61,
+    "uniques": 43
+   },
+   {
+    "referrer": "t.co",
+    "count": 54,
+    "uniques": 44
+   },
+   {
+    "referrer": "Bing",
+    "count": 6,
+    "uniques": 5
+   },
+   {
+    "referrer": "Baidu",
+    "count": 5,
+    "uniques": 5
+   },
+   {
+    "referrer": "Google",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "referrer": "youtube.com",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "referrer": "forkfree.dev",
     "count": 1,
     "uniques": 1
    }
@@ -1435,6 +1631,110 @@
     "path": "/zhuyansen/agent-skills-hub/tree/main/.claude",
     "count": 6,
     "uniques": 6
+   }
+  ],
+  "2026-11-30": [
+   {
+    "path": "/ZhuYansen/agent-skills-hub",
+    "count": 181,
+    "uniques": 146
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub",
+    "count": 142,
+    "uniques": 110
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/main/ops/video-runs/RESULTS.md",
+    "count": 41,
+    "uniques": 28
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/tree/main",
+    "count": 18,
+    "uniques": 12
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/issues/26",
+    "count": 17,
+    "uniques": 12
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/main/ops/slop-runs/RESULTS.md",
+    "count": 16,
+    "uniques": 13
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/tree/main/.agents",
+    "count": 8,
+    "uniques": 6
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/tree/main/.claude",
+    "count": 7,
+    "uniques": 7
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/tree/main/ops/video-runs",
+    "count": 5,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/main/ops/animation-runs/diagram/in/brief.md",
+    "count": 5,
+    "uniques": 3
+   }
+  ],
+  "2026-12-07": [
+   {
+    "path": "/ZhuYansen/agent-skills-hub",
+    "count": 186,
+    "uniques": 155
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub",
+    "count": 183,
+    "uniques": 135
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/main/ops/video-runs/RESULTS.md",
+    "count": 43,
+    "uniques": 34
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/main/ops/slop-runs/RESULTS.md",
+    "count": 26,
+    "uniques": 18
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/issues/26",
+    "count": 22,
+    "uniques": 18
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/tree/main",
+    "count": 14,
+    "uniques": 10
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/main/ops/video-runs/in/brief.md",
+    "count": 9,
+    "uniques": 9
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/main/ops/animation-runs/web/in/brief.md",
+    "count": 7,
+    "uniques": 7
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/refs/heads/main/frontend/public/best-runs/codex/ningzimu__image-to-editable-ppt-skill.html",
+    "count": 6,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/issues",
+    "count": 5,
+    "uniques": 5
    }
   ]
  }

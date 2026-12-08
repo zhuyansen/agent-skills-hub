@@ -22,10 +22,14 @@ export type LeadSource =
 
 export const HOW_FOUND_OPTIONS = [
   "",
-  "ChatGPT / AI Search (Perplexity, Claude, Gemini)",
-  "Google / Bing Search",
+  "ChatGPT",
+  "Claude",
+  "Perplexity",
+  "Google AI",
+  "X / Twitter",
+  "Google Search",
   "GitHub",
-  "X / Social",
+  "Friend / Community",
   "Other",
 ] as const;
 

@@ -55,7 +55,7 @@ export const TOP_BANNER_SPONSOR: TopBannerConfig = {
   badgeZh: "48h 加急审核 $19",
   tagline: "48h priority security review (was $49) — or book a $69/mo homepage rail slot",
   taglineZh: "48 小时优先安全初审（原价 $49）· 或预订 $69/月 首页双侧边栏赞助位",
-  url: "/submit/",
+  url: "/submit/#fasttrack",
   sponsored: false,
 };
 
@@ -86,7 +86,7 @@ export const LEFT_HOUSE_CARDS: SponsorSlot[] = [
     nameZh: "加急收录 · $19",
     tagline: "48h priority security review & verdict card (was $49)",
     taglineZh: "48 小时优先安全初审与实测卡片（原价 $49）",
-    url: "/submit/",
+    url: "/submit/#fasttrack",
     badge: "⚡",
     theme: "violet",
   },

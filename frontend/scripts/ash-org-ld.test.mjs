@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ASH_ORG_SAME_AS, sameAsJson } from "./ash-org-ld.mjs";
+import { ASH_ORG_SAME_AS, RETIRED_SAME_AS, sameAsJson } from "./ash-org-ld.mjs";
 
 const ORG = "https://agentskillshub.top/#organization";
 const LD = /<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g;
@@ -19,11 +19,17 @@ function orgSameAs(html) {
   return lists;
 }
 
-test("the list is the home page's, entry for entry", () => {
+test("the list is the home page's, entry for entry, without the retired links", () => {
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const lists = orgSameAs(home);
   assert.equal(lists.length, 1, "the home page lists the Organization's sameAs once");
-  assert.deepEqual(lists[0], [...ASH_ORG_SAME_AS]);
+  // The frozen home page keeps a retired link until 2027-01-02; nothing else may differ.
+  assert.deepEqual(lists[0].filter((u) => !RETIRED_SAME_AS.includes(u)), [...ASH_ORG_SAME_AS]);
+});
+
+test("a retired link is not in the list", () => {
+  assert.ok(RETIRED_SAME_AS.length > 0);
+  for (const u of RETIRED_SAME_AS) assert.ok(!ASH_ORG_SAME_AS.includes(u), u);
 });
 
 test("written into a JSON-LD block it parses back to the same list", () => {

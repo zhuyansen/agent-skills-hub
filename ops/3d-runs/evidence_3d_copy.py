@@ -9,6 +9,9 @@ from runs_common import esc, shell  # noqa: E402 (the evidence page shell the ot
 
 DATE = "2026-11-08"
 KIND = {"blender": ("Blender", "Blender"), "web3d": ("Web 3D (three.js)", "网页 3D（three.js）"), "cad": ("CAD", "CAD")}
+# A tool that took another route in the test than the kind it was picked as (candidates.json) is listed by the
+# route: 3dviz-pro-max does three.js and Blender, and here it built and rendered the scene in Blender (scene.blend).
+RAN_AS = {"viettranx/3dviz-pro-max": "blender"}
 CHECKS = {"counter": ("a wooden counter", "木柜台"), "loaf": ("the round loaf", "圆面包"), "basket": ("the wicker basket", "藤编篮"),
           "croissants": ("three croissants", "三个可颂"), "sign": ("the hanging sign reading Morning Loaf", "写着 Morning Loaf 的挂牌"),
           "light": ("light from the left", "左侧来光"), "view": ("the view from slightly above", "略高的斜侧视角"),
@@ -84,10 +87,11 @@ def page(r: dict, media: dict) -> str:
     j, u, s = r["judge"], r["usage"], r["score"]
     label = "Claude Code with no 3D tool" if r["repo"] == "control" else r["repo"]
     glitches = "; ".join(j.get("glitches") or []) or "none"
+    commit = f" Repo commit\n{esc(r['commit'])}." if r.get("commit") else ""   # the no-tool run has no repo
     body = f"""<h1>{esc(label)}: test run, {DATE}</h1>
 <p class="mute">Claude Code (Claude Opus 5.5) used this tool on the same brief as every other run: a small bakery counter scene,
-rendered at 1600 x 1200, in a throwaway Linux sandbox with Blender 3.4, OpenSCAD and a headless Chromium. Repo commit
-{esc(r.get('commit') or '')}. <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/3d-runs/in/brief.md">Brief</a> ·
+rendered at 1600 x 1200, in a throwaway Linux sandbox with Blender 3.4, OpenSCAD and a headless Chromium.{commit}
+<a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/3d-runs/in/brief.md">Brief</a> ·
 <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/3d-runs/RESULTS.md">All results</a></p>
 <a href="{media['src']}"><img src="{media['src']}" alt="{esc(label)}: the render" width="{media['w']}" height="{media['h']}"></a>
 <h2>Checked</h2>

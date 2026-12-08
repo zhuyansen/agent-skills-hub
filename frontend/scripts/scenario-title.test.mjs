@@ -84,7 +84,18 @@ test("every live scenario in scenario-keywords.json gets a clean Best title <= 6
     });
     assert.ok(title.startsWith("Best "), `${scenario.slug}: expected Best prefix, got "${title}"`);
     assert.ok(title.length <= TITLE_MAX, `${scenario.slug}: ${title.length} > ${TITLE_MAX}: "${title}"`);
-    assert.doesNotMatch(title, /\bTools Tools\b|\bBest Best\b/i, `${scenario.slug}: "${title}"`);
+    assert.doesNotMatch(title, /\bTools Tools\b|\bBest Best\b|\bvs Tools\b/i, `${scenario.slug}: "${title}"`);
     assert.ok(title.includes("(2026)"), `${scenario.slug}: missing year in "${title}"`);
   }
+});
+
+test("never leaves a dangling 'vs Tools' when trimming comparison-style titles", () => {
+  const trimmed = buildScenarioTitle({
+    scenario: { slug: "demo-vs", title: "Playwright MCP vs browser-use vs Stagehand: AI Browser Agents" },
+    itemCount: 25,
+    canClaim: true,
+    year: 2026,
+  });
+  assert.doesNotMatch(trimmed, /\bvs Tools\b/i, trimmed);
+  assert.ok(trimmed.length <= TITLE_MAX, trimmed);
 });

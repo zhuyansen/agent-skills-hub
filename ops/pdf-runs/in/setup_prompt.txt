@@ -1,0 +1,7 @@
+Install the PDF-to-Markdown tool at ~/src as documented in its README so a new Codex session in ~/work can use it.
+- Install its Agent Skills in ~/.agents/skills or ~/work/.agents/skills. Use the documented CLI or library for platform-specific extensions unavailable in Codex.
+- Register a documented local MCP server with `codex mcp add NAME -- COMMAND [ARGS...]`; use absolute paths when needed.
+- Install the documented local OCR, table and formula support if available on Linux ARM64 CPU, including required models. sudo apt-get, pipx and uv are available.
+- The document conversion must stay local. If the tool needs a document-processing cloud service, paid key, account, or unsupported hardware, report the blocker. For any agent-driven steps use only the signed-in Codex with GPT-6.2-Sol. If the candidate requires a different agent CLI or model, report the blocker.
+- Write a brief ~/work/TOOL.md describing how a fresh Codex session should invoke the installed tool. Leave the fixtures unchanged. Verify installation without converting any fixture. Do not ask questions.
+End with exactly one line, SETUP: done <what you installed and how to invoke it> or SETUP: failed <reason>.

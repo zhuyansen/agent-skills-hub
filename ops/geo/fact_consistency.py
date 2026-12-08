@@ -50,8 +50,8 @@ SOURCES: dict[str, tuple[str, str]] = {
     "github_readme": ("https://raw.githubusercontent.com/zhuyansen/agent-skills-hub/main/README.md", "text"),
     "npm_cli": ("https://registry.npmjs.org/%40agentskillshub%2Fcli", "npm"),
     "npm_mcp": ("https://registry.npmjs.org/%40agentskillshub%2Fmcp", "npm"),
-    "wikidata_org": ("https://www.wikidata.org/wiki/Special:EntityData/Q141986406.json", "wikidata"),
-    "wikidata_dataset": ("https://www.wikidata.org/wiki/Special:EntityData/Q141735092.json", "wikidata"),
+    # Retired 2026-12-05: Wikidata deleted Q141986406 (org) and Q141735092 (dataset)
+    # on 2026-12-05T00:32Z for notability (both now return HTTP 404).
     "zenodo_21292799": ("https://zenodo.org/api/records/21292799", "zenodo"),
     # The concept record answers with its newest version; 24387074 was version 1, superseded on 2026-11-21.
     "zenodo_24387073": ("https://zenodo.org/api/records/24387073", "zenodo"),
@@ -286,6 +286,7 @@ def check_texts(texts: dict[str, tuple[str, str]], ledger: dict[str, Any]) -> di
         per_source[name] = {"url": url, "chars": len(text), "counts_seen": sorted(set(counts_seen))}
 
     return {
+        "reference_sentences": reference_sentences(texts, ledger),
         "live_directory_size": live_size,
         "live_graded_count": live_values.get("graded_count"),
         "counts_skipped": (f"live count unread: {', '.join(unread)}" if unread else ""),
@@ -293,6 +294,19 @@ def check_texts(texts: dict[str, tuple[str, str]], ledger: dict[str, Any]) -> di
         "snapshot_mentions_ok": snapshot_hits,
         "sources": per_source,
     }
+
+
+def reference_sentences(texts: dict[str, tuple[str, str]], ledger: dict[str, Any]) -> dict[str, list[str]]:
+    """Which sources carry each standard description (brand-facts.json, set 2026-12-01) word for word.
+    A reference only: a source without them is not a conflict."""
+    out: dict[str, list[str]] = {}
+    for who, langs in ledger.get("standard_descriptions", {}).items():
+        if who.startswith("_") or not isinstance(langs, dict):
+            continue
+        for lang, sentence in langs.items():
+            want = re.sub(r"\s+", " ", sentence).strip()
+            out[f"{who}.{lang}"] = sorted(name for name, (_, text) in texts.items() if want in text)
+    return out
 
 
 def audit_fact_consistency(http_get: Callable[..., tuple[int, dict[str, str], str]],
@@ -344,6 +358,10 @@ def print_report(node: dict[str, Any]) -> None:
         print(f"    {c['url']}")
         print(f"    {c['snippet']}")
     print(f"\nSnapshot mentions with their DOI/report nearby: {len(node['snapshot_mentions_ok'])}")
+    refs = node.get("reference_sentences") or {}
+    if refs:
+        print("Standard descriptions (reference, not checked): "
+              + " · ".join(f"{k} {len(v)}" for k, v in refs.items()))
 
 
 def main() -> int:

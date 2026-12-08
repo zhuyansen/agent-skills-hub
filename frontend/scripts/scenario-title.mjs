@@ -27,7 +27,7 @@ export function trimScenarioSubject(scenario) {
   for (let i = 0; i < 4; i++) {
     const next = t
       .replace(/\s*[,&:+\-|]\s*$/, "")
-      .replace(/\s+(and|or|for|with|the|a|an|ai|to|in|on|of)$/i, "");
+      .replace(/\s+(and|or|vs|for|with|the|a|an|ai|to|in|on|of)$/i, "");
     if (next === t) break;
     t = next;
   }

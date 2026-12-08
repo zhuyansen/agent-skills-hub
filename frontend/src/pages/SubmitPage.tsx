@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { submitSkill } from "../api/client";
@@ -12,34 +12,63 @@ import {
   buildStripeCheckoutUrl,
   sanitizeStripeRef,
 } from "../lib/checkout";
+import { normalizeGitHubInput } from "../lib/auditScan";
 import { isCompleteEmail, submitEnterpriseLead } from "../lib/enterpriseLead";
 import { trackEvent } from "../lib/analytics";
+import { catalogTotal } from "../lib/catalogCounts";
+import { RULE_COUNT } from "../lib/howWeGradeMeta.mjs";
+import { useStats } from "../hooks/useStats";
 import { HomepageSponsorRail } from "../components/HomepageSponsorRails";
 import { LEFT_SPONSORS, RIGHT_SPONSORS, TOTAL_SPONSOR_SLOTS } from "../data/sponsors";
 
-const GITHUB_URL_RE = /^https?:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/i;
+// Reach as dated figures anyone can check (GA export of 2026-12-05, ops/ga/out/, bots excluded). They replaced
+// an undated monthly-developers claim that no export backed. Update both counts and the dates together.
+const VISITORS_28D = { site: "29,610", home: "4,444", en: "Nov 7 – Dec 5, 2026", zh: "2026 年 11 月 7 日至 12 月 5 日" } as const;
+
 const WEB_URL_RE = /^https?:\/\/[^\s/$.?#].[^\s]*$/i;
+
+function normalizeWebUrl(raw: string): string | null {
+  const s = raw.trim();
+  if (!s) return null;
+  const withScheme = /^https?:\/\//i.test(s) ? s : `https://${s}`;
+  return WEB_URL_RE.test(withScheme) ? withScheme : null;
+}
 
 type SubmitState =
   | { kind: "idle" }
   | { kind: "submitting" }
-  | { kind: "success"; message: string }
+  | { kind: "success"; message: string; checkoutUrl?: string }
   | { kind: "error"; message: string };
 
-function extractRepoSlug(url: string): string {
-  const m = url.trim().match(/github\.com\/([^/]+\/[^/]+?)(?:\.git|\/)?$/i);
-  return m ? m[1] : url.trim();
+function isFastTrackLocation(hash: string, search: string): boolean {
+  if (hash.toLowerCase() === "#fasttrack") return true;
+  const params = new URLSearchParams(search);
+  return params.get("lane")?.toLowerCase() === "fasttrack";
 }
 
 export function SubmitPage() {
   const { lang } = useI18n();
   const isZh = lang === "zh";
+  const { stats } = useStats(); // the home page's count, from the same source
+  const location = useLocation();
   const [repoUrl, setRepoUrl] = useState("");
   const [urlTouched, setUrlTouched] = useState(false);
-  const [reviewLane, setReviewLane] = useState<"free" | "fasttrack">("free");
+  const [reviewLane, setReviewLane] = useState<"free" | "fasttrack">(() =>
+    isFastTrackLocation(location.hash, location.search) ? "fasttrack" : "free",
+  );
   const [requesterEmail, setRequesterEmail] = useState("");
   const [submitState, setSubmitState] = useState<SubmitState>({ kind: "idle" });
   const [workflowOpen, setWorkflowOpen] = useState(false);
+
+  // Sync lane & anchor scroll when arriving via /submit/#fasttrack or /submit/#sponsor
+  useEffect(() => {
+    if (isFastTrackLocation(location.hash, location.search)) {
+      setReviewLane("fasttrack");
+    } else if (location.hash === "#sponsor") {
+      const el = document.getElementById("sponsor");
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [location.hash, location.search]);
 
   // Homepage Side-Rail Sponsor (TrustMRR-style) booking state
   const [sponsorName, setSponsorName] = useState("");
@@ -49,8 +78,9 @@ export function SubmitPage() {
   const [sponsorSide, setSponsorSide] = useState<"any" | "left" | "right">("any");
   const [sponsorState, setSponsorState] = useState<SubmitState>({ kind: "idle" });
 
-  const urlValid = GITHUB_URL_RE.test(repoUrl.trim());
-  const showUrlError = urlTouched && repoUrl.length > 0 && !urlValid;
+  const normalizedSlug = normalizeGitHubInput(repoUrl);
+  const urlValid = normalizedSlug !== null;
+  const showUrlError = urlTouched && repoUrl.trim().length > 0 && !urlValid;
   const hasFastTrackStripe = CHECKOUT_LINKS.fasttrack.length > 0;
   const hasSponsorStripe = CHECKOUT_LINKS.sponsor.length > 0;
   const remainingSponsorSlots = Math.max(
@@ -62,15 +92,15 @@ export function SubmitPage() {
     e.preventDefault();
     if (sponsorState.kind === "submitting") return;
     const name = sponsorName.trim();
-    const url = sponsorUrl.trim();
+    const url = normalizeWebUrl(sponsorUrl);
     const tagline = sponsorTagline.trim();
     const email = sponsorEmail.trim();
-    if (!name || !WEB_URL_RE.test(url) || !tagline) {
+    if (!name || !url || !tagline) {
       setSponsorState({
         kind: "error",
         message: isZh
-          ? "请完整填写产品名、有效 https:// 网址及一句话介绍。"
-          : "Please enter your product name, valid https:// URL, and 1-line tagline.",
+          ? "请完整填写产品名、有效产品网址及一句话介绍。"
+          : "Please enter your product name, valid website URL, and 1-line tagline.",
       });
       return;
     }
@@ -102,26 +132,26 @@ export function SubmitPage() {
         },
         { sponsor_name: name, side: sponsorSide },
       );
-      if (hasSponsorStripe) {
-        const liveUrl = buildStripeCheckoutUrl(CHECKOUT_LINKS.sponsor, {
-          clientReferenceId: sanitizeStripeRef(name, "sponsor"),
-          prefilledEmail: email,
+      const liveUrl = hasSponsorStripe
+        ? buildStripeCheckoutUrl(CHECKOUT_LINKS.sponsor, {
+            clientReferenceId: sanitizeStripeRef(name, "sponsor"),
+            prefilledEmail: email,
+          })
+        : null;
+      if (liveUrl) {
+        trackEvent("sponsor_checkout_click", {
+          sku: "homepage_sponsor",
+          price: USD_PRICING.sponsorMonthly,
+          side: sponsorSide,
         });
-        if (liveUrl) {
-          trackEvent("sponsor_checkout_click", {
-            sku: "homepage_sponsor",
-            price: USD_PRICING.sponsorMonthly,
-            side: sponsorSide,
-          });
-          window.open(liveUrl, "_blank", "noopener,noreferrer");
-        }
       }
       setSponsorState({
         kind: "success",
-        message: hasSponsorStripe
+        checkoutUrl: liveUrl ?? undefined,
+        message: liveUrl
           ? isZh
-            ? `已锁定 ${name} 首页赞助位并打开 Stripe 结账页，付款后 24 小时内上线（严格标注 Sponsored）。`
-            : `Reserved a homepage rail slot for ${name} and opened Stripe checkout. Goes live within 24h of payment.`
+            ? `已锁定 ${name} 首页赞助位，正在前往 Stripe 结账页（付款后 24 小时内上线，严格标注 Sponsored）。`
+            : `Reserved a homepage rail slot for ${name}. Redirecting to Stripe checkout (goes live within 24h of payment).`
           : isZh
             ? `已收到 ${name} 的首页侧边栏赞助申请（${USD_PRICING.sponsorMonthly}），24 小时内发送 Stripe 付款链接与上线预览。`
             : `Sponsor request recorded for ${name} (${USD_PRICING.sponsorMonthly}). We'll email your Stripe payment link and rail preview within 24h.`,
@@ -129,6 +159,12 @@ export function SubmitPage() {
       setSponsorName("");
       setSponsorUrl("");
       setSponsorTagline("");
+      if (liveUrl) {
+        // Same-tab navigation avoids Safari / iOS / Firefox async popup blockers.
+        window.setTimeout(() => {
+          window.location.assign(liveUrl);
+        }, 120);
+      }
     } catch (err) {
       setSponsorState({
         kind: "error",
@@ -144,7 +180,18 @@ export function SubmitPage() {
 
   async function handleSkillSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!urlValid || submitState.kind === "submitting") return;
+    if (submitState.kind === "submitting") return;
+    setUrlTouched(true);
+    if (!normalizedSlug) {
+      setSubmitState({
+        kind: "error",
+        message: isZh
+          ? "请输入有效的 GitHub 仓库地址（支持 owner/repo 或完整链接）。"
+          : "Please enter a valid GitHub repo (owner/repo or https://github.com/owner/repo).",
+      });
+      return;
+    }
+    const canonicalRepoUrl = `https://github.com/${normalizedSlug}`;
 
     if (reviewLane === "fasttrack") {
       if (!isCompleteEmail(requesterEmail.trim())) {
@@ -157,17 +204,16 @@ export function SubmitPage() {
         return;
       }
       setSubmitState({ kind: "submitting" });
-      const slug = extractRepoSlug(repoUrl);
       try {
         // Also queue in extra_repos if not already tracked (ignore already_tracked errors).
-        await submitSkill(repoUrl.trim()).catch(() => null);
+        await submitSkill(canonicalRepoUrl).catch(() => null);
         await submitEnterpriseLead(
           {
             email: requesterEmail.trim(),
-            use_case: `Fast-Track Security Review (${USD_PRICING.fastTrack}): ${slug}`,
+            use_case: `Fast-Track Security Review (${USD_PRICING.fastTrack}): ${normalizedSlug}`,
             estimated_budget: USD_PRICING.fastTrack,
             timeline: "48h priority turnaround",
-            message: `Repo URL: ${repoUrl.trim()}`,
+            message: `Repo URL: ${canonicalRepoUrl}`,
           },
           "submit_fasttrack",
           {
@@ -175,30 +221,36 @@ export function SubmitPage() {
             submitted: "fasttrack_submit_ok",
             failed: "fasttrack_submit_fail",
           },
-          { repo: slug },
+          { repo: normalizedSlug },
         );
-        if (hasFastTrackStripe) {
-          const liveUrl = buildStripeCheckoutUrl(CHECKOUT_LINKS.fasttrack, {
-            clientReferenceId: sanitizeStripeRef(slug, "fasttrack"),
-            prefilledEmail: requesterEmail,
-          });
-          if (liveUrl) {
-            trackEvent("fasttrack_checkout_click", { sku: "fasttrack", price: USD_PRICING.fastTrack });
-            window.open(liveUrl, "_blank", "noopener,noreferrer");
-          }
+        const liveUrl = hasFastTrackStripe
+          ? buildStripeCheckoutUrl(CHECKOUT_LINKS.fasttrack, {
+              clientReferenceId: sanitizeStripeRef(normalizedSlug, "fasttrack"),
+              prefilledEmail: requesterEmail,
+            })
+          : null;
+        if (liveUrl) {
+          trackEvent("fasttrack_checkout_click", { sku: "fasttrack", price: USD_PRICING.fastTrack });
         }
         setSubmitState({
           kind: "success",
-          message: hasFastTrackStripe
+          checkoutUrl: liveUrl ?? undefined,
+          message: liveUrl
             ? isZh
-              ? `已登记 ${slug} 加急审计并打开 Stripe 结账页,付款后 48 小时内发报告至邮箱。`
-              : `Fast-Track queued for ${slug} and Stripe checkout opened. Report arrives within 48h of payment.`
+              ? `已登记 ${normalizedSlug} 加急审计，正在前往 Stripe 结账页，付款后 48 小时内发报告至邮箱。`
+              : `Fast-Track queued for ${normalizedSlug}. Redirecting to Stripe checkout — report arrives within 48h of payment.`
             : isZh
-              ? `已收到 ${slug} 的加急审计请求(${USD_PRICING.fastTrack}),我们将尽快发 Stripe 付款链接并在 48 小时内交付报告。`
-              : `Fast-Track request recorded for ${slug} (${USD_PRICING.fastTrack}). We'll send your Stripe checkout link and deliver your report within 48h.`,
+              ? `已收到 ${normalizedSlug} 的加急审计请求(${USD_PRICING.fastTrack}),我们将尽快发 Stripe 付款链接并在 48 小时内交付报告。`
+              : `Fast-Track request recorded for ${normalizedSlug} (${USD_PRICING.fastTrack}). We'll send your Stripe checkout link and deliver your report within 48h.`,
         });
         setRepoUrl("");
         setUrlTouched(false);
+        if (liveUrl) {
+          // Same-tab navigation avoids Safari / iOS / Firefox async popup blockers.
+          window.setTimeout(() => {
+            window.location.assign(liveUrl);
+          }, 120);
+        }
       } catch (err) {
         setSubmitState({
           kind: "error",
@@ -219,7 +271,7 @@ export function SubmitPage() {
       : "Submitted. We'll review within 24 hours.";
     const failMsg = isZh ? "提交失败。" : "Submission failed.";
     try {
-      const res = await submitSkill(repoUrl.trim());
+      const res = await submitSkill(canonicalRepoUrl);
       if (res.status === "submitted" || res.status === "success") {
         setSubmitState({ kind: "success", message: res.message || okMsg });
         setRepoUrl("");
@@ -368,11 +420,12 @@ export function SubmitPage() {
                 <form onSubmit={handleSkillSubmit} className="space-y-2.5">
                   <div className="flex flex-col sm:flex-row gap-2">
                     <input
-                      type="url"
+                      type="text"
+                      inputMode="url"
                       value={repoUrl}
                       onChange={(e) => setRepoUrl(e.target.value)}
                       onBlur={() => setUrlTouched(true)}
-                      placeholder="https://github.com/owner/repo"
+                      placeholder="owner/repo or https://github.com/owner/repo"
                       className={`flex-1 px-4 py-2.5 bg-white dark:bg-gray-950 border rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-600/20 outline-none transition-all ${
                         showUrlError
                           ? "border-red-400 focus:border-red-500"
@@ -382,12 +435,8 @@ export function SubmitPage() {
                     {reviewLane === "free" && (
                       <button
                         type="submit"
-                        disabled={!urlValid || submitState.kind === "submitting"}
-                        className={`px-6 py-2.5 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
-                          urlValid && submitState.kind !== "submitting"
-                            ? "bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
-                            : "bg-gray-200 dark:bg-gray-800 text-gray-400 dark:text-gray-600 cursor-not-allowed"
-                        }`}
+                        disabled={submitState.kind === "submitting"}
+                        className="px-6 py-2.5 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer disabled:opacity-60"
                       >
                         {submitState.kind === "submitting"
                           ? isZh
@@ -401,7 +450,10 @@ export function SubmitPage() {
                   </div>
 
                   {reviewLane === "fasttrack" && (
-                    <div className="p-3.5 rounded-lg bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/60 space-y-2.5">
+                    <div
+                      id="fasttrack"
+                      className="p-3.5 rounded-lg bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900/60 space-y-2.5"
+                    >
                       <div className="flex flex-col sm:flex-row gap-2">
                         <input
                           type="email"
@@ -417,12 +469,8 @@ export function SubmitPage() {
                         />
                         <button
                           type="submit"
-                          disabled={!urlValid || submitState.kind === "submitting"}
-                          className={`px-5 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap ${
-                            urlValid && submitState.kind !== "submitting"
-                              ? "bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
-                              : "bg-gray-200 dark:bg-gray-800 text-gray-400 dark:text-gray-600 cursor-not-allowed"
-                          }`}
+                          disabled={submitState.kind === "submitting"}
+                          className="px-5 py-2 text-sm font-semibold rounded-lg transition-colors whitespace-nowrap bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer disabled:opacity-60"
                         >
                           {submitState.kind === "submitting"
                             ? "…"
@@ -447,14 +495,24 @@ export function SubmitPage() {
                 {showUrlError && (
                   <p className="text-xs text-red-500 mt-2">
                     {isZh
-                      ? "请输入有效的 GitHub 仓库链接(https://github.com/owner/repo)"
-                      : "Please enter a valid GitHub repo URL (https://github.com/owner/repo)"}
+                      ? "请输入有效的 GitHub 仓库地址（支持 owner/repo 或 https://github.com/owner/repo）"
+                      : "Please enter a valid GitHub repo (owner/repo or https://github.com/owner/repo)"}
                   </p>
                 )}
                 {submitState.kind === "success" && (
-                  <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2">
-                    ✓ {submitState.message}
-                  </p>
+                  <div className="mt-2.5 space-y-2">
+                    <p className="text-xs text-emerald-600 dark:text-emerald-400">
+                      ✓ {submitState.message}
+                    </p>
+                    {submitState.checkoutUrl && (
+                      <a
+                        href={submitState.checkoutUrl}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors"
+                      >
+                        {isZh ? "立即前往 Stripe 结账 →" : "Continue to Stripe Checkout →"}
+                      </a>
+                    )}
+                  </div>
                 )}
                 {submitState.kind === "error" && (
                   <p className="text-xs text-red-500 mt-2">
@@ -477,14 +535,14 @@ export function SubmitPage() {
             </h2>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
               {isZh
-                ? "面向真实 AI Agent / Claude Code / MCP 开发者检索与安全选型流量，每 8 小时全量同步。"
-                : "High-intent Claude Code, Codex, and MCP developers vetting tools before install — refreshed every 8 hours."}
+                ? `面向真实 AI Agent / Claude Code / MCP 开发者检索与安全选型流量，每 8 小时全量同步。访客数来自 Google Analytics，已剔除机器流量，统计 ${VISITORS_28D.zh}。`
+                : `High-intent Claude Code, Codex, and MCP developers vetting tools before install — refreshed every 8 hours. Visitors: Google Analytics, bots excluded, ${VISITORS_28D.en}.`}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
-                { value: "287K+", label: isZh ? "已索引工具" : "Skills Indexed" },
-                { value: "20K+", label: isZh ? "月活开发者" : "Monthly Developers" },
-                { value: "44", label: isZh ? "静态安全规则" : "Security Rules" },
+                { value: catalogTotal(stats?.total_skills).toLocaleString("en-US"), label: isZh ? "已索引工具" : "Skills Indexed" },
+                { value: VISITORS_28D.site, label: isZh ? "28 天访客" : "Visitors in 28 Days" },
+                { value: String(RULE_COUNT), label: isZh ? "静态安全规则" : "Security Rules" },
                 { value: "8h", label: isZh ? "同步刷新周期" : "Refresh Cadence" },
               ].map((stat) => (
                 <div
@@ -543,8 +601,8 @@ export function SubmitPage() {
                 </div>
                 <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
                   {isZh
-                    ? "桌面端首页左右两侧常驻品牌卡片（参考 TrustMRR 样式），直接触达月均 2 万+ AI Agent / Claude Code / MCP 开发者；与安全评级及自然榜单完全隔离。"
-                    : "Sticky desktop sponsor cards on the left & right rails of the AgentSkillsHub homepage (TrustMRR-style), reaching 20K+ monthly AI agent, Claude Code, and MCP developers with full editorial separation."}
+                    ? `桌面端首页左右两侧常驻品牌卡片（参考 TrustMRR 样式），与安全评级及自然榜单完全隔离。侧栏只在桌面端首页显示：${VISITORS_28D.zh}这 28 天，首页访客 ${VISITORS_28D.home} 人，全站 ${VISITORS_28D.site} 人（Google Analytics，已剔除机器流量）。`
+                    : `Sticky desktop sponsor cards on the left & right rails of the AgentSkillsHub homepage (TrustMRR-style), with full editorial separation. Homepage rail (desktop only): in 28 days (${VISITORS_28D.en}) the homepage had ${VISITORS_28D.home} visitors and the whole site ${VISITORS_28D.site} (Google Analytics, bots excluded).`}
                 </p>
 
                 {/* Sponsor Rights List */}
@@ -569,8 +627,8 @@ export function SubmitPage() {
                     <span className="text-indigo-500 font-bold">✓</span>
                     <span>
                       {isZh
-                        ? "赠送 1 次开源项目 Fast-Track 48h 优先安全初审（价值 $49）"
-                        : "Includes 1× Fast-Track 48h security review if your tool is open-source ($49 value)"}
+                        ? `赠送 1 次开源项目 Fast-Track 48h 优先安全初审（价值 ${USD_PRICING.fastTrack}）`
+                        : `Includes 1× Fast-Track 48h security review if your tool is open-source (${USD_PRICING.fastTrack} value)`}
                     </span>
                   </li>
                   <li className="flex items-start gap-2 rounded-lg bg-gray-50 dark:bg-gray-950/60 p-2.5 border border-gray-100 dark:border-gray-800">
@@ -594,7 +652,8 @@ export function SubmitPage() {
                       className="px-3.5 py-2 bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-800 rounded-lg text-sm text-gray-900 dark:text-white placeholder-gray-400"
                     />
                     <input
-                      type="url"
+                      type="text"
+                      inputMode="url"
                       required
                       value={sponsorUrl}
                       onChange={(e) => setSponsorUrl(e.target.value)}
@@ -653,9 +712,19 @@ export function SubmitPage() {
                 </form>
 
                 {sponsorState.kind === "success" && (
-                  <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2">
-                    ✓ {sponsorState.message}
-                  </p>
+                  <div className="mt-2.5 space-y-2">
+                    <p className="text-xs text-emerald-600 dark:text-emerald-400">
+                      ✓ {sponsorState.message}
+                    </p>
+                    {sponsorState.checkoutUrl && (
+                      <a
+                        href={sponsorState.checkoutUrl}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors"
+                      >
+                        {isZh ? "立即前往 Stripe 结账 →" : "Continue to Stripe Checkout →"}
+                      </a>
+                    )}
+                  </div>
                 )}
                 {sponsorState.kind === "error" && (
                   <p className="text-xs text-red-500 mt-2">

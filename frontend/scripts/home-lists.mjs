@@ -6,9 +6,11 @@
  * name, ships its whole directory in the HTML (2026-11-03).
  *
  * The lists link only to skill pages that ask to be indexed, and leave out NSFW repos, which stay
- * off every curated list (owner's rule, 2026-10-27).
+ * off every curated list (owner's rule, 2026-10-27), and what the homepage rails leave out: game
+ * cheats, popularity that looks bought, deleted repos (src/lib/projectSignals.mjs, 2026-12-05).
  */
 import { esc, isIndexedSkillPage } from "./shared-utils.mjs";
+import { excludedFromRails } from "../src/lib/projectSignals.mjs";
 
 /** Where the lists go, inside the home copy between the SHELL-CONTENT markers of index.html. */
 export const HOME_LISTS_MARKER = "<!--HOME-LISTS-->";
@@ -41,7 +43,7 @@ const COPY = {
 const topicsText = (topics) => (Array.isArray(topics) ? topics.join(" ") : String(topics ?? ""));
 const isNsfw = (s) => NSFW.test(`${s.repo_full_name} ${s.description ?? ""} ${topicsText(s.topics)}`);
 const hasPage = (s) => s.repo_full_name.split("/").length === 2 && isIndexedSkillPage(s);
-const listable = (s) => hasPage(s) && !isNsfw(s);
+const listable = (s) => hasPage(s) && !isNsfw(s) && !excludedFromRails(s);
 
 function shortDescription(text) {
   const t = (text ?? "").replace(/\s+/g, " ").trim();

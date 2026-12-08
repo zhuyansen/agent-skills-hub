@@ -15,13 +15,19 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
-from runs_common import PUBLIC, REPO_URL, esc, key, pair, shell, update_method, write_runs  # noqa: E402
+from runs_common import PUBLIC, REPO_URL, esc, key, pair, shell, short_names, update_method, write_runs  # noqa: E402
 
 SLUG, DATE, CONTROL = "ai-design", "2026-10-10", "octocat/Hello-World"
 URL = REPO_URL + "design-runs/"
 RUNS = {"a": HERE / "out", "b": HERE / "out-b"}
 OUT = PUBLIC / "design"
 SHOT_WIDTH, THUMB, GRID_COLS, LABEL_H = 1100, (480, 300), 4, 26
+# Renamed on GitHub after the test; the page, its table and the pictures use today's name. Files keep the old one.
+RENAMED = {"Trystan-SA/claude-design-system-prompt": "Trystan-SA/product-engineer-skills"}
+
+
+def current(repo: str) -> str:
+    return RENAMED.get(repo, repo)
 SIG = [("headline_font", "Headline font"), ("body_font", "Body font"), ("accent", "Accent colour"), ("background", "Background")]
 CHECK_ZH = {"copy_complete": "文案完整", "nothing_added": "没有添加内容", "one_h1": "只有一个 h1", "button_on_first_screen": "首屏有按钮",
             "no_sideways_scroll": "手机上不横向滚动", "no_errors": "没有脚本错误", "self_contained": "没有外部请求"}
@@ -70,13 +76,14 @@ def shot(run: Path, name: str, dest: str) -> str | None:
 def compare(rows: list[dict]) -> tuple[int, int]:
     """Every first build's first screen in one grid, the no-skill page first."""
     font = ImageFont.load_default(size=15)
+    names = short_names([current(r["repo"]) for r in rows if r["repo"] != CONTROL])   # emilkowalski/skills, MengTo/Skills
     n = len(rows)
     grid = Image.new("RGB", (THUMB[0] * GRID_COLS, (THUMB[1] + LABEL_H) * -(-n // GRID_COLS)), "white")
     d = ImageDraw.Draw(grid)
     for i, r in enumerate(rows):
         x, y = (i % GRID_COLS) * THUMB[0], (i // GRID_COLS) * (THUMB[1] + LABEL_H)
         grid.paste(Image.open(RUNS["a"] / key(r["repo"]) / "fold.png").convert("RGB").resize(THUMB), (x, y + LABEL_H))
-        d.text((x + 8, y + 5), "no skill (control)" if r["repo"] == CONTROL else r["repo"].split("/")[1], fill="black", font=font)
+        d.text((x + 8, y + 5), "no skill (control)" if r["repo"] == CONTROL else names[current(r["repo"])], fill="black", font=font)
     grid.save(OUT / "compare.jpg", quality=82)
     return grid.size
 
@@ -120,7 +127,7 @@ def main() -> None:
     for r in rows:
         for b, d in RUNS.items():
             shot(d / key(r["repo"]), "fold.png", f"{key(r['repo'])}-{b}.jpg"); shot(d / key(r["repo"]), "desktop.png", f"{key(r['repo'])}-{b}-full.jpg")
-        (OUT / (key(r["repo"]) + ".html")).write_text(page(r, "Control: Claude Code with no design skill" if r is control else r["repo"]))
+        (OUT / (key(r["repo"]) + ".html")).write_text(page(r, "Control: Claude Code with no design skill" if r is control else current(r["repo"])))
     grid_w, grid_h = compare([control, *skills])
     same = sum(r["like_default"] >= 3.5 for r in skills)
     apart = sum(r["like_default"] <= 1 for r in skills)
@@ -139,7 +146,7 @@ def main() -> None:
                     ["Checks passed (of 7)", "页面检查通过（共 7 项）"], ["Failed", "未通过"], ["Headline font", "标题字体"]],
         "see": ["See both builds →", "看两次产出 →"], "evidence": ["Both builds", "两次产出"],
         "line_label": [f"Claude design skills test, {DATE}:", f"{DATE} 实测："], "control": {"sheet": key(CONTROL) + ".html"},
-        "verdict": VERDICT, "runs": {r["repo"]: card(r) for r in skills}})
+        "verdict": VERDICT, "runs": {current(r["repo"]): card(r) for r in skills}})
     update_method(SLUG, [
         pair(f"The old AI look is gone, with or without a skill: of {builds} pages built from one brief, none had a purple accent, gradient text, emoji icons or a centred hero.",
              f"老式的 AI 味已经没有了，装不装 skill 都一样：按同一份需求做出的 {builds} 个页面里，没有一个用了紫色强调色、渐变文字、emoji 图标或居中大标题。"),

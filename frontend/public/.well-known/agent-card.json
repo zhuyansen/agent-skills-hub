@@ -1,0 +1,53 @@
+{
+  "name": "AgentSkillsHub Security & Discovery Agent",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "description": "Security-graded discovery and audit agent for open-source AI agent skills, Claude Skills, Codex skills, and MCP servers. Use the live Streamable HTTP MCP endpoint at https://agentskillshub.top/mcp or Search for Agents at https://agentskillshub.top/.well-known/search?q={query} (no authentication required).",
+  "url": "https://agentskillshub.top/mcp",
+  "preferredTransport": "MCP-STREAMABLE-HTTP",
+  "supportedInterfaces": [
+    {
+      "url": "https://agentskillshub.top/mcp",
+      "transport": "MCP-STREAMABLE-HTTP"
+    },
+    {
+      "url": "https://agentskillshub.top/.well-known/search",
+      "transport": "HTTP-GET-MARKDOWN"
+    }
+  ],
+  "provider": {
+    "organization": "AgentSkillsHub (BRICKAI / GoSailGlobal LLC)",
+    "url": "https://agentskillshub.top"
+  },
+  "documentationUrl": "https://agentskillshub.top/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/markdown", "application/json"],
+  "skills": [
+    {
+      "id": "search-skills",
+      "name": "Search Security-Graded Agent Skills",
+      "description": "Search 290,000+ indexed AI agent skills, Claude Skills, Codex skills, and MCP servers by keyword, category, and minimum security grade.",
+      "tags": ["skills", "mcp", "claude-code", "search", "security"],
+      "examples": ["Find safe Playwright MCP servers", "Search Claude skills for GEO and SEO audits"]
+    },
+    {
+      "id": "audit-skill",
+      "name": "Audit Skill Security Grade",
+      "description": "Check the 44-rule security grade (safe, caution, unsafe, reject, unaudited) and quality score of any indexed GitHub skill repo before installing.",
+      "tags": ["security", "audit", "supply-chain", "skill-md"],
+      "examples": ["Audit anthropics/skills before installing", "Check security grade of modelcontextprotocol/servers"]
+    },
+    {
+      "id": "get-skill-install",
+      "name": "Safe Skill Install Instructions",
+      "description": "Return CLI audit and verified install commands for an indexed AI agent skill or MCP server.",
+      "tags": ["install", "cli", "verification"],
+      "examples": ["How to safely install upstash/context7"]
+    }
+  ]
+}

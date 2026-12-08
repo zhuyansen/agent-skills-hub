@@ -14,7 +14,7 @@ def _resp(status_code=200, text="", json_data=None):
 
 def test_jev_real_inference_ok(monkeypatch):
     monkeypatch.setenv("TYPESAFE_API_KEY", "test-jev")
-    for k in ("FLATROUTER_API_KEY", "OPENROUTER_API_KEY", "AISA_API_KEY"):
+    for k in ("FLATROUTER_API_KEY", "OPENROUTER_API_KEY", "GLASSER_API_KEY", "AISA_API_KEY"):
         monkeypatch.delenv(k, raising=False)
 
     calls = []
@@ -33,7 +33,7 @@ def test_jev_real_inference_ok(monkeypatch):
 
 def test_jev_real_inference_missing_answers_fails(monkeypatch):
     monkeypatch.setenv("TYPESAFE_API_KEY", "test-jev")
-    for k in ("FLATROUTER_API_KEY", "OPENROUTER_API_KEY", "AISA_API_KEY"):
+    for k in ("FLATROUTER_API_KEY", "OPENROUTER_API_KEY", "GLASSER_API_KEY", "AISA_API_KEY"):
         monkeypatch.delenv(k, raising=False)
 
     monkeypatch.setattr(fetch_health.requests, "post", lambda *a, **kw: _resp(200, "{}", {}))
@@ -41,6 +41,42 @@ def test_jev_real_inference_missing_answers_fails(monkeypatch):
     assert len(checks) == 1
     assert checks[0]["ok"] is False
     assert "answers" in checks[0]["status_text"]
+
+
+def test_glasser_balance_ok_and_suppresses_legacy_aisa(monkeypatch):
+    for k in ("FLATROUTER_API_KEY", "OPENROUTER_API_KEY", "TYPESAFE_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GLASSER_API_KEY", "gl_test")
+    monkeypatch.setenv("AISA_API_KEY", "aisa_empty")
+
+    urls = []
+
+    def fake_get(url, **kwargs):
+        urls.append(url)
+        return _resp(200, "", {"balance_usd": "23.17", "held_usd": "0.00", "available_usd": "23.17"})
+
+    monkeypatch.setattr(fetch_health.requests, "get", fake_get)
+    checks = fetch_health.check_channels()
+    assert len(checks) == 1
+    assert checks[0]["channel"] == "Glasser.ai 余额"
+    assert checks[0]["ok"] is True
+    assert "$23.17" in checks[0]["status_text"]
+    assert urls == ["https://api.glasser.ai/v1/balance"]
+
+
+def test_glasser_balance_low_fails(monkeypatch):
+    for k in ("FLATROUTER_API_KEY", "OPENROUTER_API_KEY", "TYPESAFE_API_KEY", "AISA_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("GLASSER_API_KEY", "gl_test")
+    monkeypatch.setattr(
+        fetch_health.requests,
+        "get",
+        lambda *a, **kw: _resp(200, "", {"balance_usd": "0.80", "held_usd": "0.00", "available_usd": "0.80"}),
+    )
+    checks = fetch_health.check_channels()
+    assert len(checks) == 1
+    assert checks[0]["ok"] is False
+    assert "低于" in checks[0]["detail"]
 
 
 def test_check_sites_validates_status_and_marker(monkeypatch):

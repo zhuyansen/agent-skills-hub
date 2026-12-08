@@ -96,6 +96,15 @@ CANDIDATE_SQL = """
      ORDER BY repo_status_checked_at ASC NULLS FIRST, last_synced ASC, id ASC
      LIMIT %(limit)s"""
 
+# Rows named on the command line (--repo), probed now instead of when the queue reaches them
+# (2026-12-05: lucasito92/delta-executor-pc, a game cheat GitHub no longer serves, was 12 days
+# into the 14-day window and still 'live', so its page kept the grade it had before).
+NAMED_SQL = """
+    SELECT id, repo_full_name, stars, last_synced, created_at
+      FROM skills
+     WHERE repo_full_name = ANY(%(names)s)
+     ORDER BY id"""
+
 # Every row GitHub answered is stamped, so it leaves the head of the queue. An unknown row is
 # not: it was never reached, and goes first again next run. Its status still drops to
 # 'unknown', so a proxy outage can't silently launder dead repos back into the live catalog.
@@ -334,6 +343,13 @@ def fetch_candidates(conn, min_stars, limit, stale_days):
     return [Candidate(*r) for r in cur.fetchall()]
 
 
+def fetch_named(conn, names):
+    """The rows stored under these names (NAMED_SQL), whatever their place in the queue."""
+    cur = conn.cursor()
+    cur.execute(NAMED_SQL, {"names": list(names)})
+    return [Candidate(*r) for r in cur.fetchall()]
+
+
 def write_status(conn, buckets):
     """Persist verdicts to skills.repo_status and repo_status_checked_at (STATUS_SQL). Only
     rows this run probed, by the names the catalog stores."""
@@ -493,6 +509,8 @@ def parse_args():
     ap.add_argument("--stale-days", type=int, default=STALE_DAYS)
     ap.add_argument("--write", action="store_true",
                     help="persist verdicts, stars and reused-name resets (default: report only)")
+    ap.add_argument("--repo", action="append", default=[], metavar="OWNER/NAME",
+                    help="probe these rows now, whatever the queue says (repeatable)")
     ap.add_argument("--apply-from-json", action="store_true",
                     help="skip probing; replay the last run's statuses and stars into the DB")
     return ap.parse_args()
@@ -501,6 +519,10 @@ def parse_args():
 def load_candidates(args):
     conn = connect()
     try:
+        if args.repo:
+            rows = fetch_named(conn, args.repo)
+            print(f"探测指定的 {len(rows)} 行(共点名 {len(args.repo)} 个)…", file=sys.stderr)
+            return rows
         rows = fetch_candidates(conn, args.min_stars, args.limit, args.stale_days)
     finally:
         conn.close()

@@ -1,0 +1,24 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=254mm,paperheight=142.875mm,margin=2.2cm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,graphicx,array,multirow,multicol,fancyhdr,footmisc}
+\setCJKmainfont{NotoSerifCJK-Regular.ttc}[Path=FONT_DIR/, FontIndex=2, BoldFont=NotoSerifCJK-Bold.ttc, BoldFeatures={FontIndex=2}]
+\setCJKsansfont{NotoSansCJK-Regular.ttc}[Path=FONT_DIR/, FontIndex=2, BoldFont=NotoSansCJK-Bold.ttc, BoldFeatures={FontIndex=2}]
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.55em}
+\pagestyle{empty}\geometry{margin=1.1cm}
+\begin{document}
+\vspace*{-0.8em}
+{\sffamily\fontsize{26}{32}\selectfont\bfseries 2026 年第三季度各区域放电量}
+
+\vspace{0.6em}
+\begin{minipage}[t]{0.34\textwidth}\sffamily\large
+\vspace{2em}
+\begin{itemize}
+\item 四个区域合计 41.7 吉瓦时
+\item 数据来源：青岚储能调度中心
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.62\textwidth}\vspace{0pt}
+\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{chart.png}
+\end{minipage}
+\end{document}

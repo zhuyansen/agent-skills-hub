@@ -8,7 +8,9 @@ partial run (e.g. Clarity hit its 10/day limit) still yields a digest.
 Run: python ops/analytics_digest.py > digest.md
 """
 import json
+import re
 import os
+from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -29,6 +31,28 @@ REVENUE_EVENTS = ("purchase_completed", "b2b_deal_won")
 def funnel_rows(rows, limit=15):
     """The top `limit` PostHog funnel rows (sorted by people), plus any revenue row below them."""
     return rows[:limit] + [r for r in rows[limit:] if r.get("event") in REVENUE_EVENTS]
+
+
+COPY_SURFACE_NAMES = {"best": "专题页", "skill_detail": "技能页", "home_cli": "首页 CLI 卡片", "other": "其他"}
+# The skill page's Copy button reported nothing before this day. While the 28-day window still
+# reaches back past it, the copy_install total cannot be compared with earlier digests.
+SKILL_COPY_TRACKED_FROM = date(2026, 12, 6)
+WINDOW_DAYS = 28
+
+
+def copy_surface_line(rows, today):
+    """Where install commands were copied in the last 7 days, as one line; None without data."""
+    if not rows:
+        return None
+    parts = [
+        f"{COPY_SURFACE_NAMES.get(r.get('surface'), r.get('surface'))} "
+        f"{r.get('users_7d', 0)} 人 ({r.get('events_7d', 0)} 次)"
+        for r in rows
+    ]
+    line = f"  ↳ 7 天按位置: {' · '.join(parts)}"
+    if today < SKILL_COPY_TRACKED_FROM + timedelta(days=WINDOW_DAYS):
+        line += f"。技能页 {SKILL_COPY_TRACKED_FROM:%m-%d} 起才上报,copy_install 的合计不能和这天之前比"
+    return line
 
 
 def section(title):
@@ -99,6 +123,8 @@ def print_entity_edges():
           f"{ee.get('blocks', 0)} 段 JSON-LD · 本人档案以 jasonzhu.ai 为准"
           + (f"({prof} 个)" if prof is not None else "(没读到,第 2 条没查)")
           + (f" · ⚠️ 没抓到: {', '.join(missed[:5])}" + (f" 等 {len(missed)} 处" if len(missed) > 5 else "") if missed else ""))
+    # entity_audit.py --mode full used to add Layers B and C; both failed on every run and were retired.
+    print("- Layer B、C 已停用(2026-12-01):接口一直失败,读数不可信;代价是没有不联网模型的读数了")
     frozen = ee.get("frozen") or []
     if frozen:
         per_rule = {}
@@ -221,6 +247,90 @@ def print_ga_exclusion():
                   f"把新指纹加进 `fetch_ga.py` 的 AUTOMATION_SCREENS 或 AUTOMATION_FINGERPRINTS。\n")
 
 
+
+# Eli Schwartz GSC Brand & Intent Regex buckets (from Search_Query_Regex.pdf, adapted for ASH)
+GSC_INTENT_BUCKETS = [
+    ("reputation", "⚠️ 高危声誉 (Reputation)",
+     re.compile(r"\b(reviews?|scam|legit|fraud|complaints?|lawsuit|rip\s*off|rating|trustpilot|bbb|scandal|controversy|problems?|unsafe|malware|virus|safe)\b", re.I)),
+    ("comparison", "⚔️ 竞品对比 (Comparison)",
+     re.compile(r"\b(vs\.?|versus|alternatives?|better\s+than|competitors?|compare|similar\s+to|equivalent|killer|best)\b", re.I)),
+    ("technical", "🛠️ 技术/MCP/安装 (Technical)",
+     re.compile(r"\b(api|mcp|cli|install|integration|plugin|extension|manual|guide|tutorial|docs|status|down|outage|slow|bug|error|requirements?|skill\.md)\b", re.I)),
+    ("commercial", "💰 商业/定价 (Commercial)",
+     re.compile(r"\b(price|cost|pricing|quote|expensive|cheap|fees?|discount|coupon|promo|deal|sale|lifetime|offer|free\s*trial|buy|sponsor|fast[- ]track)\b", re.I)),
+    ("support", "🆘 支持/访问 (Support)",
+     re.compile(r"\b(support|help|contact|email|chat|login|sign\s*in|portal|customer\s*service)\b", re.I)),
+    ("churn", "🚪 流失/退款 (Churn)",
+     re.compile(r"\b(cancel|refund|delete|unsubscribe|close\s*account|money\s*back|downgrade|terminate|pause|billing|invoice)\b", re.I)),
+    ("b2b", "🤝 B2B/合作 (B2B)",
+     re.compile(r"\b(affiliate|partner|reseller|agency|investors?|enterprise|white\s*label|referral|submit)\b", re.I)),
+    ("jobs", "🧑‍💻 招聘/团队 (Jobs)",
+     re.compile(r"\b(careers?|jobs?|hiring|salary|internship|culture|glassdoor|founder|team)\b", re.I)),
+]
+
+
+def print_gsc_brand_and_intents(humans):
+    """Print Brand vs Non-Brand split + Eli Schwartz 8-bucket GSC intent regex monitor."""
+    brand_rows = load("gsc/out/brand.json") or []
+    hi = sum(r.get("impressions", 0) for r in humans) if humans else 0
+    hc = sum(r.get("clicks", 0) for r in humans) if humans else 0
+
+    if brand_rows:
+        bi = sum(r.get("impressions", 0) for r in brand_rows)
+        bc = sum(r.get("clicks", 0) for r in brand_rows)
+        b_ctr = (bc / bi * 100) if bi else 0.0
+        share_i = (bi / hi * 100) if hi else 0.0
+        share_c = (bc / hc * 100) if hc else 0.0
+        nb_i = max(0, hi - bi)
+        nb_c = max(0, hc - bc)
+        section("GSC · 品牌 vs 非品牌占比 & 意图 Regex 监控 (90天)")
+        print(f"- **品牌词家族**：曝光 **{bi:,}**（占全站 {share_i:.1f}%）· 点击 **{bc:,}**（占全站 {share_c:.1f}%）· CTR {b_ctr:.1f}% · 共 {len(brand_rows)} 个词")
+        if hi:
+            print(f"- **非品牌词**：曝光 **{nb_i:,}**（{100 - share_i:.1f}%）· 点击 **{nb_c:,}**（{100 - share_c:.1f}%）")
+        top_brand = sorted(brand_rows, key=lambda r: (-r.get("clicks", 0), -r.get("impressions", 0)))[:5]
+        if top_brand:
+            summary = " · ".join(
+                f"`{r['query']}` (pos {r['position']}, {r['clicks']}点击/{r['impressions']}曝光)"
+                for r in top_brand
+            )
+            print(f"- 品牌 Top 5：{summary}")
+    elif humans:
+        section("GSC · 意图 Regex 监控 (90天)")
+
+    by_q = {}
+    for r in (humans or []):
+        by_q[r["query"]] = r
+    for r in brand_rows:
+        by_q.setdefault(r["query"], r)
+    all_rows = list(by_q.values())
+    if not all_rows:
+        return
+
+    bucket_hits = []
+    rep_brand_hits = []
+    brand_set = {r["query"].lower() for r in brand_rows}
+    for key, label, rx in GSC_INTENT_BUCKETS:
+        matched = [r for r in all_rows if rx.search(r.get("query", ""))]
+        if matched:
+            matched.sort(key=lambda r: (-r.get("clicks", 0), -r.get("impressions", 0)))
+            mi = sum(r.get("impressions", 0) for r in matched)
+            mc = sum(r.get("clicks", 0) for r in matched)
+            sample = ", ".join(f"`{r['query'][:32]}`" for r in matched[:3])
+            bucket_hits.append((key, label, len(matched), mc, mi, sample))
+            if key == "reputation":
+                rep_brand_hits = [r for r in matched if r["query"].lower() in brand_set]
+
+    if rep_brand_hits:
+        alerts = ", ".join(f"`{r['query']}` ({r['impressions']}曝光)" for r in rep_brand_hits[:5])
+        print(f"- 🚨 **品牌声誉词告警**：命中 {len(rep_brand_hits)} 个带品牌名的声誉/信任词 — {alerts}")
+
+    if bucket_hits:
+        print("\n| 意图桶 (Regex) | 词数 | 点击 | 曝光 | Top 示例词 |")
+        print("|---|--:|--:|--:|---|")
+        for _, label, cnt, mc, mi, sample in bucket_hits:
+            print(f"| {label} | {cnt} | {mc} | {mi:,} | {sample} |")
+
+
 def main():
     print("# 数据四件套日报 · Analytics Daily Digest")
 
@@ -310,6 +420,7 @@ def main():
             hi = sum(r["impressions"] for r in humans)
             hc = sum(r["clicks"] for r in humans)
             print(f"\n*真人词合计:曝光 {hi:,} · 点击 {hc} · CTR {hc/hi*100:.2f}%*\n")
+        print_gsc_brand_and_intents(humans)
     cmp = load("gsc/out/compare.json")
     if cmp:
         risers = sorted(cmp, key=lambda r: r.get("d_clicks", 0), reverse=True)[:8]
@@ -368,6 +479,10 @@ def main():
             "ci_gate_hero_cta", "ci_gate_copy_snippet",
             "org_audit_run", "org_audit_pro_click",
             "hero_guide_click", "fasttrack_lane_select",
+            "top_banner_click", "sponsor_slot_click",
+            "sponsor_rail_advertise_click", "sponsor_checkout_click",
+            "fasttrack_submit_attempt", "fasttrack_submit_ok",
+            "sponsor_submit_attempt", "sponsor_submit_ok",
             "enterprise_form_viewed", "enterprise_form_started",
             "enterprise_lead_attempt", "enterprise_lead_submitted",
             "enterprise_lead_invalid", "enterprise_lead_failed",
@@ -375,6 +490,8 @@ def main():
             # so this funnel prints on its own line next to the /enterprise/ one.
             "audit_lead_viewed", "audit_lead_started", "audit_lead_attempt",
             "audit_lead_submitted", "audit_lead_invalid", "audit_lead_failed",
+            # /best/* guide CTA strip (PR #91, 2026-12-03)
+            "best_pro_cta_click", "best_cigate_cta_click", "best_analyzer_cta_click",
             # deep_audit_checkout/mailto retired 2026-07-13 ($49 → Pro upsell)
         }
         # Print the paid funnel as a chain so a drop-off is visible as a shape,
@@ -489,12 +606,15 @@ def main():
                 print(f"- {r.get('source')} / {r.get('medium')} — {r.get('sessions')} sessions ({r.get('visitors')} visitors)")
         if ph_fun:
             print("\n**PostHog 产品事件 (7天 / 28天去重人数)**:")
+            copy_line = copy_surface_line(load("posthog/out/copy_surfaces.json"), date.today())
             for r in funnel_rows(ph_fun):
                 if r.get("event") == "$pageview":
                     continue
                 rev = float(r.get("revenue_28d_usd") or 0)
                 rev_txt = f" · 收入 ${rev:.2f}" if rev > 0 else ""
                 print(f"- `{r.get('event')}`: 7d {r.get('users_7d', 0)} 人 ({r.get('events_7d', 0)} 次) · 28d {r.get('users_28d', 0)} 人 ({r.get('events_28d', 0)} 次){rev_txt}")
+                if r.get("event") == "copy_install" and copy_line:
+                    print(copy_line)
         if ph_dim:
             print("\n**增长拆解 (首触落地页 × 端 × 国家 → 付费/意图/复制)**:\n")
             print("| 首触落地页 | 端 | 国家 | 会话 | audit | 商业意图 | 复制安装 | 付费人数 |")

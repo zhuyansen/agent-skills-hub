@@ -195,6 +195,62 @@
   "2026-11-22": {
    "count": 10,
    "uniques": 7
+  },
+  "2026-11-23": {
+   "count": 12,
+   "uniques": 10
+  },
+  "2026-11-24": {
+   "count": 7,
+   "uniques": 5
+  },
+  "2026-11-25": {
+   "count": 3,
+   "uniques": 3
+  },
+  "2026-11-26": {
+   "count": 12,
+   "uniques": 8
+  },
+  "2026-11-27": {
+   "count": 7,
+   "uniques": 5
+  },
+  "2026-11-28": {
+   "count": 10,
+   "uniques": 8
+  },
+  "2026-11-29": {
+   "count": 12,
+   "uniques": 12
+  },
+  "2026-11-30": {
+   "count": 11,
+   "uniques": 10
+  },
+  "2026-12-01": {
+   "count": 28,
+   "uniques": 11
+  },
+  "2026-12-02": {
+   "count": 26,
+   "uniques": 18
+  },
+  "2026-12-03": {
+   "count": 23,
+   "uniques": 12
+  },
+  "2026-12-04": {
+   "count": 22,
+   "uniques": 14
+  },
+  "2026-12-05": {
+   "count": 21,
+   "uniques": 17
+  },
+  "2026-12-06": {
+   "count": 18,
+   "uniques": 14
   }
  },
  "clones": {
@@ -393,6 +449,62 @@
   "2026-11-22": {
    "count": 34,
    "uniques": 21
+  },
+  "2026-11-23": {
+   "count": 14,
+   "uniques": 11
+  },
+  "2026-11-24": {
+   "count": 16,
+   "uniques": 13
+  },
+  "2026-11-25": {
+   "count": 37,
+   "uniques": 22
+  },
+  "2026-11-26": {
+   "count": 17,
+   "uniques": 14
+  },
+  "2026-11-27": {
+   "count": 26,
+   "uniques": 19
+  },
+  "2026-11-28": {
+   "count": 22,
+   "uniques": 17
+  },
+  "2026-11-29": {
+   "count": 14,
+   "uniques": 11
+  },
+  "2026-11-30": {
+   "count": 15,
+   "uniques": 12
+  },
+  "2026-12-01": {
+   "count": 22,
+   "uniques": 16
+  },
+  "2026-12-02": {
+   "count": 19,
+   "uniques": 16
+  },
+  "2026-12-03": {
+   "count": 34,
+   "uniques": 27
+  },
+  "2026-12-04": {
+   "count": 23,
+   "uniques": 18
+  },
+  "2026-12-05": {
+   "count": 43,
+   "uniques": 23
+  },
+  "2026-12-06": {
+   "count": 25,
+   "uniques": 20
   }
  },
  "referrers": {
@@ -521,6 +633,45 @@
     "referrer": "perplexity.ai",
     "count": 1,
     "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "referrer": "Google",
+    "count": 76,
+    "uniques": 68
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 6,
+    "uniques": 2
+   },
+   {
+    "referrer": "github.com",
+    "count": 3,
+    "uniques": 3
+   }
+  ],
+  "2026-12-07": [
+   {
+    "referrer": "Google",
+    "count": 113,
+    "uniques": 94
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 8,
+    "uniques": 4
+   },
+   {
+    "referrer": "github.com",
+    "count": 6,
+    "uniques": 6
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 3,
+    "uniques": 2
    }
   ]
  },
@@ -753,6 +904,110 @@
    },
    {
     "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/assets/previews/index.json",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections",
+    "count": 118,
+    "uniques": 97
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/README.zh-CN.md",
+    "count": 5,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/data/skills.json",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/tree/main/data",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/assets/previews/arjun988__blender-skills.jpg",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/assets/previews/charlie947__motion-graphics-skills.gif",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/tree/main/assets/previews",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/actions",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/assets/previews/NOTICE.md",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/assets/previews/iart-ai__motion-design-skills.gif",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections",
+    "count": 181,
+    "uniques": 137
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/tree/main/data",
+    "count": 7,
+    "uniques": 6
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/README.zh-CN.md",
+    "count": 6,
+    "uniques": 6
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/data/skills.json",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/tree/main/assets/previews",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/tree/main",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/tree/main/assets",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/commits/main",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/actions",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-skills-collections/blob/main/LICENSE",
     "count": 1,
     "uniques": 1
    }

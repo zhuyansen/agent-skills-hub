@@ -255,6 +255,62 @@
   "2026-11-22": {
    "count": 143,
    "uniques": 100
+  },
+  "2026-11-23": {
+   "count": 190,
+   "uniques": 141
+  },
+  "2026-11-24": {
+   "count": 123,
+   "uniques": 101
+  },
+  "2026-11-25": {
+   "count": 137,
+   "uniques": 89
+  },
+  "2026-11-26": {
+   "count": 152,
+   "uniques": 84
+  },
+  "2026-11-27": {
+   "count": 82,
+   "uniques": 60
+  },
+  "2026-11-28": {
+   "count": 92,
+   "uniques": 53
+  },
+  "2026-11-29": {
+   "count": 80,
+   "uniques": 61
+  },
+  "2026-11-30": {
+   "count": 109,
+   "uniques": 74
+  },
+  "2026-12-01": {
+   "count": 148,
+   "uniques": 104
+  },
+  "2026-12-02": {
+   "count": 176,
+   "uniques": 117
+  },
+  "2026-12-03": {
+   "count": 184,
+   "uniques": 124
+  },
+  "2026-12-04": {
+   "count": 104,
+   "uniques": 87
+  },
+  "2026-12-05": {
+   "count": 113,
+   "uniques": 76
+  },
+  "2026-12-06": {
+   "count": 132,
+   "uniques": 99
   }
  },
  "clones": {
@@ -513,6 +569,62 @@
   "2026-11-22": {
    "count": 32,
    "uniques": 27
+  },
+  "2026-11-23": {
+   "count": 79,
+   "uniques": 57
+  },
+  "2026-11-24": {
+   "count": 52,
+   "uniques": 42
+  },
+  "2026-11-25": {
+   "count": 50,
+   "uniques": 39
+  },
+  "2026-11-26": {
+   "count": 40,
+   "uniques": 30
+  },
+  "2026-11-27": {
+   "count": 48,
+   "uniques": 36
+  },
+  "2026-11-28": {
+   "count": 45,
+   "uniques": 35
+  },
+  "2026-11-29": {
+   "count": 50,
+   "uniques": 38
+  },
+  "2026-11-30": {
+   "count": 52,
+   "uniques": 44
+  },
+  "2026-12-01": {
+   "count": 43,
+   "uniques": 39
+  },
+  "2026-12-02": {
+   "count": 57,
+   "uniques": 49
+  },
+  "2026-12-03": {
+   "count": 56,
+   "uniques": 44
+  },
+  "2026-12-04": {
+   "count": 56,
+   "uniques": 44
+  },
+  "2026-12-05": {
+   "count": 46,
+   "uniques": 39
+  },
+  "2026-12-06": {
+   "count": 42,
+   "uniques": 37
   }
  },
  "referrers": {
@@ -713,6 +825,95 @@
    },
    {
     "referrer": "scira.ai",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-11-30": [
+   {
+    "referrer": "Google",
+    "count": 870,
+    "uniques": 699
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 24,
+    "uniques": 13
+   },
+   {
+    "referrer": "github.com",
+    "count": 20,
+    "uniques": 16
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 17,
+    "uniques": 16
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 7,
+    "uniques": 6
+   },
+   {
+    "referrer": "claude.ai",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "scira.ai",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-07": [
+   {
+    "referrer": "Google",
+    "count": 1131,
+    "uniques": 900
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 43,
+    "uniques": 35
+   },
+   {
+    "referrer": "github.com",
+    "count": 21,
+    "uniques": 17
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 12,
+    "uniques": 8
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 9,
+    "uniques": 6
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 6,
+    "uniques": 4
+   },
+   {
+    "referrer": "teams.public.onecdn.static.microsoft",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "referrer": "Bing",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "coccoc.com",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "safe.search.brave.com",
     "count": 1,
     "uniques": 1
    }
@@ -954,6 +1155,110 @@
     "path": "/zhuyansen/awesome-claude-design-skills/tree/main/.github",
     "count": 3,
     "uniques": 3
+   }
+  ],
+  "2026-11-30": [
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills",
+    "count": 1273,
+    "uniques": 953
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main",
+    "count": 33,
+    "uniques": 13
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/README.md",
+    "count": 30,
+    "uniques": 21
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/README.zh-CN.md",
+    "count": 26,
+    "uniques": 21
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/data",
+    "count": 20,
+    "uniques": 16
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/assets/previews",
+    "count": 19,
+    "uniques": 17
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/.github/ISSUE_TEMPLATE",
+    "count": 13,
+    "uniques": 11
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/data/skills.json",
+    "count": 13,
+    "uniques": 7
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/assets",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/.github/ISSUE_TEMPLATE/add-a-repo.yml",
+    "count": 4,
+    "uniques": 2
+   }
+  ],
+  "2026-12-07": [
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills",
+    "count": 1601,
+    "uniques": 1182
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/README.zh-CN.md",
+    "count": 36,
+    "uniques": 28
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/README.md",
+    "count": 30,
+    "uniques": 21
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main",
+    "count": 27,
+    "uniques": 12
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/data",
+    "count": 18,
+    "uniques": 14
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/data/skills.json",
+    "count": 18,
+    "uniques": 11
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/assets/previews",
+    "count": 14,
+    "uniques": 13
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/.github/ISSUE_TEMPLATE",
+    "count": 13,
+    "uniques": 10
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/issues",
+    "count": 13,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/.github",
+    "count": 5,
+    "uniques": 5
    }
   ]
  }

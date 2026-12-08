@@ -18,6 +18,7 @@ import { UpgradeCard } from "../components/ProUpgradeCard";
 import { trackEvent } from "../lib/analytics";
 
 import { useProOffer } from "../hooks/useProOffer";
+import { readStored, writeStored } from "../lib/safeStorage.mjs";
 
 const KEY_STORAGE = "pro_key";
 const CATEGORIES = [
@@ -309,7 +310,7 @@ export default function ProPage() {
   const { lang } = useI18n();
   const zh = lang === "zh";
   const [memberKey, setMemberKey] = useState(
-    () => localStorage.getItem(KEY_STORAGE) ?? "",
+    () => readStored(KEY_STORAGE) ?? "",
   );
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -317,17 +318,17 @@ export default function ProPage() {
   const [search, dispatch] = useReducer(reduceSearch, IDLE);
   const { loading, gate, rows, exportable, rowFilters, refusedFilters, nothingFound } = proSearchView(search);
   const [trialUsed, setTrialUsed] = useState(() =>
-    Number(localStorage.getItem(TRIAL_STORAGE) || 0),
+    Number(readStored(TRIAL_STORAGE) || 0),
   );
   const [shareClaimed, setShareClaimed] = useState(
-    () => localStorage.getItem(SHARE_STORAGE) === "1",
+    () => readStored(SHARE_STORAGE) === "1",
   );
   const [shareMsg, setShareMsg] = useState("");
   const [shareOpen, setShareOpen] = useState(false);
 
   const saveKey = (v: string) => {
     setMemberKey(v);
-    localStorage.setItem(KEY_STORAGE, v);
+    writeStored(KEY_STORAGE, v);
   };
 
   const runSearch = useCallback(async () => {
@@ -352,7 +353,7 @@ export default function ProPage() {
     dispatch({ type: "succeeded", rows: data ?? [], filters, exportable: !usingTrial });
     if (!usingTrial) return;
     setTrialUsed(trialUsed + 1);
-    localStorage.setItem(TRIAL_STORAGE, String(trialUsed + 1));
+    writeStored(TRIAL_STORAGE, String(trialUsed + 1));
   }, [memberKey, query, category, grade, trialUsed, shareClaimed]);
 
   // Bonus is credited on copying the share link (the universal action before
@@ -366,7 +367,7 @@ export default function ProPage() {
       return;
     }
     setShareClaimed(true);
-    localStorage.setItem(SHARE_STORAGE, "1");
+    writeStored(SHARE_STORAGE, "1");
     dispatch({ type: "bonus_granted" });
     setShareMsg(
       zh ? "已复制链接 · +3 次已到账 🎉" : "Link copied · +3 added 🎉",
@@ -425,8 +426,14 @@ export default function ProPage() {
           </a>
         </p>
 
+        <label htmlFor="pro-member-key" className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
+          {zh
+            ? "已有 Key?填在这里(在欢迎邮件里,ash_pro_ 开头)"
+            : "Already a member? Paste your key here (it's in your welcome email, starts with ash_pro_)"}
+        </label>
         <div className="flex flex-col sm:flex-row gap-2 mb-1">
           <input
+            id="pro-member-key"
             type="password"
             value={memberKey}
             onChange={(e) => saveKey(e.target.value)}
@@ -547,6 +554,13 @@ export default function ProPage() {
           </button>
         </div>
 
+        {gate === "unauthorized" && memberKey && (
+          <p className="mb-3 text-sm text-red-600 dark:text-red-400">
+            {zh
+              ? "这个 Key 不对或已过期。请从欢迎邮件里复制完整的 Key;找不到就发邮件到 hello@gosailglobal.com。"
+              : "That key is wrong or has expired. Copy the full key from your welcome email, or email hello@gosailglobal.com if you can't find it."}
+          </p>
+        )}
         {gate === "unauthorized" && <UpgradeCard offer={offer} zh={zh} trialLimit={TRIAL_LIMIT} />}
         {gate === "trial_exhausted" && (
           <>
