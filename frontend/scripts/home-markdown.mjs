@@ -39,7 +39,7 @@ export function buildHomeMarkdown({ site, counts, indexCount, generatedDate }) {
     `> Security-graded directory of ${total} open-source AI agent skills, Claude Skills, Codex skills, and MCP servers. ${graded} graded across 44 published security rules (${over100} of skills over 100 stars; ${over1000} over 1,000), refreshed from GitHub every 8 hours.`,
     "",
     `- **Canonical URL**: ${site}/`,
-    "- **Operator**: BRICKAI (GoSailGlobal LLC), 30 N Gould St, Ste N, Sheridan, WY 82801, USA",
+    "- **Operator**: GoSailGlobal LLC, 30 N Gould St, Ste N, Sheridan, WY 82801, USA",
     "- **Founder**: Jason Zhu (@GoSailGlobal)",
     `- **Last Updated**: ${updated}`,
     `- **Offline CLI / MCP Index**: ${indexCount.toLocaleString("en-US")} skills (stars >= 5)`,

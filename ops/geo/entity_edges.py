@@ -113,7 +113,8 @@ RETIRED_SAME_AS = frozenset({
     "https://www.wikidata.org/wiki/Q141735092",   # AI Agent Skills Security Grades (130K), the Dataset
 })
 
-# The Person's sameAs on jasonzhu.ai on 2026-11-25; used only when that page cannot be read.
+# The Person's sameAs on jasonzhu.ai from 2027-01-02 (2026-11-25 list plus yansenzhu.cv and the Companies House
+# appointment, Jason 2026-12-08); used only when that page cannot be read.
 FALLBACK_PROFILES = frozenset({
     "https://orcid.org/0009-0000-2894-6285",
     "https://scholar.google.com/citations?user=AlP5JacAAAAJ",
@@ -124,6 +125,8 @@ FALLBACK_PROFILES = frozenset({
     "https://github.com/zhuyansen",
     "https://huggingface.co/jasonzhuyansen",
     "https://www.kaggle.com/yansenzhu",
+    "https://yansenzhu.cv/",
+    "https://find-and-update.company-information.service.gov.uk/officers/s7YBHm6WTDiJsxEtqvgOZvZRpSM/appointments",
     "https://www.youtube.com/@JasonZhuGoSail",
     "https://www.douyin.com/user/MS4wLjABAAAABDQoQfOA67afaoRQ4u79rww04pMm4OoHwwyzJvPWS9E",
     "https://www.xiaohongshu.com/user/profile/5bffc7d70000000008003b90",

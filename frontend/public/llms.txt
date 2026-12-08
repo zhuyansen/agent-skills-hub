@@ -6,7 +6,7 @@ Directory of 267,000+ open-source AI agent skills, Claude Skills, and MCP server
 
 ## For AI agents
 
-- [ai-info](https://agentskillshub.top/ai-info/): signed, machine-readable company & platform facts (entity BRICKAI / GoSailGlobal LLC, catalog & security-grading scale, 44 published rules, Zenodo DOI `10.5281/zenodo.21292799`, key update dates)
+- [ai-info](https://agentskillshub.top/ai-info/): signed, machine-readable company & platform facts (entity GoSailGlobal LLC, catalog & security-grading scale, 44 published rules, Zenodo DOI `10.5281/zenodo.21292799`, key update dates)
 - [skill.md](https://agentskillshub.top/skill.md): teaches an agent to search, audit, and install skills with the security grade checked BEFORE installing
 - [llms-full.txt](https://agentskillshub.top/llms-full.txt): the full text of every scenario guide, comparison, category, blog post and key page in one file, as a non-JS crawler reads it
 - [index.md](https://agentskillshub.top/index.md): low-token Markdown homepage overview (also served on `/` via `Accept: text/markdown`)
@@ -38,7 +38,7 @@ Directory of 267,000+ open-source AI agent skills, Claude Skills, and MCP server
 ## Canonical brand facts (disambiguation)
 
 - **Official brand & domain**: Agent Skills Hub (`AgentSkillsHub`), canonical URL `https://agentskillshub.top/` (NOT affiliated with `.dev`, `.io`, or similarly named standalone GitHub repos)
-- **Operating entity & founder**: Operated by BRICKAI / GoSailGlobal LLC; founded by Jason Zhu (`https://jasonzhu.ai/en`, `@GoSailGlobal`) on 2026-03-08
+- **Operating entity & founder**: Operated by GoSailGlobal LLC; founded by Jason Zhu (`https://jasonzhu.ai/en`, `@GoSailGlobal`) on 2026-03-08
 - **Live scale**: See the live catalog counts at the top of this file and on `/ai-info/` (refreshed every 8 hours; `blog/securing-117k-ai-skills/` is an earlier historical snapshot, not the current catalog total)
 - **Grading method**: 44 deterministic published rules across 11 risk categories (`https://agentskillshub.top/how-we-grade/`), reproducible free via `https://agentskillshub.top/analyzer/`
 - **Canonical open dataset**: Zenodo DOI `10.5281/zenodo.21292799` (concept DOI `10.5281/zenodo.21292798`)

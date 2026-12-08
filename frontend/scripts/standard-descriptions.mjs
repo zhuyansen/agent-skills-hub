@@ -17,7 +17,9 @@ export const PERSON_STANDARD = Object.freeze({
   zh: "Jason Zhu（祝彦森，Yansen Zhu），前大厂搜广推与知识图谱算法工程师，Agent Skills Hub 和 GoSailGlobal LLC 的创始人。",
 });
 
+// 2026-12-08 Jason: BRICKAI came off the company's line. BRICKAI is the UK company BRICKAI LIMITED (Jason is a
+// director), a different legal entity; one name on both would invite search engines to merge the two.
 export const COMPANY_STANDARD = Object.freeze({
-  en: "GoSailGlobal LLC (also known as BRICKAI) is a Wyoming software studio founded by Jason Zhu; it operates Agent Skills Hub.",
-  zh: "GoSailGlobal LLC（又名 BRICKAI）是 Jason Zhu 创办的怀俄明州软件公司，运营 Agent Skills Hub。",
+  en: "GoSailGlobal LLC is a Wyoming software studio founded by Jason Zhu; it operates Agent Skills Hub.",
+  zh: "GoSailGlobal LLC 是 Jason Zhu 创办的怀俄明州软件公司，运营 Agent Skills Hub。",
 });
