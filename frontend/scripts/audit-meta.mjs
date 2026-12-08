@@ -46,6 +46,21 @@ export function scanMonth(iso) {
   return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : null;
 }
 
+/**
+ * A skills row with security_scanned_at moved to the grader's last look (security_checks.checked_at,
+ * migration 049) when that is later. From 2026-12-08 a look that finds nothing the rules read has
+ * changed is recorded there instead of rewriting the grade, so the "Audited:" date and the treated
+ * title's month keep moving as they did. A row never scanned stays so: the title test excludes it.
+ */
+export function withAuditDate(row) {
+  const { security_checks: look, ...skill } = row;
+  const checkedAt = (Array.isArray(look) ? look[0] : look)?.checked_at;
+  if (checkedAt && skill.security_scanned_at && Date.parse(checkedAt) > Date.parse(skill.security_scanned_at)) {
+    skill.security_scanned_at = checkedAt;
+  }
+  return skill;
+}
+
 /** The treated title: "Is nginx-ui Safe? Graded SAFE, Scanned Nov 2026"; null without a scan date. */
 export function auditTitleVariant(skill, gradeLabel, sharedNames = new Set()) {
   const month = scanMonth(skill.security_scanned_at);
