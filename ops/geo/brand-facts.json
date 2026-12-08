@@ -24,8 +24,7 @@
       "祝彦森"
     ],
     "operator_names": [
-      "GoSailGlobal",
-      "BRICKAI"
+      "GoSailGlobal"
     ],
     "graded_count": {
       "canonical_source": "site_ai_info",
@@ -110,18 +109,18 @@
     }
   ],
   "standard_descriptions": {
-    "_about": "Jason 2026-12-01 定的三句标准简介，各处照抄，不改写；不带会变的数字。fact_consistency.py 只报告哪些来源原样带着它们（reference_sentences），不据此判失败。frontend/scripts/standard-descriptions.mjs 是同一份，standard-descriptions.test.mjs 比对两边。",
+    "_about": "Jason 2026-12-01 定的三句标准简介，各处照抄，不改写；不带会变的数字。fact_consistency.py 只报告哪些来源原样带着它们（reference_sentences），不据此判失败。frontend/scripts/standard-descriptions.mjs 是同一份，standard-descriptions.test.mjs 比对两边。2026-12-08 Jason 把本人那句改成创始人打头（只有创始人这个身份有外部登记可查），jasonzhu.ai 的 ops/geo/entity-bios.json 同一天改。同一天公司那句去掉「又名 BRICKAI」：BRICKAI 是英国的 BRICKAI LIMITED（Jason 是董事），和美国的 GoSailGlobal LLC 是两家公司。",
     "agent_skills_hub": {
       "en": "Agent Skills Hub (agentskillshub.top) indexes open-source AI agent skills, MCP servers and agent tools and security-grades them against public rules; it was founded by Jason Zhu and is operated by GoSailGlobal LLC.",
       "zh": "Agent Skills Hub（agentskillshub.top）收录开源 AI 智能体技能、MCP 服务器和工具，并按公开规则做安全分级；由 Jason Zhu 创办，GoSailGlobal LLC 运营。"
     },
     "founder": {
-      "en": "Jason Zhu (Yansen Zhu) is a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs, and the founder of Agent Skills Hub and GoSailGlobal LLC.",
-      "zh": "Jason Zhu（祝彦森，Yansen Zhu），前大厂搜广推与知识图谱算法工程师，Agent Skills Hub 和 GoSailGlobal LLC 的创始人。"
+      "en": "Jason Zhu (Yansen Zhu) is the founder of Agent Skills Hub and GoSailGlobal LLC and a former big-tech algorithm engineer in search, ads, recommendation and knowledge graphs.",
+      "zh": "Jason Zhu（祝彦森，Yansen Zhu），Agent Skills Hub 和 GoSailGlobal LLC 的创始人，前大厂搜广推与知识图谱算法工程师。"
     },
     "company": {
-      "en": "GoSailGlobal LLC (also known as BRICKAI) is a Wyoming software studio founded by Jason Zhu; it operates Agent Skills Hub.",
-      "zh": "GoSailGlobal LLC（又名 BRICKAI）是 Jason Zhu 创办的怀俄明州软件公司，运营 Agent Skills Hub。"
+      "en": "GoSailGlobal LLC is a Wyoming software studio founded by Jason Zhu; it operates Agent Skills Hub.",
+      "zh": "GoSailGlobal LLC 是 Jason Zhu 创办的怀俄明州软件公司，运营 Agent Skills Hub。"
     }
   }
 }

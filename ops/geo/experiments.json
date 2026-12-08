@@ -171,6 +171,10 @@
   {
    "date": "2026-12-06",
    "note": "冻结页事故（不是实验，只影响 ASH 中文首页 /zh/）：09:21–10:31 UTC（1 小时 10 分），/zh/ 线上的技能列表是空的（0 个技能链接；平时 40 条、28 个不同技能），页面其余部分（标题、介绍、15 个场景链接、JSON-LD）没变。起因：为让 #134 尽快上线（Jason 12-06：「搞定上线」），在数据同步（07:47–10:08 UTC）中途手动触发部署（ignore_running_sync=true，构建 08:29–09:21 UTC）；generate-home-zh.mjs 的列表查询遇到 statement timeout（HTTP 500），按现有写法把列表置空、不让构建失败（构建日志：home zh: lists skipped (HTTP 500)）。同步结束后的自动部署（10:09–10:31 UTC）重新生成，/zh/ 恢复 40 条；其他页面的生成数量和前一次正常构建一致。那次部署还向 IndexNow 推送了 1,223 个网址（1,210 个因同步中途数据变化而改了日期），平时只有几个。读数时：这 70 分钟里抓取 /zh/ 的爬虫和 AI 引擎看到的是空列表。"
+  },
+  {
+   "date": "2026-12-08",
+   "note": "实体（不是实验，没有对照组，冻结页 0 变更，冻结守卫名单里的文件都没动）：本人标准简介改成创始人打头（Jason 12-08 定，jasonzhu.ai 同一天改 ops/geo/entity-bios.json）。改的是 frontend/scripts/standard-descriptions.mjs 的 PERSON_STANDARD 和 ops/geo/brand-facts.json 的 standard_descriptions.founder（两份由 standard-descriptions.test.mjs 比对）。用到它的只有 /about/：生成器改前改后各跑一次，36 个输出文件只有 /about/index.html 不同，差别就是这句中英文的顺序。首页（冻结）那份在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并；本人节点的别名去掉「JasonZhu.AI」、sameAs 加英国公司登记的任职页，也放在那个分支，和首页一起改，免得第 13 条（同一个 @id 各页 sameAs 一致）在冻结期报不一致。 同一天（Jason 定）：美国 GoSailGlobal LLC 的别名去掉 BRICKAI，BRICKAI 只指英国的 BRICKAI LIMITED（他是董事）。改了 /about/、/ai-info/（生成器）、/contact/、llms.txt、.well-known/agent-card.json、ops/edge-proxy/well-known.js（边缘代理那份要另外部署 Worker）、standard-descriptions.mjs 和 brand-facts.json 的公司那句、operator_names；生成器 36 个输出文件只有 /about/、/ai-info/ 不同，测试全过。首页（冻结）和首页的 Markdown 版（home-markdown.mjs）在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并。"
   }
  ]
 }
