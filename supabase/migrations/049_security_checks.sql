@@ -31,7 +31,7 @@
 -- Rollback (after reverting the code that uses it): remove the table public.security_checks, then
 -- NOTIFY pgrst, 'reload schema'. Nothing else refers to it.
 CREATE TABLE IF NOT EXISTS public.security_checks (
-    skill_id   bigint      PRIMARY KEY REFERENCES public.skills (id) ON DELETE CASCADE,
+    skill_id   integer     PRIMARY KEY REFERENCES public.skills (id) ON DELETE CASCADE,  -- skills.id is integer (001 says BIGSERIAL)
     input_key  text        NOT NULL,
     checked_at timestamptz NOT NULL DEFAULT now()
 );

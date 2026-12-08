@@ -1,4 +1,4 @@
-from sqlalchemy import BigInteger, Column, DateTime, ForeignKey, String
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String
 from sqlalchemy.sql import func
 
 from app.database import Base
@@ -16,6 +16,6 @@ class SecurityCheck(Base):
 
     __tablename__ = "security_checks"
 
-    skill_id = Column(BigInteger, ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True)  # skills.id is bigint
+    skill_id = Column(Integer, ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True)
     input_key = Column(String(32), nullable=False)
     checked_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
