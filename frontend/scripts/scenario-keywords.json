@@ -2276,7 +2276,8 @@
     "xluxeq/GPT2-Telegram-Chatbot",
     "evgenyigumnov/ai-agent-telegram-bot",
     "zalogarcia/leash",
-    "Mr-SxR/Xmnit-range-forwarder-bot"
+    "Mr-SxR/Xmnit-range-forwarder-bot",
+    "gergomiklos/heyagent"
    ]
   },
   "related": [
@@ -2744,7 +2745,9 @@
     "DirectorKun/character-sheet-skill",
     "JaySpiffy/GameAssetStudio",
     "jdmnk/codex-imagegen-cli",
-    "imagine-art/cli"
+    "imagine-art/cli",
+    "howardz27/poster-generator-skill",
+    "ZSeven-W/h3-gpt-image-mv"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2942,7 +2945,11 @@
     "wrong-nebula/forma",
     "joeseesun/qiaomu-3d",
     "kaomei/explainer-video",
-    "OuterSpacee/claykit"
+    "OuterSpacee/claykit",
+    "Kazama-Suichiku/Houdini-Agent",
+    "mifsopo1/MifBlender",
+    "remi-kailli/blender-procedural-animation-skill",
+    "tibormester/godot-agent-cli"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4580,7 +4587,8 @@
     "broomva/skills",
     "SoonIter/skills-package-manager",
     "soulsteads/soulsteads-agent-skillstore",
-    "ilang-ai/autocode"
+    "ilang-ai/autocode",
+    "sunix/diderot"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -5542,7 +5550,8 @@
     "makim-414/taster",
     "andyluu98/vn-humanize",
     "mahaonanStart/novel-anti-ai-polish",
-    "YefimovNikita/writing-skills-ru"
+    "YefimovNikita/writing-skills-ru",
+    "FuzailFr/antigravity-essentials"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -5556,7 +5565,8 @@
     "erkamyaman/unslopovich",
     "proffitteoy/Mathematician-Humanizer",
     "ilien-dev/quiron",
-    "zomss/osdi-paper-audit"
+    "zomss/osdi-paper-audit",
+    "Dodaios/ste80-humanizer"
    ]
   },
   "related": [
@@ -6632,7 +6642,9 @@
     "avivgerz-hue/unslop",
     "makim-414/taster",
     "bhesaniaaarish/glass-design-skills",
-    "struqapp/struq-design"
+    "struqapp/struq-design",
+    "howardz27/poster-generator-skill",
+    "endlessYoung/gemini-frontend-design-pro"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -7869,7 +7881,8 @@
     "popokole/powerpoint-ai-pptx-skill",
     "thePlannerIvan/planners-board",
     "ChenxiZeng930/editable-ppt-master-skill",
-    "LiGonghao3/jnu-academic-ppt-skill"
+    "LiGonghao3/jnu-academic-ppt-skill",
+    "lzypython/paper-framework-ppt-skill"
    ],
    "featured": [
     "openai/skills",
@@ -8826,7 +8839,8 @@
     "SherwinQ/karpathy-wiki",
     "obsidianmd/obsidian-skills",
     "lemoncloud-io/doki",
-    "substrate-systems/evermatter"
+    "substrate-systems/evermatter",
+    "zzyong24/thirdspace-pub"
    ],
    "exclude_repos": [
     "RoundTable02/tutor-skills",
@@ -9494,7 +9508,11 @@
     "Endgame-Labs/understudy",
     "logicore-code/TraceCell",
     "raydocs/egolite-jev",
-    "flaviomartil/herdr-jev"
+    "flaviomartil/herdr-jev",
+    "ysu7120-lab/Jev-Agent-auto-ocastration",
+    "tupe12334/holstered",
+    "JoasASantos/Raze",
+    "eyaltoledano/tokencrunch"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -10288,7 +10306,13 @@
     "vaddisrinivas/framecraft",
     "maxeffortyt/style-from-one-video",
     "OpenOrbitLabs/Vedit",
-    "EVEDensity/Density-video"
+    "EVEDensity/Density-video",
+    "wish-motion/skills",
+    "remi-kailli/blender-procedural-animation-skill",
+    "acooldora/launch-video-skills",
+    "muhammad-hassan-ahmad/scriptreel",
+    "Octonove/invokard-studio",
+    "blen-labs/explainer-video"
    ],
    "sub_skills": [
     {

@@ -15512,5 +15512,40 @@
   "days": 1,
   "stars_per_day": 7.0,
   "verdict": "off_topic"
+ },
+ {
+  "repo": "FuzailFr/antigravity-essentials",
+  "name": "antigravity-essentials",
+  "stars": 5,
+  "description": "Token-efficient AI skills for Antigravity, Claude, Cursor & ChatGPT — anti-slop, YAGNI & security.",
+  "topics": [
+   "agent-skills",
+   "ai-agents",
+   "anti-slop",
+   "antigravity",
+   "claude-code",
+   "cursor-rules",
+   "security-audit",
+   "token-optimization"
+  ],
+  "created": "2026-11-20",
+  "pushed": "2026-12-08",
+  "source": "topic",
+  "readme_chars": 9715,
+  "names_model": false,
+  "on_subject": 0.75,
+  "is_software": 0.96,
+  "shows_result": 0.23,
+  "one_command_start": 0.75,
+  "specific_outcome": 0.87,
+  "complete_docs": 0.25,
+  "novel_angle": 0.52,
+  "shareable_output": 0.66,
+  "quality": 0.525,
+  "tier": "中",
+  "hit_prior": 0.47000000000000003,
+  "days": 18,
+  "stars_per_day": 0.2777777777777778,
+  "verdict": "admit"
  }
 ]

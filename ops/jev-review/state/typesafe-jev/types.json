@@ -5533,5 +5533,65 @@
    "general": 0.29
   },
   "kind": "devtool"
+ },
+ {
+  "repo": "ysu7120-lab/Jev-Agent-auto-ocastration",
+  "stars": 8,
+  "description": "JAO - Jev Agent Auto-Orchestration: Korean-first intent routing standard and Claude Code plugin that decides where each request runs, on which model tier and at what effort",
+  "scores": {
+   "replica": 0.08,
+   "agent": 0.23,
+   "devtool": 0.98,
+   "sdk": 0.2,
+   "business": 0.13,
+   "consumer": 0.52,
+   "general": 0.19
+  },
+  "kind": "devtool"
+ },
+ {
+  "repo": "tupe12334/holstered",
+  "stars": 5,
+  "description": "Hands your coding agent the right skill for each prompt: BM25 recall + Jev, one hook binary for Claude Code, Codex, Gemini CLI, Hermes, Cline",
+  "scores": {
+   "replica": 0.31,
+   "agent": 0.13,
+   "devtool": 0.98,
+   "sdk": 0.1,
+   "business": 0.05,
+   "consumer": 0.5,
+   "general": 0.37
+  },
+  "kind": "devtool"
+ },
+ {
+  "repo": "JoasASantos/Raze",
+  "stars": 5,
+  "description": "Offensive-security agent built on Raze, a System One model in the Jev family — turns target state into typed, calibrated judgments (exploitability, impact, novelty, next action) gated by deterministic validators.",
+  "scores": {
+   "replica": 0.21,
+   "agent": 0.17,
+   "devtool": 0.33,
+   "sdk": 0.68,
+   "business": 0.03,
+   "consumer": 0.05,
+   "general": 0.16
+  },
+  "kind": "sdk"
+ },
+ {
+  "repo": "eyaltoledano/tokencrunch",
+  "stars": 5,
+  "description": "Ultra-fast 2.3 MB Rust context optimizer, Code Mode MCP, and Jev verbatim compactor for Antigravity (agy) & Claude Code",
+  "scores": {
+   "replica": 0.19,
+   "agent": 0.23,
+   "devtool": 0.98,
+   "sdk": 0.63,
+   "business": 0.04,
+   "consumer": 0.47,
+   "general": 0.33
+  },
+  "kind": "devtool"
  }
 ]

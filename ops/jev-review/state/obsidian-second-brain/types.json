@@ -2143,5 +2143,18 @@
    "sync": 0.73
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "zzyong24/thirdspace-pub",
+  "stars": 15,
+  "description": "ThirdSpace — 基于 MCP 协议的个人知识管理系统，兼容 Obsidian",
+  "scores": {
+   "skill": 0.64,
+   "mcp": 0.9,
+   "plugin": 0.07,
+   "second_brain": 0.74,
+   "sync": 0.67
+  },
+  "kind": "mcp"
  }
 ]

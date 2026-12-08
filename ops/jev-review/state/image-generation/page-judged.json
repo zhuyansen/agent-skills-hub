@@ -10332,5 +10332,40 @@
   "days": 189,
   "stars_per_day": 0.26455026455026454,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "howardz27/poster-generator-skill",
+  "name": "poster-generator-skill",
+  "stars": 51,
+  "description": "An Agent Skill that turns raw text into production-ready, designer-grade posters in 20 visual styles. Supports Claude Code and Codex.",
+  "topics": [
+   "agent-skills",
+   "ai-design",
+   "claude-code",
+   "generative-ai",
+   "image-generation",
+   "openai-codex",
+   "poster-generator",
+   "prompt-engineering"
+  ],
+  "created": "2026-07-17",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 10583,
+  "names_model": false,
+  "on_subject": 0.94,
+  "is_software": 0.97,
+  "shows_result": 0.91,
+  "one_command_start": 0.9,
+  "specific_outcome": 0.68,
+  "complete_docs": 0.22,
+  "novel_angle": 0.77,
+  "shareable_output": 0.88,
+  "quality": 0.6775,
+  "tier": "中",
+  "hit_prior": 0.8533333333333334,
+  "days": 144,
+  "stars_per_day": 0.3541666666666667,
+  "verdict": "admit"
  }
 ]

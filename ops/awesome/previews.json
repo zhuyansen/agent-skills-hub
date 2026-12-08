@@ -1191,6 +1191,14 @@
   "type": "image/gif",
   "bytes": 2588112
  },
+ "FuzailFr/antigravity-essentials": {
+  "repo": "FuzailFr/antigravity-essentials",
+  "url": "https://raw.githubusercontent.com/FuzailFr/antigravity-essentials/HEAD/assets/social-preview.png",
+  "alt": "Antigravity Essentials",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 326047
+ },
  "GGGODLIN/claude-pr-review": {
   "repo": "GGGODLIN/claude-pr-review",
   "url": "https://raw.githubusercontent.com/GGGODLIN/claude-pr-review/HEAD/assets/claude-pr-review-hero.png",
@@ -4559,6 +4567,14 @@
   "type": "image/jpeg",
   "bytes": 41233
  },
+ "endlessYoung/gemini-frontend-design-pro": {
+  "repo": "endlessYoung/gemini-frontend-design-pro",
+  "url": "https://raw.githubusercontent.com/endlessYoung/gemini-frontend-design-pro/HEAD/showcase/demo8-abyss4000.gif",
+  "alt": "ABYSS-4000 深海载人潜器下潜控制台",
+  "score": 4.75,
+  "type": "image/gif",
+  "bytes": 869921
+ },
  "enmerasoftware/ai-design-check": {
   "repo": "enmerasoftware/ai-design-check",
   "url": "https://raw.githubusercontent.com/enmerasoftware/ai-design-check/HEAD/examples/unslop-cebbin-swiftui.webp",
@@ -5278,6 +5294,14 @@
   "score": 5.0,
   "type": "image/gif",
   "bytes": 7017418
+ },
+ "howardz27/poster-generator-skill": {
+  "repo": "howardz27/poster-generator-skill",
+  "url": "https://raw.githubusercontent.com/howardz27/poster-generator-skill/HEAD/examples/poster-grid-en.jpg",
+  "alt": "32 poster styles rendered with GPT-Image arranged in a 4-row by 8-column grid",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 1758397
  },
  "howoneai/xiaolin-explainer-packaging": {
   "repo": "howoneai/xiaolin-explainer-packaging",
@@ -6542,6 +6566,14 @@
   "score": 1.75,
   "type": "image/webp",
   "bytes": 2661132
+ },
+ "lzypython/paper-framework-ppt-skill": {
+  "repo": "lzypython/paper-framework-ppt-skill",
+  "url": "https://raw.githubusercontent.com/lzypython/paper-framework-ppt-skill/HEAD/examples/agentic_rl/01_search_r1.png",
+  "alt": "Search-R1 Framework",
+  "score": 1.8,
+  "type": "image/png",
+  "bytes": 246816
  },
  "m4mansoor/seo-agent": {
   "repo": "m4mansoor/seo-agent",

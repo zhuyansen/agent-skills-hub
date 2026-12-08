@@ -12804,5 +12804,31 @@
   "days": 3,
   "stars_per_day": 2.0,
   "verdict": "off_topic"
+ },
+ {
+  "repo": "sunix/diderot",
+  "name": "diderot",
+  "stars": 5,
+  "description": "Package manager for AI agent skills — Helm-style manifests and lockfiles over git and OCI registry sources",
+  "topics": [],
+  "created": "2026-08-21",
+  "pushed": "2026-12-06",
+  "source": "topic",
+  "readme_chars": 19167,
+  "names_model": false,
+  "on_subject": 0.97,
+  "is_software": 0.98,
+  "shows_result": 0.66,
+  "one_command_start": 0.96,
+  "specific_outcome": 0.9,
+  "complete_docs": 0.62,
+  "novel_angle": 0.85,
+  "shareable_output": 0.76,
+  "quality": 0.785,
+  "tier": "高",
+  "hit_prior": 0.7566666666666667,
+  "days": 109,
+  "stars_per_day": 0.045871559633027525,
+  "verdict": "admit"
  }
 ]

@@ -4338,5 +4338,19 @@
    "general": 0.14
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "lzypython/paper-framework-ppt-skill",
+  "stars": 5,
+  "description": "",
+  "scores": {
+   "image": 0.08,
+   "pptx": 0.91,
+   "html": 0.02,
+   "business": 0.05,
+   "convert": 0.79,
+   "general": 0.09
+  },
+  "kind": "pptx"
  }
 ]

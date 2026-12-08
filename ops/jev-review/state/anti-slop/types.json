@@ -4646,5 +4646,19 @@
    "rules": 0.56
   },
   "kind": "writing"
+ },
+ {
+  "repo": "FuzailFr/antigravity-essentials",
+  "stars": 5,
+  "description": "Token-efficient AI skills for Antigravity, Claude, Cursor & ChatGPT — anti-slop, YAGNI & security.",
+  "scores": {
+   "writing": 0.73,
+   "detector": 0.29,
+   "chinese": 0.04,
+   "code": 0.88,
+   "design": 0.93,
+   "rules": 0.73
+  },
+  "kind": "design"
  }
 ]

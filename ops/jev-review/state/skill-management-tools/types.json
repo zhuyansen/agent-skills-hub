@@ -2952,5 +2952,19 @@
    "general": 0.41
   },
   "kind": "cli"
+ },
+ {
+  "repo": "sunix/diderot",
+  "stars": 5,
+  "description": "Package manager for AI agent skills — Helm-style manifests and lockfiles over git and OCI registry sources",
+  "scores": {
+   "cli": 0.92,
+   "sync": 0.77,
+   "app": 0.06,
+   "registry": 0.3,
+   "team": 0.75,
+   "general": 0.09
+  },
+  "kind": "cli"
  }
 ]

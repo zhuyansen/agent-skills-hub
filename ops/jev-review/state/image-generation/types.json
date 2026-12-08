@@ -4072,5 +4072,33 @@
    "mcp": 0.6
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "howardz27/poster-generator-skill",
+  "stars": 51,
+  "description": "An Agent Skill that turns raw text into production-ready, designer-grade posters in 20 visual styles. Supports Claude Code and Codex.",
+  "scores": {
+   "gpt_image": 0.17,
+   "nano_banana": 0.03,
+   "open_models": 0.06,
+   "editing": 0.02,
+   "design": 0.75,
+   "mcp": 0.18
+  },
+  "kind": "design"
+ },
+ {
+  "repo": "ZSeven-W/h3-gpt-image-mv",
+  "stars": 5,
+  "description": "Agent Skill for GPT Image keyframes, MiniMax H3 in ComfyUI, and frame-accurate music video editing.",
+  "scores": {
+   "gpt_image": 0.48,
+   "nano_banana": 0.04,
+   "open_models": 0.27,
+   "editing": 0.05,
+   "design": 0.03,
+   "mcp": 0.15
+  },
+  "kind": "gpt_image"
  }
 ]

@@ -12022,5 +12022,113 @@
    "general": 0.41
   },
   "kind": "promo"
+ },
+ {
+  "repo": "wish-motion/skills",
+  "stars": 232,
+  "description": "AI Agent skills for video, motion & CC0 audio: claude-promo (horizon-arc & circle), music-mv (10 code styles), real-music (40+ CC0 instruments)",
+  "scores": {
+   "promo": 0.68,
+   "explainer": 0.42,
+   "music": 0.92,
+   "motion": 0.38,
+   "shorts": 0.17,
+   "editing": 0.15,
+   "demo": 0.47,
+   "story": 0.33,
+   "avatar": 0.05,
+   "general": 0.9
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "remi-kailli/blender-procedural-animation-skill",
+  "stars": 113,
+  "description": "Agent skills to direct, animate, review and deliver short 3D films in Blender through Python, with a multi-agent quality pipeline (golden poses, 12 principles, hands, contacts).",
+  "scores": {
+   "promo": 0.79,
+   "explainer": 0.18,
+   "music": 0.05,
+   "motion": 0.11,
+   "shorts": 0.14,
+   "editing": 0.12,
+   "demo": 0.4,
+   "story": 0.71,
+   "avatar": 0.12,
+   "general": 0.33
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "acooldora/launch-video-skills",
+  "stars": 17,
+  "description": "Claude Code skill that one-shots on-brand launch videos in Remotion, with 7 before-and-after examples.",
+  "scores": {
+   "promo": 0.97,
+   "explainer": 0.14,
+   "music": 0.1,
+   "motion": 0.49,
+   "shorts": 0.06,
+   "editing": 0.06,
+   "demo": 0.36,
+   "story": 0.15,
+   "avatar": 0.08,
+   "general": 0.05
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "muhammad-hassan-ahmad/scriptreel",
+  "stars": 6,
+  "description": "Make launch, promo & sale videos from a script — free and local on macOS, Windows & Linux. AI voiceover, word-timed captions, 3D models, music. Agent Skill for Claude Code.",
+  "scores": {
+   "promo": 0.92,
+   "explainer": 0.33,
+   "music": 0.08,
+   "motion": 0.18,
+   "shorts": 0.1,
+   "editing": 0.04,
+   "demo": 0.44,
+   "story": 0.1,
+   "avatar": 0.05,
+   "general": 0.12
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "Octonove/invokard-studio",
+  "stars": 6,
+  "description": "Videos made with code by your coding agent: reels that look edited and animations that look designed. A skill and plugin for Claude Code, Codex, Antigravity, Gemini CLI and Cursor: montage in Python (word-by-word captions, voice, music, cuts on the beat) and React animation (3D, physics, particles; paper, clay, neon and watercolour styles).",
+  "scores": {
+   "promo": 0.63,
+   "explainer": 0.43,
+   "music": 0.78,
+   "motion": 0.61,
+   "shorts": 0.9,
+   "editing": 0.63,
+   "demo": 0.37,
+   "story": 0.29,
+   "avatar": 0.07,
+   "general": 0.75
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "blen-labs/explainer-video",
+  "stars": 5,
+  "description": "Claude Code skill and plugin: narrated explainer videos with motion graphics, made on your machine",
+  "scores": {
+   "promo": 0.19,
+   "explainer": 0.97,
+   "music": 0.03,
+   "motion": 0.1,
+   "shorts": 0.06,
+   "editing": 0.05,
+   "demo": 0.69,
+   "story": 0.05,
+   "avatar": 0.03,
+   "general": 0.08
+  },
+  "kind": "explainer"
  }
 ]

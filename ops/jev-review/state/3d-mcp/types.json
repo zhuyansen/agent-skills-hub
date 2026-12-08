@@ -3870,5 +3870,69 @@
    "gen3d": 0.15
   },
   "kind": "cad"
+ },
+ {
+  "repo": "Kazama-Suichiku/Houdini-Agent",
+  "stars": 376,
+  "description": "AI agent for SideFX Houdini and Unreal Engine: describe a scene, it builds the node network, writes VEX, renders, checks the result and fixes it.",
+  "scores": {
+   "blender": 0.01,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.1,
+   "cad": 0.03,
+   "dcc": 0.89,
+   "web3d": 0.02,
+   "gen3d": 0.35
+  },
+  "kind": "dcc"
+ },
+ {
+  "repo": "mifsopo1/MifBlender",
+  "stars": 146,
+  "description": "Free Blender MCP server and add-on: 737 typed tools for AI-assisted 3D modeling, sculpting, rigging, animation and rendering in a running Blender 3.6-5.3. Works with Claude, Codex, Cursor and other MCP clients. Windows and macOS.",
+  "scores": {
+   "blender": 0.98,
+   "unity": 0.03,
+   "godot": 0.01,
+   "unreal": 0.03,
+   "cad": 0.04,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.11
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "remi-kailli/blender-procedural-animation-skill",
+  "stars": 113,
+  "description": "Agent skills to direct, animate, review and deliver short 3D films in Blender through Python, with a multi-agent quality pipeline (golden poses, 12 principles, hands, contacts).",
+  "scores": {
+   "blender": 0.97,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.01,
+   "gen3d": 0.08
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "tibormester/godot-agent-cli",
+  "stars": 5,
+  "description": "Agent-facing CLI that drives & observes any Godot 4.x project (editor + running game) over TCP/NDJSON — Playwright-for-Godot, bundled with its GDScript addon + agent skills.",
+  "scores": {
+   "blender": 0.01,
+   "unity": 0.01,
+   "godot": 0.98,
+   "unreal": 0.01,
+   "cad": 0.01,
+   "dcc": 0.01,
+   "web3d": 0.01,
+   "gen3d": 0.01
+  },
+  "kind": "godot"
  }
 ]

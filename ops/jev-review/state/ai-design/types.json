@@ -3218,5 +3218,33 @@
    "review": 0.3
   },
   "kind": "ui"
+ },
+ {
+  "repo": "howardz27/poster-generator-skill",
+  "stars": 51,
+  "description": "An Agent Skill that turns raw text into production-ready, designer-grade posters in 20 visual styles. Supports Claude Code and Codex.",
+  "scores": {
+   "ui": 0.32,
+   "system": 0.29,
+   "tool_mcp": 0.07,
+   "to_code": 0.02,
+   "graphics": 0.94,
+   "review": 0.26
+  },
+  "kind": "graphics"
+ },
+ {
+  "repo": "endlessYoung/gemini-frontend-design-pro",
+  "stars": 5,
+  "description": "Grill-me-driven, FRONTEND-SPEC-gated frontend design Agent Skill extending Google's gemini-frontend-design with surface/geometry locks and scroll-driven 3D motion choreography.",
+  "scores": {
+   "ui": 0.96,
+   "system": 0.82,
+   "tool_mcp": 0.05,
+   "to_code": 0.78,
+   "graphics": 0.18,
+   "review": 0.43
+  },
+  "kind": "ui"
  }
 ]
