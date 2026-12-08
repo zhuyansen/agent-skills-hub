@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-08
+1. NVlabs/nanolize — 🆕 精简任意代码库体积至一半并保留选定行为，降低上下文开销（243★ 64.2/day）
+2. boracomet/ohmyGO — 🆕 提供 Go 构建缓存、严格 Lint 与 AST 审计门禁，加速智能体编码迭代（80★ 31.5/day）
+3. Justin-sky/experience-engine-skill — 🆕 提炼《体验引擎》游戏设计原则为智能体技能，一键接入多款编程助手（32★ 23.4/day）
+4. gnekt/My-Brain-Is-Full-Crew — 输入对话灵感即可调度多智能体，自动整理知识库、链接、会议与邮件（3943★ 15.0/day）
+5. mdpsec/bug-bounty-hunting-prompts — 复用结构化提示词与技能包，构建证据优先的漏洞赏金挖掘工作流（1011★ 14.6/day）
+6. JaySpiffy/GameAssetStudio — 生成 2D 游戏精灵动画、自动瓦片与音效，支持通过 MCP 同步 Godot 4（190★ 12.0/day）
+7. hooosberg/SOP.md — 🆕 定义智能体纯文本工作流契约，实现多步骤操作与时间衰减路由（29★ 9.2/day）
+8. HG-ha/MTools — 集成音视频、图像与编码处理桌面工具，内置 AI 增强和本地 MCP 服务（1395★ 3.4/day）
+9. mistqkw/cl0udly-mobile — 运行完整 OpenCode 服务端于安卓手机，随时调用技能与本地设备工具（105★ 2.4/day）
+10. Zafer-Liu/hivedock — 同步记忆、Skills 与 MCP 配置至多款本地客户端，避免智能体反复失忆（424★ 2.3/day）
+🎯 今日趋势：从 **101** 个去重候选中可见，新工具正从单一提示词转向 **工程化契约与跨端 MCP 协同**，让智能体在代码、知识库与本地桌面间稳定落地。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 161 个日期段，比对 1,586 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 102 条、去重后 101 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 29 个。**代码硬规则剔除**：Nebulazerectifier/interview-copilot：名字或描述像破解 / 激活 / 外挂类诱饵；Hytam-Tech/orca-scribe：刷星嫌疑：作者 10 粉、其余仓库最高 3★，52★ 只有 1 个 fork；shiz81463/your-best-AIGC-end-to-end-Director：刷星嫌疑：203★ 却 0 个 fork；getnoyau/noyau：刷星嫌疑：账号 2026-12-02 才注册、1 粉，1 个 fork；HuangZC0419/Label-fast：刷星嫌疑：685★ 却 0 个 fork；23 个 security_grade 为 unknown；2 个 security_grade 为 caution。**模型排除项**：①dominikmaye5/gh-star-audit（80★ 53.5/day）：作者账号建于 2026-11-13 且仅 2 粉，与 moritzfuch1 同日建号并同指向 gitstar.dev，其余仓库仅 13/4★ 却在 1.5 天内获 80★，有矩阵刷星嫌疑。；②moritzfuch1/gh-trending-calc（53★ 32.9/day）：作者账号 0 粉且于 2026-11-13 与 dominikmaye5 同日建号并同指向 gitstar.dev，其余仓库仅 10/0/0★ 却在 1.6 天内获 54★，刷星嫌疑明显。；③CodeGeek04/agent-desktop-fleet（263★ 24.0/day）：作者名下 109 个仓库其余最高仅 3/3/2★，此项目 10.9 天内突增至 266★ 且公开 Issue 为 0，符合单仓爆星异常特征。；④KaelLee335/agent-evaluation-platform（66★ 20.6/day）：实时星标 67★ 但 fork 为 0、公开 Issue 为 0，且作者仅 5 粉、上线仅 3.2 天，缺乏真实使用痕迹。；⑤wynneceles/ai-boot-animations（249★ 11.7/day）：作者仅 3 粉且名下只有这 1 个仓库，同时项目仅用于更换桌面应用开机动画，与 AI 智能体核心开发工具关联较弱。；⑥shihaanhussain/odysseus（42★ 7.9/day）：作者仅 1 粉且其余仓库最高仅 1/0/0★，该项目却在 5.3 天内涨至 47★，符合其余仓库个位数星而单仓爆星特征。；⑦mixel-games/mixel-desktop（73★ 7.3/day）：作者账号建于 2026-11-28、0 粉且名下只有这 1 个仓库，实时 101★ 却仅有 3 次 fork，刷星特征明显。；⑧hoanganh8389/open-silk（69★ 6.4/day）：实时 69★ 但 fork 为 0，作者仅 2 粉且描述与目标均较空泛。；⑨Gruu6y/Colab-GPU（26★ 3.9/day）：主打多出口代理池与防空闲检测抢占 Google Colab GPU，涉及规避平台风控，且作者仅 1 粉、其余仓库最高 7★。；⑩gitemre/device-hub-pro（201★ 3.2/day）：作者仅 5 粉且名下 18 个仓库其余最高仅 1/0/0★，该仓库却达 204★，存在单仓异常获星嫌疑。。**轻红旗**（保留）：JaySpiffy/GameAssetStudio：作者粉丝较少（7 粉）且暂无公开 Issue，但有 31 次 fork 及过往 78★ 项目背书；mistqkw/cl0udly-mobile：作者粉丝较少（7 粉），但有 13 次 fork、2 个 Issue 且已上线 40 余天。🆕 判定＝created_at 距今 14 天内：nanolize（3.8 天）、ohmyGO（2.5 天）、experience-engine-skill（1.4 天）、SOP.md（3.1 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-07
 1. wrong-nebula/forma — 🆕 用纯 Rust 无头引擎为智能体提供轻量 3D 建模与 MCP 服务（10947★ 2391.6/day）
 2. Eas00000n/persona-loop — 🆕 通过批量生成与盲审循环迭代调优 Claude Code 角色人设话术（65★ 65.0/day）
