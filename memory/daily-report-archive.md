@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-09
+1. erkamyaman/sleepytoken — 🆕 利用夜间闲置 AI Token 自动将笔记灵感转化为可运行项目（87★ 86.6/day）
+2. machina-exm/machinas-ugc-studio — 🆕 提供本地 AI UGC 创作工作台与拆解、脚本及剪辑四项技能（99★ 55.3/day）
+3. LF3551/awesome-agent-identity — 🆕 汇总智能体身份标准、IETF 草案追踪与开源认证工具目录（35★ 35.0/day）
+4. andrew-babo/muse4ai — 通过 MCP 等协议让编码助手调度带长期记忆的 AI 员工（1224★ 34.3/day）
+5. kaomei/explainer-video — 🆕 用单条提示词零成本生成百种纯代码 3D 产品解说视频（69★ 23.1/day）
+6. hi-harness/hi-harness — 🆕 让 Codex 等编程工具记住执行计划并主动跟进任务进度（190★ 21.4/day）
+7. embeddedci-com/pcb-router — 🆕 驱动智能体在 KiCad 中完成布线优化并执行设计规则检查（36★ 15.3/day）
+8. Artem-Kornilov-pro/firebreak — 🆕 拦截并扫描工具输出与网页内容中的提示词注入风险（29★ 14.3/day）
+9. withabdul/eling — 🆕 基于单文件 SQLite 为编程助手提供本地高精度长期记忆（40★ 12.8/day）
+10. jackwener/twitter-cli — 通过终端命令行直接读取与管理 X 平台信息流和书签（3053★ 10.9/day）
+🎯 今日趋势：从最近 48 小时收录的 89 个候选来看，技能正从通用对话转向**本地长期记忆**、**创意生产流水线**与**硬件/安全等垂直工作流**。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 162 个日期段，比对 1,596 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 89 条、去重后 89 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 27 个。**代码硬规则剔除**：SeoyeonSanders/openclaw-mcp-server-mcp：仓库已删除或不可访问；Nebulazerectifier/interview-copilot：名字或描述像破解 / 激活 / 外挂类诱饵；i-am-y/Harmonia：刷星嫌疑：作者 1 粉、其余仓库最高 0★，61★ 只有 0 个 fork。**模型排除项**：①sarvarbekabdupattoyev/dictator-win（819★ 136.8/day）：疑似刷星：live_stars 达 820 但仅 6 fork 且 0 issue，作者仅 10 粉且另一仓库仅 1 星。；②chengqing198-lang/paper-ai-detector（261★ 130.5/day）：疑似刷星且与智能体关联弱：live_stars 达 273 但作者仅 1 粉，其余 23 个仓库最高仅 4 星。；③AdhaRafi/antigravity-mcp-starter-pack（89★ 67.2/day）：疑似刷星：上线 1.3 天获 97 星但仅 5 fork、0 issue，作者仅 6 粉且其余 28 个仓库全为 0 星。；④yoorrard/hangeul-gosu（106★ 36.6/day）：疑似刷星：live_stars 达 121 但 0 issue，作者仅 3 粉且其余仓库最高仅 1 星。；⑤fasfasfsfsafggswrgt/fasf（4774★ 19.4/day）：站群/垃圾仓库特征明显：账号与仓库名为乱码，owner 元数据缺失（owner_type 为 null），与 sh8sh 数据完全雷同。；⑥sfthtdy/sh8sh（4774★ 19.4/day）：站群/刷星特征明显：组织 0 粉且名下仅此 1 个乱码仓库，与 fasf 的 4774 星、512 fork 及描述完全一致。；⑦remi-kailli/blender-procedural-animation-skill（113★ 18.6/day）：疑似刷星：live_stars 达 119 但 0 issue，作者仅 1 粉、共 2 个仓库且另一仓库为 0 星。；⑧lmdk321321/GPT-Rankings（502★ 16.6/day）：SEO 引流榜单且疑似刷星：描述堆砌 API 中转与代理排行关键词，与技能工具不符，且作者 0 粉、另一仓库 0 星。。**轻红旗**（保留）：andrew-babo/muse4ai：作者名下仅此 1 个公开仓库，2223 星但仅 2 个 issue，不过有 104 fork 和 231 粉；hi-harness/hi-harness：组织仅 8 粉且其余仓库仅 0–1 星，但本项目已有 40 fork 和 59 个活跃 issue；withabdul/eling：作者过往仓库最高仅 8 星且当前 0 issue，但 2019 年注册并有 29 个仓库和 29 粉。🆕 判定＝created_at 距今 14 天内：sleepytoken（1.0 天）、machinas-ugc-studio（1.8 天）、awesome-agent-identity（0.8 天）、explainer-video（3.0 天）、hi-harness（8.9 天）、pcb-router（2.4 天）、firebreak（2.0 天）、eling（3.1 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-08
 1. NVlabs/nanolize — 🆕 精简任意代码库体积至一半并保留选定行为，降低上下文开销（243★ 64.2/day）
 2. boracomet/ohmyGO — 🆕 提供 Go 构建缓存、严格 Lint 与 AST 审计门禁，加速智能体编码迭代（80★ 31.5/day）
