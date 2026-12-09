@@ -175,6 +175,10 @@
   {
    "date": "2026-12-08",
    "note": "实体（不是实验，没有对照组，冻结页 0 变更，冻结守卫名单里的文件都没动）：本人标准简介改成创始人打头（Jason 12-08 定，jasonzhu.ai 同一天改 ops/geo/entity-bios.json）。改的是 frontend/scripts/standard-descriptions.mjs 的 PERSON_STANDARD 和 ops/geo/brand-facts.json 的 standard_descriptions.founder（两份由 standard-descriptions.test.mjs 比对）。用到它的只有 /about/：生成器改前改后各跑一次，36 个输出文件只有 /about/index.html 不同，差别就是这句中英文的顺序。首页（冻结）那份在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并；本人节点的别名去掉「JasonZhu.AI」、sameAs 加英国公司登记的任职页，也放在那个分支，和首页一起改，免得第 13 条（同一个 @id 各页 sameAs 一致）在冻结期报不一致。 同一天（Jason 定）：美国 GoSailGlobal LLC 的别名去掉 BRICKAI，BRICKAI 只指英国的 BRICKAI LIMITED（他是董事）。改了 /about/、/ai-info/（生成器）、/contact/、llms.txt、.well-known/agent-card.json、ops/edge-proxy/well-known.js（边缘代理那份要另外部署 Worker）、standard-descriptions.mjs 和 brand-facts.json 的公司那句、operator_names；生成器 36 个输出文件只有 /about/、/ai-info/ 不同，测试全过。首页（冻结）和首页的 Markdown 版（home-markdown.mjs）在分支 entity/gigalinks-frozen-fixes，2027-01-02 合并。"
+  },
+  {
+   "date": "2026-12-09",
+   "note": "外部新入链（不是实验，ASH 源文件 0 变更，check_frozen.py 不涉及）：getpptskills.com（Jason 的新站，PPT 技能目录，2026-10-05 注册，此前没有任何页面）2026-12-09 08:15 UTC 上线，sitemap 334 个网址。50 个页面链到冻结页 /best/ppt-presentation/：48 个技能页（用了 ASH 10 月实测数据的 24 个技能 × 中英文，锚文本「October's results side by side (Agent Skills Hub)」/「10 月那批的横向对比（Agent Skills Hub）」），另有 /about、/zh/about（锚文本「All results side by side (Agent Skills Hub)」/「全部实测结果对比（Agent Skills Hub）」），这两页还链 ASH 首页。链接都是 rel=\"noreferrer\"，没有 nofollow。读 /best/ppt-presentation/ 的 AI 引用、Google 点击和展示（含 12-15、01-01 复测）时，把 12-09 当作这批入链的起点。"
   }
  ]
 }
