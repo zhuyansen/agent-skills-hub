@@ -5312,7 +5312,7 @@
  "wp-a/paper2ppt": "将学术论文转换为可编辑、可追溯的中文 PPTX，兼容 Codex 和 Claude Code。",
  "wquguru/dasheng": "大声读：R2T2 流式 ASR 听，Jev 逐词判，英文朗读评分",
  "wquguru/skills": "实用 Agent skill：工程师英语辅导、Pi Agent 设置等。通过 npx skills add 安装",
- "wrong-nebula/forma": "用纯 Rust 重写的 1.2 MB 无头 Blender，面向 AI agent，包含 3D B-rep 建模引擎、CLI 和 MCP 服务器",
+ "wrong-nebula/sculta": "用纯 Rust 重写的 1.2 MB 无头 Blender，面向 AI agent，包含 3D B-rep 建模引擎、CLI 和 MCP 服务器",
  "wshuyi/remotion-video-skill": "用 Remotion 框架以编程方式制作视频的 Claude Code Skill",
  "wubin1836/ai-hive-agent-skills": "680个Agent skill，含340个中文技能，覆盖AI模型、电商广告与AIGC工作流。",
  "wuji66dde/jshook-skill": "JS逆向：反混淆、加密识别、CDP调试、Hook注入、反检测",
