@@ -359,6 +359,14 @@
   "type": "image/png",
   "bytes": 84628
  },
+ "Ahsuu27488/edit-recreator": {
+  "repo": "Ahsuu27488/edit-recreator",
+  "url": "https://raw.githubusercontent.com/Ahsuu27488/edit-recreator/HEAD/docs/demo.gif",
+  "alt": "Original edit (left) and the Remotion recreation (right), same footage",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 6169052
+ },
  "Akxan/ppt-agent-skill": {
   "repo": "Akxan/ppt-agent-skill",
   "url": "https://raw.githubusercontent.com/Akxan/ppt-agent-skill/HEAD/assets/hero-all.png",
@@ -1054,6 +1062,14 @@
   "score": 1.95,
   "type": "image/png",
   "bytes": 10618
+ },
+ "Endgame-Labs/cerebro": {
+  "repo": "Endgame-Labs/cerebro",
+  "url": "https://raw.githubusercontent.com/Endgame-Labs/cerebro/main/docs/art/cerebro.light.gif",
+  "alt": "An encyclopedia lying open at a drawing of a brain that spans both pages, its pa",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 285664
  },
  "Enei7/ppt-rebuild-skills": {
   "repo": "Enei7/ppt-rebuild-skills",
@@ -2695,6 +2711,14 @@
   "type": "image/png",
   "bytes": 300588
  },
+ "TTDiang2/TT_AutoManga": {
+  "repo": "TTDiang2/TT_AutoManga",
+  "url": "https://raw.githubusercontent.com/TTDiang2/TT_AutoManga/HEAD/docs/screenshots/v2/02-composer-trapezoid.png",
+  "alt": "Visual composer with trapezoid frames",
+  "score": 1.75,
+  "type": "image/png",
+  "bytes": 1275915
+ },
  "Tao-of-Sailing/rea-video-free": {
   "repo": "Tao-of-Sailing/rea-video-free",
   "url": "https://raw.githubusercontent.com/Tao-of-Sailing/rea-video-free/HEAD/docs/editorial_original_showcase.gif",
@@ -2846,6 +2870,14 @@
   "score": -0.05,
   "type": "image/png",
   "bytes": 928874
+ },
+ "WanessaCelys/claude-google-flow": {
+  "repo": "WanessaCelys/claude-google-flow",
+  "url": "https://raw.githubusercontent.com/WanessaCelys/claude-google-flow/HEAD/docs/exemplo-cena1.jpg",
+  "alt": "Florista cortando girassóis",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 100323
  },
  "WhiteTowerAI/cut-as-code": {
   "repo": "WhiteTowerAI/cut-as-code",
@@ -3254,6 +3286,14 @@
   "score": -2.5,
   "type": "image/png",
   "bytes": 1148075
+ },
+ "amirmushichge/brand-system-skill": {
+  "repo": "amirmushichge/brand-system-skill",
+  "url": "https://raw.githubusercontent.com/amirmushichge/brand-system-skill/HEAD/assets/cover.png",
+  "alt": "Lovart Brand System Skill cover",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 1851727
  },
  "amix/dunk": {
   "repo": "amix/dunk",
@@ -4030,6 +4070,14 @@
   "score": 0.0,
   "type": "image/png",
   "bytes": 730138
+ },
+ "craftlab-ai/forma-skill": {
+  "repo": "craftlab-ai/forma-skill",
+  "url": "https://raw.githubusercontent.com/craftlab-ai/forma-skill/HEAD/assets/vase.png",
+  "alt": "vase",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 172694
  },
  "crawfordxx/paper-cut-video-skill": {
   "repo": "crawfordxx/paper-cut-video-skill",
@@ -6567,6 +6615,14 @@
   "type": "image/webp",
   "bytes": 2661132
  },
+ "lurkar/just-add-z": {
+  "repo": "lurkar/just-add-z",
+  "url": "https://raw.githubusercontent.com/lurkar/just-add-z/HEAD/docs/screen-inspect.jpg",
+  "alt": "Cubi with its wireframe, its UV layout on the texture, and its numbers",
+  "score": 1.65,
+  "type": "image/jpeg",
+  "bytes": 401459
+ },
  "lzypython/paper-framework-ppt-skill": {
   "repo": "lzypython/paper-framework-ppt-skill",
   "url": "https://raw.githubusercontent.com/lzypython/paper-framework-ppt-skill/HEAD/examples/agentic_rl/01_search_r1.png",
@@ -6990,6 +7046,14 @@
   "score": 1.6,
   "type": "image/jpeg",
   "bytes": 87675
+ },
+ "naomimetzger/cookbook": {
+  "repo": "naomimetzger/cookbook",
+  "url": "https://raw.githubusercontent.com/naomimetzger/cookbook/HEAD/assets/previews/bigwords.gif",
+  "alt": "Big words preview",
+  "score": 4.75,
+  "type": "image/gif",
+  "bytes": 889580
  },
  "nathankim0/clean-architecture-skills": {
   "repo": "nathankim0/clean-architecture-skills",
@@ -7711,6 +7775,14 @@
   "type": "image/png",
   "bytes": 95962
  },
+ "romanticamaj/cinematic-deck": {
+  "repo": "romanticamaj/cinematic-deck",
+  "url": "https://raw.githubusercontent.com/romanticamaj/cinematic-deck/HEAD/docs/media/title.jpg",
+  "alt": "Title card of the showcase film",
+  "score": 1.75,
+  "type": "image/jpeg",
+  "bytes": 197631
+ },
  "rootstudioyaml/sprag": {
   "repo": "rootstudioyaml/sprag",
   "url": "https://raw.githubusercontent.com/rootstudioyaml/sprag/main/docs/sprag-compare-en.gif",
@@ -7983,6 +8055,14 @@
   "type": "image/png",
   "bytes": 126220
  },
+ "shaul1991/search-visibility": {
+  "repo": "shaul1991/search-visibility",
+  "url": "https://raw.githubusercontent.com/shaul1991/search-visibility/HEAD/docs/assets/report-en.png",
+  "alt": "Search Visibility HTML report preview",
+  "score": -0.55,
+  "type": "image/png",
+  "bytes": 221277
+ },
  "shawnzam/keynot": {
   "repo": "shawnzam/keynot",
   "url": "https://raw.githubusercontent.com/shawnzam/keynot/HEAD/assets/zombies-preview.png",
@@ -8103,6 +8183,14 @@
   "type": "image/gif",
   "bytes": 5558350
  },
+ "sravinp-art/Repo2Reels": {
+  "repo": "sravinp-art/Repo2Reels",
+  "url": "https://raw.githubusercontent.com/sravinp-art/Repo2Reels/HEAD/media/covers.jpg",
+  "alt": "The covers of all ten reels in the Keyva example",
+  "score": -0.75,
+  "type": "image/jpeg",
+  "bytes": 179642
+ },
  "srvjha/reel-animated-explainer": {
   "repo": "srvjha/reel-animated-explainer",
   "url": "https://raw.githubusercontent.com/srvjha/reel-animated-explainer/HEAD/demo/reel-rag-chunking.gif",
@@ -8158,6 +8246,14 @@
   "score": 2.0,
   "type": "image/jpeg",
   "bytes": 127617
+ },
+ "subbieworld/launch-film-skill": {
+  "repo": "subbieworld/launch-film-skill",
+  "url": "https://raw.githubusercontent.com/subbieworld/launch-film-skill/HEAD/docs/hook.gif",
+  "alt": "The first six seconds of the App Shells launch film",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 4714509
  },
  "sudadom/arabic-motion-graphics-skill": {
   "repo": "sudadom/arabic-motion-graphics-skill",
@@ -9054,6 +9150,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 1903598
+ },
+ "yihui-dev/skillry-skills": {
+  "repo": "yihui-dev/skillry-skills",
+  "url": "https://media.skillry.dev/skillry-skills/bs-creatormotion-type-title-takeover/preview.1109efc91883.webp",
+  "alt": "Title Scene Takeover",
+  "score": 1.75,
+  "type": "image/webp",
+  "bytes": 83056
  },
  "ymybxx/SoloMCN": {
   "repo": "ymybxx/SoloMCN",

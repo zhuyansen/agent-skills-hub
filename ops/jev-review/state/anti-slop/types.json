@@ -4660,5 +4660,19 @@
    "rules": 0.73
   },
   "kind": "design"
+ },
+ {
+  "repo": "Dr-Lay/nsfc-humanizer",
+  "stars": 5,
+  "description": "NSFC grant writing & bilingual academic paper de-AI-ification Agent Skill with zero-dependency mechanical auditor.",
+  "scores": {
+   "writing": 0.71,
+   "detector": 0.92,
+   "chinese": 0.69,
+   "code": 0.1,
+   "design": 0.06,
+   "rules": 0.69
+  },
+  "kind": "detector"
  }
 ]

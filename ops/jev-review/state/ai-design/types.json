@@ -3246,5 +3246,19 @@
    "review": 0.43
   },
   "kind": "ui"
+ },
+ {
+  "repo": "amirmushichge/brand-system-skill",
+  "stars": 201,
+  "description": "An open-source, agent-guided creative-direction workflow for turning one visual reference into a connected brand system with Lovart Agent.",
+  "scores": {
+   "ui": 0.16,
+   "system": 0.25,
+   "tool_mcp": 0.15,
+   "to_code": 0.04,
+   "graphics": 0.44,
+   "review": 0.52
+  },
+  "kind": "review"
  }
 ]

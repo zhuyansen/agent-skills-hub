@@ -38245,5 +38245,39 @@
   "days": 7,
   "stars_per_day": 0.7142857142857143,
   "verdict": "admit"
+ },
+ {
+  "repo": "salismt/hermes-system-one",
+  "name": "hermes-system-one",
+  "stars": 5,
+  "description": "Hermes Agent plugin: System One decision models (TypeSafe Jev, Liquid d1.2, any compatible endpoint) with switchable provider/model and spend caps",
+  "topics": [
+   "classification",
+   "decision-models",
+   "hermes-agent",
+   "hermes-plugin",
+   "liquid-ai",
+   "typesafe"
+  ],
+  "created": "2026-11-17",
+  "pushed": "2026-11-17",
+  "source": "topic",
+  "readme_chars": 21937,
+  "names_model": false,
+  "uses_jev": 0.87,
+  "is_software": 0.98,
+  "reusable_tool": 0.97,
+  "one_command_start": 0.3,
+  "complete_docs": 0.34,
+  "shows_result": 0.95,
+  "specific_outcome": 0.87,
+  "novel_angle": 0.92,
+  "shareable_output": 0.88,
+  "quality": 0.615,
+  "tier": "中",
+  "hit_prior": 0.9166666666666666,
+  "days": 22,
+  "stars_per_day": 0.22727272727272727,
+  "verdict": "low_quality"
  }
 ]

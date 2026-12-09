@@ -12130,5 +12130,149 @@
    "general": 0.08
   },
   "kind": "explainer"
+ },
+ {
+  "repo": "naomimetzger/cookbook",
+  "stars": 50,
+  "description": "10 free editing recipes for Claude Code and Codex. Tasteful talking-head edits, one effect at a time: a still first, and it only renders on your yes.",
+  "scores": {
+   "promo": 0.18,
+   "explainer": 0.61,
+   "music": 0.05,
+   "motion": 0.09,
+   "shorts": 0.94,
+   "editing": 0.95,
+   "demo": 0.22,
+   "story": 0.05,
+   "avatar": 0.06,
+   "general": 0.16
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "bungrahman/muse-video-skills",
+  "stars": 21,
+  "description": "Production skills for Muse to make vertical short-form videos end-to-end: Roblox-style 3D, stickman line art, Remotion motion graphics, Onthel 3D, living-world overlay, presenter replacement, and colored-pencil animation.",
+  "scores": {
+   "promo": 0.18,
+   "explainer": 0.54,
+   "music": 0.12,
+   "motion": 0.31,
+   "shorts": 0.95,
+   "editing": 0.32,
+   "demo": 0.34,
+   "story": 0.76,
+   "avatar": 0.59,
+   "general": 0.82
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "mostafaibrahem847-sudo/motion-skill",
+  "stars": 9,
+  "description": "A working library of motion-graphics technique records: frame-accurate breakdowns of real videos and complete build guides you can hand straight to a human editor or an AI coding agent.  Every number in these documents came from a piece that was actually rendered and then checked on decoded frames. ",
+  "scores": {
+   "promo": 0.47,
+   "explainer": 0.51,
+   "music": 0.09,
+   "motion": 0.65,
+   "shorts": 0.32,
+   "editing": 0.11,
+   "demo": 0.13,
+   "story": 0.25,
+   "avatar": 0.07,
+   "general": 0.7
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "subbieworld/launch-film-skill",
+  "stars": 9,
+  "description": "A Claude skill for making a product launch film: script, voices, music, photoreal shots, motion and sound, with the tools.",
+  "scores": {
+   "promo": 0.98,
+   "explainer": 0.23,
+   "music": 0.44,
+   "motion": 0.09,
+   "shorts": 0.07,
+   "editing": 0.09,
+   "demo": 0.33,
+   "story": 0.83,
+   "avatar": 0.16,
+   "general": 0.05
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "yihui-dev/skillry-skills",
+  "stars": 6,
+  "description": "87 free curated creative Agent Skills by Skillry — 24 CreatorMotion B-roll effects, 30 LaunchMotion product scenes, editable PPT decks, websites, brand OG images & videos.",
+  "scores": {
+   "promo": 0.66,
+   "explainer": 0.43,
+   "music": 0.07,
+   "motion": 0.84,
+   "shorts": 0.4,
+   "editing": 0.25,
+   "demo": 0.29,
+   "story": 0.16,
+   "avatar": 0.12,
+   "general": 0.7
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "Ahsuu27488/edit-recreator",
+  "stars": 5,
+  "description": "Recreate any TikTok, Reels, Shorts, CapCut or After Effects template edit with your own photos and clips, frame by frame in Remotion. No After Effects needed. Free Claude Code plugin + skill.",
+  "scores": {
+   "promo": 0.2,
+   "explainer": 0.39,
+   "music": 0.51,
+   "motion": 0.2,
+   "shorts": 0.72,
+   "editing": 0.55,
+   "demo": 0.66,
+   "story": 0.07,
+   "avatar": 0.04,
+   "general": 0.32
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "WanessaCelys/claude-google-flow",
+  "stars": 5,
+  "description": "Skill para o Claude Code gerar imagens e vídeos no Google Flow (Nano Banana e Omni) com o seu próprio Chrome. Mostra o custo em créditos antes de gerar. Não afiliado ao Google.",
+  "scores": {
+   "promo": 0.14,
+   "explainer": 0.17,
+   "music": 0.18,
+   "motion": 0.07,
+   "shorts": 0.19,
+   "editing": 0.14,
+   "demo": 0.23,
+   "story": 0.48,
+   "avatar": 0.05,
+   "general": 0.05
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "sravinp-art/Repo2Reels",
+  "stars": 5,
+  "description": "Make short vertical video reels about your product for TikTok, Instagram Reels and YouTube Shorts: AI voice-over, word-by-word captions, motion graphics and music. Free, open source, runs on your own computer, no API keys. Also a Claude Code plugin.",
+  "scores": {
+   "promo": 0.88,
+   "explainer": 0.39,
+   "music": 0.08,
+   "motion": 0.1,
+   "shorts": 0.94,
+   "editing": 0.05,
+   "demo": 0.43,
+   "story": 0.08,
+   "avatar": 0.03,
+   "general": 0.08
+  },
+  "kind": "shorts"
  }
 ]

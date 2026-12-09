@@ -5326,5 +5326,37 @@
    "marketing": 0.1
   },
   "kind": "geo"
+ },
+ {
+  "repo": "shaul1991/search-visibility",
+  "stars": 5,
+  "description": "Open-source CLI and MCP server for SEO, AEO and GEO audits. Check AI crawler rules in robots.txt, llms.txt, indexing and JSON-LD. Analyze Search Console data and citations in recorded AI answers.",
+  "scores": {
+   "suite": 0.17,
+   "audit": 0.83,
+   "research": 0.05,
+   "data_mcp": 0.69,
+   "geo": 0.95,
+   "content": 0.08,
+   "links": 0.03,
+   "marketing": 0.08
+  },
+  "kind": "geo"
+ },
+ {
+  "repo": "KylonAI/self-driving-seo",
+  "stars": 42,
+  "description": "An open-source SEO loop run by AI agents: Find, Draft, You publish, Watch. Packaged as Skills, scripts, and Automation templates for Kylon, Claude Code, or Codex.",
+  "scores": {
+   "suite": 0.85,
+   "audit": 0.31,
+   "research": 0.35,
+   "data_mcp": 0.13,
+   "geo": 0.18,
+   "content": 0.62,
+   "links": 0.06,
+   "marketing": 0.06
+  },
+  "kind": "suite"
  }
 ]

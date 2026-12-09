@@ -16111,5 +16111,41 @@
   "days": 144,
   "stars_per_day": 0.3541666666666667,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "amirmushichge/brand-system-skill",
+  "name": "brand-system-skill",
+  "stars": 201,
+  "description": "An open-source, agent-guided creative-direction workflow for turning one visual reference into a connected brand system with Lovart Agent.",
+  "topics": [
+   "agent-skill",
+   "brand-design",
+   "brand-system",
+   "branding",
+   "creative-direction",
+   "design-agent",
+   "generative-ai",
+   "lovart",
+   "prompt-engineering"
+  ],
+  "created": "2026-08-11",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 6841,
+  "names_model": false,
+  "on_subject": 0.94,
+  "is_software": 0.9,
+  "shows_result": 0.49,
+  "one_command_start": 0.09,
+  "specific_outcome": 0.64,
+  "complete_docs": 0.15,
+  "novel_angle": 0.57,
+  "shareable_output": 0.77,
+  "quality": 0.3425,
+  "tier": "低",
+  "hit_prior": 0.61,
+  "days": 120,
+  "stars_per_day": 1.675,
+  "verdict": "low_quality"
  }
 ]

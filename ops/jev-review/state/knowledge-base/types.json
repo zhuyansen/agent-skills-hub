@@ -5598,5 +5598,19 @@
    "personal": 0.15
   },
   "kind": "rag_platform"
+ },
+ {
+  "repo": "Endgame-Labs/cerebro",
+  "stars": 53,
+  "description": "Cerebro is a knowledge system for agents that you run yourself.",
+  "scores": {
+   "llm_wiki": 0.93,
+   "rag_platform": 0.31,
+   "mcp": 0.75,
+   "docs_qa": 0.61,
+   "graph": 0.14,
+   "personal": 0.24
+  },
+  "kind": "llm_wiki"
  }
 ]

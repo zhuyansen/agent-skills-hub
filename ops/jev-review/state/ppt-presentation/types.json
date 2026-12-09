@@ -4352,5 +4352,33 @@
    "general": 0.09
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "siddharthrath1999/pptx-native",
+  "stars": 5,
+  "description": "PPTX Native: a skill for Gemini and Google Antigravity that turns a one-line request into a real, editable PowerPoint deck.",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.95,
+   "html": 0.02,
+   "business": 0.82,
+   "convert": 0.18,
+   "general": 0.05
+  },
+  "kind": "pptx"
+ },
+ {
+  "repo": "romanticamaj/cinematic-deck",
+  "stars": 10,
+  "description": "Claude Code skill + engine: turn any talk, lesson or slide outline into a cinematic, story-driven 3D film deck — one offline HTML file. Showcase: A Taiwan Blue Magpie (11-lesson AI course).",
+  "scores": {
+   "image": 0.12,
+   "pptx": 0.02,
+   "html": 0.89,
+   "business": 0.18,
+   "convert": 0.6,
+   "general": 0.25
+  },
+  "kind": "html"
  }
 ]

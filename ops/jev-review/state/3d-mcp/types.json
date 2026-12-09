@@ -3934,5 +3934,53 @@
    "gen3d": 0.01
   },
   "kind": "godot"
+ },
+ {
+  "repo": "amirmushichge/unreal-home-wizard",
+  "stars": 334,
+  "description": "Turn room and home photographs into reviewable, walkable Unreal Engine projects with Codex.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.95,
+   "cad": 0.04,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.71
+  },
+  "kind": "unreal"
+ },
+ {
+  "repo": "lurkar/just-add-z",
+  "stars": 119,
+  "description": "A 3D workspace Claude drives from the chat: models from pictures, bones, animations, skill effects and game-ready exports. No Blender needed.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.09,
+   "godot": 0.07,
+   "unreal": 0.07,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.17,
+   "gen3d": 0.64
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "craftlab-ai/forma-skill",
+  "stars": 6,
+  "description": "Tested Forma-Pipe recipes and strict verification harness teaching AI coding agents to model watertight 3D CAD assets. Part of CraftLab AI.",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.92,
+   "dcc": 0.02,
+   "web3d": 0.03,
+   "gen3d": 0.09
+  },
+  "kind": "cad"
  }
 ]

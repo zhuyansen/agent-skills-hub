@@ -4100,5 +4100,33 @@
    "mcp": 0.15
   },
   "kind": "gpt_image"
+ },
+ {
+  "repo": "WanessaCelys/claude-google-flow",
+  "stars": 5,
+  "description": "Skill para o Claude Code gerar imagens e vídeos no Google Flow (Nano Banana e Omni) com o seu próprio Chrome. Mostra o custo em créditos antes de gerar. Não afiliado ao Google.",
+  "scores": {
+   "gpt_image": 0.01,
+   "nano_banana": 0.72,
+   "open_models": 0.04,
+   "editing": 0.02,
+   "design": 0.03,
+   "mcp": 0.47
+  },
+  "kind": "nano_banana"
+ },
+ {
+  "repo": "TTDiang2/TT_AutoManga",
+  "stars": 9,
+  "description": "From one idea to finished comic pages: storyboard → AI art → page layout → vertical CJK lettering → PDF/ZIP. Drive it from the web UI, or hand the whole pipeline to an AI agent (MCP · HTTP · CLI).",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.45,
+   "editing": 0.09,
+   "design": 0.04,
+   "mcp": 0.71
+  },
+  "kind": "mcp"
  }
 ]

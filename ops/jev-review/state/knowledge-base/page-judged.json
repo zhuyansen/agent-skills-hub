@@ -44017,5 +44017,37 @@
   "days": 41,
   "stars_per_day": 2.5853658536585367,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "Endgame-Labs/cerebro",
+  "name": "cerebro",
+  "stars": 53,
+  "description": "Cerebro is a knowledge system for agents that you run yourself.",
+  "topics": [
+   "agentic-framework",
+   "ai-agents",
+   "knowledge-base",
+   "mcp",
+   "wiki"
+  ],
+  "created": "2026-11-25",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 19790,
+  "names_model": false,
+  "on_subject": 0.98,
+  "is_software": 0.99,
+  "shows_result": 0.55,
+  "one_command_start": 0.41,
+  "specific_outcome": 0.76,
+  "complete_docs": 0.13,
+  "novel_angle": 0.62,
+  "shareable_output": 0.76,
+  "quality": 0.4625,
+  "tier": "低",
+  "hit_prior": 0.6433333333333334,
+  "days": 14,
+  "stars_per_day": 3.7857142857142856,
+  "verdict": "low_quality"
  }
 ]
