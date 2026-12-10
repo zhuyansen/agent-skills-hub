@@ -139,13 +139,25 @@ jobs:
                     --limit 1 --json createdAt -q '.[0].createdAt // ""' || true)
           python ops/new_leads.py "$RUNNER_TEMP/leads.md" ${since:+--since "$since"} || true
 
+      # Checkouts that ended unpaid (Stripe's checkout.session.expired / payment_intent.payment_failed,
+      # kept by the stripe-fulfill webhook in checkout_dropoffs since 2026-12-10). They carry customer
+      # emails, so they go to the email only, like the leads above, with the same window.
+      - name: Unpaid checkouts (email only)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow analytics-daily.yml --status success \
+                    --limit 1 --json createdAt -q '.[0].createdAt // ""' || true)
+          python ops/checkout_dropoffs.py "$RUNNER_TEMP/dropoffs.md" ${since:+--since "$since"} || true
+
       # Deliver, don't just display: a digest that sits in the Actions tab is a
       # dashboard nobody opens. Email it to the operator every morning.
       - name: Email digest (Resend)
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
-        run: python ops/send_digest_email.py digest.md "$RUNNER_TEMP/leads.md"
+        run: python ops/send_digest_email.py digest.md "$RUNNER_TEMP/leads.md" "$RUNNER_TEMP/dropoffs.md"
 
       - name: Upload raw JSON
         uses: actions/upload-artifact@v4

@@ -154,3 +154,18 @@ Pro 前 100 单 $29/年，之后 $49/年（`pro_early_bird_status`，迁移 045�
 本地实测（Postgres 17，照线上还原表、两条 RLS 策略、Supabase 默认授权和现行 4 个函数）：装 053 前三个口子都能复现（anon 发出 'aaa' 那封、subscribe 返回 token、伪造的行被验证）；装 053 后 16 项断言全过，包括上面三条被拒、订阅只回状态、10 分钟内不重发、过了重发同一 token、退订后再订阅保持停用直到确认、旧格式 token 被换掉、发信失败保留订阅、第 61 封被拒、`verify_email('aaa')` 仍是 invalid_token、`unsubscribe` 仍可调。迁移可重复执行。
 
 上线顺序：先在线上执行 053（含 DROP POLICY，按 CLAUDE.md 要 Jason 明确同意），再合并前端（`supabaseWrite.ts` 不再调 `send_verification_email`）。中间那段时间旧前端多出的那次调用会拿到 42501，它本来就 try/catch 忽略，不会重复发信。上线后核对：anon 调 `send_verification_email` → 42501；anon 直接 INSERT `subscribers` → 拒绝；anon 调 `subscribe('not-an-email')` → invalid_email；再用一个测试地址走一遍真实订阅，看 `net._http_response` 有一条 Resend 回执。
+
+## 结账没完成的记录（迁移 054，2026-12-10）
+
+起因：赞助位留资 #26、#27（thecognitive.io）两次提交表单后都被带到了 Stripe 付款页（PostHog 有 `sponsor_checkout_click`），都没付款，而 Stripe 回调只订阅了付款成功，没人知道。GA 也没记到这两次，因为对方浏览器挡了 GA。
+
+改法：
+- Stripe：GoSailGlobal LLC 的回调地址 `we_1UkLEzKxN1pR2MRjW0FOTXsA` 加订阅 `checkout.session.expired`（付款页打开后 24 小时没付）和 `payment_intent.payment_failed`（卡被拒，带原因），一共 4 个事件（2026-12-10 在 Dashboard 里勾选）。BRICKAI LIMITED 的 `we_1Ufw7kC0OZ4h2np2NjXhabpU` 还没加：当前 Stripe 登录下切不到那个账户。
+- `stripe-fulfill`（`dropoff.ts`）：每个事件存一行到 `checkout_dropoffs`（`event_id` 主键，Stripe 重发不重复），再给运营邮箱发一封提醒；存储失败回 500 让 Stripe 重试，邮件失败不影响记录；共用账户上别的产品的会话忽略。
+- 日报：公开部分列出 7 天内点了结账但 PostHog 里没有对应付款的访客（访客编号只留前 8 位）；带邮箱的明细（`ops/checkout_dropoffs.py`）跟新留资一样只进邮件。
+
+| 权限变更 | 安全影响 |
+|---|---|
+| 新表 `checkout_dropoffs`，RLS 开、零 policy，REVOKE anon/authenticated | 存客户邮箱（PII），公开的 key 读写不了；只有 service role（回调函数）写、日报用 `SUPABASE_DB_URL` 读 |
+
+不能用 Stripe 自带的放弃结账挽回邮件：官方文档里它只支持接口创建的结账会话（`after_expiration.recovery`），付款链接没有这个参数；收集推广邮件同意的勾选框也只对美国商家和美国客户开放。所以改成运营提醒，由人跟进。

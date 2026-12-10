@@ -66,6 +66,31 @@ COPY_SURFACES_SQL = """
 """
 
 
+# Checkout clicks of the last 7 days and whether that visitor paid (2026-12-10, after sponsor lead #27 reached
+# Stripe and left unnoticed). purchase_completed is captured server-side with the visitor's distinct_id taken
+# from the order's client_reference_id, so a click whose visitor has no purchase at or after it is unpaid.
+# The output goes into the public artifact: only the first 8 characters of the (random) distinct_id.
+CHECKOUT_EVENTS = ("sponsor_checkout_click", "pro_checkout_click", "cigate_checkout_click", "fasttrack_checkout_click")
+CHECKOUT_CLICKS_SQL = """
+SELECT c.event AS event, substring(c.distinct_id, 1, 8) AS visitor, c.first_at AS clicked_at,
+       c.country AS country, p.paid_at >= c.first_at AS paid
+FROM (
+    SELECT event, distinct_id, min(timestamp) AS first_at, any(properties.$geoip_country_code) AS country
+    FROM events
+    WHERE event IN ({events}) AND timestamp >= now() - INTERVAL 7 DAY
+    GROUP BY event, distinct_id
+) AS c
+LEFT JOIN (
+    SELECT distinct_id, min(timestamp) AS paid_at
+    FROM events
+    WHERE event = 'purchase_completed' AND timestamp >= now() - INTERVAL 8 DAY
+    GROUP BY distinct_id
+) AS p ON c.distinct_id = p.distinct_id
+ORDER BY clicked_at DESC
+LIMIT 100
+""".replace("{events}", ", ".join(f"'{e}'" for e in CHECKOUT_EVENTS))
+
+
 def arg(flag, default):
     return type(default)(sys.argv[sys.argv.index(flag) + 1]) if flag in sys.argv else default
 
@@ -288,6 +313,7 @@ def main():
         )
         save("funnel", rows)
         save("copy_surfaces", hogql(sess, COPY_SURFACES_SQL.format(days=days), name="copy_surfaces"))
+        save("checkout_clicks", hogql(sess, CHECKOUT_CLICKS_SQL, name="checkout_clicks"))
 
 
 if __name__ == "__main__":
