@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-10
+1. browser-use/ui-harness — 🆕 连接 MCP 让智能体操控 Chrome 与 Mac 原生应用，完成跨软件桌面任务（82★ 44.1/day）
+2. chingswy/unrender — 🆕 将单张照片直接转为 Blender Python 代码，无需导入模型即可物理渲染（175★ 43.2/day）
+3. kuraneko1/gemini-desktop-commander-mcp — 🆕 提供长效 OAuth 代理与配置指南，助你快速把 Desktop Commander 接入 Gemini（196★ 35.2/day）
+4. bmz404/ReelCue — 🆕 参考样片为视频智能配乐，同步生成音效并自动优化人声混音（198★ 28.4/day）
+5. ConnectChats/ConnectChats — 🆕 打通 WhatsApp、Telegram、Slack 等即时通讯，让主流大模型直接读写消息（192★ 25.8/day）
+6. sahenjp/mekiki — 🆕 检索对比开源库并校验包名真伪，帮智能体防范幻觉投毒风险（102★ 17.3/day）
+7. romanticamaj/cinematic-deck — 🆕 将演讲或课程大纲生成电影感 3D 幻灯片，导出单文件离线播放（97★ 15.8/day）
+8. novaspivack/eos — 提供基于 Git 的多智能体协作控制面，支持文件锁与紧急熔断机制（170★ 10.7/day）
+9. jasonsutter87/sketchcraft — 支持绘制草图推拉生成 3D 模型，提供开源桌面端与 MCP 联动（269★ 9.9/day）
+10. Inupedia/diagram-design-cn — 🆕 生成 54 种中文架构与流程图，字体内嵌输出单文件支持离线查看（77★ 8.2/day）
+🎯 今日趋势：入选项高度聚焦 **三维与音视频创意生成** 以及 **本地桌面与应用连接**，智能体正借由 MCP 与技能包深入媒体创作和工程协同场景。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 163 个日期段，比对 1,606 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 107 条、去重后 103 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 31 个。**代码硬规则剔除**：raingracklegive/AI-Engineering-Workshop：刷星嫌疑：116★ 却 0 个 fork；MayorBurst81/TanStack-AI-Toolkit：刷星嫌疑：116★ 却 0 个 fork；AIFansX/Antigravity-Chrome：刷星嫌疑：121★ 却 0 个 fork；bubugx/lumo：刷星嫌疑：作者 0 粉、其余仓库最高 2★，66★ 只有 0 个 fork；SeoyeonSanders/openclaw-mcp-server-mcp：仓库已删除或不可访问；Yuchi-Wang02/ink-and-motion：刷星嫌疑：作者 3 粉、其余仓库最高 1★，50★ 只有 1 个 fork；1 个 security_grade 为 caution。**模型排除项**：①Misakago/langcore-live2d-studio（772★ 708.9/day）：作者其余 29 个仓库最高仅 4★（[4, 1, 1]），该仓库却在 1.1 天暴涨至 1241★，符合其余仓库个位数星而单个爆星的刷星特征。；②maobao-ai/banana3-25d-parallax（128★ 128.0/day）：作者仅 5 粉且名下只有这 1 个仓库（无历史项目），0 个 issue 却在 0.9 天内达 373★，存在刷星嫌疑。；③QuarkLocksmithDetect/AI-Engineering-Lab（120★ 114.4/day）：实为教程与示例合集而非 MCP 工具，且作者仅 1 粉、其余仓库 0★、121★ 仅 3 个 fork 且 0 个 issue，疑似刷星。；④Butter-Creatives/wrap-anything（298★ 29.6/day）：组织仅 2 粉，名下其余 5 个仓库均为 0★（[0, 0, 0]），该仓库却达 368★，符合其余仓库个位数星而单个爆星特征。；⑤boraiks/circuitplan.com（163★ 20.9/day）：描述未体现与 AI 智能体或 MCP 相关的能力，且作者其余仓库最高仅 2★（[2, 2, 1]）、0 个 issue，与 169★ 不匹配。；⑥alsnfoiaiofn/niaom（4771★ 19.3/day）：组织名与仓库名无意义，0 粉且名下只有这 1 个仓库却有 4771★、仅 1 个 issue，存在明显刷星嫌疑。；⑦alexanderchen/paper-terrain（117★ 15.2/day）：作者其余仓库最高仅 8★（[8, 6, 1]），全为个位数星而该仓库达 122★，符合刷星排查特征。；⑧Path-of-Agents/pob4agents（380★ 13.5/day）：组织 0 粉且名下只有这 1 个仓库却有 386★，符合新组织 0 粉单仓库爆星特征。；⑨tadshino/free-model-rotation-skill-for-ai-agents（53★ 12.6/day）：作者仅 1 粉、其余仓库最高 1★（[1, 0, 0]）且 0 个 issue，该仓库 4.2 天达 54★，符合其余仓库个位数星特征。；⑩mainplane-ai/mainplane（1041★ 11.5/day）：组织仅 12 粉、其余 3 个仓库均 0★（[0, 0, 0]）且 0 个 issue，单个仓库却达 1040★，存在刷星嫌疑。；11.TIGER-AI-Lab/LongBanana（322★ 8.4/day）：仓库内容为图像合成评测基准（Benchmark）而非智能体技能或工具，且 322★ 仅 1 个 fork，符合高星低 fork 特征。。**轻红旗**（保留）：bmz404/ReelCue：作者仅 3 粉且暂无 issue，但有 29 个 fork 及 28★ 历史项目。🆕 判定＝created_at 距今 14 天内：ui-harness（1.9 天）、unrender（4.0 天）、gemini-desktop-commander-mcp（5.6 天）、ReelCue（7.0 天）、ConnectChats（7.5 天）、mekiki（5.9 天）、cinematic-deck（6.2 天）、diagram-design-cn（9.4 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-09
 1. erkamyaman/sleepytoken — 🆕 利用夜间闲置 AI Token 自动将笔记灵感转化为可运行项目（87★ 86.6/day）
 2. machina-exm/machinas-ugc-studio — 🆕 提供本地 AI UGC 创作工作台与拆解、脚本及剪辑四项技能（99★ 55.3/day）
