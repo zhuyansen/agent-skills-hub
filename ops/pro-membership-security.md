@@ -132,3 +132,25 @@ Key 是你的会员凭证,请勿公开分享。到期续费同价(锁定入会�
 Pro 前 100 单 $29/年，之后 $49/年（`pro_early_bird_status`，迁移 045；Stripe 端也会限额）。会自己读实时状态的（`useProOffer`）：/pro/ 的价格和支付链接，Pro 榜单页「Go Pro」按钮上的价格（`ProBoardPage.tsx`）。**静态页做不到**：/best/ 的「Pro Deep Search ($29/yr)」、/enterprise/ 的 Pro 档价格和「Go Pro ($29/yr)」都是部署时生成的，看不到实时单数。
 
 售罄那天要做的：把 `frontend/src/lib/pricing.mjs` 里的 `EARLY_BIRD_OPEN` 改成 `false`，提交、部署。所有读 `PRO_LABEL_PRICE` 的短标签（/best/ CTA 条中英文、/enterprise/ 的 Pro 档价格、单位和按钮）一起变成 $49/年。`PRO_PRICE_TEXT`（「前 100 单 $29/年，之后 $49/年」）说的是规则，售罄后仍然成立，不用改。
+
+## 订阅确认信的发信口子（迁移 053，2026-12-10）
+
+起因：12-10 05:08 UTC 有人从外面直接调 `send_verification_email('admin@…', 'aaa')`，我们的 Resend 账号就给 admin 发了一封「Confirm your subscription」，链接是 `/verify-email/?token=aaa`（Jason 点了，验证页报 Invalid verification token）。订阅表里没有这个地址，本机也没有会话调过，是外部在试。查下来是三个口子，网站 JS 里带的 anon key 就够用：
+
+| 口子 | 后果 | 迁移 053 的改法 |
+|---|---|---|
+| `send_verification_email(邮箱, token)` 是 SECURITY DEFINER，PUBLIC/anon 都能执行 | 谁都能让 noreply@agentskillshub.top 给任意地址发信；token 原样拼进链接，能塞别的链接、做成带我们 SPF/DKIM 的钓鱼信；滥用会烧掉 Resend 额度、连累周报 | 收回 PUBLIC/anon/authenticated 的执行权限，只给 `subscribe()` 内部调；只发 64 位十六进制、且属于该地址待验证记录的 token |
+| `subscribe()` 把验证 token 返回给浏览器；退订过的地址谁都能直接恢复 | 替任意地址订阅、再自己验证，双重确认形同虚设 | `subscribe()` 自己生成 token、自己发信，只返回状态；退订过的再订阅要重新确认，确认前保持停用 |
+| RLS 策略 `subscribers_anon_insert_only` 允许 anon 直接插入、token 自选 | 不经 `subscribe()` 也能插一条再验证 | 删掉这条策略，`subscribers` 表和序列的权限从 anon/authenticated 收回 |
+
+| 权限变更 | 安全影响 |
+|---|---|
+| DROP POLICY `subscribers_anon_insert_only` + REVOKE ALL ON `subscribers` FROM anon, authenticated | anon key 对订阅表没有任何直接权限；合法路径全是 SECURITY DEFINER RPC（`subscribe`、`verify_email`、`unsubscribe`，仍对 anon 开放）或 service role（`newsletter_runner.py`、`weekly-scorecard.sh`） |
+| REVOKE EXECUTE `send_verification_email` FROM PUBLIC, anon, authenticated | 发信函数从公开 API 上消失 |
+| `subscribe()` 不再返回 token；`verify_email()` 确认时同时置 `is_active`、`verified_at` | 调用方读不到别人的信就没法完成验证；确认后的重新订阅自动恢复 |
+
+限流：同一地址 10 分钟内只发一封（新列 `verification_sent_at`）；全站一小时最多 60 封，超了返回 `rate_limited`、不存不发（平时一天几封）。发信失败时订阅照存，清掉发送时间，下次点就重发。
+
+本地实测（Postgres 17，照线上还原表、两条 RLS 策略、Supabase 默认授权和现行 4 个函数）：装 053 前三个口子都能复现（anon 发出 'aaa' 那封、subscribe 返回 token、伪造的行被验证）；装 053 后 16 项断言全过，包括上面三条被拒、订阅只回状态、10 分钟内不重发、过了重发同一 token、退订后再订阅保持停用直到确认、旧格式 token 被换掉、发信失败保留订阅、第 61 封被拒、`verify_email('aaa')` 仍是 invalid_token、`unsubscribe` 仍可调。迁移可重复执行。
+
+上线顺序：先在线上执行 053（含 DROP POLICY，按 CLAUDE.md 要 Jason 明确同意），再合并前端（`supabaseWrite.ts` 不再调 `send_verification_email`）。中间那段时间旧前端多出的那次调用会拿到 42501，它本来就 try/catch 忽略，不会重复发信。上线后核对：anon 调 `send_verification_email` → 42501；anon 直接 INSERT `subscribers` → 拒绝；anon 调 `subscribe('not-an-email')` → invalid_email；再用一个测试地址走一遍真实订阅，看 `net._http_response` 有一条 Resend 回执。

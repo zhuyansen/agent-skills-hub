@@ -92,7 +92,9 @@ export async function sbSubscribe(
     return { status: "error", message: error.message };
   }
 
-  const result = data as { status?: string; token?: string; error?: string };
+  // subscribe() mails the confirmation itself and never returns the token
+  // (migration 053): the browser can't send letters or verify for anyone.
+  const result = data as { status?: string; error?: string };
 
   if (result.error) {
     return {
@@ -110,26 +112,17 @@ export async function sbSubscribe(
         status: "already",
         message: "You are already subscribed and verified!",
       };
-    case "reactivated":
-      return {
-        status: "success",
-        message: "Welcome back! Your subscription has been reactivated.",
-      };
     case "pending_verification":
-    case "created": {
-      try {
-        await sb.rpc("send_verification_email", {
-          p_email: email,
-          p_token: result.token,
-        });
-      } catch {
-        // Silent fail — email may be sent by cron job or admin
-      }
+    case "created":
       return {
         status: "success",
         message: "Please check your email and click the verification link.",
       };
-    }
+    case "rate_limited":
+      return {
+        status: "error",
+        message: "Too many sign-ups right now. Please try again in a few minutes.",
+      };
     default:
       return { status: "error", message: "Unexpected response." };
   }
