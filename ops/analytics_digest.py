@@ -212,6 +212,31 @@ RELOAD_VIEWS_PER_SESSION = 3
 RELOAD_MIN_VIEWS = 500
 
 
+CHECKOUT_PRODUCTS = {"sponsor_checkout_click": "首页赞助位", "pro_checkout_click": "Pro",
+                     "cigate_checkout_click": "CI Gate", "fasttrack_checkout_click": "Fast-Track"}
+CHECKOUT_ROWS_SHOWN = 15
+
+
+def checkout_click_lines(rows):
+    """Who clicked through to a Stripe checkout in the last 7 days and didn't pay (no PII: 8-char visitor ids)."""
+    unpaid = [r for r in rows if not r.get("paid")]
+    lines = [f"- 7 天点了结账 **{len(rows)}** 人次 · 付了款 {len(rows) - len(unpaid)} · **没付 {len(unpaid)}**"]
+    if unpaid:
+        lines += ["", "| 点结账的时间 (UTC) | 产品 | 国家 | 访客 |", "|---|---|---|---|"]
+        lines += [f"| {str(r.get('clicked_at', ''))[:16].replace('T', ' ')} | {CHECKOUT_PRODUCTS.get(r.get('event'), r.get('event'))} "
+                  f"| {r.get('country') or '—'} | `{r.get('visitor', '')}` |" for r in unpaid[:CHECKOUT_ROWS_SHOWN]]
+    lines.append("\n> 客户邮箱、对应的留资、Stripe 报回的「24 小时没付」和「付款被拒」原因只在邮件开头，不进公开的 Step Summary。")
+    return lines
+
+
+def print_checkout_clicks():
+    rows = load("posthog/out/checkout_clicks.json")
+    if rows is None:
+        return
+    section("💳 点了结账没付款 (PostHog 对 Stripe 订单, 7 天)")
+    print("\n".join(checkout_click_lines(rows)))
+
+
 def clarity_humans_per_day():
     """Clarity's human (non-bot) sessions per day, or None if unavailable."""
     ov = load("clarity/out/overview.json")
@@ -585,6 +610,8 @@ def main():
             for sku, row in sorted(by_sku.items()):
                 print(f"| `{sku}` | {row.get('orders_28d', 0)} | ${row.get('revenue_28d_usd', 0):.2f} | "
                       f"{row.get('orders_all', 0)} | ${row.get('revenue_all_usd', 0):.2f} |")
+
+    print_checkout_clicks()
 
     # ── PostHog (anti-adblock first-party proxy + product funnel + #11 breakdown) ──
     ph_ov = load("posthog/out/overview.json")

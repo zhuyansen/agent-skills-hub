@@ -4,13 +4,14 @@ The daily sweep's output used to live only in the Actions Step Summary —
 a dashboard nobody opens. This step pushes it to the inbox instead:
 data that doesn't reach a human isn't a feedback loop.
 
-The optional second file is the private lead list from ops/new_leads.py. It
-goes first in the body and into the subject, and nowhere else: unlike the
-digest it never reaches the public Step Summary.
+The optional second file is the private lead list from ops/new_leads.py, the
+optional third the unpaid checkouts from ops/checkout_dropoffs.py (2026-12-10).
+They go first in the body and into the subject, and nowhere else: unlike the
+digest they never reach the public Step Summary.
 
 Env: RESEND_API_KEY (required), EMAIL_FROM (required),
      DIGEST_TO (optional, defaults to the operator's address).
-Usage: python ops/send_digest_email.py digest.md [leads.md]
+Usage: python ops/send_digest_email.py digest.md [leads.md [dropoffs.md]]
 """
 import html
 import os
@@ -26,20 +27,23 @@ LEADS_FLAG = re.compile(r"## (🔔 新留资 \d+ 条|⚠️ 新留资没查成)"
 # new_leads.py always writes its file (empty when there are no leads), so a
 # missing one means it died before writing, e.g. on an import error.
 LEADS_MISSING = "## ⚠️ 新留资没查成(见 Actions 日志)\n"
+# The same for ops/checkout_dropoffs.py.
+DROPOFFS_FLAG = re.compile(r"## (🛒 结账没完成 \d+ 条|⚠️ 结账没完成没查成)")
+DROPOFFS_MISSING = "## ⚠️ 结账没完成没查成(见 Actions 日志)\n"
 DIGEST_FOOTER = """<p style="font-size:12px;color:#888">AgentSkillsHub · Analytics Daily Sweep ·
 原始 JSON 在 GitHub Actions artifact(留 30 天)</p>"""
 
 
-def read_leads(path):
-    """The lead list; "" when the check found none, a warning when it never ran."""
+def read_private(path, missing):
+    """A private list; "" when its check found nothing, a warning when it never ran."""
     if not path:
         return ""
     if not os.path.exists(path):
-        return LEADS_MISSING
+        return missing
     return open(path, encoding="utf-8").read()
 
 
-def subject_for(md, leads, today):
+def subject_for(md, leads, today, dropoffs=""):
     # Surface the conversion-event count in the subject so a glance tells you
     # whether the funnel moved without even opening the mail. If a source fetch
     # failed (banner present), a "0" would be a lie — flag the outage instead
@@ -55,16 +59,17 @@ def subject_for(md, leads, today):
     else:
         conv = md.count("🎯 **")
         subject = f"📊 数据日报 {today} · {conv} 个转化事件在动"
-    # A lead waiting for a reply outranks everything else in the mail.
-    flag = LEADS_FLAG.match(leads)
-    return f"{flag.group(1)} · {subject}" if flag else subject
+    # A lead waiting for a reply, then a buyer who didn't finish paying, outrank everything else.
+    flags = [m.group(1) for m in (LEADS_FLAG.match(leads), DROPOFFS_FLAG.match(dropoffs)) if m]
+    return " · ".join(flags + [subject])
 
 
 def main():
     if len(sys.argv) < 2 or not os.path.exists(sys.argv[1]):
-        sys.exit("usage: send_digest_email.py <digest.md> [leads.md]")
+        sys.exit("usage: send_digest_email.py <digest.md> [leads.md [dropoffs.md]]")
     md = open(sys.argv[1], encoding="utf-8").read()
-    leads = read_leads(sys.argv[2] if len(sys.argv) > 2 else "")
+    leads = read_private(sys.argv[2] if len(sys.argv) > 2 else "", LEADS_MISSING)
+    dropoffs = read_private(sys.argv[3] if len(sys.argv) > 3 else "", DROPOFFS_MISSING)
 
     api_key = os.environ.get("RESEND_API_KEY")
     sender = os.environ.get("EMAIL_FROM")
@@ -74,8 +79,8 @@ def main():
 
     # Beijing date for the subject (runner is UTC; 01:00 UTC = 09:00 CST)
     today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
-    subject = subject_for(md, leads, today)
-    text = f"{leads}\n{md}" if leads else md
+    subject = subject_for(md, leads, today, dropoffs)
+    text = "\n".join(part for part in (leads, dropoffs, md) if part)
 
     rid = send_email(api_key, sender, to, subject, text)
     print(f"✓ digest emailed to {to} ({subject}) resend_id={rid}")
