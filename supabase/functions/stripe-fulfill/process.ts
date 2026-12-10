@@ -1,6 +1,7 @@
 /** One completed checkout, start to finish. Outside calls come in as `deps`, so tests stub them. */
 import { classify, EARLY_BIRD_LIMIT, keyNote, type Session, type Sku } from "./fulfil.ts";
 import { buyerEmail, operatorAlert, orderIssue } from "./messages.ts";
+import { type Dropoff, dropoffAlert, dropoffFrom, type StripeEvent } from "./dropoff.ts";
 
 export type KeyResult = { status?: string; key?: string } | null;
 
@@ -59,4 +60,27 @@ async function deliverKey(s: Session, sku: Sku, deps: Deps): Promise<string> {
   const status = (await deps.sendEmail(email, mail.subject, mail.html)) ? "issued_and_emailed" : "issued_manual_email_needed";
   // Shown in the operator alert and the issue: with both failed, the key exists nowhere.
   return kept ? status : `${status}+success_page_failed`;
+}
+
+/** What processDropoff needs; liveDeps provides it alongside Deps. */
+export interface DropoffDeps {
+  /** Keep the row in checkout_dropoffs: true when it is new, false when Stripe sent this event before. */
+  storeDropoff(row: Dropoff): Promise<boolean>;
+  sendEmail(to: string, subject: string, html: string): Promise<boolean>;
+  alertEmail: string;
+}
+
+export type DropoffOutcome =
+  | { recorded: false; reason: "not_ours" | "already_recorded" }
+  | { recorded: true; type: string; alerted: boolean };
+
+/** A checkout that ended without a payment: keep it once per event, then tell the operator. The row is the
+ *  record and a failed store throws (Stripe retries); the email is best-effort and never makes Stripe resend. */
+export async function processDropoff(event: StripeEvent, deps: DropoffDeps): Promise<DropoffOutcome> {
+  const row = dropoffFrom(event);
+  if (!row) return { recorded: false, reason: "not_ours" };
+  if (!(await deps.storeDropoff(row))) return { recorded: false, reason: "already_recorded" };
+  const alert = dropoffAlert(row);
+  const alerted = await deps.sendEmail(deps.alertEmail, alert.subject, alert.html);
+  return { recorded: true, type: row.event_type, alerted };
 }

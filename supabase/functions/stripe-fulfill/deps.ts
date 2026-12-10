@@ -1,6 +1,7 @@
 /** The real outside calls behind process.ts, configured from the function's secrets. */
 import { createHash } from "node:crypto";
-import type { Deps, KeyResult } from "./process.ts";
+import type { Deps, DropoffDeps, KeyResult } from "./process.ts";
+import type { Dropoff } from "./dropoff.ts";
 import { isEarlyBirdLink, parseGosailClubRef, splitClientRef, type Session, type Sku } from "./fulfil.ts";
 import { sealKey } from "../_shared/claim.ts";
 
@@ -106,6 +107,16 @@ async function storeClaim(orderId: string, key: string, note: string): Promise<b
   }
 }
 
+/** checkout_dropoffs (054): true when this event is new, false when Stripe sent it before. Throws on failure. */
+async function storeDropoff(row: Dropoff): Promise<boolean> {
+  const res = await fetch(`${env("SUPABASE_URL")}/rest/v1/checkout_dropoffs`, {
+    method: "POST", headers: { ...serviceHeaders(), Prefer: "resolution=ignore-duplicates,return=representation" },
+    body: JSON.stringify(row),
+  });
+  if (!res.ok) throw new Error(`checkout_dropoffs answered ${res.status}`);
+  return ((await res.json()) as unknown[]).length > 0;
+}
+
 /** Early-bird keys issued so far, counted from member_keys (null when the count fails). */
 async function earlyBirdSold(): Promise<number | null> {
   const service = env("SUPABASE_SERVICE_ROLE_KEY");
@@ -142,7 +153,7 @@ async function capturePurchase(s: Session, sku: Sku): Promise<boolean> {
   }
 }
 
-export const liveDeps: Deps = {
-  orderRecorded, issueKey, storeClaim, sendEmail, earlyBirdSold, createIssue, capturePurchase, fulfillGosailClub,
+export const liveDeps: Deps & DropoffDeps = {
+  orderRecorded, issueKey, storeClaim, sendEmail, earlyBirdSold, createIssue, capturePurchase, fulfillGosailClub, storeDropoff,
   alertEmail: env("ALERT_EMAIL", "m17551076169@gmail.com"),
 };
