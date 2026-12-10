@@ -122,7 +122,7 @@ Important: No `star_velocity` column on `skills` — compute as `(stars - prev_s
 - ~20 other scheduled jobs (daily report, radar, README backfill, renamed repos, stale refresh, sub-skills, page checks, SEO scoreboard, analytics…). Each workflow's header comment explains its schedule and side effects — read it before changing the script it runs.
 
 ### Ops (`ops/`)
-Operational scripts and working docs that are not part of the site build: the new-term radar (`ops/radar/radar.py`, run by `radar-daily.yml` / `radar-source.yml`, mails via Resend and writes only `radar_leads`), analytics/GSC digests, monthly reports, outreach and SEO playbooks. `ops/SEO-README.md` says which SEO doc wins when they conflict. Many `ops/*-runs/` dirs are run artifacts, not code.
+Operational scripts that are not part of the site build: the new-term radar (`ops/radar/radar.py`, run by `radar-daily.yml` / `radar-source.yml`, mails via Resend and writes only `radar_leads`), analytics/GSC digests. Hand-written working docs (playbooks, plans, outreach, research notes, weekly reports) are not kept in this repo: they stay on the maintainer's machine, `.gitignore` blocks their paths, and nobody should `git add -f` them. Many `ops/*-runs/` dirs are run artifacts, not code.
 
 ### Migrations
 `supabase/migrations/NNN_description.sql`, numbered sequentially; take the next number. See Review Triggers / Hard Stops below.

@@ -75,3 +75,21 @@ ops/output/
 ops/crucible-sim-runs/
 .loopflow/memory/
 .DS_Store
+
+# ops/: scripts and data only. Hand-written docs stay on the maintainer's machine (2026-12-10).
+ops/*.md
+!ops/seo-scoreboard.md
+ops/*.html
+ops/drafts/
+ops/monthly/
+ops/research/**/*.md
+ops/research/**/*.txt
+ops/youtube/*.md
+ops/geo/*.md
+ops/geo/weekly/
+ops/geo/data/*.md
+ops/geo/panel/outreach-ready.md
+ops/edge-proxy/README.md
+ops/jev-review/README.md
+ops/posthog/README.md
+ops/workbuddy/README.md
