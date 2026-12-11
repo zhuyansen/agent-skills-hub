@@ -113,7 +113,7 @@ const EN = {
   flagged: (names, more) => `Flagged: ${names.map(esc).join(", ")}${more ? ` and ${more} more` : ""}.`,
   noneMatched: (rules) => `None of the ${rules} rules matched — no credential harvesting, no data exfiltration, no curl-pipe-shell installer.`,
   rulesLink: (rules) => `${rules} published rules`,
-  scanned: (link) => ` Scanned against ${link} built on the SlowMist agent-security taxonomy, refreshed every 8 hours.`,
+  scanned: (link) => ` Scanned against ${link} built on the SlowMist agent-security taxonomy. The scan reads the README, not the code.`,
   fullAudit: "Full audit &rarr;",
   // What the quality number means, shown next to it (backend/app/services/quality_analyzer.py).
   qualityNote: "The quality score combines nine heuristic checks of the repo and its README: completeness, clarity, specificity, examples, structure, agent readiness, step-by-step content, instruction quality and security notes. It rates how well the project explains itself to an agent, not the code.",
@@ -156,7 +156,7 @@ const ZH = {
   flagged: (names, more) => `命中：${names.map(esc).join("、")}${more ? `，另有 ${more} 项` : ""}。`,
   noneMatched: (rules) => `${rules} 条规则都没有命中：没有凭证窃取，没有数据外泄，没有 curl | sh 式安装。`,
   rulesLink: (rules) => `${rules} 条公开规则`,
-  scanned: (link) => `按慢雾（SlowMist）agent 安全分类法建立的 ${link}扫描，每 8 小时更新一次。`,
+  scanned: (link) => `按慢雾（SlowMist）agent 安全分类法建立的 ${link}扫描。只读 README，不读代码。`,
   fullAudit: "完整审计 &rarr;",
   qualityNote: "质量分综合九项启发式检查：完整度、清晰度、具体程度、示例、结构、对 agent 的友好度、分步内容、指令质量和安全提示。它衡量的是项目把自己讲清楚的程度，不是代码质量。",
   quickFacts: "基本信息",
