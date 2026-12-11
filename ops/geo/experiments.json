@@ -179,6 +179,38 @@
   {
    "date": "2026-12-09",
    "note": "外部新入链（不是实验，ASH 源文件 0 变更，check_frozen.py 不涉及）：getpptskills.com（Jason 的新站，PPT 技能目录，2026-10-05 注册，此前没有任何页面）2026-12-09 08:15 UTC 上线，sitemap 334 个网址。50 个页面链到冻结页 /best/ppt-presentation/：48 个技能页（用了 ASH 10 月实测数据的 24 个技能 × 中英文，锚文本「October's results side by side (Agent Skills Hub)」/「10 月那批的横向对比（Agent Skills Hub）」），另有 /about、/zh/about（锚文本「All results side by side (Agent Skills Hub)」/「全部实测结果对比（Agent Skills Hub）」），这两页还链 ASH 首页。链接都是 rel=\"noreferrer\"，没有 nofollow。读 /best/ppt-presentation/ 的 AI 引用、Google 点击和展示（含 12-15、01-01 复测）时，把 12-09 当作这批入链的起点。"
+  },
+  {
+   "date": "2026-12-03",
+   "note": "补记（12-10）：冻结页改动 3e2eacdb（#91「SEO & GEO P0」，[frozen-ok]，Jason 12-03 批准合并），部署运行 47128940167 于 15:08 UTC 完成。冻结源文件 8 个（generate-scenario-pages.mjs、scenario-cta.mjs、scenario-meta.mjs、scenario-keywords.json、scenario-zh.json、best-pages.css 和两个测试）。① 全部 /best/ 页（中英文）：技能卡片上方加一条 CTA 条，11 个安全类场景（含处理组 best-code-review、best-secret-detection，对照组 best-cli-tools）主按钮去 /ci-gate/、次按钮去 /analyzer/、文字链去 /pro/，其余场景主按钮去 /pro/、次按钮去 /analyzer/，链接带 ?from=best-<slug>，点击上报 best_pro_cta_click、best_cigate_cta_click、best_analyzer_cta_click（GA4 和 PostHog）；meta description 换成以实测第一名开头的写法（scenario-meta.mjs，不超过 155 字符）。处理组、对照组都改了，读数时算 /best/ 全体的变量。② 7 个场景的内容（scenario-keywords.json，其中 3 个也改了 scenario-zh.json）：skill-management-tools、seo-tools、refactoring 改 SERP 标题和描述；claude-video-skills、animation-skills 互加 see_also 链接；ppt-presentation（对照组）和 code-review（处理组）各加一条中英文 FAQ，问的正是引用面板那类问题（Codex 做 PPT 选哪个 skill、Claude Code 审 PR 用哪个 code review skill），所以这两道题的引用变化分不清是 GIGALinks 还是 P0 带来的，读数时单列。③ 非冻结页：全部 /skill/ 页的 title 和 meta description 改成审计结论开头（skillMeta.mjs、generate-skill-pages.mjs）。P0 的冻结基线在 ops/gsc/baselines/2026-11-26-p0-seo-geo-baseline.json。Jason 12-10 定：D+14 在 12-18 读，比 12-09～12-16 和 11-25～12-02（避开下面 12-05 到 12-08 的干扰窗口）；CTA 条的改版 2027-01-02 上线，在那之前不动 /best/。"
+  },
+  {
+   "date": "2026-12-04",
+   "note": "补记（12-10）：全站改动（不是实验，冻结源文件 0 变更，check_frozen.py 无违规）：b74b6c10（#112）和 e61fe6f0（#114），一起由部署运行 47263371786 于 04:33 UTC 上线。/skill/ 页 title 和 meta description 的规则再次改动（#112 起 /skill/ 标题上限 68 字符，见 skillMeta.mjs 的 SKILL_TITLE_MAX；#114 让静态页的 description 走 skillPageDescription）；站内链接统一带结尾斜杠，/compare/* 进发现链接，sitemap-top.xml 固定收录 Q1 头部技能。读 /skill/ 的 CTR 时注意：12-03 到 12-05 /skill/ 的 title、description 一共改了 5 次（#91、#112、#114、#119、#123），线上是 #119、#123 之后的写法，哪一次都不能单独归因。"
+  },
+  {
+   "date": "2026-12-04",
+   "note": "补记（12-10）：冻结页改动 e0e7bd1b「feat(best/document-parsing): the page opens with a PDF-to-Markdown test, Codex and Claude Code side by side」，没写 [frozen-ok]。部署运行 47257279093 于 03:33 UTC 完成。/best/document-parsing/（中英文）开头加 PDF 转 Markdown 实测（6 个自制 PDF、47 项检查、11 个工具加无工具对照，Codex 和 Claude Code 各跑一遍）；scenario-keywords.json、scenario-zh.json 只改了 document-parsing 一项，另加 49 个 noindex 证据页（frontend/public/best-runs/pdf/）。document-parsing 不在 GIGALinks 的处理组或对照组里。冻结页守卫当时报了失败（frozen-pages.yml 运行 47257279076）但没人处理；12-10 用 check_frozen.py 回放 3e2eacdb^..origin/main 查出。Jason 12-10 定：2027-01-02 前不再动 /best/（也不回滚），补记这条，读数时算作变量。"
+  },
+  {
+   "date": "2026-12-04",
+   "note": "补记（12-10）：冻结页改动 c968e503（#115「add Playwright MCP vs browser-use vs Stagehand table & PPT one-time team audit banner」），没写 [frozen-ok]。部署运行 47268562362 于 05:23 UTC 完成。改的两页都是对照组：① /best/ppt-presentation/ 的 CTA 条换成面向团队的写法，第一个按钮是一次性团队审计（data-cta=best_ppt_team_cta_click，去 /submit/?from=best-ppt-presentation#fasttrack；当时标 $49、Pro $39/yr，12-05 的价格修正改成 $19、$29/yr），见 scenario-cta.mjs；② /best/browser-automation/（中英文）加 Playwright MCP、browser-use、Stagehand 对比表（scenario-explainer.mjs；scenario-keywords.json、scenario-zh.json 只改了 browser-automation）。冻结页守卫当时报了失败（frozen-pages.yml 运行 47268562353）但没人处理；12-10 用 check_frozen.py 回放查出。Jason 12-10 定：2027-01-02 前不再动 /best/（也不回滚），补记这条，读数时算作变量。"
+  },
+  {
+   "date": "2026-12-05",
+   "note": "补记（12-10）：冻结页改动 8f13df35（#119，[frozen-ok]，提交说明写 user-approved），部署运行 47482839613 于 05:54 UTC 完成（在当天 429 停机之前）。① 新增场景页 /best/remotion-skills/（中英文），加进 visual-media 主题组（scenario-links.mjs；组里还有 ai-design、ppt-presentation、claude-video-skills、animation-skills、claude-motion-alternatives、image-generation、3d-mcp），组内各页的相关链接多一条指向它，比较链接多一条新页 /compare/openai-slides-vs-codex-ppt-skill/；其中 ppt-presentation、image-generation、3d-mcp 是对照组。② /best/claude-video-skills/ 首屏 see_also 变成两条（加 remotion-skills）。③ /best/ppt-presentation/（对照组）加 Codex PPT 对比表（OpenAI 官方 $slides、codex-ppt-skill、ppt-master、qybaihe/codex-ppt、nexu-io/codex-slides）和「PowerPoint skill for Codex」文案与 FAQ。④ /best/browser-automation/（对照组）设 serp_subject，scenario-title.mjs 去掉主题结尾的 vs，标题不再出现「vs Tools」。⑤ 非冻结页：/skill/ 的 meta description 去掉 git clone 网址，结尾改成「1-click install, security audit & alternatives.」；8 个高展示 /skill/ 页和 ZJU-REAL/Easel 加编辑点评卡和往上指向 /best/ 的链接。"
+  },
+  {
+   "date": "2026-12-05",
+   "note": "补记（12-10）：冻结页改动 8aa43884（#120，[frozen-ok]，提交说明写 user-approved）。它自己的部署被取消，由 d926e4c4 的部署运行 47485532027 于 06:18 UTC 带上线。/best/ai-reverse-engineering/ 和 /best/obsidian-second-brain/（对照组）首屏加中英文说明块（是什么、对比表、前 5 推荐），scenario-keywords.json 只改了这两项。非冻结页：/skill/ 网址不分大小写（为大小写不同的网址生成静态跳转页，SPA 查找也不分大小写）；7 个新晋仓库加编辑点评卡和指向 /best/ 的链接。"
+  },
+  {
+   "date": "2026-12-05",
+   "note": "补记（12-10）：冻结页改动 de11d51d（#123「fix(trust): game cheats never Safe, bought-looking popularity off Trending; MCP card, score and label fixes」，[frozen-ok]，提交说明写 owner-approved 的安全和标注修复），部署运行 47490234440 于 07:24 UTC 完成。冻结源文件 3 个：首页用的 FilterSidebar.tsx、SkillTable.tsx、HeroSection.tsx（首页上的数字不变）。按提交说明，/、/how-we-grade/、/analyzer/（都冻结）显示的内容变了：两条新检查（game_cheat_tool 永远不给 Safe，popularity_anomaly 只作标记）在 /analyzer/ 生效、在 /how-we-grade/ 写明，目录里 33 个 Safe 改成 Caution（都是游戏外挂）；首页推荐栏去掉这两类、已删除的仓库和批量上架；质量分档的标签和筛选改用同一张表。这三页正是 GIGALinks（gigalinks-agentskillshub）处理组三道品牌题的目标页（ops/geo/questions.json 的 target_url）：/ = brand-directory，/how-we-grade/ = brand-safe，/analyzer/ = brand-analyzer。所以这次改动只落在处理组一侧，读这三道题的引用变化时算作变量，不能全归给 GIGALinks。非冻结页：/skill/ 标题从「SAFE Audit (92/100)」改成「SAFE Audit, Score 92/100」。"
+  },
+  {
+   "date": "2026-12-08",
+   "note": "事故后续（不是实验，全站、所有实验共同受影响）：接 12-05「事故后续」那条。Google 搜索流量约在 12-08 22:30 UTC 恢复。PostHog 连接器当时用不了，时间按两份小时数据定：Search Console API 小时数据（dataState hourly_all，维度 hour）的展示数 12-08 21:00 UTC 9 → 22:00 488 → 23:00 819，之后和一周前同时段持平；GA4（property 485523739）google/organic 会话同几个小时 4 → 12 → 25。开始那一端也用同样的数据核过：12-05 21:00 UTC 展示 1,236 → 22:00 692 → 23:00 11，和 PostHog 的 22:40 UTC 一致。所以 Google 的过滤约 72 小时（12-05 约 22:30 到 12-08 约 22:30 UTC），恢复落在 Google 12 月垃圾内容更新的推送期内（12-08 08:29 到 12-09 12:45 UTC），原因仍未定；12 月核心更新到 12-10 仍只有预告。恢复后 36 小时（12-09 00:00 到 12-10 12:00 UTC）对一周前同时段：Search Console 点击 86%、展示 78%，GA4 Google 会话 89%。读数时：12-05 15:12 UTC（429 开始）到 12-08 约 22:30 UTC 不进任何比较；按天剔除时 Search Console（太平洋时间）剔 12-05～12-08，GA4（北京时间）剔 12-06～12-09（北京时间 12-09 的前 6.5 小时还在过滤期）。"
   }
  ]
 }
