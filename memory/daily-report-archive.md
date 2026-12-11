@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-11
+1. Misakago/langcore-live2d-studio — 🆕 用 WebGL2 在浏览器免 SDK 驱动 Live2D 角色，实现本地隐私面捕与智能体联动（1727★ 817.6/day）
+2. maobao-ai/banana3-25d-parallax — 🆕 拆解单张平面图为带自动补全的 3D 图层，生成 60fps 无变形 2.5D 视差视频（536★ 276.9/day）
+3. michaelheina/threejs-cinematic-skill-for-agents — 🆕 让编程智能体根据一张参考图，实时生成电影级 Three.js 3D 交互场景（248★ 35.3/day）
+4. alexanderchen/paper-terrain — 🆕 探索数百年历史地图的开源 3D 工具，附带基于公开数据构建的智能体技能（125★ 14.3/day）
+5. sleepy-zone/sleepy-character-lab — 🆕 管理本地角色卡与发型服饰动作资产库，为 DeepSeek Harness 快速渲染角色形象（101★ 10.1/day）
+6. dimensionalOS/dimos — 用自然语言指挥人形机器人与无人机，构建物理空间的多智能体协作系统（4815★ 6.2/day）
+7. itsflownium/mercury-hermes-rust-rewrite — 用原生 Rust 替代 Electron 运行 Hermes Agent，提供跨平台持久化记忆与可审查技能（107★ 5.8/day）
+8. maximilianfeix/plinkfx — 用代码合成 300 种 CC0 游戏音效并导出音频，内置零文件依赖的智能体技能（162★ 5.5/day）
+9. minorun365/minorun-blog-skill — 🆕 辅助 Claude Code 撰写结构化技术博客，将开发实践快速整理为可发布文章（62★ 5.2/day）
+10. heuv-technologies/graviola — 让智能体通过 MCP 与 API 检索候选人及联系数据，合规开展招聘与 B2B 外联（146★ 5.1/day）
+🎯 今日趋势：近期新锐工具正从纯文本对话走向 **立体视觉生成、角色音画创作与本地原生控制**，让智能体直接驱动交互场景与物理设备。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 164 个日期段，比对 1,616 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 79 条、去重后 74 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 29 个。**代码硬规则剔除**：raingracklegive/AI-Engineering-Workshop：刷星嫌疑：116★ 却 0 个 fork；MayorBurst81/TanStack-AI-Toolkit：刷星嫌疑：116★ 却 0 个 fork；bubugx/lumo：刷星嫌疑：135★ 却 0 个 fork；Yuchi-Wang02/ink-and-motion：刷星嫌疑：作者 3 粉、其余仓库最高 1★，50★ 只有 1 个 fork；2 个 security_grade 为 unsafe。**模型排除项**：①liebridunin1973/meshmuse（1429★ 312.6/day）：账号建于 2026-11-11、0 粉且名下仅此 1 个仓库，却在 4.6 天获 1433★、仅 21 个 fork，符合新号爆星的刷星特征。；②QuarkLocksmithDetect/AI-Engineering-Lab（120★ 57.9/day）：内容仅为 LLM 与 RAG 学习教程合集而非实用技能工具，且账号建于 2026-10-15、仅 1 粉、另一仓库 0★，121★ 仅 3 个 fork 且 0 issue。；③EH-bitcoin/true-story-video（135★ 44.4/day）：作者仅 1 粉、名下另一仓库仅 4★，本项目 156★ 下仅 6 个 fork 且 0 issue，缺乏足够真实使用痕迹。；④aslfkmaofmo/knfr（4771★ 19.2/day）：账号与仓库名为无意义随机字符，owner_type 与粉丝数等字段为空（null），且仅为清单搬运合集，描述空泛。；⑤Hazrat-Ali9/Agentic-Engineering（44★ 18.1/day）：描述堆砌大量 emoji 且仅为概念定义与笔记，非可用智能体工具，54★ 下 0 fork、0 issue。；⑥Path-of-Agents/pob4agents（404★ 13.9/day）：组织建于 2026-12-10、0 粉且名下仅此 1 个仓库，420★ 下 0 issue，符合新组织单仓爆星的刷星特征。；⑦cyChen2003/duopra（197★ 7.7/day）：分类为 uncategorized，描述仅为一句学术论文式空泛口号，未说明具体可执行的技能或工具功能。；⑧PROROBLOX43/roblox-devkit-ai（54★ 6.6/day）：作者仅 1 粉且其余 10 个仓库全为 0★，本项目 54★ 下仅 3 个 fork 且 0 issue，缺乏真实使用痕迹。。**轻红旗**（保留）：Misakago/langcore-live2d-studio：作者其余 31 个仓库最高仅 4★，但本项目有 257 个 fork、52 个 issue 及在线演示，具真实使用痕迹；michaelheina/threejs-cinematic-skill-for-agents：作者仅 1 粉且名下只有这 1 个仓库，但账号建于 2023 年、有个人网站演示及 30 个 fork 和 1 个 issue。🆕 判定＝created_at 距今 14 天内：langcore-live2d-studio（2.1 天）、banana3-25d-parallax（1.9 天）、threejs-cinematic-skill-for-agents（7.0 天）、paper-terrain（8.7 天）、sleepy-character-lab（10.0 天）、minorun-blog-skill（12.0 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-10
 1. browser-use/ui-harness — 🆕 连接 MCP 让智能体操控 Chrome 与 Mac 原生应用，完成跨软件桌面任务（82★ 44.1/day）
 2. chingswy/unrender — 🆕 将单张照片直接转为 Blender Python 代码，无需导入模型即可物理渲染（175★ 43.2/day）
