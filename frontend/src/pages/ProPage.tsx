@@ -397,12 +397,14 @@ export default function ProPage() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       <Helmet>
-        <title>Pro Search — Agent Skills Hub</title>
+        <title>Agent Skills Hub Pro: README Search, Export & API</title>
         <meta
           name="description"
-          content="Member-only deep search: full README-text search across the catalog's agent skills and MCP servers, 200 results per page, CSV/JSON export, API access."
+          content="README full-text search across agent skills and MCP servers: 200 results per search, CSV/JSON export, CLI and MCP access with one key. Basic search stays free."
         />
-        <meta name="robots" content="noindex" />
+        {/* Indexable from 2026-12-11 (noindex before): the page that sells Pro. Same title and
+            description as the static shell in generate-static-pages.mjs. */}
+        <link rel="canonical" href="https://agentskillshub.top/pro/" />
       </Helmet>
       <SiteHeader />
 
