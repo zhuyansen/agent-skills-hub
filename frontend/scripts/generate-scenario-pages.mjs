@@ -46,7 +46,7 @@ import { displayName } from "../src/lib/repoBrand.mjs";
 import {
   MODIFIED_PATH, declaredDateIn, fingerprint, loadLiveModified, nextModified,
 } from "./scenario-modified.mjs";
-import { scenarioCtaHtml } from "./scenario-cta.mjs";
+import { scenarioCtaHtml, EARLY_CTA_SLUGS } from "./scenario-cta.mjs";
 import { buildScenarioMetaDesc } from "./scenario-meta.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -946,7 +946,10 @@ ${methodLd(scenario, pageUrl, testedOn)}
         </div>` : ""}
       </div>
 
-      ${explainerHtml(scenario, skills, run)}
+      ${EARLY_CTA_SLUGS.has(scenario.slug) ? `<!-- Intent-matched conversion strip, right under the hero on this page (EARLY_CTA_SLUGS) -->
+      ${scenarioCtaHtml(scenario, { itemCount, safeN, flaggedN })}
+
+      ` : ""}${explainerHtml(scenario, skills, run)}
 
       ${focusAt("explainer", scenario, skills)}
 
@@ -961,8 +964,8 @@ ${methodLd(scenario, pageUrl, testedOn)}
 
       ${focusAt("caution", scenario, skills)}
 
-      <!-- Intent-matched conversion strip -->
-      ${scenarioCtaHtml(scenario, { itemCount, safeN, flaggedN })}
+      ${EARLY_CTA_SLUGS.has(scenario.slug) ? "" : `<!-- Intent-matched conversion strip -->
+      ${scenarioCtaHtml(scenario, { itemCount, safeN, flaggedN })}`}
 
       <!-- Skill Cards -->
       <section>

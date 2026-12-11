@@ -27,6 +27,14 @@ export const SECURITY_CI_SLUGS = new Set([
   "git-tools",
 ]);
 
+/**
+ * Pages whose strip sits right under the hero instead of above the Skill Cards.
+ * /best/ppt-presentation/ (2026-12-11, [frozen-ok], Jason): the strip sat 8,534px down a
+ * 16,044px page, below the test results and the method section, and its Fast-Track button
+ * had no click in the week after it went live (12-04 to 12-10).
+ */
+export const EARLY_CTA_SLUGS = new Set(["ppt-presentation"]);
+
 /** True when a /best/<slug>/ page maps to team security / PR governance intent. */
 export function isSecurityCiScenario(slug) {
   return SECURITY_CI_SLUGS.has(String(slug || "").trim());
