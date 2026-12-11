@@ -4380,5 +4380,19 @@
    "general": 0.25
   },
   "kind": "html"
+ },
+ {
+  "repo": "Julien339/pptx-builder-skill",
+  "stars": 5,
+  "description": "Claude Code skill: design decks in HTML, compile to real editable PowerPoint (python-pptx + Playwright).",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.95,
+   "html": 0.1,
+   "business": 0.65,
+   "convert": 0.06,
+   "general": 0.09
+  },
+  "kind": "pptx"
  }
 ]

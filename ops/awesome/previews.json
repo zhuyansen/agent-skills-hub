@@ -95,6 +95,14 @@
   "type": "image/png",
   "bytes": 187568
  },
+ "29Sandesh/antigravity-animated-shorts": {
+  "repo": "29Sandesh/antigravity-animated-shorts",
+  "url": "https://raw.githubusercontent.com/29Sandesh/antigravity-animated-shorts/HEAD/docs/demo/bridge-preview.gif",
+  "alt": "Preview of The Bridge That Fell for a Song 60s short (click to watch with sound)",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 8959151
+ },
  "2boysfromtown/hyperframes-motion": {
   "repo": "2boysfromtown/hyperframes-motion",
   "url": "https://raw.githubusercontent.com/2boysfromtown/hyperframes-motion/HEAD/media/cover.png",
@@ -1111,6 +1119,14 @@
   "type": "image/png",
   "bytes": 85710
  },
+ "F-DK/humanizer-de": {
+  "repo": "F-DK/humanizer-de",
+  "url": "https://raw.githubusercontent.com/F-DK/humanizer-de/HEAD/assets/humanizer-de-hero.png",
+  "alt": "humanizer-de – German AI text humanizer und deutscher Stil-Editor mit Evidence-G",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 1330351
+ },
  "Fagan1024/smart-video-editor": {
   "repo": "Fagan1024/smart-video-editor",
   "url": "https://raw.githubusercontent.com/Fagan1024/smart-video-editor/HEAD/docs/font-preview.png",
@@ -1695,6 +1711,14 @@
   "type": "image/png",
   "bytes": 1208601
  },
+ "Julien339/pptx-builder-skill": {
+  "repo": "Julien339/pptx-builder-skill",
+  "url": "https://raw.githubusercontent.com/Julien339/pptx-builder-skill/HEAD/docs/demo-title-slide.png",
+  "alt": "Title slide",
+  "score": 1.9,
+  "type": "image/png",
+  "bytes": 75788
+ },
  "JulienSnsnCode/anti-slop-fr": {
   "repo": "JulienSnsnCode/anti-slop-fr",
   "url": "https://raw.githubusercontent.com/JulienSnsnCode/anti-slop-fr/HEAD/assets/banner.png",
@@ -1982,6 +2006,14 @@
   "score": 5.0,
   "type": "image/gif",
   "bytes": 1432068
+ },
+ "Melvynx/video-agent-skills": {
+  "repo": "Melvynx/video-agent-skills",
+  "url": "https://raw.githubusercontent.com/Melvynx/video-agent-skills/HEAD/assets/default-render.png",
+  "alt": "The default edit: split screen, boards on paper, captions on the seam, comment C",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 1452354
  },
  "Meyt1n/web-to-editable-slides": {
   "repo": "Meyt1n/web-to-editable-slides",
@@ -2535,6 +2567,14 @@
   "type": "image/gif",
   "bytes": 9955068
  },
+ "Shipper-dot-now/conqueror-seo": {
+  "repo": "Shipper-dot-now/conqueror-seo",
+  "url": "https://raw.githubusercontent.com/Shipper-dot-now/conqueror-seo/HEAD/docs/images/hero-wow.gif",
+  "alt": "Illustrative demo with a fictional brand. Before: ChatGPT, Claude and Perplexity",
+  "score": 2.25,
+  "type": "image/gif",
+  "bytes": 616089
+ },
  "Show2Instruct/ifc-bonsai-mcp": {
   "repo": "Show2Instruct/ifc-bonsai-mcp",
   "url": "https://raw.githubusercontent.com/Show2Instruct/ifc-bonsai-mcp/HEAD/figs/workflow.png",
@@ -2918,6 +2958,14 @@
   "score": -2.7,
   "type": "image/png",
   "bytes": 119082
+ },
+ "XinYao-Labs/personal-os-wiki": {
+  "repo": "XinYao-Labs/personal-os-wiki",
+  "url": "https://raw.githubusercontent.com/XinYao-Labs/personal-os-wiki/HEAD/docs/assets/demo/personal-os-wiki-readme-demo.en.gif",
+  "alt": "Demo: Web capture becomes Personal Wiki knowledge, a Personal OS task, and a Tel",
+  "score": 3.6,
+  "type": "image/gif",
+  "bytes": 760490
  },
  "XliuXjianX/blender-production-skills": {
   "repo": "XliuXjianX/blender-production-skills",
@@ -6183,6 +6231,14 @@
   "type": "image/gif",
   "bytes": 5498799
  },
+ "kelano86/desktop-kit": {
+  "repo": "kelano86/desktop-kit",
+  "url": "https://raw.githubusercontent.com/kelano86/desktop-kit/HEAD/docs/demo.jpg",
+  "alt": "Four moments from the demo: Chrome loading a site, Claude Code at work, a DaVinc",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 229623
+ },
  "kenn-io/roborev": {
   "repo": "kenn-io/roborev",
   "url": "https://roborev.io/docs/assets/generated/web-ui.png",
@@ -6710,6 +6766,14 @@
   "score": -0.05,
   "type": "image/jpeg",
   "bytes": 46787
+ },
+ "maobao-ai/banana3-25d-parallax": {
+  "repo": "maobao-ai/banana3-25d-parallax",
+  "url": "https://raw.githubusercontent.com/maobao-ai/banana3-25d-parallax/HEAD/assets/showcase_promo.png",
+  "alt": "2.5D 宣传效果预览",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 1397612
  },
  "marcosnovo/unslop-design": {
   "repo": "marcosnovo/unslop-design",
@@ -8151,6 +8215,30 @@
   "type": "image/png",
   "bytes": 340208
  },
+ "soyenriquerocha/claude-seo-ai": {
+  "repo": "soyenriquerocha/claude-seo-ai",
+  "url": "https://raw.githubusercontent.com/soyenriquerocha/claude-seo-ai/main/assets/ai-citations.png",
+  "alt": "The Claude mascot beside a webpage being cited by pixel AI chat bubbles and robo",
+  "score": -0.4,
+  "type": "image/png",
+  "bytes": 681117
+ },
+ "soyenriquerocha/editor-pro-max": {
+  "repo": "soyenriquerocha/editor-pro-max",
+  "url": "https://raw.githubusercontent.com/soyenriquerocha/editor-pro-max/HEAD/assets/landing-hero-es.png",
+  "alt": "Editor Pro Max — Landing Page",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 63468
+ },
+ "soyenriquerocha/motion-architect": {
+  "repo": "soyenriquerocha/motion-architect",
+  "url": "https://raw.githubusercontent.com/soyenriquerocha/motion-architect/HEAD/docs/demo.gif",
+  "alt": "Demo renderizada con Motion Architect",
+  "score": 2.25,
+  "type": "image/gif",
+  "bytes": 2647575
+ },
  "spcaeo/toadstone": {
   "repo": "spcaeo/toadstone",
   "url": "https://raw.githubusercontent.com/spcaeo/toadstone/HEAD/assets/demo.gif",
@@ -8414,6 +8502,14 @@
   "score": -0.15,
   "type": "image/png",
   "bytes": 163366
+ },
+ "thatrebeccarae/claude-marketing": {
+  "repo": "thatrebeccarae/claude-marketing",
+  "url": "https://raw.githubusercontent.com/thatrebeccarae/claude-marketing/HEAD/assets/claude-marketing-hero.png",
+  "alt": "claude-marketing — The marketing experience layer for Claude Code",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 59087
  },
  "thePlannerIvan/planners-board": {
   "repo": "thePlannerIvan/planners-board",
@@ -9094,6 +9190,14 @@
   "score": -0.25,
   "type": "image/png",
   "bytes": 1686524
+ },
+ "yang0/handraw": {
+  "repo": "yang0/handraw",
+  "url": "https://raw.githubusercontent.com/yang0/handraw/HEAD/images/demo-4worlds-showcase.webp",
+  "alt": "Four wildly different Handraw worlds across FA-001, FE-001, FF-003, and FG-026",
+  "score": 1.65,
+  "type": "image/webp",
+  "bytes": 176570
  },
  "yashh1323/atelier-ui": {
   "repo": "yashh1323/atelier-ui",

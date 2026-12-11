@@ -4128,5 +4128,33 @@
    "mcp": 0.71
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "maobao-ai/banana3-25d-parallax",
+  "stars": 128,
+  "description": "Turn ONE flat image into a 60fps 2.5D parallax reel using Nano Banana 3 native RGBA layer decomposition — real 3D depth, auto-inpainted occlusions, zero AI morphing. (Antigravity Agent Skill)",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.8,
+   "open_models": 0.06,
+   "editing": 0.42,
+   "design": 0.05,
+   "mcp": 0.13
+  },
+  "kind": "nano_banana"
+ },
+ {
+  "repo": "yang0/handraw",
+  "stars": 5,
+  "description": "Handraw: 329 hand-drawn & visual styles, 187 layouts, and 36 monochrome palettes for AI image generation Skills",
+  "scores": {
+   "gpt_image": 0.09,
+   "nano_banana": 0.03,
+   "open_models": 0.08,
+   "editing": 0.02,
+   "design": 0.72,
+   "mcp": 0.43
+  },
+  "kind": "design"
  }
 ]

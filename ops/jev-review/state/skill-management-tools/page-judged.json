@@ -7185,5 +7185,42 @@
   "days": 264,
   "stars_per_day": 0.4128787878787879,
   "verdict": "admit"
+ },
+ {
+  "repo": "soyenriquerocha/skill-vault",
+  "name": "skill-vault",
+  "stars": 83,
+  "description": "Your personal skill library for Claude Code. Organize, analyze, and search skills with built-in security analysis. Zero dependencies — clone and go.",
+  "topics": [
+   "agent-skills",
+   "ai-agents",
+   "ai-tools",
+   "claude",
+   "claude-code",
+   "claude-code-skills",
+   "developer-tools",
+   "security-analysis",
+   "skill-management",
+   "skill-vault"
+  ],
+  "created": "2026-03-29",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 4864,
+  "names_model": false,
+  "on_subject": 0.96,
+  "is_software": 0.95,
+  "shows_result": 0.75,
+  "one_command_start": 0.72,
+  "specific_outcome": 0.84,
+  "complete_docs": 0.94,
+  "novel_angle": 0.54,
+  "shareable_output": 0.67,
+  "quality": 0.8125,
+  "tier": "高",
+  "hit_prior": 0.6533333333333333,
+  "days": 256,
+  "stars_per_day": 0.32421875,
+  "verdict": "admit"
  }
 ]

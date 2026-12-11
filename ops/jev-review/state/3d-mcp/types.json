@@ -3982,5 +3982,21 @@
    "gen3d": 0.09
   },
   "kind": "cad"
+ },
+ {
+  "repo": "chingswy/unrender",
+  "stars": 175,
+  "description": "Agent skill that turns a photo into Blender Python code, then renders it photorealistically in Cycles. No 3D reconstruction, no imported models: every mesh, material and light is code.",
+  "scores": {
+   "blender": 0.96,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.04,
+   "dcc": 0.03,
+   "web3d": 0.02,
+   "gen3d": 0.45
+  },
+  "kind": "blender"
  }
 ]

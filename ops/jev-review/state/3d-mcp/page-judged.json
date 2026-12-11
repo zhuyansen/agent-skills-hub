@@ -11046,5 +11046,31 @@
   "days": 2,
   "stars_per_day": 59.5,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "chingswy/unrender",
+  "name": "unrender",
+  "stars": 175,
+  "description": "Agent skill that turns a photo into Blender Python code, then renders it photorealistically in Cycles. No 3D reconstruction, no imported models: every mesh, material and light is code.",
+  "topics": [],
+  "created": "2026-12-06",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 6281,
+  "names_model": false,
+  "on_subject": 0.97,
+  "is_software": 0.98,
+  "shows_result": 0.79,
+  "one_command_start": 0.28,
+  "specific_outcome": 0.81,
+  "complete_docs": 0.93,
+  "novel_angle": 0.84,
+  "shareable_output": 0.87,
+  "quality": 0.7025,
+  "tier": "中",
+  "hit_prior": 0.8333333333333334,
+  "days": 5,
+  "stars_per_day": 35.0,
+  "verdict": "low_quality"
  }
 ]

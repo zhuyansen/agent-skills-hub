@@ -3534,5 +3534,18 @@
    "tooling": 0.84
   },
   "kind": "tooling"
+ },
+ {
+  "repo": "aiagentskit/claude-agents-library",
+  "stars": 761,
+  "description": "34 reusable agent prompts for Claude Code and Claude Chat, organized by role.",
+  "scores": {
+   "hooks": 0.06,
+   "subagents": 0.9,
+   "statusline": 0.02,
+   "collection": 0.88,
+   "tooling": 0.55
+  },
+  "kind": "subagents"
  }
 ]

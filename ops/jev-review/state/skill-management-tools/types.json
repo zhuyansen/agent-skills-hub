@@ -2966,5 +2966,19 @@
    "general": 0.09
   },
   "kind": "cli"
+ },
+ {
+  "repo": "soyenriquerocha/skill-vault",
+  "stars": 83,
+  "description": "Your personal skill library for Claude Code. Organize, analyze, and search skills with built-in security analysis. Zero dependencies — clone and go.",
+  "scores": {
+   "cli": 0.06,
+   "sync": 0.11,
+   "app": 0.12,
+   "registry": 0.35,
+   "team": 0.08,
+   "general": 0.1
+  },
+  "kind": "general"
  }
 ]

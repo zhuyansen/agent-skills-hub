@@ -5593,5 +5593,20 @@
    "general": 0.33
   },
   "kind": "devtool"
+ },
+ {
+  "repo": "ysu7120-lab/Jev-Agent-auto-Orchestration",
+  "stars": 11,
+  "description": "JAO - Jev Agent Auto-Orchestration: Korean-first intent routing standard and Claude Code plugin that decides where each request runs, on which model tier and at what effort",
+  "scores": {
+   "replica": 0.07,
+   "agent": 0.21,
+   "devtool": 0.97,
+   "sdk": 0.24,
+   "business": 0.14,
+   "consumer": 0.53,
+   "general": 0.18
+  },
+  "kind": "devtool"
  }
 ]

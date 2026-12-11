@@ -5358,5 +5358,69 @@
    "marketing": 0.06
   },
   "kind": "suite"
+ },
+ {
+  "repo": "thatrebeccarae/claude-marketing",
+  "stars": 238,
+  "description": "57 open-source Claude Code skills for marketers: scored Google Ads, Meta Ads, Klaviyo, GA4, Shopify, SEO and AEO/GEO audits. Agent Skills format; works with Cursor, Copilot, Gemini CLI.",
+  "scores": {
+   "suite": 0.35,
+   "audit": 0.14,
+   "research": 0.09,
+   "data_mcp": 0.03,
+   "geo": 0.2,
+   "content": 0.14,
+   "links": 0.04,
+   "marketing": 0.98
+  },
+  "kind": "marketing"
+ },
+ {
+  "repo": "soyenriquerocha/claude-seo-ai",
+  "stars": 90,
+  "description": "The SEO + AI-search (GEO/AEO) optimization toolkit for Claude Code — two-score audit + opt-in fixer. Built for 2026-2027.",
+  "scores": {
+   "suite": 0.37,
+   "audit": 0.76,
+   "research": 0.07,
+   "data_mcp": 0.08,
+   "geo": 0.82,
+   "content": 0.15,
+   "links": 0.03,
+   "marketing": 0.07
+  },
+  "kind": "geo"
+ },
+ {
+  "repo": "marcotmguerra/seo-br-skill",
+  "stars": 5,
+  "description": "Skill de SEO para sites brasileiros: auditoria, palavras-chave, SEO local, schema, texto em pt-BR e busca por IA",
+  "scores": {
+   "suite": 0.98,
+   "audit": 0.89,
+   "research": 0.18,
+   "data_mcp": 0.04,
+   "geo": 0.25,
+   "content": 0.2,
+   "links": 0.04,
+   "marketing": 0.04
+  },
+  "kind": "suite"
+ },
+ {
+  "repo": "Shipper-dot-now/conqueror-seo",
+  "stars": 5,
+  "description": "Open source Ahrefs+Semrush, Profound+Peec AI. SEO and AI citations in one toolkit, built for AI agents: MCP server, REST API and CLI.",
+  "scores": {
+   "suite": 0.69,
+   "audit": 0.24,
+   "research": 0.62,
+   "data_mcp": 0.97,
+   "geo": 0.54,
+   "content": 0.08,
+   "links": 0.17,
+   "marketing": 0.09
+  },
+  "kind": "data_mcp"
  }
 ]

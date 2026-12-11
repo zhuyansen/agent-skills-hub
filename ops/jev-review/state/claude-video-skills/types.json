@@ -12274,5 +12274,149 @@
    "general": 0.08
   },
   "kind": "shorts"
+ },
+ {
+  "repo": "soyenriquerocha/editor-pro-max",
+  "stars": 324,
+  "description": "AI-powered video editor by @soyenriquerocha — built with Remotion + Claude Code. Describe videos in natural language, get professional MP4s. 25 components, 9 templates, 7 skills.",
+  "scores": {
+   "promo": 0.53,
+   "explainer": 0.34,
+   "music": 0.12,
+   "motion": 0.25,
+   "shorts": 0.9,
+   "editing": 0.61,
+   "demo": 0.36,
+   "story": 0.12,
+   "avatar": 0.1,
+   "general": 0.59
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "Melvynx/video-agent-skills",
+  "stars": 278,
+  "description": "Free Claude Code skills to script, edit and publish your videos: Shorts, Reels, TikTok and YouTube. Own render engine, runs on your computer.",
+  "scores": {
+   "promo": 0.21,
+   "explainer": 0.45,
+   "music": 0.06,
+   "motion": 0.37,
+   "shorts": 0.91,
+   "editing": 0.92,
+   "demo": 0.4,
+   "story": 0.09,
+   "avatar": 0.06,
+   "general": 0.41
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "soyenriquerocha/video-editor-architect",
+  "stars": 82,
+  "description": "Clónalo, ábrelo en Claude Code y un agente te guía para entrenar tu propio estilo de edición de reels. Claude dirige, Remotion renderiza. macOS y Windows, ES/EN. Por @soyenriquerocha · tododeia.",
+  "scores": {
+   "promo": 0.55,
+   "explainer": 0.62,
+   "music": 0.06,
+   "motion": 0.09,
+   "shorts": 0.94,
+   "editing": 0.96,
+   "demo": 0.88,
+   "story": 0.06,
+   "avatar": 0.05,
+   "general": 0.05
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "soyenriquerocha/motion-architect",
+  "stars": 61,
+  "description": "Agente de motion graphics para Claude Code. Le das videos, imágenes y tu marca; él diseña, anima y renderiza en 9:16, 16:9, 1:1 y 4:5. Todo local.",
+  "scores": {
+   "promo": 0.74,
+   "explainer": 0.38,
+   "music": 0.14,
+   "motion": 0.71,
+   "shorts": 0.71,
+   "editing": 0.17,
+   "demo": 0.42,
+   "story": 0.23,
+   "avatar": 0.05,
+   "general": 0.18
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "kelano86/desktop-kit",
+  "stars": 8,
+  "description": "A Mac desktop rebuilt in Remotion: show apps being used in your videos without screen recording. A Claude Code skill.",
+  "scores": {
+   "promo": 0.37,
+   "explainer": 0.31,
+   "music": 0.04,
+   "motion": 0.54,
+   "shorts": 0.47,
+   "editing": 0.04,
+   "demo": 0.79,
+   "story": 0.18,
+   "avatar": 0.02,
+   "general": 0.11
+  },
+  "kind": "motion"
+ },
+ {
+  "repo": "jdjf39/video-creator-skills",
+  "stars": 7,
+  "description": "Claude Code skills for video editing and motion design: watch/listen to any video, reel editing, motion graphics",
+  "scores": {
+   "promo": 0.58,
+   "explainer": 0.3,
+   "music": 0.18,
+   "motion": 0.43,
+   "shorts": 0.89,
+   "editing": 0.79,
+   "demo": 0.24,
+   "story": 0.25,
+   "avatar": 0.16,
+   "general": 0.83
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "29Sandesh/antigravity-animated-shorts",
+  "stars": 5,
+  "description": "Antigravity skill for 2D-in-3D vertical animated story shorts using Three.js and Remotion",
+  "scores": {
+   "promo": 0.11,
+   "explainer": 0.4,
+   "music": 0.15,
+   "motion": 0.12,
+   "shorts": 0.77,
+   "editing": 0.04,
+   "demo": 0.54,
+   "story": 0.91,
+   "avatar": 0.04,
+   "general": 0.05
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "mrsanguo/animated-video-workflow",
+  "stars": 5,
+  "description": "Subject-aware Agent Skill for mixed live-action and animated video workflows.",
+  "scores": {
+   "promo": 0.13,
+   "explainer": 0.5,
+   "music": 0.07,
+   "motion": 0.08,
+   "shorts": 0.71,
+   "editing": 0.76,
+   "demo": 0.18,
+   "story": 0.17,
+   "avatar": 0.11,
+   "general": 0.1
+  },
+  "kind": "editing"
  }
 ]

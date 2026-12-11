@@ -4674,5 +4674,19 @@
    "rules": 0.69
   },
   "kind": "detector"
+ },
+ {
+  "repo": "F-DK/humanizer-de",
+  "stars": 5,
+  "description": "German AI Text Humanizer for Claude Code, Codex & Cowork. Audits 74 German AI-writing patterns using deterministic linters and evidence-safe rewrites, plus a Kontrollierte Sprache mode. No fact-bending, no bypassing tricks.",
+  "scores": {
+   "writing": 0.93,
+   "detector": 0.96,
+   "chinese": 0.01,
+   "code": 0.07,
+   "design": 0.06,
+   "rules": 0.68
+  },
+  "kind": "detector"
  }
 ]

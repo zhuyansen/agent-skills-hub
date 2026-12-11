@@ -3260,5 +3260,33 @@
    "review": 0.52
   },
   "kind": "review"
+ },
+ {
+  "repo": "e-fiuza/game-feel-ui",
+  "stars": 5,
+  "description": "Make frontends feel dynamic, fluid, and tactile using subtle Game Dev physics (Squash & Stretch, Hitstop, Coyote Time UX forgiveness & 0KB Web Audio). Agent skill for Claude Code, Cursor, Codex & Windsurf.",
+  "scores": {
+   "ui": 0.89,
+   "system": 0.73,
+   "tool_mcp": 0.04,
+   "to_code": 0.2,
+   "graphics": 0.08,
+   "review": 0.47
+  },
+  "kind": "ui"
+ },
+ {
+  "repo": "Jaksenc/icon-design",
+  "stars": 6,
+  "description": "One icon skill for Claude Code, Codex, and Cursor. Match your app's icons or draw crisp custom sets from scratch.",
+  "scores": {
+   "ui": 0.66,
+   "system": 0.3,
+   "tool_mcp": 0.05,
+   "to_code": 0.18,
+   "graphics": 0.91,
+   "review": 0.72
+  },
+  "kind": "graphics"
  }
 ]

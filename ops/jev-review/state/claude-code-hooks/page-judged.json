@@ -18235,5 +18235,37 @@
   "days": 320,
   "stars_per_day": 0.696875,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "aiagentskit/claude-agents-library",
+  "name": "claude-agents-library",
+  "stars": 761,
+  "description": "34 reusable agent prompts for Claude Code and Claude Chat, organized by role.",
+  "topics": [
+   "ai-agents",
+   "ai-assistant",
+   "claude-code",
+   "prompts-template",
+   "subagents"
+  ],
+  "created": "2026-01-13",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 10737,
+  "names_model": false,
+  "on_subject": 0.93,
+  "is_software": 0.86,
+  "shows_result": 0.15,
+  "one_command_start": 0.52,
+  "specific_outcome": 0.79,
+  "complete_docs": 0.77,
+  "novel_angle": 0.31,
+  "shareable_output": 0.59,
+  "quality": 0.5575,
+  "tier": "中",
+  "hit_prior": 0.35000000000000003,
+  "days": 331,
+  "stars_per_day": 2.299093655589124,
+  "verdict": "low_quality"
  }
 ]

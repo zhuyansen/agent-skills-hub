@@ -2749,7 +2749,9 @@
     "howardz27/poster-generator-skill",
     "ZSeven-W/h3-gpt-image-mv",
     "TTDiang2/TT_AutoManga",
-    "WanessaCelys/claude-google-flow"
+    "WanessaCelys/claude-google-flow",
+    "maobao-ai/banana3-25d-parallax",
+    "yang0/handraw"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2955,7 +2957,8 @@
     "tibormester/godot-agent-cli",
     "amirmushichge/unreal-home-wizard",
     "lurkar/just-add-z",
-    "craftlab-ai/forma-skill"
+    "craftlab-ai/forma-skill",
+    "chingswy/unrender"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -3243,7 +3246,8 @@
     "replicate/skills",
     "explorium-ai/gtm-skills",
     "jaechang-hits/SciAgent-Skills",
-    "LegalQuants/lq-skills"
+    "LegalQuants/lq-skills",
+    "Lifecycle-Innovations-Limited/claude-ops"
    ]
   },
   "related": [
@@ -4218,7 +4222,8 @@
     "dodo-labs-ai/apive",
     "0xTaoZ/brain-recall",
     "085410/loreferry",
-    "Endgame-Labs/cerebro"
+    "Endgame-Labs/cerebro",
+    "XinYao-Labs/personal-os-wiki"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -4247,7 +4252,8 @@
     "FlowElement-xinliuyuansu/m_flow",
     "Cashara-io/eunomia",
     "appleweiping/WEIPING_WIKI",
-    "appleweiping/VeriWiki"
+    "appleweiping/VeriWiki",
+    "ArihantDeva/heimdall"
    ]
   },
   "related": [
@@ -4595,7 +4601,8 @@
     "SoonIter/skills-package-manager",
     "soulsteads/soulsteads-agent-skillstore",
     "ilang-ai/autocode",
-    "sunix/diderot"
+    "sunix/diderot",
+    "soyenriquerocha/skill-vault"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -4612,7 +4619,8 @@
     "lingbol088-spec/auto-skill-installer",
     "The-Utopia-Studio/skills",
     "gofastskill/fastskill",
-    "robertoatila/jarvis-skill-registry"
+    "robertoatila/jarvis-skill-registry",
+    "Hainrixz/skill-vault"
    ]
   },
   "related": [
@@ -5559,7 +5567,8 @@
     "mahaonanStart/novel-anti-ai-polish",
     "YefimovNikita/writing-skills-ru",
     "FuzailFr/antigravity-essentials",
-    "Dr-Lay/nsfc-humanizer"
+    "Dr-Lay/nsfc-humanizer",
+    "F-DK/humanizer-de"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6112,7 +6121,11 @@
     "jalaalrd/creator-seo",
     "geofn-com/open-geo",
     "KylonAI/self-driving-seo",
-    "shaul1991/search-visibility"
+    "shaul1991/search-visibility",
+    "thatrebeccarae/claude-marketing",
+    "soyenriquerocha/claude-seo-ai",
+    "marcotmguerra/seo-br-skill",
+    "Shipper-dot-now/conqueror-seo"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6157,7 +6170,8 @@
     "alphaparkinc/genpark-seo-metadata-generator-skill",
     "mlsss333/seo-geo-kit",
     "seobeast-co/seobeast-audit",
-    "zainsaeeed/ai-website-system"
+    "zainsaeeed/ai-website-system",
+    "Hainrixz/claude-seo-ai"
    ]
   },
   "related": [
@@ -6655,7 +6669,9 @@
     "struqapp/struq-design",
     "howardz27/poster-generator-skill",
     "endlessYoung/gemini-frontend-design-pro",
-    "amirmushichge/brand-system-skill"
+    "amirmushichge/brand-system-skill",
+    "Jaksenc/icon-design",
+    "e-fiuza/game-feel-ui"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -7895,7 +7911,8 @@
     "LiGonghao3/jnu-academic-ppt-skill",
     "lzypython/paper-framework-ppt-skill",
     "romanticamaj/cinematic-deck",
-    "siddharthrath1999/pptx-native"
+    "siddharthrath1999/pptx-native",
+    "Julien339/pptx-builder-skill"
    ],
    "featured": [
     "openai/skills",
@@ -9525,7 +9542,8 @@
     "ysu7120-lab/Jev-Agent-auto-ocastration",
     "tupe12334/holstered",
     "JoasASantos/Raze",
-    "eyaltoledano/tokencrunch"
+    "eyaltoledano/tokencrunch",
+    "ysu7120-lab/Jev-Agent-auto-Orchestration"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -9544,7 +9562,8 @@
     "BingoWon/apple-rag-mcp",
     "Mushroom-Systems/lichen",
     "chuloontop4-code/jev-instance-review",
-    "Bodila51/grok-bot-jev"
+    "Bodila51/grok-bot-jev",
+    "ysu7120-lab/Jev-Agent-auto-ocastration"
    ]
   },
   "related": [
@@ -10333,7 +10352,15 @@
     "yihui-dev/skillry-skills",
     "Ahsuu27488/edit-recreator",
     "WanessaCelys/claude-google-flow",
-    "sravinp-art/Repo2Reels"
+    "sravinp-art/Repo2Reels",
+    "soyenriquerocha/editor-pro-max",
+    "Melvynx/video-agent-skills",
+    "soyenriquerocha/video-editor-architect",
+    "soyenriquerocha/motion-architect",
+    "kelano86/desktop-kit",
+    "jdjf39/video-creator-skills",
+    "29Sandesh/antigravity-animated-shorts",
+    "mrsanguo/animated-video-workflow"
    ],
    "sub_skills": [
     {
@@ -10390,7 +10417,10 @@
     "zz41354899/mografy",
     "aumpny/lemo-opuscar",
     "nxrskyaa/motionite",
-    "Win-Hao/music-mv"
+    "Win-Hao/music-mv",
+    "Hainrixz/editor-pro-max",
+    "Hainrixz/motion-architect",
+    "Hainrixz/video-editor-architect"
    ],
    "tag_matches": [],
    "required_keywords": [
@@ -11149,7 +11179,8 @@
     "liuyejinghong/Claude-workflow",
     "M4xSec/claude-code-token-counter",
     "dr-jun/claude-statusline",
-    "sdcenter0/usage-line"
+    "sdcenter0/usage-line",
+    "aiagentskit/claude-agents-library"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",
