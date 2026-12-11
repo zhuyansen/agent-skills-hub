@@ -666,6 +666,13 @@ async function main() {
   const browse = browseEntries();
   hubEntries.push(...browse);
   if (browse.length) console.log(`/browse/: ${browse.length} directory pages into sitemap-top.xml`);
+  // /pro/, the Pro offer page, indexable from 2026-12-11. Before that it was a noindex member-tool
+  // page, and URL Inspection still answered "URL is unknown to Google" on 2026-12-10.
+  hubEntries.push(`  <url>
+    <loc>${SITE}/pro/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>`);
 
   // 6b-bis. sitemap-top.xml: hub pages first, then skills with stars >= 500. The i18n wrapper
   // declares the xhtml namespace the scenario entries' hreflang links need.

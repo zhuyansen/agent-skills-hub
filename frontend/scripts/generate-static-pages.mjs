@@ -153,6 +153,33 @@ function submitBody() {
       <p><a href="${HOW_WE_GRADE_PATH}">How we grade</a> · <a href="/enterprise/">Enterprise: security audits, SBOM, compliance tags, private mirrors</a> · <a href="/">Browse the catalog</a></p>`;
 }
 
+/**
+ * /pro/, indexable from 2026-12-11 (a noindex member-tool shell since 2026-07-11): the offer, its
+ * price and how the key works, in the raw HTML. Every line matches what the page and the checkout
+ * do: the limits in ProPage.tsx, the billing and refund terms in ProUpgradeCard.tsx, the price in
+ * pricing.mjs.
+ */
+function proBody() {
+  return `<h1>Pro deep search</h1>
+      <p><strong>Agent Skills Hub Pro</strong> is full README-text search across the catalog's agent skills and MCP servers, not only their names and descriptions. Combine it with a category and a minimum security grade, get up to 200 results per search, and export them as CSV or JSON. Basic search on the site stays free.</p>
+      <p><strong>Price:</strong> ${esc(PRO_PRICE_TEXT.en)}. Billed yearly in USD via Stripe. Cancel anytime by email, with no further charges; full refund within 7 days if it's not for you; renewals stay at your joining price.</p>
+      <h2>What you get</h2>
+      <ul>
+        <li><strong>README full-text search</strong>, filtered by category (MCP server, Claude skill, Codex skill, agent tool, AI skill, LLM plugin) and by security grade.</li>
+        <li><strong>200 results per search</strong>, against 20 in the free trial.</li>
+        <li><strong>CSV and JSON export</strong> of every result list.</li>
+        <li><strong>CLI and MCP access</strong> with the same key: <code>npx @agentskillshub/cli search</code>, or add <code>@agentskillshub/mcp</code> to Claude Code and the agent runs the search itself.</li>
+        <li><strong>Pro Picks</strong>: members nominate and vote for skills, and the top 3 are reposted every week. Only SAFE-graded repos are eligible.</li>
+      </ul>
+      <h2>Try it first</h2>
+      <p>The trial needs no key: 3 free searches, up to 20 results each, without signing up. Sharing the page once adds 3 more.</p>
+      <h2>How the key works</h2>
+      <p>After checkout your key (it starts with <code>ash_pro_</code>) is shown on the confirmation page and emailed to you. Paste it into the key box on this page, where it stays in your browser. There is no account and no login.</p>
+      <h2>What the security grade means</h2>
+      <p>The grade filter uses the grades shown across the site: a rule-based scan of each README with ${RULE_COUNT} published rules. It reads the README, not the code. <a href="${HOW_WE_GRADE_PATH}">How we grade</a>.</p>
+      <p><a href="/">Browse the catalog</a> · <a href="/analyzer/">Free security check for any repo</a> · <a href="/enterprise/">Enterprise</a></p>`;
+}
+
 const SHELLS = [
   {
     path: "enterprise",
@@ -207,15 +234,18 @@ const SHELLS = [
       "Apply for the AgentSkillsHub Verified Creator badge. For serious Skill authors who want recognition, trending boost, and consulting matchmaking.",
     body: applyBody(ENTERPRISE),
   },
+  {
+    // The Pro offer page. Indexable from 2026-12-11 (Jason): it was a noindex member-tool shell
+    // from 2026-07-11, so Google never knew the page that sells Pro. ≤60-char title; the React
+    // page's Helmet matches.
+    path: "pro",
+    title: "Agent Skills Hub Pro: README Search, Export & API",
+    description:
+      "README full-text search across agent skills and MCP servers: 200 results per search, CSV/JSON export, CLI and MCP access with one key. Basic search stays free.",
+    body: proBody(),
+  },
   // Member (noindex) pages — shells only for a clean 200 on direct links; the
   // page itself carries robots=noindex so these don't enter the index.
-  {
-    path: "pro",
-    title: "Pro Deep Search — Agent Skills Hub",
-    description:
-      "Member-only deep search: full README-text search across the catalog's agent skills and MCP servers, 200 results per page, CSV/JSON export, and API access.",
-    noindex: true,
-  },
   {
     // Stripe's "after payment" redirect for Pro and CI Gate (?session_id=...). The page shows
     // the key the buyer just paid for; it must answer 200 on the first load from Stripe.
