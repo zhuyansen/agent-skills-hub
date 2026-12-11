@@ -262,10 +262,10 @@ ${related.length ? `
     <p style="font-size:12px;color:var(--subtle,#94a3b8);line-height:1.6;border-top:1px solid var(--border,#e2e8f0);padding-top:16px;margin-top:28px">
       This is AgentSkillsHub's free basic audit: an automated rule-based scan with <a href="${HOW_WE_GRADE_PATH}" style="color:var(--muted,#94a3b8)">${RULE_COUNT} published
       rules</a> built on SlowMist's agent-security taxonomy (credential theft, obfuscated payloads, privilege escalation, covert instructions to the agent, and more),
-      applied the same way to every open-source AI agent skill and MCP server we grade and refreshed every 8 hours. A ${g.label} grade is a scan
+      applied the same way to every open-source AI agent skill and MCP server we grade. It reads the README, not the code; stars and other repository data refresh every 8 hours, and every grade is redone when the rules change. A ${g.label} grade is a scan
       result, not a guarantee &mdash; deep 5-dimension audits (code &middot; credentials &middot; vendor &middot;
       supply-chain &middot; operational) are available for <a href="/enterprise/" style="color:var(--link,#4f46e5)">enterprise</a>.
-      ${skill.security_scanned_at ? `Audited: <time datetime="${skill.security_scanned_at}">${formatDate(skill.security_scanned_at)}</time>.` : ""}
+      ${skill.readme_fetched_at ? `README read: <time datetime="${skill.readme_fetched_at}">${formatDate(skill.readme_fetched_at)}</time>. ` : ""}${skill.security_scanned_at ? `Last checked: <time datetime="${skill.security_scanned_at}">${formatDate(skill.security_scanned_at)}</time>.` : ""}
     </p>
     ${browseFooter(["Every skill page, A–Z", "Every security audit, A–Z"], ";border-top:0;padding-top:0;margin-top:8px")}
   </div>
