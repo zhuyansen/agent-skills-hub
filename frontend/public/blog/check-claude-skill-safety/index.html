@@ -37,10 +37,38 @@
   "author": {"@type": "Person", "@id": "https://jasonzhu.ai/#person", "name": "Jason Zhu", "url": "https://jasonzhu.ai/en"},
   "publisher": {"@type": "Organization", "@id": "https://agentskillshub.top/#organization", "name": "Agent Skills Hub", "url": "https://agentskillshub.top/"},
   "datePublished": "2026-11-17",
-  "dateModified": "2026-11-17",
+  "dateModified": "2026-12-11",
   "description": "A 5-step pre-install check for Claude Skills and MCP servers, backed by November 2026 catalog data: 138,000+ of 276,000+ indexed skills carry rule-based security grades.",
   "mainEntityOfPage": "https://agentskillshub.top/blog/check-claude-skill-safety/",
+  "video": {"@id": "https://agentskillshub.top/blog/check-claude-skill-safety/#video"},
   "keywords": ["Claude Skills safety", "MCP server security", "pre-install check", "security grades", "skill scanner"]
+}
+  </script>
+  <!-- The embedded walkthrough video (evergreen episode 2). Same title, description, date and length as frontend/scripts/site-videos.json (sitemap-video.xml). -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "https://agentskillshub.top/blog/check-claude-skill-safety/#video",
+  "name": "How to Install Claude Code Skills Safely: 4 Checks Before Any SKILL.md Runs",
+  "description": "A study of 31,132 agent skills found 26.1% with a vulnerability. What I check before a Claude Code skill runs: the security grade, a free live scan, a throwaway install folder, and the scripts it ships.",
+  "thumbnailUrl": ["https://i.ytimg.com/vi/7u7BF2l1OyA/maxresdefault.jpg", "https://i.ytimg.com/vi/7u7BF2l1OyA/hqdefault.jpg"],
+  "uploadDate": "2026-12-10T23:01:27-08:00",
+  "duration": "PT6M40S",
+  "embedUrl": "https://www.youtube.com/embed/7u7BF2l1OyA",
+  "url": "https://www.youtube.com/watch?v=7u7BF2l1OyA",
+  "inLanguage": "en",
+  "author": {"@type": "Person", "@id": "https://jasonzhu.ai/#person", "name": "Jason Zhu"},
+  "hasPart": [
+    {"@type": "Clip", "name": "Are Claude Code Skills Safe? The Risk Inside a SKILL.md", "startOffset": 0, "endOffset": 72, "url": "https://www.youtube.com/watch?v=7u7BF2l1OyA"},
+    {"@type": "Clip", "name": "Check 1: The Security Grade on Agent Skills Hub", "startOffset": 72, "endOffset": 147, "url": "https://www.youtube.com/watch?v=7u7BF2l1OyA&t=72s"},
+    {"@type": "Clip", "name": "What a Security Grade Can't See", "startOffset": 147, "endOffset": 177, "url": "https://www.youtube.com/watch?v=7u7BF2l1OyA&t=147s"},
+    {"@type": "Clip", "name": "Check 2: Free Live Scan of Any GitHub Repo", "startOffset": 177, "endOffset": 195, "url": "https://www.youtube.com/watch?v=7u7BF2l1OyA&t=177s"},
+    {"@type": "Clip", "name": "Check 3: Install a Claude Code Skill in a Throwaway Folder", "startOffset": 195, "endOffset": 257, "url": "https://www.youtube.com/watch?v=7u7BF2l1OyA&t=195s"},
+    {"@type": "Clip", "name": "Check 4: Read the Scripts a Skill Ships", "startOffset": 257, "endOffset": 315, "url": "https://www.youtube.com/watch?v=7u7BF2l1OyA&t=257s"},
+    {"@type": "Clip", "name": "Bonus: Publish Skills at /.well-known/agent-skills/index.json", "startOffset": 315, "endOffset": 368, "url": "https://www.youtube.com/watch?v=7u7BF2l1OyA&t=315s"},
+    {"@type": "Clip", "name": "Submit Your Skill + Safe Install Checklist", "startOffset": 368, "endOffset": 400, "url": "https://www.youtube.com/watch?v=7u7BF2l1OyA&t=368s"}
+  ]
 }
   </script>
   <script type="application/ld+json">
@@ -188,6 +216,41 @@
       </blockquote>
 
       <p><strong>The short answer:</strong> before installing a Claude Skill, read its README for risky asks (credential access, shell commands, external uploads), check how established the repo is, and prefer a skill that carries a published security grade. <a href="https://agentskillshub.top/">Agent Skills Hub</a> indexes <strong>276,000+</strong> open-source agent skills, MCP servers and agent tools, and <strong>138,000+</strong> of them carry a rule-based security grade, including <strong>99% of skills over 100 stars</strong> and 99% over 1,000 stars (catalog data, November 2026, refreshed every 8 hours).</p>
+
+      <!-- Video (evergreen episode 2): a thumbnail that becomes the youtube-nocookie player on click, the same pattern as
+           the /best/ pages (scenario-video.mjs). No YouTube script loads until someone presses play. -->
+      <section aria-labelledby="video-heading" style="margin:28px 0">
+        <h2 id="video-heading">Video: 4 checks before any SKILL.md runs (6:40)</h2>
+        <p>A study of 31,132 agent skills found 26.1% with a vulnerability. The video walks through the checks I run before a Claude Code skill runs: the security grade, a free live scan, a throwaway install folder, and the scripts it ships.</p>
+        <a href="https://www.youtube.com/watch?v=7u7BF2l1OyA" data-video-id="7u7BF2l1OyA" aria-label="How to Install Claude Code Skills Safely: 4 Checks Before Any SKILL.md Runs" target="_blank" rel="noopener" style="position:relative;display:block;max-width:640px;border-radius:10px;overflow:hidden">
+          <img src="https://i.ytimg.com/vi/7u7BF2l1OyA/maxresdefault.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="How to Install Claude Code Skills Safely: 4 Checks Before Any SKILL.md Runs" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block">
+          <span aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span style="width:68px;height:48px;border-radius:12px;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center"><span style="border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px"></span></span></span>
+        </a>
+        <ol style="margin:12px 0 0;padding-left:0;list-style:none;font-size:14px;line-height:1.9">
+          <li><a href="https://www.youtube.com/watch?v=7u7BF2l1OyA" target="_blank" rel="noopener"><code>0:00</code> Are Claude Code Skills Safe? The Risk Inside a SKILL.md</a></li>
+          <li><a href="https://www.youtube.com/watch?v=7u7BF2l1OyA&amp;t=72s" target="_blank" rel="noopener"><code>1:12</code> Check 1: The Security Grade on Agent Skills Hub</a></li>
+          <li><a href="https://www.youtube.com/watch?v=7u7BF2l1OyA&amp;t=147s" target="_blank" rel="noopener"><code>2:27</code> What a Security Grade Can't See</a></li>
+          <li><a href="https://www.youtube.com/watch?v=7u7BF2l1OyA&amp;t=177s" target="_blank" rel="noopener"><code>2:57</code> Check 2: Free Live Scan of Any GitHub Repo</a></li>
+          <li><a href="https://www.youtube.com/watch?v=7u7BF2l1OyA&amp;t=195s" target="_blank" rel="noopener"><code>3:15</code> Check 3: Install a Claude Code Skill in a Throwaway Folder</a></li>
+          <li><a href="https://www.youtube.com/watch?v=7u7BF2l1OyA&amp;t=257s" target="_blank" rel="noopener"><code>4:17</code> Check 4: Read the Scripts a Skill Ships</a></li>
+          <li><a href="https://www.youtube.com/watch?v=7u7BF2l1OyA&amp;t=315s" target="_blank" rel="noopener"><code>5:15</code> Bonus: Publish Skills at /.well-known/agent-skills/index.json</a></li>
+          <li><a href="https://www.youtube.com/watch?v=7u7BF2l1OyA&amp;t=368s" target="_blank" rel="noopener"><code>6:08</code> Submit Your Skill + Safe Install Checklist</a></li>
+        </ol>
+      </section>
+      <script>
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest("a[data-video-id]");
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.videoId + "?autoplay=1&rel=0";
+        f.title = a.getAttribute("aria-label");
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.setAttribute("allowfullscreen", "");
+        f.style.cssText = "width:100%;max-width:640px;aspect-ratio:16/9;border:0;border-radius:10px;display:block";
+        a.replaceWith(f);
+      });
+      </script>
 
       <h2>What the data shows</h2>
 
