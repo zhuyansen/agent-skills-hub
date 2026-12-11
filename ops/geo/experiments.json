@@ -206,7 +206,7 @@
   },
   {
    "date": "2026-12-05",
-   "note": "补记（12-10）：冻结页改动 de11d51d（#123「fix(trust): game cheats never Safe, bought-looking popularity off Trending; MCP card, score and label fixes」，[frozen-ok]，提交说明写 owner-approved 的安全和标注修复），部署运行 47490234440 于 07:24 UTC 完成。冻结源文件 3 个：首页用的 FilterSidebar.tsx、SkillTable.tsx、HeroSection.tsx（首页上的数字不变）。按提交说明，/、/how-we-grade/、/analyzer/（都冻结）显示的内容变了：两条新检查（game_cheat_tool 永远不给 Safe，popularity_anomaly 只作标记）在 /analyzer/ 生效、在 /how-we-grade/ 写明，目录里 33 个 Safe 改成 Caution（都是游戏外挂）；首页推荐栏去掉这两类、已删除的仓库和批量上架；质量分档的标签和筛选改用同一张表。非冻结页：/skill/ 标题从「SAFE Audit (92/100)」改成「SAFE Audit, Score 92/100」。"
+   "note": "补记（12-10）：冻结页改动 de11d51d（#123「fix(trust): game cheats never Safe, bought-looking popularity off Trending; MCP card, score and label fixes」，[frozen-ok]，提交说明写 owner-approved 的安全和标注修复），部署运行 47490234440 于 07:24 UTC 完成。冻结源文件 3 个：首页用的 FilterSidebar.tsx、SkillTable.tsx、HeroSection.tsx（首页上的数字不变）。按提交说明，/、/how-we-grade/、/analyzer/（都冻结）显示的内容变了：两条新检查（game_cheat_tool 永远不给 Safe，popularity_anomaly 只作标记）在 /analyzer/ 生效、在 /how-we-grade/ 写明，目录里 33 个 Safe 改成 Caution（都是游戏外挂）；首页推荐栏去掉这两类、已删除的仓库和批量上架；质量分档的标签和筛选改用同一张表。这三页正是 GIGALinks（gigalinks-agentskillshub）处理组三道品牌题的目标页（ops/geo/questions.json 的 target_url）：/ = brand-directory，/how-we-grade/ = brand-safe，/analyzer/ = brand-analyzer。所以这次改动只落在处理组一侧，读这三道题的引用变化时算作变量，不能全归给 GIGALinks。非冻结页：/skill/ 标题从「SAFE Audit (92/100)」改成「SAFE Audit, Score 92/100」。"
   },
   {
    "date": "2026-12-08",
