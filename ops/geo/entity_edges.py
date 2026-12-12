@@ -114,7 +114,8 @@ RETIRED_SAME_AS = frozenset({
 })
 
 # The Person's sameAs on jasonzhu.ai from 2027-01-02 (2026-11-25 list plus yansenzhu.cv and the Companies House
-# appointment, Jason 2026-12-08); used only when that page cannot be read.
+# appointment, Jason 2026-12-08, plus the Google Knowledge Panel link by kgmid, Jason 2026-12-12); used only when that
+# page cannot be read.
 FALLBACK_PROFILES = frozenset({
     "https://orcid.org/0009-0000-2894-6285",
     "https://scholar.google.com/citations?user=AlP5JacAAAAJ",
@@ -130,6 +131,7 @@ FALLBACK_PROFILES = frozenset({
     "https://www.youtube.com/@JasonZhuGoSail",
     "https://www.douyin.com/user/MS4wLjABAAAABDQoQfOA67afaoRQ4u79rww04pMm4OoHwwyzJvPWS9E",
     "https://www.xiaohongshu.com/user/profile/5bffc7d70000000008003b90",
+    "https://www.google.com/search?kgmid=/g/11_1x5y0my",
 })
 
 PAGES_SRC = "frontend/index.html（首页）、frontend/scripts/generate-static-pages.mjs（/about/、/ai-info/）、frontend/public/contact/index.html"

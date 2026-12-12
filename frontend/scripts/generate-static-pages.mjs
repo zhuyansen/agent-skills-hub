@@ -401,7 +401,8 @@ const aboutHtml = `<!doctype html>
           "https://find-and-update.company-information.service.gov.uk/officers/s7YBHm6WTDiJsxEtqvgOZvZRpSM/appointments",
           "https://www.youtube.com/@JasonZhuGoSail",
           "https://www.douyin.com/user/MS4wLjABAAAABDQoQfOA67afaoRQ4u79rww04pMm4OoHwwyzJvPWS9E",
-          "https://www.xiaohongshu.com/user/profile/5bffc7d70000000008003b90"
+          "https://www.xiaohongshu.com/user/profile/5bffc7d70000000008003b90",
+          "https://www.google.com/search?kgmid=/g/11_1x5y0my"
         ],
         "jobTitle": "Founder of Agent Skills Hub and GoSailGlobal LLC"
       },
