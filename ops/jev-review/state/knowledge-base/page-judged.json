@@ -44049,5 +44049,43 @@
   "days": 14,
   "stars_per_day": 3.7857142857142856,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "fynnfluegge/rocketnotes",
+  "name": "rocketnotes",
+  "stars": 1499,
+  "description": "✨ AI-powered markdown editor - leverage LLMs with your documents - 100% local or in the cloud",
+  "topics": [
+   "anthropic",
+   "aws",
+   "gpt",
+   "huggingface",
+   "langchain",
+   "llm",
+   "markdown",
+   "notes-app",
+   "openai",
+   "serverless",
+   "zettelkasten"
+  ],
+  "created": "2021-11-07",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 8221,
+  "names_model": false,
+  "on_subject": 0.91,
+  "is_software": 0.98,
+  "shows_result": 0.37,
+  "one_command_start": 0.25,
+  "specific_outcome": 0.44,
+  "complete_docs": 0.23,
+  "novel_angle": 0.5,
+  "shareable_output": 0.73,
+  "quality": 0.3225,
+  "tier": "低",
+  "hit_prior": 0.5333333333333333,
+  "days": 1861,
+  "stars_per_day": 0.8054809242342826,
+  "verdict": "low_quality"
  }
 ]

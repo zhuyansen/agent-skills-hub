@@ -3288,5 +3288,19 @@
    "review": 0.72
   },
   "kind": "graphics"
+ },
+ {
+  "repo": "jpoindexter/design-md-extractor",
+  "stars": 75,
+  "description": "Extract a website's visual system — colors, type, spacing, components — into a DESIGN.md, design tokens, and AI-ready prompts. CLI + local GUI.",
+  "scores": {
+   "ui": 0.61,
+   "system": 0.93,
+   "tool_mcp": 0.08,
+   "to_code": 0.14,
+   "graphics": 0.09,
+   "review": 0.17
+  },
+  "kind": "system"
  }
 ]

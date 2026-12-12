@@ -3998,5 +3998,37 @@
    "gen3d": 0.45
   },
   "kind": "blender"
+ },
+ {
+  "repo": "liebridunin1973/meshmuse",
+  "stars": 1429,
+  "description": "AI assistant and MCP bridge for Blender: chat with a local or cloud model that builds objects, materials and lights in your scene, and let external AI clients connect.",
+  "scores": {
+   "blender": 0.98,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.04,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.51
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "michaelheina/threejs-cinematic-skill-for-agents",
+  "stars": 248,
+  "description": "Give an AI agent a picture, get a real-time cinematic three.js scene. An open skill for Claude, Codex and other coding agents + two full trailer examples: Last Autumn on Earth and Last Harbor.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.01,
+   "dcc": 0.02,
+   "web3d": 0.98,
+   "gen3d": 0.68
+  },
+  "kind": "web3d"
  }
 ]

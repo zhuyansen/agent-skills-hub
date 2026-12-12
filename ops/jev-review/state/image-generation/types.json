@@ -4156,5 +4156,61 @@
    "mcp": 0.43
   },
   "kind": "design"
+ },
+ {
+  "repo": "pkid9212/pixelbanana-skills",
+  "stars": 27,
+  "description": "Claude Code skills for exact-size pixel art and sprite sheets with Nano Banana (Gemini)",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.95,
+   "open_models": 0.03,
+   "editing": 0.04,
+   "design": 0.21,
+   "mcp": 0.08
+  },
+  "kind": "nano_banana"
+ },
+ {
+  "repo": "BlacksoilShi/banana-relight-card",
+  "stars": 23,
+  "description": "Single-image Gemini Nano Banana 3 2x2 G-Buffer -> naked-eye 3D POM parallax, physical GGX relighting & 360° holographic foil <relight-card> Web Component + Agent Skill.",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.78,
+   "open_models": 0.09,
+   "editing": 0.11,
+   "design": 0.05,
+   "mcp": 0.14
+  },
+  "kind": "nano_banana"
+ },
+ {
+  "repo": "celesteimnskirakira/paper-shadowbox",
+  "stars": 7,
+  "description": "Turn any landscape photo into an 8-layer 3D illuminated paper-cut shadowbox — open-source Agent Skill powered by Google Antigravity × Nano Banana 3",
+  "scores": {
+   "gpt_image": 0.04,
+   "nano_banana": 0.42,
+   "open_models": 0.12,
+   "editing": 0.17,
+   "design": 0.06,
+   "mcp": 0.11
+  },
+  "kind": "nano_banana"
+ },
+ {
+  "repo": "machina-exm/banana-studio",
+  "stars": 5,
+  "description": "Open-source Nano Banana 3 local studio, spatial canvas & node workflows, 165 FPS sprite game, layer studio, 4K 2.5D parallax site & 3 drop-in agent skills.",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.81,
+   "open_models": 0.06,
+   "editing": 0.22,
+   "design": 0.14,
+   "mcp": 0.22
+  },
+  "kind": "nano_banana"
  }
 ]

@@ -3547,5 +3547,18 @@
    "tooling": 0.55
   },
   "kind": "subagents"
+ },
+ {
+  "repo": "jcpsimmons/claude-eta-statusline",
+  "stars": 5,
+  "description": "Live ETA progress bar for long Claude Code tasks, in the status line",
+  "scores": {
+   "hooks": 0.37,
+   "subagents": 0.02,
+   "statusline": 0.9,
+   "collection": 0.1,
+   "tooling": 0.91
+  },
+  "kind": "tooling"
  }
 ]

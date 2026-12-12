@@ -2751,7 +2751,11 @@
     "TTDiang2/TT_AutoManga",
     "WanessaCelys/claude-google-flow",
     "maobao-ai/banana3-25d-parallax",
-    "yang0/handraw"
+    "yang0/handraw",
+    "pkid9212/pixelbanana-skills",
+    "BlacksoilShi/banana-relight-card",
+    "celesteimnskirakira/paper-shadowbox",
+    "machina-exm/banana-studio"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2958,7 +2962,9 @@
     "amirmushichge/unreal-home-wizard",
     "lurkar/just-add-z",
     "craftlab-ai/forma-skill",
-    "chingswy/unrender"
+    "chingswy/unrender",
+    "liebridunin1973/meshmuse",
+    "michaelheina/threejs-cinematic-skill-for-agents"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4223,7 +4229,9 @@
     "0xTaoZ/brain-recall",
     "085410/loreferry",
     "Endgame-Labs/cerebro",
-    "XinYao-Labs/personal-os-wiki"
+    "XinYao-Labs/personal-os-wiki",
+    "fynnfluegge/rocketnotes",
+    "JinghaoZhao/podlocal"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5568,7 +5576,8 @@
     "YefimovNikita/writing-skills-ru",
     "FuzailFr/antigravity-essentials",
     "Dr-Lay/nsfc-humanizer",
-    "F-DK/humanizer-de"
+    "F-DK/humanizer-de",
+    "vibeeval/deslop"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6125,7 +6134,9 @@
     "thatrebeccarae/claude-marketing",
     "soyenriquerocha/claude-seo-ai",
     "marcotmguerra/seo-br-skill",
-    "Shipper-dot-now/conqueror-seo"
+    "Shipper-dot-now/conqueror-seo",
+    "abdelkareemkobo/seo_otter",
+    "NicoSKOOL/seo-content-writer"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6671,7 +6682,8 @@
     "endlessYoung/gemini-frontend-design-pro",
     "amirmushichge/brand-system-skill",
     "Jaksenc/icon-design",
-    "e-fiuza/game-feel-ui"
+    "e-fiuza/game-feel-ui",
+    "jpoindexter/design-md-extractor"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -10360,7 +10372,9 @@
     "kelano86/desktop-kit",
     "jdjf39/video-creator-skills",
     "29Sandesh/antigravity-animated-shorts",
-    "mrsanguo/animated-video-workflow"
+    "mrsanguo/animated-video-workflow",
+    "EH-bitcoin/true-story-video",
+    "thedes13/pixel-brand-video"
    ],
    "sub_skills": [
     {
@@ -11180,7 +11194,8 @@
     "M4xSec/claude-code-token-counter",
     "dr-jun/claude-statusline",
     "sdcenter0/usage-line",
-    "aiagentskit/claude-agents-library"
+    "aiagentskit/claude-agents-library",
+    "jcpsimmons/claude-eta-statusline"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",

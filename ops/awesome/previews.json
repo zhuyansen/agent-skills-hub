@@ -1039,6 +1039,14 @@
   "type": "image/jpeg",
   "bytes": 219072
  },
+ "EH-bitcoin/true-story-video": {
+  "repo": "EH-bitcoin/true-story-video",
+  "url": "https://raw.githubusercontent.com/EH-bitcoin/true-story-video/HEAD/docs/media/logbook.gif",
+  "alt": "Three frames from the Harvard Mark II logbook film. A handwritten 15:45 entry le",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 852023
+ },
  "EL4CTEO/blender-skills": {
   "repo": "EL4CTEO/blender-skills",
   "url": "https://raw.githubusercontent.com/EL4CTEO/blender-skills/HEAD/docs/comparison/media/preview.jpg",
@@ -1662,6 +1670,14 @@
   "score": -2.5,
   "type": "image/webp",
   "bytes": 196286
+ },
+ "JinghaoZhao/podlocal": {
+  "repo": "JinghaoZhao/podlocal",
+  "url": "https://raw.githubusercontent.com/JinghaoZhao/podlocal/HEAD/assets/social-preview.png",
+  "alt": "PodLocal — Open-Source AI-Native Local Podcast Client & Knowledge Base",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 512234
  },
  "JohnChow90/video-shotcraft": {
   "repo": "JohnChow90/video-shotcraft",
@@ -3071,6 +3087,14 @@
   "type": "image/webp",
   "bytes": 248954
  },
+ "abdelkareemkobo/seo_otter": {
+  "repo": "abdelkareemkobo/seo_otter",
+  "url": "https://raw.githubusercontent.com/abdelkareemkobo/seo_otter/HEAD/docs/assets/hero-banner.png",
+  "alt": "SEO Otter: Free open source SEO tool and local MCP engine for AI agents",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 655261
+ },
  "abhinavshrivastava950/Montara": {
   "repo": "abhinavshrivastava950/Montara",
   "url": "https://raw.githubusercontent.com/abhinavshrivastava950/Montara/HEAD/demos/previews/01-engine-matrix-preview.gif",
@@ -3886,6 +3910,14 @@
   "score": 4.35,
   "type": "image/gif",
   "bytes": 1417986
+ },
+ "celesteimnskirakira/paper-shadowbox": {
+  "repo": "celesteimnskirakira/paper-shadowbox",
+  "url": "https://raw.githubusercontent.com/celesteimnskirakira/paper-shadowbox/HEAD/assets/scenes/fuji/source-front.jpg",
+  "alt": "Mount Fuji 8-layer paper shadowbox",
+  "score": -0.1,
+  "type": "image/jpeg",
+  "bytes": 317701
  },
  "changemaner/design-taste-frontend": {
   "repo": "changemaner/design-taste-frontend",
@@ -5007,6 +5039,14 @@
   "type": "image/png",
   "bytes": 218230
  },
+ "fynnfluegge/rocketnotes": {
+  "repo": "fynnfluegge/rocketnotes",
+  "url": "https://github.com/user-attachments/assets/82041555-ba66-400e-a899-8f9c1bc70bcf",
+  "alt": "",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 71388
+ },
  "garycaogan/gary-pixel-diary": {
   "repo": "garycaogan/gary-pixel-diary",
   "url": "https://raw.githubusercontent.com/garycaogan/gary-pixel-diary/HEAD/docs/demo.jpg",
@@ -5999,6 +6039,14 @@
   "type": "image/png",
   "bytes": 977690
  },
+ "jcpsimmons/claude-eta-statusline": {
+  "repo": "jcpsimmons/claude-eta-statusline",
+  "url": "https://raw.githubusercontent.com/jcpsimmons/claude-eta-statusline/HEAD/docs/screenshot.png",
+  "alt": "Claude Code with the ETA progress bar in its status line",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 89107
+ },
  "jdilla1277/agentcad": {
   "repo": "jdilla1277/agentcad",
   "url": "https://img.youtube.com/vi/Zsn31-IilWM/maxresdefault.jpg",
@@ -6134,6 +6182,14 @@
   "score": -0.25,
   "type": "image/png",
   "bytes": 611303
+ },
+ "jpoindexter/design-md-extractor": {
+  "repo": "jpoindexter/design-md-extractor",
+  "url": "https://raw.githubusercontent.com/jpoindexter/design-md-extractor/HEAD/docs/images/demo.gif",
+  "alt": "Design MD Extractor — extracting a site's design system into tokens, exports, an",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 4791264
  },
  "jpooksy/remotion-claude-template": {
   "repo": "jpooksy/remotion-claude-template",
@@ -6559,6 +6615,14 @@
   "type": "image/gif",
   "bytes": 6152987
  },
+ "liebridunin1973/meshmuse": {
+  "repo": "liebridunin1973/meshmuse",
+  "url": "https://raw.githubusercontent.com/liebridunin1973/meshmuse/HEAD/docs/01-chat-in-viewport.png",
+  "alt": "Muse tab with a conversation next to a rendered desk scene",
+  "score": 1.6,
+  "type": "image/png",
+  "bytes": 838367
+ },
  "likaku/Mck-ppt-design-skill": {
   "repo": "likaku/Mck-ppt-design-skill",
   "url": "https://github.com/user-attachments/assets/3b25f071-8a81-48e3-a62b-9d9be9026f2e",
@@ -6694,6 +6758,14 @@
   "score": -0.25,
   "type": "image/png",
   "bytes": 265673
+ },
+ "machina-exm/banana-studio": {
+  "repo": "machina-exm/banana-studio",
+  "url": "https://raw.githubusercontent.com/machina-exm/banana-studio/HEAD/docs/screenshots/06-studio-workbench.png",
+  "alt": "Studio Workbench",
+  "score": -0.05,
+  "type": "image/png",
+  "bytes": 809361
  },
  "mackswendhell/motion-code": {
   "repo": "mackswendhell/motion-code",
@@ -6894,6 +6966,14 @@
   "score": -2.6,
   "type": "image/png",
   "bytes": 712264
+ },
+ "michaelheina/threejs-cinematic-skill-for-agents": {
+  "repo": "michaelheina/threejs-cinematic-skill-for-agents",
+  "url": "https://raw.githubusercontent.com/michaelheina/threejs-cinematic-skill-for-agents/HEAD/docs/images/last-harbor-reference-vs-frame.jpg",
+  "alt": "Reference image and the real-time frame",
+  "score": 1.9,
+  "type": "image/jpeg",
+  "bytes": 262763
  },
  "michaelrubloff/splat-walkthrough": {
   "repo": "michaelrubloff/splat-walkthrough",
@@ -7550,6 +7630,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 21034
+ },
+ "pkid9212/pixelbanana-skills": {
+  "repo": "pkid9212/pixelbanana-skills",
+  "url": "https://raw.githubusercontent.com/pkid9212/pixelbanana-skills/HEAD/docs/walk.gif",
+  "alt": "walk",
+  "score": 2.75,
+  "type": "image/gif",
+  "bytes": 17586
  },
  "playlikemen/roblox-reels-skill": {
   "repo": "playlikemen/roblox-reels-skill",
@@ -8518,6 +8606,14 @@
   "score": 2.35,
   "type": "image/gif",
   "bytes": 2561319
+ },
+ "thedes13/pixel-brand-video": {
+  "repo": "thedes13/pixel-brand-video",
+  "url": "https://img.youtube.com/vi/7YiMerqztfY/hqdefault.jpg",
+  "alt": "Sample video",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 19805
  },
  "theolundqvist/justshowme": {
   "repo": "theolundqvist/justshowme",

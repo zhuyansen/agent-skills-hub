@@ -4688,5 +4688,19 @@
    "rules": 0.68
   },
   "kind": "detector"
+ },
+ {
+  "repo": "vibeeval/deslop",
+  "stars": 6,
+  "description": "Two-pass AI text humanizer & anti-slop agent skill with 5 deterministic Python validation gates (facts, banned patterns, rhythm, drift/same-length, format lint). Built for Claude Code, Codex, Hermes, and Cursor.",
+  "scores": {
+   "writing": 0.92,
+   "detector": 0.87,
+   "chinese": 0.03,
+   "code": 0.14,
+   "design": 0.07,
+   "rules": 0.36
+  },
+  "kind": "writing"
  }
 ]

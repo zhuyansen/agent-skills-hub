@@ -5422,5 +5422,37 @@
    "marketing": 0.09
   },
   "kind": "data_mcp"
+ },
+ {
+  "repo": "abdelkareemkobo/seo_otter",
+  "stars": 11,
+  "description": "Free open source SEO tool and local MCP server for Google Search Console, Bing, AI Overviews, and website audits",
+  "scores": {
+   "suite": 0.55,
+   "audit": 0.81,
+   "research": 0.3,
+   "data_mcp": 0.97,
+   "geo": 0.71,
+   "content": 0.22,
+   "links": 0.05,
+   "marketing": 0.06
+  },
+  "kind": "data_mcp"
+ },
+ {
+  "repo": "NicoSKOOL/seo-content-writer",
+  "stars": 5,
+  "description": "Free Claude skill by AI Ranking: Posts that get cited, not AI slop.",
+  "scores": {
+   "suite": 0.08,
+   "audit": 0.06,
+   "research": 0.06,
+   "data_mcp": 0.02,
+   "geo": 0.81,
+   "content": 0.92,
+   "links": 0.04,
+   "marketing": 0.1
+  },
+  "kind": "content"
  }
 ]

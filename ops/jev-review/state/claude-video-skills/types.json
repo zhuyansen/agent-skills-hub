@@ -12418,5 +12418,41 @@
    "general": 0.1
   },
   "kind": "editing"
+ },
+ {
+  "repo": "EH-bitcoin/true-story-video",
+  "stars": 135,
+  "description": "An agent skill for turning primary sources into short documentaries. Includes a playable example and a local FFmpeg reviewer.",
+  "scores": {
+   "promo": 0.09,
+   "explainer": 0.83,
+   "music": 0.02,
+   "motion": 0.05,
+   "shorts": 0.12,
+   "editing": 0.68,
+   "demo": 0.23,
+   "story": 0.11,
+   "avatar": 0.05,
+   "general": 0.12
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "thedes13/pixel-brand-video",
+  "stars": 5,
+  "description": "A Claude Code Skill for creating 8-bit pixel-style brand videos — visuals, music, sound effects, and license documentation, all in one workflow.",
+  "scores": {
+   "promo": 0.93,
+   "explainer": 0.22,
+   "music": 0.26,
+   "motion": 0.43,
+   "shorts": 0.06,
+   "editing": 0.09,
+   "demo": 0.21,
+   "story": 0.09,
+   "avatar": 0.05,
+   "general": 0.04
+  },
+  "kind": "promo"
  }
 ]

@@ -5626,5 +5626,33 @@
    "personal": 0.74
   },
   "kind": "llm_wiki"
+ },
+ {
+  "repo": "fynnfluegge/rocketnotes",
+  "stars": 1499,
+  "description": "✨ AI-powered markdown editor - leverage LLMs with your documents - 100% local or in the cloud",
+  "scores": {
+   "llm_wiki": 0.26,
+   "rag_platform": 0.77,
+   "mcp": 0.28,
+   "docs_qa": 0.51,
+   "graph": 0.13,
+   "personal": 0.58
+  },
+  "kind": "rag_platform"
+ },
+ {
+  "repo": "JinghaoZhao/podlocal",
+  "stars": 5,
+  "description": "Open-source, local-first AI podcast client & knowledge base (macOS, Docker, iOS TestFlight) — 75× Apple Silicon MLX transcription, bilingual notes, Ask Your Library RAG & 11 PKM exports.",
+  "scores": {
+   "llm_wiki": 0.08,
+   "rag_platform": 0.35,
+   "mcp": 0.11,
+   "docs_qa": 0.6,
+   "graph": 0.13,
+   "personal": 0.32
+  },
+  "kind": "docs_qa"
  }
 ]

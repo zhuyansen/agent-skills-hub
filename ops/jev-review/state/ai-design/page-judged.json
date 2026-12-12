@@ -16147,5 +16147,42 @@
   "days": 120,
   "stars_per_day": 1.675,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "jpoindexter/design-md-extractor",
+  "name": "design-md-extractor",
+  "stars": 75,
+  "description": "Extract a website's visual system — colors, type, spacing, components — into a DESIGN.md, design tokens, and AI-ready prompts. CLI + local GUI.",
+  "topics": [
+   "agent-skills",
+   "ai",
+   "cli",
+   "css",
+   "design-system",
+   "design-to-code",
+   "design-tokens",
+   "playwright",
+   "typescript",
+   "web-scraping"
+  ],
+  "created": "2026-05-28",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 15337,
+  "names_model": false,
+  "on_subject": 0.87,
+  "is_software": 0.98,
+  "shows_result": 0.56,
+  "one_command_start": 0.11,
+  "specific_outcome": 0.95,
+  "complete_docs": 0.42,
+  "novel_angle": 0.67,
+  "shareable_output": 0.84,
+  "quality": 0.51,
+  "tier": "中",
+  "hit_prior": 0.6900000000000001,
+  "days": 198,
+  "stars_per_day": 0.3787878787878788,
+  "verdict": "low_quality"
  }
 ]
