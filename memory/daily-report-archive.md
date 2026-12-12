@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-12
+1. papapitufo/atlas — 🆕 将代码库结构与变更渲染为嵌套方框，助 Claude Code 快速理清全局（585★ 119.0/day）
+2. Jonnyhlkw/muse-xkit — 🆕 免登录读取 X 帖子评论与多语种热榜，无需 API Key 即可为智能体供数（268★ 114.6/day）
+3. EH-bitcoin/true-story-video — 🆕 将一手资料自动编排成纪录片短视频，内置本地 FFmpeg 画面审校流程（159★ 39.5/day）
+4. lonely-dance-lab/viral-topic-distill — 🆕 采集主流社媒爆款与热评，一键提炼有数据依据的创作选题（61★ 30.7/day）
+5. 3441293738/creatorhub — 打通 11 平台内容采集、AI 文案拆解与视频二创，本地完成矩阵群发（4952★ 30.5/day）
+6. future-agi/omega — 🆕 构建长周期运行且能自我进化的自主智能体及多 Agent 协作团队（46★ 20.0/day）
+7. NicolasCarrasco/trumanbox — 🆕 托管多个独立登录的隔离 Chromium 桌面，通过单个 MCP 接口供智能体调用（29★ 17.6/day）
+8. droidrun/mobilerun — 批量操控 Android/iOS 真机、模拟器与云手机群，通过 MCP 自动化移动任务（10259★ 16.9/day）
+9. PHUMWIWAT/3d-inflate — 🆕 把 PNG 图或生成模型转为低多边形游戏资产，一键导出 FiveM/GTA V 道具（74★ 13.3/day）
+10. murongg/cove — 🆕 隔离多套 Git worktree 并行运行编程智能体，并支持手机端实时同步（76★ 9.5/day）
+🎯 今日趋势：本期入选项目集中在**跨环境执行操控**与**垂直内容生产**两大方向，通过 MCP 或 Skill 形态让智能体直接接管桌面浏览器、手机集群、代码库和音视频工作流。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 165 个日期段，比对 1,626 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 94 条、去重后 88 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 26 个。**代码硬规则剔除**：droidrun/mobilerun-agents：名字或描述像破解 / 激活 / 外挂类诱饵；groovesheet/groovesheet-plugins：刷星嫌疑：175★ 却 0 个 fork；2 个 security_grade 为 unsafe。**模型排除项**：①liebridunin1973/meshmuse（1429★ 256.9/day）：账号建于 2026-11-11、0 粉丝且名下仅此 1 个仓库，建库 5.6 天即达 1435★，符合刷星特征；②Hazrat-Ali9/Agentic-Development（55★ 24.0/day）：55★ 却 0 fork 0 issue，描述堆砌大量 emoji 且内容空泛，名下多达 619 个仓库疑为批量模板账号；③watchingyourback1/ai-video-pricing-index（109★ 9.8/day）：账号建于 2026-12-01、名下 31 个仓库其余全 0★，且实时星数从 109★ 跌至 95★、描述堆砌多个模型名；④CatEacc/vps-xray-runbook（183★ 9.6/day）：内容为 Xray/VLESS 代理分流与自建翻墙订阅脚本，属于不应推荐的代理翻墙类工具。**轻红旗**（保留）：papapitufo/atlas：作者其余 4 个仓库仅 0–2★ 且无 issue，但账号建于 2013 年且有 44 个 fork；Jonnyhlkw/muse-xkit：账号建于 2026 年 10 月、仅 5 粉且其余仓库最高 7★，但已有 25 个 fork；EH-bitcoin/true-story-video：作者仅 1 粉、名下仅 2 仓且无 issue，但有 7 个 fork 和独立展示页；NicolasCarrasco/trumanbox：作者仅 3 粉、名下仅 2 仓且另 1 仓 0★，但为 2016 年老号且有个人站点和 2 个 fork；PHUMWIWAT/3d-inflate：作者仅 2 粉、其余 26 个仓库最高仅 1★ 且无 issue，但为 2021 年老号且有 5 个 fork。🆕 判定＝created_at 距今 14 天内：atlas（4.9 天）、muse-xkit（2.3 天）、true-story-video（4.0 天）、viral-topic-distill（2.0 天）、omega（2.3 天）、trumanbox（1.6 天）、3d-inflate（5.5 天）、cove（8.0 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-11
 1. Misakago/langcore-live2d-studio — 🆕 用 WebGL2 在浏览器免 SDK 驱动 Live2D 角色，实现本地隐私面捕与智能体联动（1727★ 817.6/day）
 2. maobao-ai/banana3-25d-parallax — 🆕 拆解单张平面图为带自动补全的 3D 图层，生成 60fps 无变形 2.5D 视差视频（536★ 276.9/day）
