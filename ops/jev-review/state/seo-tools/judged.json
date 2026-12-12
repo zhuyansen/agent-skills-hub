@@ -26157,5 +26157,39 @@
   "days": 168,
   "stars_per_day": 0.02976190476190476,
   "verdict": "off_topic"
+ },
+ {
+  "repo": "jakezward/seo-audit-skill",
+  "name": "seo-audit-skill",
+  "stars": 6,
+  "description": "Free SEO audit skill for Claude, Codex and Cursor: 480 checks, a designed report, spreadsheet and fix prompt",
+  "topics": [
+   "ai-agents",
+   "claude",
+   "claude-skills",
+   "google-search-console",
+   "mcp",
+   "seo",
+   "seo-audit"
+  ],
+  "created": "2026-12-11",
+  "pushed": "2026-12-11",
+  "source": "topic",
+  "readme_chars": 9223,
+  "names_model": false,
+  "on_subject": 0.98,
+  "is_software": 0.98,
+  "shows_result": 0.9,
+  "one_command_start": 0.46,
+  "specific_outcome": 0.94,
+  "complete_docs": 0.36,
+  "novel_angle": 0.62,
+  "shareable_output": 0.83,
+  "quality": 0.665,
+  "tier": "中",
+  "hit_prior": 0.7833333333333333,
+  "days": 1,
+  "stars_per_day": 6.0,
+  "verdict": "admit"
  }
 ]

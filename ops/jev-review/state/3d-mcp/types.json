@@ -4030,5 +4030,53 @@
    "gen3d": 0.68
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "PHUMWIWAT/3d-inflate",
+  "stars": 74,
+  "description": "AI agent skill (SKILL.md) that turns PNG images and procedural or AI-generated models into low-poly, game-ready FiveM / GTA V props: Blender + Sollumz export, animation, PBR materials and particle effects.",
+  "scores": {
+   "blender": 0.85,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.03,
+   "web3d": 0.02,
+   "gen3d": 0.7
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "Frequencyzenrecover/Rust-3D-CAD-MCP-Server",
+  "stars": 66,
+  "description": "Lightweight Rust 3D modeling CLI server built for AI coding assistants",
+  "scores": {
+   "blender": 0.04,
+   "unity": 0.04,
+   "godot": 0.04,
+   "unreal": 0.03,
+   "cad": 0.9,
+   "dcc": 0.04,
+   "web3d": 0.06,
+   "gen3d": 0.11
+  },
+  "kind": "cad"
+ },
+ {
+  "repo": "JasmyLab-JANCTION/janction-render",
+  "stars": 5,
+  "description": "Cloud GPU rendering for Blender scenes and 3D models (GLB/FBX/USD/STL) for AI agents: MCP server, HTTP API, CLI. Product shots, turntables, animations from Claude, ChatGPT, Codex, Cursor. Free to start (100 JPY with no card, 400 JPY more after saving a card), then 0.1 JPY per GPU-second.",
+  "scores": {
+   "blender": 0.94,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.04,
+   "gen3d": 0.05
+  },
+  "kind": "blender"
  }
 ]

@@ -2964,7 +2964,10 @@
     "craftlab-ai/forma-skill",
     "chingswy/unrender",
     "liebridunin1973/meshmuse",
-    "michaelheina/threejs-cinematic-skill-for-agents"
+    "michaelheina/threejs-cinematic-skill-for-agents",
+    "PHUMWIWAT/3d-inflate",
+    "Frequencyzenrecover/Rust-3D-CAD-MCP-Server",
+    "JasmyLab-JANCTION/janction-render"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4231,7 +4234,8 @@
     "Endgame-Labs/cerebro",
     "XinYao-Labs/personal-os-wiki",
     "fynnfluegge/rocketnotes",
-    "JinghaoZhao/podlocal"
+    "JinghaoZhao/podlocal",
+    "jinchenma94/jinchenma-knowledge-base"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5577,7 +5581,8 @@
     "FuzailFr/antigravity-essentials",
     "Dr-Lay/nsfc-humanizer",
     "F-DK/humanizer-de",
-    "vibeeval/deslop"
+    "vibeeval/deslop",
+    "pedrambuilds/linkedin-agent-skill"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6136,7 +6141,8 @@
     "marcotmguerra/seo-br-skill",
     "Shipper-dot-now/conqueror-seo",
     "abdelkareemkobo/seo_otter",
-    "NicoSKOOL/seo-content-writer"
+    "NicoSKOOL/seo-content-writer",
+    "jakezward/seo-audit-skill"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -10374,7 +10380,11 @@
     "29Sandesh/antigravity-animated-shorts",
     "mrsanguo/animated-video-workflow",
     "EH-bitcoin/true-story-video",
-    "thedes13/pixel-brand-video"
+    "thedes13/pixel-brand-video",
+    "satyaxbt/reel-skills",
+    "Phantom-Con-Artist/unparalleled-motion-design",
+    "basakozsoy/video-edit-shaders",
+    "kirasvg/cutctl"
    ],
    "sub_skills": [
     {

@@ -15766,5 +15766,31 @@
   "days": 128,
   "stars_per_day": 0.0390625,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "pedrambuilds/linkedin-agent-skill",
+  "name": "linkedin-agent-skill",
+  "stars": 10,
+  "description": "Eleven Claude skills that run your LinkedIn with you, plus the humanizer that strips AI tells and scores every draft. Nothing posts without your yes.",
+  "topics": [],
+  "created": "2026-12-11",
+  "pushed": "2026-12-11",
+  "source": "topic",
+  "readme_chars": 7647,
+  "names_model": false,
+  "on_subject": 0.52,
+  "is_software": 0.99,
+  "shows_result": 0.03,
+  "one_command_start": 0.67,
+  "specific_outcome": 0.9,
+  "complete_docs": 0.63,
+  "novel_angle": 0.61,
+  "shareable_output": 0.81,
+  "quality": 0.5575,
+  "tier": "中",
+  "hit_prior": 0.48333333333333334,
+  "days": 1,
+  "stars_per_day": 10.0,
+  "verdict": "admit"
  }
 ]

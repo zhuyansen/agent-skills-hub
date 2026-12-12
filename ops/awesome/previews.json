@@ -1647,6 +1647,14 @@
   "type": "image/png",
   "bytes": 215151
  },
+ "JasmyLab-JANCTION/janction-render": {
+  "repo": "JasmyLab-JANCTION/janction-render",
+  "url": "https://raw.githubusercontent.com/JasmyLab-JANCTION/janction-render/main/examples/one-command/turntable.gif",
+  "alt": "a 360-degree turntable of a bottle, rendered with one command",
+  "score": 2.8,
+  "type": "image/gif",
+  "bytes": 275724
+ },
  "JaySpiffy/GameAssetStudio": {
   "repo": "JaySpiffy/GameAssetStudio",
   "url": "https://raw.githubusercontent.com/JaySpiffy/GameAssetStudio/HEAD/docs/evidence/slice9b/moss_knight_walk_e.gif",
@@ -2287,6 +2295,14 @@
   "type": "image/gif",
   "bytes": 2780713
  },
+ "PHUMWIWAT/3d-inflate": {
+  "repo": "PHUMWIWAT/3d-inflate",
+  "url": "https://raw.githubusercontent.com/PHUMWIWAT/3d-inflate/HEAD/examples/glow_mushroom_log/preview/mushroom_boop.gif",
+  "alt": "Glowing mushroom log: soft squash and stretch",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 658251
+ },
  "PUSHINGSQUARES/pushing-creation": {
   "repo": "PUSHINGSQUARES/pushing-creation",
   "url": "https://raw.githubusercontent.com/PUSHINGSQUARES/pushing-creation/HEAD/docs/hero.png",
@@ -2310,6 +2326,14 @@
   "score": 2.9,
   "type": "image/gif",
   "bytes": 446644
+ },
+ "Phantom-Con-Artist/unparalleled-motion-design": {
+  "repo": "Phantom-Con-Artist/unparalleled-motion-design",
+  "url": "https://raw.githubusercontent.com/Phantom-Con-Artist/unparalleled-motion-design/media/sett-film.gif",
+  "alt": "The whole film, looping",
+  "score": 4.75,
+  "type": "image/gif",
+  "bytes": 5816235
  },
  "Phucanh-MRT/mrtkeyword": {
   "repo": "Phucanh-MRT/mrtkeyword",
@@ -3654,6 +3678,14 @@
   "score": 1.65,
   "type": "image/jpeg",
   "bytes": 103702
+ },
+ "basakozsoy/video-edit-shaders": {
+  "repo": "basakozsoy/video-edit-shaders",
+  "url": "https://raw.githubusercontent.com/basakozsoy/video-edit-shaders/HEAD/examples/six-video-edits.jpg",
+  "alt": "Six shader-rendered video edits",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 398329
  },
  "bassimeledath/manimate": {
   "repo": "bassimeledath/manimate",
@@ -5975,6 +6007,14 @@
   "type": "image/jpeg",
   "bytes": 320546
  },
+ "jakezward/seo-audit-skill": {
+  "repo": "jakezward/seo-audit-skill",
+  "url": "https://raw.githubusercontent.com/jakezward/seo-audit-skill/HEAD/docs/img/finding.png",
+  "alt": "A finding slide: feature pages send a noindex header, with the affected pages an",
+  "score": -0.2,
+  "type": "image/png",
+  "bytes": 148886
+ },
  "jakob-meyer/unaverage": {
   "repo": "jakob-meyer/unaverage",
   "url": "https://raw.githubusercontent.com/jakob-meyer/unaverage/HEAD/docs/images/readme-header-light.png",
@@ -6334,6 +6374,14 @@
   "score": 0.3,
   "type": "image/gif",
   "bytes": 6800910
+ },
+ "kirasvg/cutctl": {
+  "repo": "kirasvg/cutctl",
+  "url": "https://raw.githubusercontent.com/kirasvg/cutctl/HEAD/docs/demo.gif",
+  "alt": "An agent runs cutctl demo, the critic checks the render, a wrong edit comes back",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 1105181
  },
  "kiselas/every-slide-is-code": {
   "repo": "kiselas/every-slide-is-code",
@@ -8022,6 +8070,14 @@
   "score": 2.0,
   "type": "image/webp",
   "bytes": 4764642
+ },
+ "satyaxbt/reel-skills": {
+  "repo": "satyaxbt/reel-skills",
+  "url": "https://raw.githubusercontent.com/satyaxbt/reel-skills/HEAD/styles/data-and-charts/bar-race/thumb.jpg",
+  "alt": "Bar chart race",
+  "score": 1.95,
+  "type": "image/jpeg",
+  "bytes": 29746
  },
  "sayiyla/sayiyla-seo-ajan": {
   "repo": "sayiyla/sayiyla-seo-ajan",

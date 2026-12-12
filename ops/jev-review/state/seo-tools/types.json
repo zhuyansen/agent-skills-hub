@@ -5454,5 +5454,21 @@
    "marketing": 0.1
   },
   "kind": "content"
+ },
+ {
+  "repo": "jakezward/seo-audit-skill",
+  "stars": 6,
+  "description": "Free SEO audit skill for Claude, Codex and Cursor: 480 checks, a designed report, spreadsheet and fix prompt",
+  "scores": {
+   "suite": 0.6,
+   "audit": 0.95,
+   "research": 0.06,
+   "data_mcp": 0.08,
+   "geo": 0.17,
+   "content": 0.11,
+   "links": 0.04,
+   "marketing": 0.12
+  },
+  "kind": "audit"
  }
 ]

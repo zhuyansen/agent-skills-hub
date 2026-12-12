@@ -5654,5 +5654,19 @@
    "personal": 0.32
   },
   "kind": "docs_qa"
+ },
+ {
+  "repo": "jinchenma94/jinchenma-knowledge-base",
+  "stars": 61,
+  "description": "面向 AI Agent 的个人知识库底座：11 个 Skills、原件保护、来源追溯与飞书录音同步。",
+  "scores": {
+   "llm_wiki": 0.45,
+   "rag_platform": 0.12,
+   "mcp": 0.75,
+   "docs_qa": 0.61,
+   "graph": 0.1,
+   "personal": 0.5
+  },
+  "kind": "mcp"
  }
 ]

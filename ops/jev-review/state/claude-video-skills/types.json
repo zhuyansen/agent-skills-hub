@@ -12454,5 +12454,77 @@
    "general": 0.04
   },
   "kind": "promo"
+ },
+ {
+  "repo": "satyaxbt/reel-skills",
+  "stars": 29,
+  "description": "65 video looks for AI agents, each with a proof frame, plus nine showcase videos. Free and open.",
+  "scores": {
+   "promo": 0.14,
+   "explainer": 0.8,
+   "music": 0.03,
+   "motion": 0.48,
+   "shorts": 0.71,
+   "editing": 0.05,
+   "demo": 0.28,
+   "story": 0.29,
+   "avatar": 0.05,
+   "general": 0.8
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "Phantom-Con-Artist/unparalleled-motion-design",
+  "stars": 21,
+  "description": "Skills that make coding agents (Claude Code first) direct motion-graphics video, not slideshows: authentic brand kits, 2D/3D blends, joins that carry something, evidence-checked output.",
+  "scores": {
+   "promo": 0.92,
+   "explainer": 0.22,
+   "music": 0.09,
+   "motion": 0.71,
+   "shorts": 0.52,
+   "editing": 0.11,
+   "demo": 0.14,
+   "story": 0.37,
+   "avatar": 0.03,
+   "general": 0.56
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "basakozsoy/video-edit-shaders",
+  "stars": 5,
+  "description": "Edit video with GLSL fragment shaders only, an agent skill built on shader-skills and glsl-studies.",
+  "scores": {
+   "promo": 0.7,
+   "explainer": 0.58,
+   "music": 0.02,
+   "motion": 0.13,
+   "shorts": 0.08,
+   "editing": 0.51,
+   "demo": 0.93,
+   "story": 0.04,
+   "avatar": 0.03,
+   "general": 0.59
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "kirasvg/cutctl",
+  "stars": 5,
+  "description": "Local video editing engine and MCP server for AI agents. Renders the video itself, no editor app needed: guarded edits, byte-exact undo, automated QC, Resolve handoff",
+  "scores": {
+   "promo": 0.36,
+   "explainer": 0.34,
+   "music": 0.14,
+   "motion": 0.05,
+   "shorts": 0.6,
+   "editing": 0.98,
+   "demo": 0.58,
+   "story": 0.12,
+   "avatar": 0.04,
+   "general": 0.7
+  },
+  "kind": "general"
  }
 ]

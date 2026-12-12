@@ -4702,5 +4702,19 @@
    "rules": 0.36
   },
   "kind": "writing"
+ },
+ {
+  "repo": "pedrambuilds/linkedin-agent-skill",
+  "stars": 10,
+  "description": "Eleven Claude skills that run your LinkedIn with you, plus the humanizer that strips AI tells and scores every draft. Nothing posts without your yes.",
+  "scores": {
+   "writing": 0.85,
+   "detector": 0.91,
+   "chinese": 0.04,
+   "code": 0.12,
+   "design": 0.12,
+   "rules": 0.15
+  },
+  "kind": "detector"
  }
 ]

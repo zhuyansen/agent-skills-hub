@@ -38428,5 +38428,38 @@
   "days": 56,
   "stars_per_day": 0.14285714285714285,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "mateuszkardas/polish-law-lean",
+  "name": "polish-law-lean",
+  "stars": 28,
+  "description": "Agent pipeline (Savant, Snap, Jev, Qwen, Claude) that read all Polish statutes in force and found drafting defects; selected findings checked in Lean 4",
+  "topics": [
+   "lean4",
+   "legal-tech",
+   "llm-agents",
+   "long-context",
+   "poland"
+  ],
+  "created": "2026-12-11",
+  "pushed": "2026-12-11",
+  "source": "topic",
+  "readme_chars": 6799,
+  "names_model": false,
+  "uses_jev": 0.91,
+  "is_software": 0.74,
+  "reusable_tool": 0.82,
+  "one_command_start": 0.05,
+  "complete_docs": 0.07,
+  "shows_result": 0.81,
+  "specific_outcome": 0.97,
+  "novel_angle": 0.96,
+  "shareable_output": 0.9,
+  "quality": 0.47500000000000003,
+  "tier": "低",
+  "hit_prior": 0.89,
+  "days": 1,
+  "stars_per_day": 28.0,
+  "verdict": "low_quality"
  }
 ]
