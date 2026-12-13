@@ -4,6 +4,7 @@
  "0xtresser/cn-humanizer": "An Agent Skill that makes AI-generated content sound less AI-generated, for direct generation and English translation.",
  "10291124jcjc-dotcom/ancient-rap-battle": "Claude Code skill for creating AI historical-figure rap battle videos from one sentence (Suno + Midjourney + MiniMax H3 lip-sync).",
  "335234131/agent-browser-mcp": "An MCP service that lets an agent directly operate real Chrome, with page scanning, CDP, screenshots, and physical input.",
+ "3441293738/creatorhub": "Local-first 11-platform AI studio: monitoring, AI copy breakdown, video remix canvas, and multi-account publishing with fingerprint browsers and MCP.",
  "AI-XiaoDao/ai-browser-mcp": "Windows MCP browser automation: 334 tools, 0 failures/crashes; stdio for Cursor/Claude Code/Claude Desktop/Trae; Web Scraping; MIT.",
  "AIOPrivacy/AIOPrivacyBot": "A command-line-style Telegram bot that provides various features while protecting user privacy.",
  "AKRTR465/GPT-upscale-skills": "An image upscaling workflow skill based on GPT-6-astra and gpt-image-2.5",
