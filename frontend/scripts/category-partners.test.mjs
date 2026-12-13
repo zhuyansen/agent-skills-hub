@@ -16,14 +16,19 @@ describe("category-partners monetization helper", () => {
     assert.equal(resolveVertical({ slug: "code-review" }), "coding");
   });
 
-  it("renders sponsored rel attributes, explicit disclosure, and Featured Sponsor CTA", () => {
-    const html = categoryMonetizationHtml({ slug: "claude-video-skills", lang: "en" });
-    assert.ok(html.includes('rel="sponsored noopener noreferrer"'));
-    assert.ok(html.includes("HeyGen"));
-    assert.ok(html.includes("ElevenLabs"));
-    assert.ok(html.includes("/submit/#sponsor"));
-    assert.ok(html.includes("$149/mo"));
-    assert.ok(html.includes("Never affects grades"));
+  it("renders sponsored rel attributes and explicit disclosure, with no sponsor slot", () => {
+    for (const lang of ["en", "zh"]) {
+      const html = categoryMonetizationHtml({ slug: "claude-video-skills", lang });
+      assert.ok(html.includes('rel="sponsored noopener noreferrer"'));
+      assert.ok(html.includes("HeyGen"));
+      assert.ok(html.includes("ElevenLabs"));
+      // The $149/mo "Featured Category Slot" card was removed on 2026-12-13: no such product exists.
+      assert.ok(!html.includes("/submit/#sponsor"));
+      assert.ok(!html.includes("$149/mo"));
+      assert.ok(!html.includes("Featured Category Slot"));
+      assert.ok(!html.includes("类目 Featured 赞助位"));
+    }
+    assert.ok(categoryMonetizationHtml({ slug: "claude-video-skills", lang: "en" }).includes("Never affects grades"));
   });
 
   it("supports env-var affiliate override cleanly", () => {

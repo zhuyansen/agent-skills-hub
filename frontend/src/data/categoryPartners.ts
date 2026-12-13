@@ -30,19 +30,6 @@ export interface AffiliatePartner {
   verticals: PartnerVertical[];
 }
 
-export interface CategorySponsorSlot {
-  /** Paid category sponsor override (null = show self-serve "Sponsor this category" card). */
-  activeSponsor: {
-    name: string;
-    tagline: string;
-    taglineZh: string;
-    url: string;
-    badge: string;
-  } | null;
-  monthlyPrice: string;
-  ctaUrl: string;
-}
-
 const envUrl = (key: string, fallback: string): string => {
   const val = (import.meta.env as Record<string, string | undefined>)[key];
   return val && val.trim().startsWith("http") ? val.trim() : fallback;
@@ -204,12 +191,6 @@ export const AFFILIATE_PARTNERS: AffiliatePartner[] = [
     verticals: ["infra"],
   },
 ];
-
-export const CATEGORY_SPONSOR_SLOT: CategorySponsorSlot = {
-  activeSponsor: null,
-  monthlyPrice: "$149/mo",
-  ctaUrl: "/submit/#sponsor",
-};
 
 /**
  * Resolves the highest-relevance commercial vertical from a category slug,

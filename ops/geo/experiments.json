@@ -183,6 +183,10 @@
   {
    "date": "2026-12-11",
    "note": "冻结页改动（[frozen-ok]，Jason 12-11 同意）：分支 fix/ppt-cta-up-1211。/best/ppt-presentation/（GIGALinks 对照组）的意图转化条（Fast-Track Security Review ($19)、Pro Deep Search ($29/yr)、Scan Any Repo Free 三个按钮）从技能卡片列表（Top N）上方挪到首屏标题区正下方，中文版 /best/ppt-presentation/zh/ 跟着变；按钮文字、链接、data-cta 都没变，只换了位置（scenario-cta.mjs 的 EARLY_CTA_SLUGS）。原因：这条 12-04 上线后在页面 8,534px 处（页高 16,044px 的 53%），12-04～12-10 Fast-Track 按钮 0 点击；线上点击测试（统计请求拦截）确认埋点正常。挪后桌面 1440×900 下按钮在 733px（首屏内），手机 390×844 下在 1.6 屏处。其他 92 个 /best/ 页输出不变（两处模板表达式在别的页展开后和原文逐字相同；本地生成核对了 claude-video-skills、code-review 两页的位置）。读 /best/ppt-presentation/ 的 AI 引用、点击和展示（含 12-15、01-01 复测）时，把 12-11 起算作变量，和 12-09 起的 getpptskills.com 入链叠在一起。同日非冻结页（check_frozen.py 不涉及）：/pro/ 从 noindex 的会员工具页改成可收录的销售页并进 sitemap-top.xml（#148）；/audit/ 页脚写明「只读 README，不读代码」和 README 读取日期，技能页安全结论去掉「每 8 小时更新」（#149）。"
+  },
+  {
+   "date": "2026-12-13",
+   "note": "非冻结页改动（不是实验，没有对照组，check_frozen.py 不涉及；Jason 12-13 定「这张卡直接拿掉」）：分支 fix/remove-category-sponsor-card。所有 /skill/ 和 /category/ 页的「Recommended Stack & Partners」条去掉「Featured Category Slot · $149/mo · Book this slot →」赞助卡和条头的「Sponsor this category →」链接，只剩 3 张合作伙伴卡（React 版 CategoryMonetizationStrip.tsx，桌面从 4 列改 3 列；静态版 scripts/category-partners.mjs，只有 generate-skill-pages.mjs 用它），英文标注「Affiliate & Sponsor」改成「Affiliate」。原因：Stripe 里没有 $149/月 的类目赞助产品；12-08 网站接上赞助付款链接（VITE_STRIPE_SPONSOR_PAYMENT_LINK）后，React 版这张卡直接打开 $69/月 首页侧栏赞助的 Stripe 付款页，12-11 有 7 个付款页从它打开（只有 1 个确定是真人），24 小时后各来一封「结账没完成」提醒。读 /skill/、/category/ 页的点击、合作伙伴点击和赞助漏斗时，把 12-13 起算作变量。"
   }
  ]
 }
