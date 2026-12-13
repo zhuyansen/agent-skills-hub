@@ -183,6 +183,10 @@
   {
    "date": "2026-12-11",
    "note": "冻结页改动（[frozen-ok]，Jason 12-11 同意）：分支 fix/ppt-cta-up-1211。/best/ppt-presentation/（GIGALinks 对照组）的意图转化条（Fast-Track Security Review ($19)、Pro Deep Search ($29/yr)、Scan Any Repo Free 三个按钮）从技能卡片列表（Top N）上方挪到首屏标题区正下方，中文版 /best/ppt-presentation/zh/ 跟着变；按钮文字、链接、data-cta 都没变，只换了位置（scenario-cta.mjs 的 EARLY_CTA_SLUGS）。原因：这条 12-04 上线后在页面 8,534px 处（页高 16,044px 的 53%），12-04～12-10 Fast-Track 按钮 0 点击；线上点击测试（统计请求拦截）确认埋点正常。挪后桌面 1440×900 下按钮在 733px（首屏内），手机 390×844 下在 1.6 屏处。其他 92 个 /best/ 页输出不变（两处模板表达式在别的页展开后和原文逐字相同；本地生成核对了 claude-video-skills、code-review 两页的位置）。读 /best/ppt-presentation/ 的 AI 引用、点击和展示（含 12-15、01-01 复测）时，把 12-11 起算作变量，和 12-09 起的 getpptskills.com 入链叠在一起。同日非冻结页（check_frozen.py 不涉及）：/pro/ 从 noindex 的会员工具页改成可收录的销售页并进 sitemap-top.xml（#148）；/audit/ 页脚写明「只读 README，不读代码」和 README 读取日期，技能页安全结论去掉「每 8 小时更新」（#149）。"
+  },
+  {
+   "date": "2026-12-11",
+   "note": "视频（不是实验，没有对照组，不碰 GIGALinks 冻结页）：/blog/check-claude-skill-safety/ 加英文长青第 2 期 YouTube 视频（7u7BF2l1OyA，6:40，点击才加载 youtube-nocookie 播放器，和 /best/ 页 scenario-video.mjs 同一种写法）、VideoObject（8 个章节 Clip，作者 @id https://jasonzhu.ai/#person）、BlogPosting 加 video 引用，dateModified 改成 2026-12-11；新增 sitemap-video.xml（数据在 frontend/scripts/site-videos.json），挂进 sitemap.xml 索引。依据：《The Art of SEO》第 4 版第 12 章（视频与页面内容相关、关键时刻、VideoObject、视频 sitemap）。/best/ 页的视频等 2027-01-02 冻结结束再加。"
   }
  ]
 }

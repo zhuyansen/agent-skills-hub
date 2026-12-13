@@ -1,0 +1,12 @@
+[
+  {
+    "_note": "Evergreen episode 2 (~/出海/youtube-evergreen/ep2-safe-skills). The page's own VideoObject markup says the same title, description, upload date and length.",
+    "page": "/blog/check-claude-skill-safety/",
+    "added": "2026-12-11",
+    "id": "7u7BF2l1OyA",
+    "title": "How to Install Claude Code Skills Safely: 4 Checks Before Any SKILL.md Runs",
+    "description": "A study of 31,132 agent skills found 26.1% with a vulnerability. What I check before a Claude Code skill runs: the security grade, a free live scan, a throwaway install folder, and the scripts it ships.",
+    "uploadDate": "2026-12-10T23:01:27-08:00",
+    "durationSeconds": 400
+  }
+]

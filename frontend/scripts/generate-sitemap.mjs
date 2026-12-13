@@ -36,6 +36,7 @@ import { isFeaturedRepo } from "./featured-repos.mjs";
 import { isPinnedTopSkill } from "./pinned-top-skills.mjs";
 import { MIN_CATEGORY_INDEX } from "./shared-utils.mjs";
 import { withoutCloneCampaigns } from "./clone-campaigns.mjs";
+import { buildVideoSitemap } from "./sitemap-video.mjs";
 
 const SUPABASE_URL = "https://vknzzecmzsfmohglpfgm.supabase.co";
 const SUPABASE_ANON_KEY =
@@ -714,6 +715,15 @@ async function main() {
     : 0;
   if (auditCount > 0) {
     sitemapFiles.push("sitemap-audit.xml");
+  }
+
+  // sitemap-video.xml (2026-12-11): the pages that embed one of our YouTube videos, each with a
+  // <video:video> block. The list is site-videos.json; sitemap-video.mjs says why.
+  const siteVideos = JSON.parse(readFileSync(new URL("./site-videos.json", import.meta.url), "utf-8"));
+  if (siteVideos.length > 0) {
+    writeFileSync("dist/sitemap-video.xml", buildVideoSitemap(SITE, siteVideos));
+    sitemapFiles.push("sitemap-video.xml");
+    console.log(`sitemap-video.xml: ${siteVideos.length} URLs`);
   }
 
   // Each sub-sitemap is dated by its newest URL, read back from what was just written.
