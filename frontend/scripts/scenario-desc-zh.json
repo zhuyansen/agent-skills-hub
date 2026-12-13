@@ -4835,7 +4835,7 @@
  "snakyvine/codex-maintainer": "基于证据的问题分流、拉取请求审查和发布说明，面向 GitHub 维护者。CLI + GitHub Action。",
  "snarktank/ai-pr-review": "使用 Amp 或 Claude Code 提供 AI 代码审查的 GitHub Actions 工作流",
  "sneg55/agent-starter": "用于搭建适配 AI agent 的项目的 skill、模板和指南，基于 Anthropic 的 Claude Code 工程模式，并扩展了项目级自我改进循环。",
- "sno-ai/sno-station-skills": "Sno Station Skills：31 个 skill，协同 Claude Code 与 Codex，支持互审、配额交接、晨报、工单和会话学习；sno s…",
+ "sno-ai/agent-skills": "Sno Station Skills：31 个 skill，协同 Claude Code 与 Codex，支持互审、配额交接、晨报、工单和会话学习；sno s…",
  "socai-io/jev-social": "开源、本地优先的 Instagram、TikTok 和 LinkedIn 社交媒体研究 agent。Jev 编排只读步骤；socai CLI 捕获带引用的浏览…",
  "socai-io/socai": "理解社交平台的 agent",
  "social-media-skills/remotion-shorts-skill": "Remotion skill：Claude Code/Codex/Cursor/OpenClaw将主题/数据/日志生成动态短片，本地渲染。",
