@@ -1,6 +1,6 @@
 /**
  * Build-time static HTML generator for category-matched white-hat SaaS/AI
- * affiliate partners + Featured Category Sponsor CTA.
+ * affiliate partners.
  *
  * Mirrors `src/data/categoryPartners.ts` so static /skill/*, /category/*,
  * and (when unfrozen) /best/* pages carry zero-JS partner cards with strict
@@ -157,30 +157,14 @@ export function categoryMonetizationHtml({ slug = "", category = "", text = "", 
     )
     .join("");
 
-  const sponsorCard =
-    `<a href="/submit/#sponsor" style="display:block;padding:12px 14px;border:1px dashed var(--bp-border-accent,#6366f1);border-radius:10px;background:var(--bp-badge-purple-bg,#eef2ff);text-decoration:none;color:var(--bp-badge-purple-text,#1e1b4b)">` +
-    `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">` +
-    `<strong style="font-size:14px">${isZh ? "类目 Featured 赞助位" : "Featured Category Slot"}</strong>` +
-    `<span style="font-size:11px;padding:1px 6px;border-radius:4px;background:#4f46e5;color:#fff">$149/mo</span>` +
-    `</div>` +
-    `<div style="font-size:12px;color:var(--bp-badge-purple-text,#3730a3);opacity:0.9;line-height:1.45">${
-      isZh
-        ? "面向本类目高意图 AI 开发者展示你的产品与 MCP →"
-        : "Feature your AI SaaS, API, or MCP tool to builders browsing this category →"
-    }</div>` +
-    `</a>`;
-
   return (
     `<section style="margin:24px 0;padding:16px;border:1px solid var(--bp-border,#e2e8f0);border-radius:12px;background:var(--bp-bg-alt,#f8fafc)">` +
     `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">` +
     `<span style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--bp-text-slate,#475569)">${
-      isZh ? "配套云与 AI 工具栈 · 含推广合作（不影响安全评级）" : "Recommended Stack & Partners · Affiliate & Sponsor (Never affects grades)"
+      isZh ? "配套云与 AI 工具栈 · 含推广合作（不影响安全评级）" : "Recommended Stack & Partners · Affiliate (Never affects grades)"
     }</span>` +
-    `<a href="/submit/#sponsor" style="font-size:12px;color:var(--bp-link,#4f46e5);text-decoration:none;font-weight:500">${
-      isZh ? "投放赞助位 →" : "Sponsor this category →"
-    }</a>` +
     `</div>` +
-    `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">${cards}${sponsorCard}</div>` +
+    `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">${cards}</div>` +
     `</section>`
   );
 }
