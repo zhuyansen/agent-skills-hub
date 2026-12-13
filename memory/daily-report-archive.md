@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-13
+1. 51bodila/awesome-chatgpt-trading — 🆕 整合 OpenAI Agents SDK 等多智能体交易方案，助你学习量化与实战回测。（859★ 517.2/day）
+2. sai2fast/zword — 🆕 提供面向智能体的极速反编译引擎，秒级拆解二进制文件并确保字节可溯源。（2669★ 425.9/day）
+3. hejingzhouai/geminidock — 🆕 把 macOS 本机 Gemini.app 转为后台 MCP 子代理，供 Claude Code 等无弹窗调用。（425★ 304.4/day）
+4. xsser/agx — 🆕 桥接 Gemini Web Agent 与 Vertex AI SDK 到子代理及终端，有效倍增可用推理额度。（115★ 97.9/day）
+5. ThreatDefence/agentic-attack-detections — 提供 AI 攻击智能体框架的检测规则与云端诱饵，助力安全团队防御自动化渗透。（2012★ 85.4/day）
+6. sidharthrajaram/walle — 🆕 自动清理 Claude Code 和 Codex 运行残留，支持本地工具与菜单栏一键管理。（622★ 53.3/day）
+7. AFangTeam/TriBody-Agents — 🆕 打造三体多智能体 3D 监工台，实时追踪 Antigravity 配额消耗与任务忙闲。（195★ 40.0/day）
+8. flowith-ai/awesome-gpt-6.3-astra — 🆕 汇集千余个 GPT-6.3 Astra 实战作品与制作指南，配套技能可供智能体检索。（53★ 36.5/day）
+9. sherwinvishesh/Intelligent-Model-Router — 评估提示词难度并自动路由至低成本模型，在本地大幅压低 API 开销。（522★ 29.5/day）
+10. Phantom-Con-Artist/unparalleled-motion-design — 🆕 赋能 Claude Code 编导专业动态图形视频，融合品牌规范并检验输出质量。（26★ 25.5/day）
+🎯 今日趋势：这批精选高度聚焦**智能体工程基建与提效**，覆盖配额路由、后台子代理、清理监工到逆向分析、安全防御等垂直技能，实用性极强。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 166 个日期段，比对 1,636 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 112 条、去重后 104 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 25 个。**代码硬规则剔除**：无。**模型排除项**：①zhenbai123/GPT-code-video-skills（101★ 82.7/day）：category 为 uncategorized，作者仅 2 粉且其余仓库最高仅 1 星（[1, 0, 0]）、0 issue，本项目 1.2 天突增至 324 live_stars 且描述堆砌多款模型名与 SEO 词，刷星嫌疑明显。；②blsssdsavip/ai-trading-desk（89★ 47.8/day）：作者其余仓库均为个位数星（[2, 1, 1]）且本项目 0 open_issues，却在 1.9 天内突获 89 星，符合单一仓库异常爆星的刷星特征。。**轻红旗**（保留）：sai2fast/zword：作者其余仓库最高仅 12 星，但该项目有 340 个 fork、13 个 issue 及独立官网；hejingzhouai/geminidock：作者仅 8 粉且名下只有这 1 个公开仓库，但账号建于 2013 年且已有 77 个 fork；xsser/agx：作者显示 0 粉且该项目暂无 issue，但账号建于 2012 年、另有 3 个百星项目及 26 个 fork；Phantom-Con-Artist/unparalleled-motion-design：作者仅 6 粉且该项目仅有 2 个 fork、暂无 issue，但名下已有 79 星旧项目与 31 个公开仓库。🆕 判定＝created_at 距今 14 天内：awesome-chatgpt-trading（1.7 天）、zword（6.3 天）、geminidock（1.4 天）、agx（1.2 天）、walle（11.7 天）、TriBody-Agents（4.9 天）、awesome-gpt-6.3-astra（1.5 天）、unparalleled-motion-design（1.0 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-12
 1. papapitufo/atlas — 🆕 将代码库结构与变更渲染为嵌套方框，助 Claude Code 快速理清全局（585★ 119.0/day）
 2. Jonnyhlkw/muse-xkit — 🆕 免登录读取 X 帖子评论与多语种热榜，无需 API Key 即可为智能体供数（268★ 114.6/day）
