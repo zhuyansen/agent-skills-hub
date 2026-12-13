@@ -27,6 +27,7 @@ export const INSTANT_EVENTS = new Set([
   "pro_checkout_click",
   "cigate_checkout_click",
   "fasttrack_checkout_click",
+  "sponsor_checkout_click", // /submit/'s pay-first sponsor button leaves for Stripe at once (2026-12-13)
   "audit_pro_upsell_click",
   "audit_cigate_upsell_click",
   "org_audit_pro_click",
