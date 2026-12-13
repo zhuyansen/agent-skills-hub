@@ -3560,5 +3560,18 @@
    "tooling": 0.91
   },
   "kind": "tooling"
+ },
+ {
+  "repo": "Kiterlin/agy-hud",
+  "stars": 5,
+  "description": "A claude-hud inspired real-time status line HUD plugin for Google Antigravity CLI (agy)",
+  "scores": {
+   "hooks": 0.08,
+   "subagents": 0.03,
+   "statusline": 0.65,
+   "collection": 0.19,
+   "tooling": 0.95
+  },
+  "kind": "tooling"
  }
 ]

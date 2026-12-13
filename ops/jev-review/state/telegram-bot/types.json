@@ -3834,5 +3834,19 @@
    "business": 0.07
   },
   "kind": "framework"
+ },
+ {
+  "repo": "keyvanarasteh/workers-lab",
+  "stars": 9,
+  "description": "Open-source lab for building secure Telegram bots on Cloudflare Workers and Telegram Serverless",
+  "scores": {
+   "assistant": 0.04,
+   "remote": 0.15,
+   "framework": 0.91,
+   "utility": 0.13,
+   "fun": 0.18,
+   "business": 0.34
+  },
+  "kind": "framework"
  }
 ]

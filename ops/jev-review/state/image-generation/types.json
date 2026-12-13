@@ -4212,5 +4212,61 @@
    "mcp": 0.22
   },
   "kind": "nano_banana"
+ },
+ {
+  "repo": "maobao-ai/banana3-3d-poster",
+  "stars": 174,
+  "description": "Turn ONE flat product photo or portrait into a 60fps commercial 3D spatial typography motion poster using Nano Banana 3 native RGBA decomposition & HyperFrames — auto selling-point copy, real 3D depth, zero AI morphing. (Antigravity Agent Skill)",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.83,
+   "open_models": 0.07,
+   "editing": 0.19,
+   "design": 0.66,
+   "mcp": 0.13
+  },
+  "kind": "nano_banana"
+ },
+ {
+  "repo": "cayden970207/nb3-pixel-character-craft",
+  "stars": 90,
+  "description": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.",
+  "scores": {
+   "gpt_image": 0.04,
+   "nano_banana": 0.45,
+   "open_models": 0.13,
+   "editing": 0.06,
+   "design": 0.08,
+   "mcp": 0.14
+  },
+  "kind": "nano_banana"
+ },
+ {
+  "repo": "burnerous/ai-image-studio",
+  "stars": 12,
+  "description": "Antigravity native MCP App plugin for visual AI image generation workflows (ComfyUI, Colab tunnel & manual prompt studio)",
+  "scores": {
+   "gpt_image": 0.03,
+   "nano_banana": 0.05,
+   "open_models": 0.68,
+   "editing": 0.04,
+   "design": 0.05,
+   "mcp": 0.81
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "youngstudent2/img2live2d-skill",
+  "stars": 9,
+  "description": "把一张立绘变成会动的 Live2D。制模需要通过 Antigravity 或 API 调用 Nano Banana 3。Turn one illustration into Live2D with Nano Banana 3 via Antigravity or API.",
+  "scores": {
+   "gpt_image": 0.06,
+   "nano_banana": 0.44,
+   "open_models": 0.08,
+   "editing": 0.15,
+   "design": 0.06,
+   "mcp": 0.14
+  },
+  "kind": "nano_banana"
  }
 ]

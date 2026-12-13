@@ -12526,5 +12526,275 @@
    "general": 0.7
   },
   "kind": "general"
+ },
+ {
+  "repo": "maobao-ai/banana3-25d-parallax",
+  "stars": 1059,
+  "description": "Turn ONE flat image into a 60fps 2.5D parallax reel using Nano Banana 3 native RGBA layer decomposition — real 3D depth, auto-inpainted occlusions, zero AI morphing. (Antigravity Agent Skill)",
+  "scores": {
+   "promo": 0.19,
+   "explainer": 0.11,
+   "music": 0.03,
+   "motion": 0.37,
+   "shorts": 0.27,
+   "editing": 0.05,
+   "demo": 0.17,
+   "story": 0.05,
+   "avatar": 0.03,
+   "general": 0.05
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "kaomei/explainer-video",
+  "stars": 366,
+  "description": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity & Cursor.",
+  "scores": {
+   "promo": 0.44,
+   "explainer": 0.84,
+   "music": 0.07,
+   "motion": 0.28,
+   "shorts": 0.56,
+   "editing": 0.05,
+   "demo": 0.41,
+   "story": 0.25,
+   "avatar": 0.06,
+   "general": 0.54
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "openclaw-easy/ViralMint",
+  "stars": 228,
+  "description": "Open-source Opus Clip and vidIQ alternative: a local-first AI video editor with a video editing MCP server. Clip long videos into captioned shorts, scout trending videos and outliers, turn scripts into videos, design motion graphics. The open-source edition of ViralMint (viralmint.net). Runs on your own API keys. AGPL-3.0.",
+  "scores": {
+   "promo": 0.27,
+   "explainer": 0.17,
+   "music": 0.17,
+   "motion": 0.25,
+   "shorts": 0.91,
+   "editing": 0.76,
+   "demo": 0.2,
+   "story": 0.11,
+   "avatar": 0.11,
+   "general": 0.14
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "maobao-ai/banana3-3d-poster",
+  "stars": 174,
+  "description": "Turn ONE flat product photo or portrait into a 60fps commercial 3D spatial typography motion poster using Nano Banana 3 native RGBA decomposition & HyperFrames — auto selling-point copy, real 3D depth, zero AI morphing. (Antigravity Agent Skill)",
+  "scores": {
+   "promo": 0.75,
+   "explainer": 0.08,
+   "music": 0.03,
+   "motion": 0.71,
+   "shorts": 0.29,
+   "editing": 0.06,
+   "demo": 0.32,
+   "story": 0.04,
+   "avatar": 0.03,
+   "general": 0.05
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "zhenbai123/GPT-code-video-skills",
+  "stars": 101,
+  "description": "GPT代码生成视频技能包（GPT、Claude、Gemini、Muse、豆包、千问、MiniMax 都适用）— 支持反推视频提示词与逆向拆解（融合 rea-video 源码），全量整合 662 个开源 AI 纯代码视频技能、10 大分类手册与零依赖本地脚本",
+  "scores": {
+   "promo": 0.41,
+   "explainer": 0.58,
+   "music": 0.2,
+   "motion": 0.3,
+   "shorts": 0.78,
+   "editing": 0.55,
+   "demo": 0.38,
+   "story": 0.39,
+   "avatar": 0.36,
+   "general": 0.95
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "WinkLore/cartoon-shorts-kit",
+  "stars": 48,
+  "description": "Free Claude Code skill for vertical animated shorts: flat 2D characters in a painted 3D world, built with three.js + Remotion. Example scene, character kit and PASS/FAIL checkers.",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.26,
+   "music": 0.07,
+   "motion": 0.15,
+   "shorts": 0.69,
+   "editing": 0.03,
+   "demo": 0.41,
+   "story": 0.85,
+   "avatar": 0.06,
+   "general": 0.05
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "tioprtma/yo-motion-lyric-skill",
+  "stars": 10,
+  "description": "Agent Skill for creating dynamic 60fps UI-driven kinetic motion-lyric videos in Remotion from any audio file (Antigravity, Claude Code, Codex, Cursor, Gemini CLI, Copilot)",
+  "scores": {
+   "promo": 0.07,
+   "explainer": 0.06,
+   "music": 0.98,
+   "motion": 0.33,
+   "shorts": 0.68,
+   "editing": 0.08,
+   "demo": 0.12,
+   "story": 0.13,
+   "avatar": 0.03,
+   "general": 0.05
+  },
+  "kind": "music"
+ },
+ {
+  "repo": "adunext/3d-motion-video",
+  "stars": 8,
+  "description": "3D 视频模板协议 0.1 Beta + 3D 口播 Skill · 从口播稿设计空间分镜，核对镜头、媒体与声音的时间轴｜3D Motion Video protocol and Agent Skill",
+  "scores": {
+   "promo": 0.12,
+   "explainer": 0.41,
+   "music": 0.05,
+   "motion": 0.17,
+   "shorts": 0.59,
+   "editing": 0.15,
+   "demo": 0.08,
+   "story": 0.13,
+   "avatar": 0.2,
+   "general": 0.08
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "51bodila/chatgpt-launch-video",
+  "stars": 7,
+  "description": "Paste any website link into Codex. Get a launch video. Built on HyperFrames for GPT-6.3 Astra.",
+  "scores": {
+   "promo": 0.96,
+   "explainer": 0.14,
+   "music": 0.23,
+   "motion": 0.14,
+   "shorts": 0.08,
+   "editing": 0.23,
+   "demo": 0.42,
+   "story": 0.2,
+   "avatar": 0.15,
+   "general": 0.09
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "riponcm/CharAI",
+  "stars": 5,
+  "description": "CharAI: open-source 2D character animation engine and agent skill. An AI agent (or you) draws a human as a small data file and directs it with a short .char script; the engine adds motion, physics, lip sync, speech and two-character contact. Side view, Apache 2.0, no runtime dependencies.",
+  "scores": {
+   "promo": 0.38,
+   "explainer": 0.41,
+   "music": 0.08,
+   "motion": 0.12,
+   "shorts": 0.14,
+   "editing": 0.02,
+   "demo": 0.8,
+   "story": 0.4,
+   "avatar": 0.21,
+   "general": 0.06
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "rkstory1/shortcast",
+  "stars": 5,
+  "description": "Free Claude Code skill: viral 2.5D animated story Shorts (2D characters in an inked 3D world) with three.js + Remotion, rendered in minutes",
+  "scores": {
+   "promo": 0.11,
+   "explainer": 0.4,
+   "music": 0.06,
+   "motion": 0.13,
+   "shorts": 0.93,
+   "editing": 0.03,
+   "demo": 0.35,
+   "story": 0.92,
+   "avatar": 0.07,
+   "general": 0.04
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "omnieditxstudio-IT/antigravity-animation-skill",
+  "stars": 5,
+  "description": "Free open-source multi-style AI animation and explainer video skill suite for Antigravity, Gemini CLI, Claude Code and Codex. Non-robotic 2D character acting (2-bone IK), editorial motion graphics, rough sketch, 2.5D collage, 3D layers, ElevenLabs word-sync and -14 LUFS SFX.",
+  "scores": {
+   "promo": 0.22,
+   "explainer": 0.9,
+   "music": 0.05,
+   "motion": 0.23,
+   "shorts": 0.69,
+   "editing": 0.07,
+   "demo": 0.5,
+   "story": 0.25,
+   "avatar": 0.11,
+   "general": 0.47
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "per-simmons/vox-explainer-skill",
+  "stars": 5,
+  "description": "Agent skill for classic Vox-style animated explainer videos: style guide, workflow and pass/fail checklist. Independent, not affiliated with Vox Media.",
+  "scores": {
+   "promo": 0.06,
+   "explainer": 0.9,
+   "music": 0.02,
+   "motion": 0.33,
+   "shorts": 0.87,
+   "editing": 0.05,
+   "demo": 0.07,
+   "story": 0.06,
+   "avatar": 0.03,
+   "general": 0.03
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "make-pictures/make-pictures-studio",
+  "stars": 5,
+  "description": "Open-source 60 FPS Video-as-Code Studio & Visual Kits for Google Antigravity and Claude Code — powered by Remotion, Three.js, and ElevenLabs",
+  "scores": {
+   "promo": 0.7,
+   "explainer": 0.49,
+   "music": 0.19,
+   "motion": 0.29,
+   "shorts": 0.25,
+   "editing": 0.08,
+   "demo": 0.75,
+   "story": 0.54,
+   "avatar": 0.25,
+   "general": 0.82
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "luvio-arlan/hometown-arc-film",
+  "stars": 7,
+  "description": "用 AI 给家乡做一支 20 秒、37 镜、每镜都在动的城市宣传片 · Agent skill，附《吉林·咫尺万象》完整范例",
+  "scores": {
+   "promo": 0.53,
+   "explainer": 0.13,
+   "music": 0.25,
+   "motion": 0.13,
+   "shorts": 0.22,
+   "editing": 0.15,
+   "demo": 0.11,
+   "story": 0.18,
+   "avatar": 0.03,
+   "general": 0.09
+  },
+  "kind": "promo"
  }
 ]

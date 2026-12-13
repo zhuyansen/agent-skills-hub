@@ -5668,5 +5668,19 @@
    "personal": 0.5
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "cl0ver012/chatlore",
+  "stars": 5,
+  "description": "All your AI conversations, one graph, one chat. Local-first graph knowledge base built from ChatGPT, Claude, and Gemini exports.",
+  "scores": {
+   "llm_wiki": 0.09,
+   "rag_platform": 0.79,
+   "mcp": 0.47,
+   "docs_qa": 0.53,
+   "graph": 0.98,
+   "personal": 0.81
+  },
+  "kind": "graph"
  }
 ]

@@ -151,6 +151,14 @@
   "type": "image/jpeg",
   "bytes": 160415
  },
+ "51bodila/chatgpt-launch-video": {
+  "repo": "51bodila/chatgpt-launch-video",
+  "url": "https://raw.githubusercontent.com/51bodila/chatgpt-launch-video/HEAD/media/studio-poster.jpg",
+  "alt": "Watch a 20 s launch video for this repo, made with the repo",
+  "score": 1.95,
+  "type": "image/jpeg",
+  "bytes": 81553
+ },
  "777genius/universal-agent-plugins": {
   "repo": "777genius/universal-agent-plugins",
   "url": "https://github.com/user-attachments/assets/33833cd2-f525-49b2-9181-5a4d643d2f5b",
@@ -590,6 +598,14 @@
   "score": 2.25,
   "type": "image/gif",
   "bytes": 5666328
+ },
+ "AshenSeeker/lit-report-ppt": {
+  "repo": "AshenSeeker/lit-report-ppt",
+  "url": "https://raw.githubusercontent.com/AshenSeeker/lit-report-ppt/HEAD/examples/02-abstract.jpg",
+  "alt": "02 摘要精读",
+  "score": -0.05,
+  "type": "image/jpeg",
+  "bytes": 193513
  },
  "AskEditor/video-skills": {
   "repo": "AskEditor/video-skills",
@@ -2031,6 +2047,14 @@
   "type": "image/gif",
   "bytes": 1432068
  },
+ "Mellowing-Potato/yanji-geo-saas": {
+  "repo": "Mellowing-Potato/yanji-geo-saas",
+  "url": "https://raw.githubusercontent.com/Mellowing-Potato/yanji-geo-saas/HEAD/docs/images/project-workbench.png",
+  "alt": "言及 GEO 项目工作台示例：展示六阶段进度导航、待办任务与项目动态",
+  "score": 1.95,
+  "type": "image/png",
+  "bytes": 183087
+ },
  "Melvynx/video-agent-skills": {
   "repo": "Melvynx/video-agent-skills",
   "url": "https://raw.githubusercontent.com/Melvynx/video-agent-skills/HEAD/assets/default-render.png",
@@ -2278,6 +2302,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 65086
+ },
+ "OstvarH/unvibe": {
+  "repo": "OstvarH/unvibe",
+  "url": "https://raw.githubusercontent.com/OstvarH/unvibe/HEAD/assets/before.png",
+  "alt": "A vibecoded dashboard: purple glow blobs, gradient headline, emoji everywhere, r",
+  "score": -2.55,
+  "type": "image/png",
+  "bytes": 486894
  },
  "OuterSpacee/claykit": {
   "repo": "OuterSpacee/claykit",
@@ -2975,6 +3007,14 @@
   "type": "image/gif",
   "bytes": 301877
  },
+ "WinkLore/cartoon-shorts-kit": {
+  "repo": "WinkLore/cartoon-shorts-kit",
+  "url": "https://raw.githubusercontent.com/WinkLore/cartoon-shorts-kit/HEAD/docs/example_still.jpg",
+  "alt": "The example scene, frame 120 at 540x960",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 150250
+ },
  "WoYun520/codefilm-studio": {
   "repo": "WoYun520/codefilm-studio",
   "url": "https://raw.githubusercontent.com/WoYun520/codefilm-studio/HEAD/assets/readme/examples/saas-zoom.webp",
@@ -3094,6 +3134,14 @@
   "score": -0.25,
   "type": "image/jpeg",
   "bytes": 54926
+ },
+ "ZhouXing-AI/zhouxing-ppt-skill": {
+  "repo": "ZhouXing-AI/zhouxing-ppt-skill",
+  "url": "https://raw.githubusercontent.com/ZhouXing-AI/zhouxing-ppt-skill/HEAD/assets/styles/steel/previews/slide-01.webp",
+  "alt": "Steel page 1",
+  "score": -0.1,
+  "type": "image/webp",
+  "bytes": 28924
  },
  "aaitor/skill-video-studio": {
   "repo": "aaitor/skill-video-studio",
@@ -3918,6 +3966,14 @@
   "score": -0.55,
   "type": "image/png",
   "bytes": 633093
+ },
+ "cayden970207/nb3-pixel-character-craft": {
+  "repo": "cayden970207/nb3-pixel-character-craft",
+  "url": "https://raw.githubusercontent.com/cayden970207/nb3-pixel-character-craft/HEAD/samples/gifs/demo_iso8_compass_walk.gif",
+  "alt": "Isometric 8-Direction CC0 Mannequin Walk and Run Compass",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 392283
  },
  "cclank/lanshu-animated-architecture-diagram": {
   "repo": "cclank/lanshu-animated-architecture-diagram",
@@ -5046,6 +5102,14 @@
   "score": 2.85,
   "type": "image/gif",
   "bytes": 139577
+ },
+ "fournarin/claymation": {
+  "repo": "fournarin/claymation",
+  "url": "https://raw.githubusercontent.com/fournarin/claymation/HEAD/gallery/reel.webp",
+  "alt": "A showreel of five clay scenes from the repo, each captioned with the one-line r",
+  "score": 1.7,
+  "type": "image/webp",
+  "bytes": 4039264
  },
  "frankShan001/CutVoke": {
   "repo": "frankShan001/CutVoke",
@@ -6791,6 +6855,14 @@
   "type": "image/jpeg",
   "bytes": 401459
  },
+ "luvio-arlan/hometown-arc-film": {
+  "repo": "luvio-arlan/hometown-arc-film",
+  "url": "https://raw.githubusercontent.com/luvio-arlan/hometown-arc-film/HEAD/assets/opening.gif",
+  "alt": "",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 3253419
+ },
  "lzypython/paper-framework-ppt-skill": {
   "repo": "lzypython/paper-framework-ppt-skill",
   "url": "https://raw.githubusercontent.com/lzypython/paper-framework-ppt-skill/HEAD/examples/agentic_rl/01_search_r1.png",
@@ -6855,6 +6927,14 @@
   "type": "image/png",
   "bytes": 525017
  },
+ "make-pictures/make-pictures-studio": {
+  "repo": "make-pictures/make-pictures-studio",
+  "url": "https://raw.githubusercontent.com/make-pictures/make-pictures-studio/HEAD/docs/showcase/showreel-preview.gif",
+  "alt": "make.pictures 49s Showreel — One Page, Five Worlds: Tactile 3D, 2D Product Flow,",
+  "score": 2.2,
+  "type": "image/gif",
+  "bytes": 4202803
+ },
  "makim-414/taster": {
   "repo": "makim-414/taster",
   "url": "https://raw.githubusercontent.com/makim-414/taster/HEAD/apps/web/public/compare/after-780.jpg",
@@ -6894,6 +6974,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 1397612
+ },
+ "maobao-ai/banana3-3d-poster": {
+  "repo": "maobao-ai/banana3-3d-poster",
+  "url": "https://raw.githubusercontent.com/maobao-ai/banana3-3d-poster/HEAD/assets/showcase_trio.png",
+  "alt": "4 大商业品类 3D 空间文字动态海报实拍展示",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 1250951
  },
  "marcosnovo/unslop-design": {
   "repo": "marcosnovo/unslop-design",
@@ -7471,6 +7559,14 @@
   "type": "image/png",
   "bytes": 261446
  },
+ "omnieditxstudio-IT/antigravity-animation-skill": {
+  "repo": "omnieditxstudio-IT/antigravity-animation-skill",
+  "url": "https://raw.githubusercontent.com/omnieditxstudio-IT/antigravity-animation-skill/HEAD/docs/showcase/demo2_preview.gif",
+  "alt": "2 AM Cringe 60s Preview",
+  "score": 4.95,
+  "type": "image/gif",
+  "bytes": 5671985
+ },
  "op7418/dsh-guizang-design": {
   "repo": "op7418/dsh-guizang-design",
   "url": "https://raw.githubusercontent.com/op7418/dsh-guizang-design/HEAD/screenshots/1-studio.jpg",
@@ -7510,6 +7606,14 @@
   "score": 1.8,
   "type": "image/png",
   "bytes": 75897
+ },
+ "openclaw-easy/ViralMint": {
+  "repo": "openclaw-easy/ViralMint",
+  "url": "https://raw.githubusercontent.com/openclaw-easy/ViralMint/HEAD/docs/screenshots/clipper-bench.webp",
+  "alt": "ViralMint Clip Studio — a cutting bench with a filmstrip timeline, speech lane a",
+  "score": 1.4,
+  "type": "image/webp",
+  "bytes": 105440
  },
  "openqa-cn/codexqa": {
   "repo": "openqa-cn/codexqa",
@@ -7919,6 +8023,14 @@
   "type": "image/gif",
   "bytes": 3320990
  },
+ "riponcm/CharAI": {
+  "repo": "riponcm/CharAI",
+  "url": "https://raw.githubusercontent.com/riponcm/CharAI/HEAD/media/talk-voice.webp",
+  "alt": "A voiced talking scene",
+  "score": 1.1,
+  "type": "image/webp",
+  "bytes": 1142826
+ },
  "riteouschris-max/journal-club-ppt": {
   "repo": "riteouschris-max/journal-club-ppt",
   "url": "https://raw.githubusercontent.com/riteouschris-max/journal-club-ppt/HEAD/examples/result-side.png",
@@ -7934,6 +8046,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 165166
+ },
+ "rkstory1/shortcast": {
+  "repo": "rkstory1/shortcast",
+  "url": "https://raw.githubusercontent.com/rkstory1/shortcast/HEAD/docs/demo.jpg",
+  "alt": "Six frames from the demo short, The Cabbage Trick",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 220175
  },
  "rock3r/cav": {
   "repo": "rock3r/cav",
@@ -8302,6 +8422,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 527775
+ },
+ "slavabars/decision-cascade": {
+  "repo": "slavabars/decision-cascade",
+  "url": "https://raw.githubusercontent.com/slavabars/decision-cascade/main/examples/games/chess/demo.gif",
+  "alt": "Chess: the head decides when to think deeper",
+  "score": 4.35,
+  "type": "image/gif",
+  "bytes": 283547
  },
  "sloemo01/diorama": {
   "repo": "sloemo01/diorama",
@@ -9438,6 +9566,14 @@
   "score": 1.65,
   "type": "image/png",
   "bytes": 1922538
+ },
+ "youngstudent2/img2live2d-skill": {
+  "repo": "youngstudent2/img2live2d-skill",
+  "url": "https://raw.githubusercontent.com/youngstudent2/img2live2d-skill/HEAD/docs/media/preview.webp",
+  "alt": "小恶魔学妹，左边是原画，右边是会转头、眨眼和鼓嘴的 Live2D 模型。点击播放完整演示。",
+  "score": 1.8,
+  "type": "image/webp",
+  "bytes": 3331124
  },
  "yubraaj11/ffmpeg-mcp": {
   "repo": "yubraaj11/ffmpeg-mcp",

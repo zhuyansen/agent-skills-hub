@@ -5470,5 +5470,21 @@
    "marketing": 0.12
   },
   "kind": "audit"
+ },
+ {
+  "repo": "Mellowing-Potato/yanji-geo-saas",
+  "stars": 5,
+  "description": "言及 Yanji GEO-SaaS — Open-source self-hosted GEO (Generative Engine Optimization / AI 搜索优化) project workbench. No-Docker portable install (macOS/Windows/Linux) & Docker, BYOK, multi-project isolation, 11 GEO skills, RAG & multi-engine AI visibility monitoring (Apache-2.0).",
+  "scores": {
+   "suite": 0.63,
+   "audit": 0.12,
+   "research": 0.17,
+   "data_mcp": 0.11,
+   "geo": 0.97,
+   "content": 0.71,
+   "links": 0.1,
+   "marketing": 0.34
+  },
+  "kind": "geo"
  }
 ]

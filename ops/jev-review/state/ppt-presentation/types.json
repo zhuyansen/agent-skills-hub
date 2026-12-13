@@ -4394,5 +4394,33 @@
    "general": 0.09
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "ZhouXing-AI/zhouxing-ppt-skill",
+  "stars": 13,
+  "description": "Five presentation themes for AI agents: editable, offline HTML decks in English and Chinese, with artwork swapping and PDF download.",
+  "scores": {
+   "image": 0.02,
+   "pptx": 0.02,
+   "html": 0.98,
+   "business": 0.55,
+   "convert": 0.61,
+   "general": 0.29
+  },
+  "kind": "html"
+ },
+ {
+  "repo": "AshenSeeker/lit-report-ppt",
+  "stars": 5,
+  "description": "一篇论文 PDF → 默认三份产物：中文组会文献汇报 PPT（.pptx）+ 逐页讲解稿（.docx）+ 双色答辩预测问答（.html)。抽文本、裁图、排版、自检全自动；前两份同源于 content.json，第三份用 qa.json，材料都出自同一篇论文。版式量自真实汇报稿。",
+  "scores": {
+   "image": 0.02,
+   "pptx": 0.96,
+   "html": 0.05,
+   "business": 0.04,
+   "convert": 0.95,
+   "general": 0.06
+  },
+  "kind": "pptx"
  }
 ]

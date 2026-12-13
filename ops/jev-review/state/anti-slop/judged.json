@@ -15792,5 +15792,25 @@
   "days": 1,
   "stars_per_day": 10.0,
   "verdict": "admit"
+ },
+ {
+  "repo": "ncongngu9407-cpu/SKILL",
+  "name": "SKILL",
+  "stars": 5,
+  "description": "Bộ skill Humanizer bản Việt hóa đầy đủ (kế thừa từ blader/humanizer - MIT), nâng cấp thêm 4 quy tắc tiếng Việt: cắt giải thích thừa, phá độ mượt giả tạo, giữ lập trường thông minh và dọn sạch văn dịch máy cho Antigravity & Claude Code.",
+  "topics": [],
+  "created": "2026-12-08",
+  "pushed": "2026-12-08",
+  "source": "topic",
+  "readme_chars": 0,
+  "names_model": false,
+  "quality": 0.0,
+  "tier": "低",
+  "hit_prior": 0.0,
+  "days": 5,
+  "stars_per_day": 1.0,
+  "on_subject": 0.0,
+  "is_software": 0.0,
+  "verdict": "no_readme"
  }
 ]

@@ -5608,5 +5608,20 @@
    "general": 0.18
   },
   "kind": "devtool"
+ },
+ {
+  "repo": "slavabars/decision-cascade",
+  "stars": 125,
+  "description": "Local, open-source decision engine with typed, calibrated outputs (Noul/Choice/Score), a cheap→strong cascade, and the SystemOne /v1/systemone protocol. Jev-compatible, self-hosted. Apache-2.0.",
+  "scores": {
+   "replica": 0.92,
+   "agent": 0.27,
+   "devtool": 0.5,
+   "sdk": 0.09,
+   "business": 0.08,
+   "consumer": 0.12,
+   "general": 0.5
+  },
+  "kind": "replica"
  }
 ]

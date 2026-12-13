@@ -2265,7 +2265,8 @@
     "shakhruz/mila-agent",
     "edwardjones7/keepos",
     "RSaied/telegram-bot-serverless",
-    "Vicious-Cycle/shirdal"
+    "Vicious-Cycle/shirdal",
+    "keyvanarasteh/workers-lab"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2755,7 +2756,11 @@
     "pkid9212/pixelbanana-skills",
     "BlacksoilShi/banana-relight-card",
     "celesteimnskirakira/paper-shadowbox",
-    "machina-exm/banana-studio"
+    "machina-exm/banana-studio",
+    "maobao-ai/banana3-3d-poster",
+    "cayden970207/nb3-pixel-character-craft",
+    "burnerous/ai-image-studio",
+    "youngstudent2/img2live2d-skill"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2967,7 +2972,8 @@
     "michaelheina/threejs-cinematic-skill-for-agents",
     "PHUMWIWAT/3d-inflate",
     "Frequencyzenrecover/Rust-3D-CAD-MCP-Server",
-    "JasmyLab-JANCTION/janction-render"
+    "JasmyLab-JANCTION/janction-render",
+    "fournarin/claymation"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4235,7 +4241,8 @@
     "XinYao-Labs/personal-os-wiki",
     "fynnfluegge/rocketnotes",
     "JinghaoZhao/podlocal",
-    "jinchenma94/jinchenma-knowledge-base"
+    "jinchenma94/jinchenma-knowledge-base",
+    "cl0ver012/chatlore"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -6142,7 +6149,8 @@
     "Shipper-dot-now/conqueror-seo",
     "abdelkareemkobo/seo_otter",
     "NicoSKOOL/seo-content-writer",
-    "jakezward/seo-audit-skill"
+    "jakezward/seo-audit-skill",
+    "Mellowing-Potato/yanji-geo-saas"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6689,7 +6697,8 @@
     "amirmushichge/brand-system-skill",
     "Jaksenc/icon-design",
     "e-fiuza/game-feel-ui",
-    "jpoindexter/design-md-extractor"
+    "jpoindexter/design-md-extractor",
+    "OstvarH/unvibe"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -7930,7 +7939,9 @@
     "lzypython/paper-framework-ppt-skill",
     "romanticamaj/cinematic-deck",
     "siddharthrath1999/pptx-native",
-    "Julien339/pptx-builder-skill"
+    "Julien339/pptx-builder-skill",
+    "ZhouXing-AI/zhouxing-ppt-skill",
+    "AshenSeeker/lit-report-ppt"
    ],
    "featured": [
     "openai/skills",
@@ -9561,7 +9572,8 @@
     "tupe12334/holstered",
     "JoasASantos/Raze",
     "eyaltoledano/tokencrunch",
-    "ysu7120-lab/Jev-Agent-auto-Orchestration"
+    "ysu7120-lab/Jev-Agent-auto-Orchestration",
+    "slavabars/decision-cascade"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -10384,7 +10396,22 @@
     "satyaxbt/reel-skills",
     "Phantom-Con-Artist/unparalleled-motion-design",
     "basakozsoy/video-edit-shaders",
-    "kirasvg/cutctl"
+    "kirasvg/cutctl",
+    "maobao-ai/banana3-25d-parallax",
+    "kaomei/explainer-video",
+    "openclaw-easy/ViralMint",
+    "maobao-ai/banana3-3d-poster",
+    "zhenbai123/GPT-code-video-skills",
+    "WinkLore/cartoon-shorts-kit",
+    "tioprtma/yo-motion-lyric-skill",
+    "adunext/3d-motion-video",
+    "51bodila/chatgpt-launch-video",
+    "luvio-arlan/hometown-arc-film",
+    "riponcm/CharAI",
+    "rkstory1/shortcast",
+    "omnieditxstudio-IT/antigravity-animation-skill",
+    "per-simmons/vox-explainer-skill",
+    "make-pictures/make-pictures-studio"
    ],
    "sub_skills": [
     {
@@ -11205,7 +11232,8 @@
     "dr-jun/claude-statusline",
     "sdcenter0/usage-line",
     "aiagentskit/claude-agents-library",
-    "jcpsimmons/claude-eta-statusline"
+    "jcpsimmons/claude-eta-statusline",
+    "Kiterlin/agy-hud"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",

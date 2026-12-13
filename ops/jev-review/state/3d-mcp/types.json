@@ -4078,5 +4078,21 @@
    "gen3d": 0.05
   },
   "kind": "blender"
+ },
+ {
+  "repo": "fournarin/claymation",
+  "stars": 35,
+  "description": "An agent skill that makes stop-motion clay scenes, loops, web pages and games in three.js.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.97,
+   "gen3d": 0.24
+  },
+  "kind": "web3d"
  }
 ]

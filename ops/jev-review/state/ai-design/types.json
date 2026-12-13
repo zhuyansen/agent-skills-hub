@@ -3302,5 +3302,19 @@
    "review": 0.17
   },
   "kind": "system"
+ },
+ {
+  "repo": "OstvarH/unvibe",
+  "stars": 5,
+  "description": "A skill for Claude Code, Codex and Antigravity that turns vibecoded, AI-looking UI into a designed interface.",
+  "scores": {
+   "ui": 0.96,
+   "system": 0.26,
+   "tool_mcp": 0.04,
+   "to_code": 0.3,
+   "graphics": 0.12,
+   "review": 0.87
+  },
+  "kind": "ui"
  }
 ]
