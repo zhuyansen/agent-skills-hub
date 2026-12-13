@@ -81,6 +81,15 @@ Deno.test("GoSailGlobal's links classify as BRICKAI's do", () => {
     ["fasttrack", "o/r"]);
 });
 
+Deno.test("the pay-first sponsor button's ref names the rail, with or without a PostHog id", () => {
+  // frontend/src/components/SponsorBookingCard.tsx: SPONSOR_CHECKOUT_REF (no form, so no product name yet)
+  const meta = { source: "agentskillshub", sku: "sponsor" };
+  const sponsor = (client_reference_id: string) =>
+    classify(order({ payment_link: "plink_1UkLDxKxN1pR2MRjHQSSFIwu", client_reference_id, metadata: meta }));
+  assertEquals(sponsor("sponsor--homepage-rail__ph_01a26429"), ["sponsor", "homepage-rail"]);
+  assertEquals(sponsor("sponsor--homepage-rail"), ["sponsor", "homepage-rail"]);
+});
+
 Deno.test("another site's checkout on the shared Stripe account is not ours", () => {
   assertEquals(classify(order({ payment_link: "plink_someone_else", client_reference_id: "user_42" })), null);
 });

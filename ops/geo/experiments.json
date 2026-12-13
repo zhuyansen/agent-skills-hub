@@ -187,6 +187,10 @@
   {
    "date": "2026-12-13",
    "note": "非冻结页改动（不是实验，没有对照组，check_frozen.py 不涉及；Jason 12-13 定「这张卡直接拿掉」）：分支 fix/remove-category-sponsor-card。所有 /skill/ 和 /category/ 页的「Recommended Stack & Partners」条去掉「Featured Category Slot · $149/mo · Book this slot →」赞助卡和条头的「Sponsor this category →」链接，只剩 3 张合作伙伴卡（React 版 CategoryMonetizationStrip.tsx，桌面从 4 列改 3 列；静态版 scripts/category-partners.mjs，只有 generate-skill-pages.mjs 用它），英文标注「Affiliate & Sponsor」改成「Affiliate」。原因：Stripe 里没有 $149/月 的类目赞助产品；12-08 网站接上赞助付款链接（VITE_STRIPE_SPONSOR_PAYMENT_LINK）后，React 版这张卡直接打开 $69/月 首页侧栏赞助的 Stripe 付款页，12-11 有 7 个付款页从它打开（只有 1 个确定是真人），24 小时后各来一封「结账没完成」提醒。读 /skill/、/category/ 页的点击、合作伙伴点击和赞助漏斗时，把 12-13 起算作变量。"
+  },
+  {
+   "date": "2026-12-13",
+   "note": "非冻结页改动（不是实验，没有对照组；/submit/ 的 SubmitPage.tsx 不在 check_frozen.py 名单里，首页侧栏组件 HomepageSponsorRails.tsx 没动；Jason 12-13 从 TrustMRR 对照里选了 1 和 2）：分支 feat/submit-pay-first。① 加急审核 $19 从「标准免费队列 / 加急」两条通道改成免费提交表单里的一个勾选项：勾上才出现邮箱和付款按钮，后面的流程不变（先记 submit_fasttrack 留资，再跳 Stripe）；/submit/#fasttrack 进来时自动勾上；fasttrack_lane_select 改为勾选时发，带 ui=checkbox。② 首页侧栏赞助位改成先付款、后补资料：删掉 5 项表单（产品名、链接、标语、邮箱、左右侧），改成一个按钮直接去 Stripe（ref sponsor--homepage-rail；用按钮不用链接，免得爬虫打开付款页），付款后按订单 issue 的清单发邮件收 Logo、卖点和链接；价格、剩余席位、28 天访客数照旧显示；sponsor_checkout_click 改为即时发送并带 flow=pay_first。原因：11-18 至 12-12 有 10 人选了加急通道、0 人提交；赞助表单 3 份（真实的 1 家）、0 人付款。读 /submit/ 的加急和赞助漏斗时，把上线日起算作变量；以后赞助的「结账没完成」提醒不再有对应留资，target 是 homepage-rail。"
   }
  ]
 }

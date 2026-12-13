@@ -18,7 +18,7 @@ test("a checkout click is sent at once and names its page", () => {
 });
 
 test("every checkout button the site has is on the list", () => {
-  for (const name of ["pro_checkout_click", "cigate_checkout_click", "fasttrack_checkout_click", "audit_pro_upsell_click"]) {
+  for (const name of ["pro_checkout_click", "cigate_checkout_click", "fasttrack_checkout_click", "sponsor_checkout_click", "audit_pro_upsell_click"]) {
     assert.ok(INSTANT_EVENTS.has(name), name);
   }
 });
