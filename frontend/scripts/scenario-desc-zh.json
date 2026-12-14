@@ -3512,7 +3512,7 @@
  "kangise/ecommerce-ai-skills": "跨境电商AI知识库：69三语指南、878提示词、100实体/322约束本体、9个skill，Claude Code插件或MCP；事实标日期并CI验证，CC0。",
  "kangraemin/claude-status-bar": "Claude Code 状态栏脚本",
  "kaomei/explainer-video": "用纯Three.js与Canvas复刻百余YouTube 3D与动画风格，Claude Code、Codex、Antigravity和Cursor的Skill",
- "kaomei/stickman-video-director": "AI Agent Skill（Claude Code、Codex等）：脚本转火柴人动画，支持14+风格、配音、字幕和音效，免费开源（MIT）。",
+ "doorlessai/stickman-video-director": "AI Agent Skill（Claude Code、Codex等）：脚本转火柴人动画，支持14+风格、配音、字幕和音效，免费开源（MIT）。",
  "kapillamba4/code-memory": "为代码库提供本地向量搜索的 MCP server。智能索引、语义搜索和 Git 历史记录，全部离线。",
  "karanb192/claude-code-hooks": "Claude Code hooks 与可安装插件市场：安全、成本、可观测性与生产力。",
  "karem505/character-animation-skill": "将任意角色图像转换为循环动画精灵（动态 SVG、WebP 和 GIF），使用 Google 的 Nano Banana 2（gemini-3.1-flash-…",
