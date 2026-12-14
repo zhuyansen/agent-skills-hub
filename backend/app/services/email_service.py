@@ -20,7 +20,7 @@ def _footer_html(unsubscribe_url: str = "") -> str:
     return f"""\
   <tr><td style="background:#f8fafc;padding:20px 40px;text-align:center;border-top:1px solid #e2e8f0;">
     <p style="color:#a0aec0;font-size:12px;margin:0;">
-      {unsub_link}<a href="{settings.site_url}" style="color:#4f46e5;">Agent Skills Hub</a> · Auto-updated every 8 hours
+      {unsub_link}<a href="{settings.site_url}" style="color:#4f46e5;">AgentSkillsHub</a> · Auto-updated every 8 hours
     </p>
   </td></tr>"""
 
@@ -215,14 +215,14 @@ def _new_skills_rows_html(new_skills: list, max_items: int = 20) -> str:
 
 def _verification_email_html(verify_url: str) -> str:
     inner = _header_html(
-        "&#129302; Agent Skills Hub",
+        "&#129302; AgentSkillsHub",
         "Discover Agent Skills, Tools & MCP Servers",
     )
     inner += f"""\
   <tr><td style="padding:40px;">
     <h2 style="color:#1a1a2e;margin:0 0 16px;font-size:20px;">Confirm your subscription</h2>
     <p style="color:#4a5568;line-height:1.6;margin:0 0 24px;">
-      Thanks for subscribing to the Agent Skills Hub weekly newsletter!
+      Thanks for subscribing to the AgentSkillsHub weekly newsletter!
       Click the button below to verify your email address and start receiving updates.
     </p>
     <table cellpadding="0" cellspacing="0" style="margin:0 auto 24px;">
@@ -251,7 +251,7 @@ def _welcome_email_html(
 ) -> str:
     """Welcome email sent immediately after email verification."""
     inner = _header_html(
-        "&#127881; Welcome to Agent Skills Hub!",
+        "&#127881; Welcome to AgentSkillsHub!",
         "You're now subscribed to our weekly newsletter",
     )
 
@@ -393,7 +393,7 @@ def send_verification_email(email: str, token: str) -> bool:
     if settings.resend_api_key:
         return _send_via_resend(
             to=email,
-            subject="Confirm your Agent Skills Hub subscription",
+            subject="Confirm your AgentSkillsHub subscription",
             html=_verification_email_html(verify_url),
         )
 
@@ -419,7 +419,7 @@ def send_welcome_email(
     html = _welcome_email_html(trending_skills, total_skills, unsubscribe_url)
     return _send_via_resend(
         to=email,
-        subject="Welcome to Agent Skills Hub! Here's this week's trending skills",
+        subject="Welcome to AgentSkillsHub! Here's this week's trending skills",
         html=html,
     )
 

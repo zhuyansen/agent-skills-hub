@@ -1,12 +1,12 @@
 name: "🏷️ Claim Your Tool"
-description: Claim ownership of your tool listed on Agent Skills Hub
+description: Claim ownership of your tool listed on AgentSkillsHub
 title: "Claim: {repo_full_name}"
 labels: ["claim-tool"]
 body:
   - type: markdown
     attributes:
       value: |
-        ## Claim Your Tool on Agent Skills Hub
+        ## Claim Your Tool on AgentSkillsHub
 
         If you're the author/maintainer of a tool listed on [agentskillshub.top](https://agentskillshub.top), you can claim it to get a **verified badge** on your tool's page.
 
@@ -37,7 +37,7 @@ body:
     id: x_handle
     attributes:
       label: "X (Twitter) Handle (optional)"
-      description: "For your profile on Agent Skills Hub"
+      description: "For your profile on AgentSkillsHub"
       placeholder: "@yourhandle"
 
   - type: input

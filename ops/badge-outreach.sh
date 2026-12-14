@@ -1,6 +1,6 @@
 #!/bin/bash
 # Badge Outreach Script
-# Generates a list of top repos to add Agent Skills Hub badge
+# Generates a list of top repos to add AgentSkillsHub badge
 # Usage: ./ops/badge-outreach.sh [--dry-run] [--limit N]
 #
 # Strategy: Start with repos that already reference agentskillshub.top
@@ -43,7 +43,7 @@ echo "$REPOS" | while IFS='|' read -r name stars score cat; do
   i=$((i+1))
   owner=$(echo "$name" | cut -d/ -f1)
   repo=$(echo "$name" | cut -d/ -f2)
-  badge_md="[![Agent Skills Hub](${BADGE_BASE}/${owner}/${repo}.svg)](${SITE_BASE}/${owner}/${repo}/)"
+  badge_md="[![AgentSkillsHub](${BADGE_BASE}/${owner}/${repo}.svg)](${SITE_BASE}/${owner}/${repo}/)"
   echo "| $i | [$name](https://github.com/$name) | ⭐$stars | $score | \`$badge_md\` |"
 done
 
@@ -53,18 +53,18 @@ echo "📋 To submit a PR to a repo:"
 echo ""
 echo "  1. Fork the repo"
 echo "  2. Add badge to README.md (usually after the title/description)"
-echo "  3. Create PR with title: 'Add Agent Skills Hub badge'"
+echo "  3. Create PR with title: 'Add AgentSkillsHub badge'"
 echo "  4. PR body template:"
 echo ""
 cat << 'TEMPLATE'
 Hi! 👋
 
-[Agent Skills Hub](https://agentskillshub.top) is an open-source directory of 267,000+ AI agent tools, MCP servers, and Claude Code skills (with 132,000+ security-graded against 43 published rules).
+[AgentSkillsHub](https://agentskillshub.top) is an open-source directory of 267,000+ AI agent tools, MCP servers, and Claude Code skills (with 132,000+ security-graded against 43 published rules).
 
-Your project is listed and ranked on our platform. This PR adds a badge to your README that links to your project's page on Agent Skills Hub, where users can discover your tool alongside related alternatives.
+Your project is listed and ranked on our platform. This PR adds a badge to your README that links to your project's page on AgentSkillsHub, where users can discover your tool alongside related alternatives.
 
 **Badge preview:**
-![Agent Skills Hub](https://agentskillshub.top/badge/{owner}/{repo}.svg)
+![AgentSkillsHub](https://agentskillshub.top/badge/{owner}/{repo}.svg)
 
 Feel free to customize the badge placement. No obligation to merge — just thought it might help with discoverability!
 TEMPLATE
