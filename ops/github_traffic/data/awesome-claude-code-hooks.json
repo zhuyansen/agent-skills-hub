@@ -311,6 +311,34 @@
   "2026-12-06": {
    "count": 1,
    "uniques": 1
+  },
+  "2026-12-07": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-08": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-09": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-10": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-11": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-12": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-13": {
+   "count": 0,
+   "uniques": 0
   }
  },
  "clones": {
@@ -625,6 +653,34 @@
   "2026-12-06": {
    "count": 26,
    "uniques": 17
+  },
+  "2026-12-07": {
+   "count": 9,
+   "uniques": 7
+  },
+  "2026-12-08": {
+   "count": 21,
+   "uniques": 13
+  },
+  "2026-12-09": {
+   "count": 13,
+   "uniques": 9
+  },
+  "2026-12-10": {
+   "count": 23,
+   "uniques": 13
+  },
+  "2026-12-11": {
+   "count": 14,
+   "uniques": 10
+  },
+  "2026-12-12": {
+   "count": 47,
+   "uniques": 27
+  },
+  "2026-12-13": {
+   "count": 20,
+   "uniques": 13
   }
  },
  "referrers": {
@@ -715,6 +771,18 @@
     "referrer": "Google",
     "count": 4,
     "uniques": 3
+   }
+  ],
+  "2026-12-14": [
+   {
+    "referrer": "Google",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "referrer": "github.com",
+    "count": 2,
+    "uniques": 2
    }
   ]
  },
@@ -838,6 +906,18 @@
     "path": "/zhuyansen/awesome-claude-code-hooks/blob/main/README.zh-CN.md",
     "count": 2,
     "uniques": 2
+   }
+  ],
+  "2026-12-14": [
+   {
+    "path": "/zhuyansen/awesome-claude-code-hooks",
+    "count": 9,
+    "uniques": 9
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-hooks/blob/main/README.zh-CN.md",
+    "count": 1,
+    "uniques": 1
    }
   ]
  }

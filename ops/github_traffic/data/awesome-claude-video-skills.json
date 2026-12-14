@@ -315,6 +315,34 @@
   "2026-12-06": {
    "count": 5075,
    "uniques": 2651
+  },
+  "2026-12-07": {
+   "count": 4804,
+   "uniques": 2735
+  },
+  "2026-12-08": {
+   "count": 4682,
+   "uniques": 2641
+  },
+  "2026-12-09": {
+   "count": 3932,
+   "uniques": 2398
+  },
+  "2026-12-10": {
+   "count": 3508,
+   "uniques": 2267
+  },
+  "2026-12-11": {
+   "count": 3523,
+   "uniques": 2177
+  },
+  "2026-12-12": {
+   "count": 3830,
+   "uniques": 2309
+  },
+  "2026-12-13": {
+   "count": 3783,
+   "uniques": 2380
   }
  },
  "clones": {
@@ -633,6 +661,34 @@
   "2026-12-06": {
    "count": 1479,
    "uniques": 781
+  },
+  "2026-12-07": {
+   "count": 1908,
+   "uniques": 831
+  },
+  "2026-12-08": {
+   "count": 2142,
+   "uniques": 854
+  },
+  "2026-12-09": {
+   "count": 1671,
+   "uniques": 843
+  },
+  "2026-12-10": {
+   "count": 1752,
+   "uniques": 861
+  },
+  "2026-12-11": {
+   "count": 2280,
+   "uniques": 781
+  },
+  "2026-12-12": {
+   "count": 1265,
+   "uniques": 737
+  },
+  "2026-12-13": {
+   "count": 1660,
+   "uniques": 703
   }
  },
  "referrers": {
@@ -1207,6 +1263,58 @@
     "count": 148,
     "uniques": 118
    }
+  ],
+  "2026-12-14": [
+   {
+    "referrer": "Google",
+    "count": 29314,
+    "uniques": 21235
+   },
+   {
+    "referrer": "github.com",
+    "count": 3916,
+    "uniques": 2418
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 2176,
+    "uniques": 1485
+   },
+   {
+    "referrer": "Bing",
+    "count": 1851,
+    "uniques": 1376
+   },
+   {
+    "referrer": "Yahoo",
+    "count": 296,
+    "uniques": 206
+   },
+   {
+    "referrer": "DuckDuckGo",
+    "count": 271,
+    "uniques": 192
+   },
+   {
+    "referrer": "lm.facebook.com",
+    "count": 270,
+    "uniques": 217
+   },
+   {
+    "referrer": "t.co",
+    "count": 228,
+    "uniques": 156
+   },
+   {
+    "referrer": "l.facebook.com",
+    "count": 176,
+    "uniques": 144
+   },
+   {
+    "referrer": "youtube.com",
+    "count": 128,
+    "uniques": 94
+   }
   ]
  },
  "paths": {
@@ -1780,6 +1888,58 @@
     "path": "/zhuyansen/awesome-claude-video-skills/commit/61c2e73d3dad76afc30dddb2eb7359e36d5fa24a",
     "count": 264,
     "uniques": 236
+   }
+  ],
+  "2026-12-14": [
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills",
+    "count": 55949,
+    "uniques": 33278
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/blob/main/README.zh-CN.md",
+    "count": 1292,
+    "uniques": 605
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/blob/main/README.md",
+    "count": 868,
+    "uniques": 595
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/tree/main/assets/previews",
+    "count": 789,
+    "uniques": 627
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/blob/main/data/skills.json",
+    "count": 730,
+    "uniques": 608
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/tree/main",
+    "count": 610,
+    "uniques": 403
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/tree/main/.github/ISSUE_TEMPLATE",
+    "count": 560,
+    "uniques": 449
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/tree/main/data",
+    "count": 503,
+    "uniques": 412
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/commit/61c2e73d3dad76afc30dddb2eb7359e36d5fa24a",
+    "count": 253,
+    "uniques": 218
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-video-skills/issues",
+    "count": 232,
+    "uniques": 195
    }
   ]
  }

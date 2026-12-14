@@ -251,6 +251,34 @@
   "2026-12-06": {
    "count": 28,
    "uniques": 18
+  },
+  "2026-12-07": {
+   "count": 20,
+   "uniques": 14
+  },
+  "2026-12-08": {
+   "count": 26,
+   "uniques": 17
+  },
+  "2026-12-09": {
+   "count": 8,
+   "uniques": 6
+  },
+  "2026-12-10": {
+   "count": 6,
+   "uniques": 5
+  },
+  "2026-12-11": {
+   "count": 10,
+   "uniques": 7
+  },
+  "2026-12-12": {
+   "count": 9,
+   "uniques": 7
+  },
+  "2026-12-13": {
+   "count": 10,
+   "uniques": 6
   }
  },
  "clones": {
@@ -505,6 +533,34 @@
   "2026-12-06": {
    "count": 31,
    "uniques": 22
+  },
+  "2026-12-07": {
+   "count": 14,
+   "uniques": 12
+  },
+  "2026-12-08": {
+   "count": 15,
+   "uniques": 11
+  },
+  "2026-12-09": {
+   "count": 16,
+   "uniques": 13
+  },
+  "2026-12-10": {
+   "count": 25,
+   "uniques": 17
+  },
+  "2026-12-11": {
+   "count": 15,
+   "uniques": 13
+  },
+  "2026-12-12": {
+   "count": 38,
+   "uniques": 27
+  },
+  "2026-12-13": {
+   "count": 28,
+   "uniques": 20
   }
  },
  "referrers": {
@@ -677,6 +733,38 @@
     "referrer": "search.brave.com",
     "count": 2,
     "uniques": 2
+   }
+  ],
+  "2026-12-14": [
+   {
+    "referrer": "Google",
+    "count": 94,
+    "uniques": 79
+   },
+   {
+    "referrer": "github.com",
+    "count": 10,
+    "uniques": 10
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 5,
+    "uniques": 4
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 3,
+    "uniques": 2
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 1,
+    "uniques": 1
    }
   ]
  },
@@ -1004,6 +1092,58 @@
    {
     "path": "/zhuyansen/awesome-claude-seo-skills/blob/main/assets/previews/AgriciDaniel__jev-seo.jpg",
     "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills",
+    "count": 160,
+    "uniques": 127
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/blob/main/README.md",
+    "count": 6,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/commits/main",
+    "count": 6,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/blob/main/README.zh-CN.md",
+    "count": 4,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/blob/main/data/skills.json",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/tree/main",
+    "count": 3,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/issues/1",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/tree/main/assets/previews",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/tree/main/data",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/blob/main/LICENSE",
+    "count": 2,
     "uniques": 1
    }
   ]

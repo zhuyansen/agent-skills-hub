@@ -279,6 +279,34 @@
   "2026-12-06": {
    "count": 24,
    "uniques": 16
+  },
+  "2026-12-07": {
+   "count": 22,
+   "uniques": 19
+  },
+  "2026-12-08": {
+   "count": 21,
+   "uniques": 16
+  },
+  "2026-12-09": {
+   "count": 34,
+   "uniques": 22
+  },
+  "2026-12-10": {
+   "count": 46,
+   "uniques": 18
+  },
+  "2026-12-11": {
+   "count": 24,
+   "uniques": 15
+  },
+  "2026-12-12": {
+   "count": 33,
+   "uniques": 18
+  },
+  "2026-12-13": {
+   "count": 27,
+   "uniques": 21
   }
  },
  "clones": {
@@ -561,6 +589,34 @@
   "2026-12-06": {
    "count": 8,
    "uniques": 8
+  },
+  "2026-12-07": {
+   "count": 5,
+   "uniques": 5
+  },
+  "2026-12-08": {
+   "count": 17,
+   "uniques": 14
+  },
+  "2026-12-09": {
+   "count": 14,
+   "uniques": 13
+  },
+  "2026-12-10": {
+   "count": 10,
+   "uniques": 9
+  },
+  "2026-12-11": {
+   "count": 9,
+   "uniques": 8
+  },
+  "2026-12-12": {
+   "count": 35,
+   "uniques": 6
+  },
+  "2026-12-13": {
+   "count": 6,
+   "uniques": 6
   }
  },
  "referrers": {
@@ -773,6 +829,48 @@
    },
    {
     "referrer": "Bing",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "referrer": "Google",
+    "count": 119,
+    "uniques": 98
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 49,
+    "uniques": 36
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 11,
+    "uniques": 9
+   },
+   {
+    "referrer": "github.com",
+    "count": 8,
+    "uniques": 8
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 8,
+    "uniques": 7
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 6,
+    "uniques": 1
+   },
+   {
+    "referrer": "Bing",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "claude.ai",
     "count": 1,
     "uniques": 1
    }
@@ -1109,6 +1207,58 @@
    {
     "path": "/zhuyansen/awesome-ai-image-skills/blob/main/assets/previews/AtlasCloudAI__cli.jpg",
     "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills",
+    "count": 302,
+    "uniques": 221
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/blob/main/README.zh-CN.md",
+    "count": 22,
+    "uniques": 19
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/tree/main",
+    "count": 10,
+    "uniques": 4
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/blob/main/data/skills.json",
+    "count": 7,
+    "uniques": 6
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/blob/main/README.md",
+    "count": 7,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/tree/522af4c3c5deb907762da539ff4de2437b40c5cd/.github/ISSUE_TEMPLATE",
+    "count": 7,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/tree/522af4c3c5deb907762da539ff4de2437b40c5cd/.github",
+    "count": 5,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/tree/main/.github/ISSUE_TEMPLATE",
+    "count": 4,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/tree/main/data",
+    "count": 4,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-image-skills/tree/522af4c3c5deb907762da539ff4de2437b40c5cd",
+    "count": 3,
     "uniques": 1
    }
   ]

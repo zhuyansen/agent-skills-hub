@@ -251,6 +251,34 @@
   "2026-12-06": {
    "count": 8,
    "uniques": 7
+  },
+  "2026-12-07": {
+   "count": 18,
+   "uniques": 11
+  },
+  "2026-12-08": {
+   "count": 14,
+   "uniques": 10
+  },
+  "2026-12-09": {
+   "count": 14,
+   "uniques": 13
+  },
+  "2026-12-10": {
+   "count": 9,
+   "uniques": 6
+  },
+  "2026-12-11": {
+   "count": 11,
+   "uniques": 11
+  },
+  "2026-12-12": {
+   "count": 13,
+   "uniques": 5
+  },
+  "2026-12-13": {
+   "count": 21,
+   "uniques": 10
   }
  },
  "clones": {
@@ -505,6 +533,34 @@
   "2026-12-06": {
    "count": 12,
    "uniques": 9
+  },
+  "2026-12-07": {
+   "count": 13,
+   "uniques": 10
+  },
+  "2026-12-08": {
+   "count": 13,
+   "uniques": 9
+  },
+  "2026-12-09": {
+   "count": 16,
+   "uniques": 10
+  },
+  "2026-12-10": {
+   "count": 4,
+   "uniques": 3
+  },
+  "2026-12-11": {
+   "count": 20,
+   "uniques": 13
+  },
+  "2026-12-12": {
+   "count": 25,
+   "uniques": 15
+  },
+  "2026-12-13": {
+   "count": 11,
+   "uniques": 9
   }
  },
  "referrers": {
@@ -685,6 +741,38 @@
    },
    {
     "referrer": "github.com",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "referrer": "Google",
+    "count": 99,
+    "uniques": 80
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "referrer": "Baidu",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "github.com",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "search.brave.com",
     "count": 1,
     "uniques": 1
    }
@@ -879,6 +967,48 @@
    {
     "path": "/zhuyansen/awesome-claude-code-review/blob/main/README.md",
     "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/blob/main/data/skills.json",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "path": "/zhuyansen/awesome-claude-code-review",
+    "count": 129,
+    "uniques": 98
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/blob/main/README.zh-CN.md",
+    "count": 19,
+    "uniques": 13
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/tree/main/data",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/blob/main/README.md",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/tree/main",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/tree/main/assets/previews",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/commit/10501b3f99575e8c6dbe88baaf6c9b5135685f90",
+    "count": 2,
     "uniques": 1
    },
    {

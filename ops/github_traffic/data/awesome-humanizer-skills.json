@@ -307,6 +307,34 @@
   "2026-12-06": {
    "count": 40,
    "uniques": 21
+  },
+  "2026-12-07": {
+   "count": 28,
+   "uniques": 21
+  },
+  "2026-12-08": {
+   "count": 30,
+   "uniques": 22
+  },
+  "2026-12-09": {
+   "count": 39,
+   "uniques": 26
+  },
+  "2026-12-10": {
+   "count": 29,
+   "uniques": 21
+  },
+  "2026-12-11": {
+   "count": 40,
+   "uniques": 27
+  },
+  "2026-12-12": {
+   "count": 34,
+   "uniques": 24
+  },
+  "2026-12-13": {
+   "count": 44,
+   "uniques": 31
   }
  },
  "clones": {
@@ -617,6 +645,34 @@
   "2026-12-06": {
    "count": 20,
    "uniques": 16
+  },
+  "2026-12-07": {
+   "count": 31,
+   "uniques": 22
+  },
+  "2026-12-08": {
+   "count": 18,
+   "uniques": 15
+  },
+  "2026-12-09": {
+   "count": 37,
+   "uniques": 27
+  },
+  "2026-12-10": {
+   "count": 39,
+   "uniques": 29
+  },
+  "2026-12-11": {
+   "count": 33,
+   "uniques": 25
+  },
+  "2026-12-12": {
+   "count": 42,
+   "uniques": 30
+  },
+  "2026-12-13": {
+   "count": 28,
+   "uniques": 24
   }
  },
  "referrers": {
@@ -921,6 +977,58 @@
    {
     "referrer": "chatgpt.com",
     "count": 2,
+    "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "referrer": "Google",
+    "count": 269,
+    "uniques": 208
+   },
+   {
+    "referrer": "github.com",
+    "count": 26,
+    "uniques": 21
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 19,
+    "uniques": 18
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 13,
+    "uniques": 10
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 12,
+    "uniques": 10
+   },
+   {
+    "referrer": "Bing",
+    "count": 8,
+    "uniques": 6
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "referrer": "DuckDuckGo",
+    "count": 3,
+    "uniques": 2
+   },
+   {
+    "referrer": "l.meta.ai",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "yandex.ru",
+    "count": 1,
     "uniques": 1
    }
   ]
@@ -1307,6 +1415,58 @@
    },
    {
     "path": "/tos-cn-i-ik7evvg4ik/rc/supertask/6e881bc6f28d4625a5f777ab8287ce00~tplv-a9rns2rl98-image.image",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills",
+    "count": 488,
+    "uniques": 344
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/blob/main/README.zh-CN.md",
+    "count": 66,
+    "uniques": 44
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main/data",
+    "count": 9,
+    "uniques": 8
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main",
+    "count": 6,
+    "uniques": 4
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main/assets/previews",
+    "count": 5,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/blob/main/data/skills.json",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main/.github/ISSUE_TEMPLATE",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/blob/main/assets/previews/marcosnovo__unslop-design.jpg",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/issues/2",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/activity",
     "count": 1,
     "uniques": 1
    }

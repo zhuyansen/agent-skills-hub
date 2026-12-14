@@ -311,6 +311,34 @@
   "2026-12-06": {
    "count": 18,
    "uniques": 9
+  },
+  "2026-12-07": {
+   "count": 44,
+   "uniques": 38
+  },
+  "2026-12-08": {
+   "count": 35,
+   "uniques": 30
+  },
+  "2026-12-09": {
+   "count": 60,
+   "uniques": 35
+  },
+  "2026-12-10": {
+   "count": 45,
+   "uniques": 27
+  },
+  "2026-12-11": {
+   "count": 36,
+   "uniques": 28
+  },
+  "2026-12-12": {
+   "count": 32,
+   "uniques": 20
+  },
+  "2026-12-13": {
+   "count": 27,
+   "uniques": 20
   }
  },
  "clones": {
@@ -625,6 +653,34 @@
   "2026-12-06": {
    "count": 18,
    "uniques": 12
+  },
+  "2026-12-07": {
+   "count": 32,
+   "uniques": 24
+  },
+  "2026-12-08": {
+   "count": 36,
+   "uniques": 22
+  },
+  "2026-12-09": {
+   "count": 26,
+   "uniques": 20
+  },
+  "2026-12-10": {
+   "count": 16,
+   "uniques": 13
+  },
+  "2026-12-11": {
+   "count": 26,
+   "uniques": 22
+  },
+  "2026-12-12": {
+   "count": 48,
+   "uniques": 31
+  },
+  "2026-12-13": {
+   "count": 21,
+   "uniques": 17
   }
  },
  "referrers": {
@@ -1046,6 +1102,58 @@
    {
     "referrer": "perplexity.ai",
     "count": 3,
+    "uniques": 2
+   }
+  ],
+  "2026-12-14": [
+   {
+    "referrer": "Google",
+    "count": 94,
+    "uniques": 77
+   },
+   {
+    "referrer": "note.com",
+    "count": 35,
+    "uniques": 31
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 33,
+    "uniques": 24
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 29,
+    "uniques": 23
+   },
+   {
+    "referrer": "github.com",
+    "count": 28,
+    "uniques": 24
+   },
+   {
+    "referrer": "Bing",
+    "count": 19,
+    "uniques": 16
+   },
+   {
+    "referrer": "t.co",
+    "count": 13,
+    "uniques": 7
+   },
+   {
+    "referrer": "teams.public.onecdn.static.microsoft",
+    "count": 4,
+    "uniques": 2
+   },
+   {
+    "referrer": "l.meta.ai",
+    "count": 4,
+    "uniques": 1
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 2,
     "uniques": 2
    }
   ]
@@ -1490,6 +1598,58 @@
     "path": "/zhuyansen/awesome-codex-ppt-skills/tags",
     "count": 2,
     "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills",
+    "count": 421,
+    "uniques": 308
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/README.zh-CN.md",
+    "count": 80,
+    "uniques": 47
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/README.md",
+    "count": 44,
+    "uniques": 38
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/tree/main",
+    "count": 13,
+    "uniques": 11
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/tree/main/assets/previews",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/tree/main/data",
+    "count": 4,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/tree/main/.github/ISSUE_TEMPLATE",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/assets/previews/JunfengRan__PPTWork.jpg",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/blob/main/data/skills.json",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-codex-ppt-skills/commit/955e9b18d4374063637a602266b35cc9a62f638d",
+    "count": 2,
+    "uniques": 2
    }
   ]
  }

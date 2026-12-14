@@ -311,6 +311,34 @@
   "2026-12-06": {
    "count": 2,
    "uniques": 2
+  },
+  "2026-12-07": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-08": {
+   "count": 2,
+   "uniques": 2
+  },
+  "2026-12-09": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-10": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-11": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-12": {
+   "count": 6,
+   "uniques": 3
+  },
+  "2026-12-13": {
+   "count": 0,
+   "uniques": 0
   }
  },
  "clones": {
@@ -625,6 +653,34 @@
   "2026-12-06": {
    "count": 9,
    "uniques": 7
+  },
+  "2026-12-07": {
+   "count": 23,
+   "uniques": 17
+  },
+  "2026-12-08": {
+   "count": 12,
+   "uniques": 7
+  },
+  "2026-12-09": {
+   "count": 10,
+   "uniques": 8
+  },
+  "2026-12-10": {
+   "count": 2,
+   "uniques": 2
+  },
+  "2026-12-11": {
+   "count": 14,
+   "uniques": 12
+  },
+  "2026-12-12": {
+   "count": 37,
+   "uniques": 21
+  },
+  "2026-12-13": {
+   "count": 13,
+   "uniques": 11
   }
  },
  "referrers": {
@@ -761,6 +817,23 @@
     "referrer": "agentskillshub.top",
     "count": 1,
     "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "referrer": "github.com",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "referrer": "Google",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 2,
+    "uniques": 2
    }
   ]
  },
@@ -927,6 +1000,38 @@
    },
    {
     "path": "/zhuyansen/awesome-agent-skills-managers/blob/main/data/skills.json",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-agent-skills-managers/tree/main/data",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "path": "/zhuyansen/awesome-agent-skills-managers",
+    "count": 13,
+    "uniques": 13
+   },
+   {
+    "path": "/zhuyansen/awesome-agent-skills-managers/blob/main/README.zh-CN.md",
+    "count": 6,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-agent-skills-managers/blob/main/data/skills.json",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-agent-skills-managers/tree/main",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-agent-skills-managers/tree/main/assets/previews",
     "count": 1,
     "uniques": 1
    },

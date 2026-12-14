@@ -307,6 +307,34 @@
   "2026-12-06": {
    "count": 4,
    "uniques": 2
+  },
+  "2026-12-07": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-08": {
+   "count": 5,
+   "uniques": 2
+  },
+  "2026-12-09": {
+   "count": 2,
+   "uniques": 2
+  },
+  "2026-12-10": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-11": {
+   "count": 6,
+   "uniques": 5
+  },
+  "2026-12-12": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-13": {
+   "count": 0,
+   "uniques": 0
   }
  },
  "clones": {
@@ -617,6 +645,34 @@
   "2026-12-06": {
    "count": 13,
    "uniques": 10
+  },
+  "2026-12-07": {
+   "count": 10,
+   "uniques": 8
+  },
+  "2026-12-08": {
+   "count": 7,
+   "uniques": 5
+  },
+  "2026-12-09": {
+   "count": 12,
+   "uniques": 9
+  },
+  "2026-12-10": {
+   "count": 6,
+   "uniques": 5
+  },
+  "2026-12-11": {
+   "count": 13,
+   "uniques": 9
+  },
+  "2026-12-12": {
+   "count": 20,
+   "uniques": 12
+  },
+  "2026-12-13": {
+   "count": 12,
+   "uniques": 10
   }
  },
  "referrers": {
@@ -811,6 +867,38 @@
    {
     "referrer": "yandex.ru",
     "count": 2,
+    "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "referrer": "github.com",
+    "count": 5,
+    "uniques": 4
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 3,
+    "uniques": 2
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 3,
+    "uniques": 1
+   },
+   {
+    "referrer": "Bing",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "referrer": "yandex.ru",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 1,
     "uniques": 1
    }
   ]
@@ -1017,6 +1105,58 @@
    },
    {
     "path": "/zhuyansen/awesome-obsidian-ai-skills/blob/main/README.zh-CN.md",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/blob/main/assets/previews/917Dhj__DeepPaperNote.jpg",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/blob/main/data/skills.json",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/tree/main/.github",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/tree/main/assets",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/tree/main/assets/previews",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/tree/main/data",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills",
+    "count": 27,
+    "uniques": 18
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/blob/main/README.zh-CN.md",
+    "count": 5,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/blob/22a65db8f5a1393a647cee4db44d9593b8421f2d/data/skills.json",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/blob/main/README.md",
     "count": 1,
     "uniques": 1
    },

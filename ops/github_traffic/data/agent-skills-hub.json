@@ -315,6 +315,34 @@
   "2026-12-06": {
    "count": 49,
    "uniques": 31
+  },
+  "2026-12-07": {
+   "count": 59,
+   "uniques": 24
+  },
+  "2026-12-08": {
+   "count": 25,
+   "uniques": 20
+  },
+  "2026-12-09": {
+   "count": 104,
+   "uniques": 24
+  },
+  "2026-12-10": {
+   "count": 49,
+   "uniques": 30
+  },
+  "2026-12-11": {
+   "count": 40,
+   "uniques": 30
+  },
+  "2026-12-12": {
+   "count": 52,
+   "uniques": 28
+  },
+  "2026-12-13": {
+   "count": 27,
+   "uniques": 22
   }
  },
  "clones": {
@@ -633,6 +661,34 @@
   "2026-12-06": {
    "count": 219,
    "uniques": 59
+  },
+  "2026-12-07": {
+   "count": 119,
+   "uniques": 46
+  },
+  "2026-12-08": {
+   "count": 180,
+   "uniques": 54
+  },
+  "2026-12-09": {
+   "count": 172,
+   "uniques": 58
+  },
+  "2026-12-10": {
+   "count": 148,
+   "uniques": 67
+  },
+  "2026-12-11": {
+   "count": 157,
+   "uniques": 62
+  },
+  "2026-12-12": {
+   "count": 569,
+   "uniques": 48
+  },
+  "2026-12-13": {
+   "count": 178,
+   "uniques": 42
   }
  },
  "referrers": {
@@ -1159,6 +1215,53 @@
    },
    {
     "referrer": "forkfree.dev",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-14": [
+   {
+    "referrer": "github.com",
+    "count": 158,
+    "uniques": 123
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 49,
+    "uniques": 38
+   },
+   {
+    "referrer": "t.co",
+    "count": 41,
+    "uniques": 34
+   },
+   {
+    "referrer": "Bing",
+    "count": 7,
+    "uniques": 6
+   },
+   {
+    "referrer": "Google",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "referrer": "Baidu",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "forkfree.dev",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "youtube.com",
     "count": 1,
     "uniques": 1
    }
@@ -1735,6 +1838,58 @@
     "path": "/zhuyansen/agent-skills-hub/issues",
     "count": 5,
     "uniques": 5
+   }
+  ],
+  "2026-12-14": [
+   {
+    "path": "/zhuyansen/agent-skills-hub",
+    "count": 159,
+    "uniques": 124
+   },
+   {
+    "path": "/ZhuYansen/agent-skills-hub",
+    "count": 133,
+    "uniques": 112
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/main/ops/video-runs/RESULTS.md",
+    "count": 36,
+    "uniques": 30
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/issues/26",
+    "count": 36,
+    "uniques": 30
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/main/ops/slop-runs/RESULTS.md",
+    "count": 28,
+    "uniques": 16
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/7e867a1f2edaf2db7ea794c532a6d4cfdb34ab3b/ops/skillmgr-runs/in/input/library/csv-cleaner/SKILL.md",
+    "count": 22,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/tree/main",
+    "count": 19,
+    "uniques": 12
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/blob/main/ops/video-runs/in/brief.md",
+    "count": 10,
+    "uniques": 10
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/tree/main/backend",
+    "count": 7,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/agent-skills-hub/tree/main/ops/animation-runs",
+    "count": 7,
+    "uniques": 3
    }
   ]
  }
