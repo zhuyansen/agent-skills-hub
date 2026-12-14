@@ -1,6 +1,6 @@
 // deno test supabase/functions/stripe-fulfill/
 import { assert, assertEquals, assertRejects, assertStringIncludes } from "jsr:@std/assert@1";
-import { type Dropoff, dropoffAlert, dropoffFrom } from "./dropoff.ts";
+import { type Dropoff, dropoffAlert, dropoffFrom, fromRemovedCard } from "./dropoff.ts";
 import { type DropoffDeps, processDropoff } from "./process.ts";
 
 const GOSAIL_SPONSOR = "plink_1UkLDxKxN1pR2MRjHQSSFIwu";
@@ -107,4 +107,26 @@ Deno.test("another product's checkout is neither stored nor mailed", async () =>
   const { deps, mails, stored } = fakeDeps();
   assertEquals(await processDropoff(expired({ payment_link: "plink_other" }), deps), { recorded: false, reason: "not_ours" });
   assertEquals([mails.length, stored.size], [0, 0]);
+});
+
+Deno.test("a link of the removed category card is kept but not mailed, with or without a PostHog id", async () => {
+  for (const ref of ["cat-sponsor-video--KilledByAPixel--LittleJS-AI", `cat-sponsor-video--AgriciDaniel--claude-shorts__ph_${PH}`]) {
+    const { deps, mails, stored } = fakeDeps();
+    const event = expired({ payment_link: GOSAIL_SPONSOR, client_reference_id: ref, amount_total: 6900, currency: "usd" });
+    assertEquals(await processDropoff(event, deps),
+      { recorded: true, type: "checkout.session.expired", alerted: false, muted: "removed_card" });
+    assertEquals([mails.length, stored.size], [0, 1]);
+    assert(dropoffFrom(event)!.target!.includes("/"), "the row keeps the page it came from");
+  }
+});
+
+Deno.test("checkouts from the live site are still mailed: the sponsor button, Pro, and a declined card", async () => {
+  const { deps, mails } = fakeDeps();
+  const button = expired({ payment_link: GOSAIL_SPONSOR, client_reference_id: `sponsor--homepage-rail__ph_${PH}` }, "evt_a");
+  const pro = expired({ payment_link: "plink_1UkLDlKxN1pR2MRjgk5gb96J", client_reference_id: "pro--web" }, "evt_b");
+  for (const event of [button, pro, failed({ amount: 6900, currency: "usd" })]) {
+    assertEquals(fromRemovedCard(event), false);
+    assertEquals((await processDropoff(event, deps) as { alerted: boolean }).alerted, true);
+  }
+  assertEquals(mails.length, 3);
 });

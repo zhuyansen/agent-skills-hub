@@ -57,6 +57,19 @@ const SKU_BY_USD_CENTS: Record<number, string> = { 1900: "fasttrack", 2900: "pro
 
 const iso = (unix: number | undefined) => (unix ? new Date(unix * 1000).toISOString() : null);
 
+/** The ref prefix of the $149 "Featured Category Slot" card on /skill/ and /category/ pages, removed 2026-12-13
+ *  (PR #156). From 12-08 its JS-rendered href opened the sponsor Payment Link with a unique ref per page, and
+ *  crawlers that kept those URLs still open them after the removal (two sessions within 80 minutes of it, no
+ *  visitor on the pages). Such a session is still kept, but not mailed: nobody can reach it from the site. */
+export const REMOVED_CARD_REF_PREFIX = "cat-sponsor-";
+
+/** True for an expired checkout opened from a link of the removed category card. */
+export function fromRemovedCard(event: StripeEvent): boolean {
+  if (event.type !== "checkout.session.expired") return false;
+  const [ref] = splitClientRef((event.data?.object as ExpiredSession | undefined)?.client_reference_id);
+  return ref.startsWith(REMOVED_CARD_REF_PREFIX);
+}
+
 /** The row to keep for a drop-off event, or null when it isn't one (or isn't one of our checkouts). */
 export function dropoffFrom(event: StripeEvent): Dropoff | null {
   if (!event.id || !event.type || !DROPOFF_EVENTS.has(event.type) || !event.data?.object) return null;

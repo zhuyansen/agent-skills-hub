@@ -1,7 +1,7 @@
 /** One completed checkout, start to finish. Outside calls come in as `deps`, so tests stub them. */
 import { classify, EARLY_BIRD_LIMIT, keyNote, type Session, type Sku } from "./fulfil.ts";
 import { buyerEmail, operatorAlert, orderIssue } from "./messages.ts";
-import { type Dropoff, dropoffAlert, dropoffFrom, type StripeEvent } from "./dropoff.ts";
+import { type Dropoff, dropoffAlert, dropoffFrom, fromRemovedCard, type StripeEvent } from "./dropoff.ts";
 
 export type KeyResult = { status?: string; key?: string } | null;
 
@@ -72,14 +72,16 @@ export interface DropoffDeps {
 
 export type DropoffOutcome =
   | { recorded: false; reason: "not_ours" | "already_recorded" }
-  | { recorded: true; type: string; alerted: boolean };
+  | { recorded: true; type: string; alerted: boolean; muted?: "removed_card" };
 
 /** A checkout that ended without a payment: keep it once per event, then tell the operator. The row is the
- *  record and a failed store throws (Stripe retries); the email is best-effort and never makes Stripe resend. */
+ *  record and a failed store throws (Stripe retries); the email is best-effort and never makes Stripe resend.
+ *  A link of the removed category card is kept but not mailed (dropoff.ts, fromRemovedCard). */
 export async function processDropoff(event: StripeEvent, deps: DropoffDeps): Promise<DropoffOutcome> {
   const row = dropoffFrom(event);
   if (!row) return { recorded: false, reason: "not_ours" };
   if (!(await deps.storeDropoff(row))) return { recorded: false, reason: "already_recorded" };
+  if (fromRemovedCard(event)) return { recorded: true, type: row.event_type, alerted: false, muted: "removed_card" };
   const alert = dropoffAlert(row);
   const alerted = await deps.sendEmail(deps.alertEmail, alert.subject, alert.html);
   return { recorded: true, type: row.event_type, alerted };
