@@ -845,7 +845,7 @@ def _verified_html(title: str, message: str) -> str:
   <h2 style="color:#1a1a2e;margin:0 0 12px;">{title}</h2>
   <p style="color:#4a5568;line-height:1.6;">{message}</p>
   <a href="{settings.site_url}" style="display:inline-block;margin-top:20px;padding:12px 28px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;">
-    Visit Agent Skills Hub
+    Visit AgentSkillsHub
   </a>
 </div>
 </body>
@@ -874,7 +874,7 @@ def unsubscribe(token: str = Query(...), db: Session = Depends(get_db)):
     return Response(
         content=_unsubscribe_html(
             "Unsubscribed successfully",
-            "You've been removed from the Agent Skills Hub newsletter. "
+            "You've been removed from the AgentSkillsHub newsletter. "
             "You can re-subscribe anytime on our website.",
         ),
         media_type="text/html",
@@ -894,7 +894,7 @@ def _unsubscribe_html(title: str, message: str) -> str:
   <h2 style="color:#1a1a2e;margin:0 0 12px;">{title}</h2>
   <p style="color:#4a5568;line-height:1.6;">{message}</p>
   <a href="{settings.site_url}" style="display:inline-block;margin-top:20px;padding:12px 28px;background:#4f46e5;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;">
-    Visit Agent Skills Hub
+    Visit AgentSkillsHub
   </a>
 </div>
 </body>
@@ -956,7 +956,7 @@ def rss_feed(
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Agent Skills Hub - Latest Skills</title>
+    <title>AgentSkillsHub - Latest Skills</title>
     <link>{site_url}</link>
     <description>Discover and compare open-source Agent Skills, tools and MCP servers. Auto-updated every 8 hours.</description>
     <language>en</language>

@@ -181,7 +181,7 @@ Thanks to everyone who has submitted tools or data corrections:
 *Submitted a tool that got indexed? Add this badge to your README:*
 
 ```markdown
-[![Listed on Agent Skills Hub](https://img.shields.io/badge/Agent_Skills_Hub-listed-2ea44f)](https://agentskillshub.top)
+[![Listed on AgentSkillsHub](https://img.shields.io/badge/AgentSkillsHub-listed-2ea44f)](https://agentskillshub.top)
 ```
 
 ## License

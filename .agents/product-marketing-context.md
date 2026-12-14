@@ -15,7 +15,7 @@
 **One-line:** The Trust Layer for AI Agent & MCP Deployment — the open audit + compliance evidence platform for the 95,020+ skill agent ecosystem.
 
 **What it does (2-3 sentences):**
-Agent Skills Hub started as the largest open directory of Claude Skills, MCP servers, Codex skills, and AI agent tools (95,020+ projects, refreshed every 8 hours, scored on 10 weighted signals + 6 quality dimensions). On 2026-05-17 it pivoted to a Trust Layer: deploy-time security audits, sandbox validation, audit logs, and pre-packaged compliance evidence (SOC 2 / ISO 42001 / EU AI Act 2026) for enterprise teams shipping AI agents to production. The 95K catalog stays free forever; enterprises pay for the audit trail that lets them deploy safely.
+AgentSkillsHub started as the largest open directory of Claude Skills, MCP servers, Codex skills, and AI agent tools (95,020+ projects, refreshed every 8 hours, scored on 10 weighted signals + 6 quality dimensions). On 2026-05-17 it pivoted to a Trust Layer: deploy-time security audits, sandbox validation, audit logs, and pre-packaged compliance evidence (SOC 2 / ISO 42001 / EU AI Act 2026) for enterprise teams shipping AI agents to production. The 95K catalog stays free forever; enterprises pay for the audit trail that lets them deploy safely.
 
 **Product category (the "shelf"):** AI agent security / supply-chain risk for LLM agents. Adjacent to Snyk, Wiz, SonarQube — but for the agent-skill + MCP-server layer they don't cover.
 
@@ -25,6 +25,11 @@ Agent Skills Hub started as the largest open directory of Claude Skills, MCP ser
 - Primary: `agentskillshub.top`
 - Repo: `github.com/zhuyansen/agent-skills-hub`
 - Canonical name: **AgentSkillsHub** (not "Agent Skills Hub Inc." — single word)
+- Outward copy (X, GitHub, video, community, Club, newsletter) writes **AgentSkillsHub** or **agentskillshub.top**, never the
+  spaced "Agent Skills Hub" (decided 2026-12-14). Google gives that name to agentskillshub.dev (806a51d1), and the spaced
+  phrase is shared by several same-name sites, so brand searches should land on a name only we hold. Records that keep the
+  spaced form on purpose: the site's Organization schema and alternateNames, CITATION.cff, NOTICE.md, and the README's
+  alias lines that map the spaced name to this project.
 - Founder X: @GoSailGlobal
 
 ---
@@ -110,7 +115,7 @@ Consultancies do per-engagement audits. Hub provides continuous, automated, repr
 
 ### Positioning statement
 
-> For platform engineering leaders at Series A+ companies who need to deploy AI agents and MCP servers to production under compliance scrutiny, Agent Skills Hub is the continuous audit + compliance evidence layer that lets you ship safely. Unlike Snyk and SonarQube which scan your own code, Hub scans the AI-specific supply chain — agent skills, MCP servers, tool definitions — for prompt injection, credential leak, sandbox escape, and EU AI Act / SOC 2 / ISO 42001 violations.
+> For platform engineering leaders at Series A+ companies who need to deploy AI agents and MCP servers to production under compliance scrutiny, AgentSkillsHub is the continuous audit + compliance evidence layer that lets you ship safely. Unlike Snyk and SonarQube which scan your own code, Hub scans the AI-specific supply chain — agent skills, MCP servers, tool definitions — for prompt injection, credential leak, sandbox escape, and EU AI Act / SOC 2 / ISO 42001 violations.
 
 ---
 

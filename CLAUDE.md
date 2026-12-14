@@ -171,6 +171,9 @@ Before committing, verify zero occurrences of:
 - Utilities/hooks: `camelCase` (e.g., `useStats.ts`, `inferSubcategory.ts`)
 - Constants: `UPPER_SNAKE_CASE` (e.g., `OFFICIAL_ORGS`)
 - CSS classes: `kebab-case` with `bp-` prefix for static pages
+- Brand name in outward copy (X, GitHub, video, community, Club, newsletter): **AgentSkillsHub** or **agentskillshub.top**,
+  never the spaced "Agent Skills Hub" (2026-12-14). The site's naming split from 806a51d1 stays: WebSite/title
+  "AgentSkillsHub", Organization "Agent Skills Hub". See `.agents/product-marketing-context.md` for the exceptions.
 
 ### Review Triggers
 When modifying these critical files, require extra scrutiny:

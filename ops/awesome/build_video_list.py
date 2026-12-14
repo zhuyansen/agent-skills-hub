@@ -69,7 +69,7 @@ VIDEO_TEXT = {
         "file": "README.md", "other": "[中文](README.zh-CN.md)", "title": "Awesome Claude Video Skills",
         "pitch": ("Open-source skills and toolkits that let **Claude Code, Codex and other coding agents make "
                   "video**: HyperFrames, Remotion, motion graphics, editing, explainers, avatars. "
-                  "{n} repos, each one read and security-graded by [Agent Skills Hub (agentskillshub.top)]({site})."),
+                  "{n} repos, each one read and security-graded by [AgentSkillsHub (agentskillshub.top)]({site})."),
         "live": "Live page with filters: **[{page}]({page})** · refreshed every 8 hours",
         "rules_h": "How a repo gets on the list",
         "rules": ["It makes or edits video or motion graphics. A 3D web page or a prompt collection does not count. "
@@ -90,7 +90,7 @@ VIDEO_TEXT = {
                   "[assets/previews/NOTICE.md](assets/previews/NOTICE.md). Open an issue to have one removed."),
         "filter": "Open this type on the live page, sorted by stars →", "in_repo": "in {repo}:",
         "pending": "pending", "grade_note": ("**Security** is the grade of the repo's README and install steps "
-                                            "on Agent Skills Hub. *pending* means the catalog has not graded it yet."),
+                                            "on AgentSkillsHub. *pending* means the catalog has not graded it yet."),
         "related_h": "Related collections",
         "related": ["[opusvideo/awesome-claude-video](https://github.com/opusvideo/awesome-claude-video) — "
                     "videos people made with Opus 5.5, with the original posts. Works, where this list is tools.",
@@ -104,7 +104,7 @@ VIDEO_TEXT = {
     "zh": {
         "file": "README.zh-CN.md", "other": "[English](README.md)", "title": "Awesome Claude Video Skills",
         "pitch": ("让 **Claude Code、Codex 等编程 agent 做视频**的开源 skill 和工具包:HyperFrames、Remotion、"
-                  "动效、剪辑、讲解、数字人。共 {n} 个仓库,每个都由 [Agent Skills Hub (agentskillshub.top)]({site}) 读过 README 并做了安全评级。"),
+                  "动效、剪辑、讲解、数字人。共 {n} 个仓库,每个都由 [AgentSkillsHub (agentskillshub.top)]({site}) 读过 README 并做了安全评级。"),
         "live": "带类型筛选的在线页面:**[{page}]({page})** · 每 8 小时刷新",
         "rules_h": "什么样的仓库能上榜",
         "rules": ["它做视频、剪视频或做动效。3D 网页、提示词合集不算。"
@@ -120,7 +120,7 @@ VIDEO_TEXT = {
         "media": ("预览图是各项目 README 里图片的缩小副本,只收录采用宽松许可证的项目,版权归原作者所有。"
                   "来源和许可证见 [assets/previews/NOTICE.md](assets/previews/NOTICE.md)。如需移除请提 issue。"),
         "filter": "在在线页面打开这一类,按星数排序 →", "in_repo": "所在仓库 {repo}:",
-        "pending": "待评级", "grade_note": "**安全评级**是 Agent Skills Hub 对仓库 README 和安装步骤的评级。*待评级*表示目录还没评到它。",
+        "pending": "待评级", "grade_note": "**安全评级**是 AgentSkillsHub 对仓库 README 和安装步骤的评级。*待评级*表示目录还没评到它。",
         "related_h": "相关合集",
         "related": ["[opusvideo/awesome-claude-video](https://github.com/opusvideo/awesome-claude-video) —— "
                     "大家用 Opus 5.5 做出来的视频,附原帖。它收作品,本列表收工具。",
@@ -137,7 +137,7 @@ PPT_TEXT = {
         "file": "README.md", "other": "[中文](README.zh-CN.md)", "title": "Awesome Codex PPT Skills",
         "pitch": ("Open-source skills and tools that let **Codex, Claude Code and other coding agents make slides**: "
                   "editable PPTX, image-first decks, web slides, consulting-style decks, documents to slides. "
-                  "{n} repos, each one read and security-graded by [Agent Skills Hub (agentskillshub.top)]({site})."),
+                  "{n} repos, each one read and security-graded by [AgentSkillsHub (agentskillshub.top)]({site})."),
         "live": "Live page with filters: **[{page}]({page})** · refreshed every 8 hours",
         "rules_h": "How a repo gets on the list",
         "rules": ["It makes slide decks or presentations (PPT, PPTX, Keynote, HTML slides). A document or a poster "
@@ -161,7 +161,7 @@ PPT_TEXT = {
     "zh": {
         "file": "README.zh-CN.md", "other": "[English](README.md)", "title": "Awesome Codex PPT Skills",
         "pitch": ("让 **Codex、Claude Code 等编程 agent 做 PPT** 的开源 skill 和工具:可编辑 PPTX、图片式 PPT、"
-                  "网页幻灯片、咨询风、文档转 PPT。共 {n} 个仓库,每个都由 [Agent Skills Hub (agentskillshub.top)]({site}) 读过 README 并做了安全评级。"),
+                  "网页幻灯片、咨询风、文档转 PPT。共 {n} 个仓库,每个都由 [AgentSkillsHub (agentskillshub.top)]({site}) 读过 README 并做了安全评级。"),
         "live": "带类型筛选的在线页面:**[{page}]({page})** · 每 8 小时刷新",
         "rules_h": "什么样的仓库能上榜",
         "rules": ["它做幻灯片或演示文稿(PPT、PPTX、Keynote、网页幻灯片)。文档、海报生成器不算。",
