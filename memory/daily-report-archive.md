@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-14
+1. Exploit-Garbage/Plumb — 🆕 调度多智能体挖掘闭源软件零日漏洞，实现实网 RCE 验证与推理追踪。（489★ 235.4/day）
+2. O2eg/prompt-and-agent-engineering — 🆕 学习提示词工程与智能体编程实战，覆盖规范编写、评估与代码审查。（264★ 71.9/day）
+3. cayden970207/nb3-pixel-character-craft — 🆕 生成真像素 2D 游戏角色精灵图，内置风格模板、骨骼人偶与无损提取工具。（90★ 61.8/day）
+4. shino369/live2d-from-image — 🆕 构建 Live2D 虚拟形象，基于插画自动完成图层配准、绑定校准与动作质检。（92★ 58.3/day）
+5. maobao-ai/banana3-3d-poster — 🆕 转化单张商品或人像为 3D 动态海报，自动生成卖点文案并构建真实景深。（174★ 49.2/day）
+6. HyunSeob/droidpod — 🆕 改造闲置安卓手机为远程 MCP 服务器，免电脑免 Root 让智能体操控真机。（205★ 46.1/day）
+7. h9-tec/llm-application-system-design — 🆕 构建可靠大模型应用的工程指南，涵盖推理、检索、工具编排、评估与运维。（42★ 32.1/day）
+8. mvanhorn/panda-panda-panda — 🆕 实现拓竹多色 3D 打印与浮雕绘画，内置切片校验及智能体技能支持。（54★ 18.6/day）
+9. posaune0423/pstack-orca — 🆕 复用适配 Orca 的工程技能与单用途机器人，快速扩展智能体自动化能力。（113★ 18.0/day）
+10. CodebuffAI/freebuff — 使用覆盖桌面、终端与浏览器的免费 AI 编程智能体，支持全栈应用部署。（14687★ 16.5/day）
+🎯 今日趋势：近 48 小时新收录的 95 个仓库中，智能体技能正从纯对话加速向**像素美术、Live2D、多色打印与真机 MCP 操控**等垂直场景落地，工程化实战指南也同步走热。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 167 个日期段，比对 1,646 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 95 条、去重后 86 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 25 个。**代码硬规则剔除**：无。**模型排除项**：①Intelfy-Co/virality-skills（252★ 75.0/day）：组织账号近期新建（2026-11-05）且仅 1 粉，名下仅此 1 个仓库（无历史项目），0 issue 且无主页，存在刷星嫌疑。；②zhenbai123/GPT-code-video-skills（101★ 45.0/day）：分类为 uncategorized，作者仅 2 粉且其余仓库为 [1, 0, 0] 星，本库却突增至 607★，且描述堆砌多款模型名并整合大量开源技能。；③bubu-brain-com/skills（53★ 19.2/day）：组织账号刚建（2026-12-07）且仅 2 粉，名下其余仓库仅 [3, 2, 1] 星且 0 issue，疑似新号突击刷星。；④willdphan/willphan-skills（202★ 17.8/day）：作者其余 126 个仓库最高仅 [9, 4, 3] 星，本库却达 202★ 且 0 issue、描述空泛，符合异常爆星特征。；⑤CoyStan/lean-mexican-law（93★ 16.8/day）：作者名下其余 17 个仓库全为 [0, 0, 0] 星，本库却突增至 93★，存在异常涨星嫌疑。。**轻红旗**（保留）：O2eg/prompt-and-agent-engineering：live 617★ 仅 6 个 fork，星 fork 比偏低，但 2017 年老账号且有历史项目与真实 issue。🆕 判定＝created_at 距今 14 天内：Plumb（2.1 天）、prompt-and-agent-engineering（3.7 天）、nb3-pixel-character-craft（1.5 天）、live2d-from-image（1.6 天）、banana3-3d-poster（3.5 天）、droidpod（4.4 天）、llm-application-system-design（1.3 天）、panda-panda-panda（2.9 天）、pstack-orca（6.3 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-13
 1. 51bodila/awesome-chatgpt-trading — 🆕 整合 OpenAI Agents SDK 等多智能体交易方案，助你学习量化与实战回测。（859★ 517.2/day）
 2. sai2fast/zword — 🆕 提供面向智能体的极速反编译引擎，秒级拆解二进制文件并确保字节可溯源。（2669★ 425.9/day）
