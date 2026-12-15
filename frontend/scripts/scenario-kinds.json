@@ -3999,7 +3999,7 @@
    "iansinnott/obsidian-claude-code-mcp": "mcp",
    "ignromanov/llm-obsidian-wiki": "second_brain",
    "infiolab/infio-copilot": "plugin",
-   "inkeep/open-knowledge": "mcp",
+   "inkeep/openknowledge": "mcp",
    "istefox/obsidian-mcp-connector": "mcp",
    "istib/obsidian-paperclip": "plugin",
    "itechmeat/open-second-brain": "mcp",
@@ -4470,7 +4470,7 @@
   "repos": {
    "0xK3vin/MegaMemory": "mysql_sqlite",
    "1ch1n/mychatarchive": "mysql_sqlite",
-   "410979729/scope-recall-hermes": "mysql_sqlite",
+   "scope-recall/scope-recall-hermes": "mysql_sqlite",
    "AgriciDaniel/claude-prompts": "multi",
    "AltimateAI/altimate-code": "multi",
    "Anarkh-Lee/universal-db-mcp": "multi",
