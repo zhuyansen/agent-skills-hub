@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-16
+1. saadkamal/opensky — 🆕 用语音或文字控制跨平台桌面，作为 OpenAI Skydive 的开源替代。（144★ 144.0/day）
+2. openbot-hub/openbot — 在本地桌面工作区集结多款主流 AI 编程智能体协同工作。（16994★ 136.0/day）
+3. doorlessai/explainer-video — 🆕 用纯 Three.js 代码零成本复刻百余种爆款 3D 科普视频风格。（887★ 95.0/day）
+4. walidboulanouar/freefall — 🆕 通过语音与屏幕交互操控 macOS，支持接入任意大模型。（81★ 81.0/day）
+5. DrHazemAli/well-architected — 🆕 提供关键任务软件的全套架构规范、护栏与 CLI 确定性检查。（102★ 77.4/day）
+6. A7s-AI/a7s-builder — 🆕 面向 Cloudflare 全栈生态，用自然语言构建生产级应用。（88★ 75.6/day）
+7. oil-oil/xhs-check — 🆕 在发布前结合 OCR 与 AI 盲评质检小红书内容，规避限流。（76★ 58.4/day）
+8. JJordan0C/owlr-ai — 🆕 在 VS Code 中按提示词分组实时回放 AI 编程助手的每次修改。（346★ 42.9/day）
+9. erick-hj010/muse-self-guide — 🆕 让 Muse 自动盘点需求并搭建专属智能体班子，支持每日自升级。（74★ 29.2/day）
+10. inkeep/openknowledge — 提供美观的 AI 原生 Markdown 编辑器与大模型知识库。（5004★ 25.6/day）
+🎯 今日趋势：**桌面端操控与多智能体协同**成为焦点，同时覆盖视频生成、代码回放与内容质检等垂直场景。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 168 个日期段，比对 1,656 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 73 条、去重后 70 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 26 个。**代码硬规则剔除**：crispens/fanqiecli：名字或描述像破解 / 激活 / 外挂类诱饵；InstantCore-Store/instantcore-mcp：刷星嫌疑：账号 2026-12-14 才注册、0 粉，1 个 fork；1 个 security_grade 为 caution。**模型排除项**：①xCONEx/estilo-mongarde（45★ 38.0/day）：分类为 uncategorized 且仅为个人特定视觉风格配置，作者仅 3 粉且其余 22 个仓库最高 1★。；②0xkaka/homeport（1003★ 35.1/day）：属于 Clash/Shadowrocket 等翻墙代理链式生成器，不符合推荐规范。。**轻红旗**（保留）：saadkamal/opensky：作者其余仓库最高仅5★；JJordan0C/owlr-ai：作者粉丝较少且其余仓库最高3★。🆕 判定＝created_at 距今 14 天内：opensky（0.9 天）、explainer-video（9.3 天）、freefall（0.8 天）、well-architected（1.3 天）、a7s-builder（1.2 天）、xhs-check（1.3 天）、owlr-ai（8.1 天）、muse-self-guide（2.5 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-14
 1. Exploit-Garbage/Plumb — 🆕 调度多智能体挖掘闭源软件零日漏洞，实现实网 RCE 验证与推理追踪。（489★ 235.4/day）
 2. O2eg/prompt-and-agent-engineering — 🆕 学习提示词工程与智能体编程实战，覆盖规范编写、评估与代码审查。（264★ 71.9/day）
