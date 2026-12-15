@@ -5623,5 +5623,20 @@
    "general": 0.5
   },
   "kind": "replica"
+ },
+ {
+  "repo": "Ayushmaniar/jev-voice-computer-use",
+  "stars": 10,
+  "description": "Jev voice-controlled computer use: hold a key, speak, and Jev operates your apps. Windows today; macOS, Linux and Android ports welcome.",
+  "scores": {
+   "replica": 0.05,
+   "agent": 0.95,
+   "devtool": 0.06,
+   "sdk": 0.08,
+   "business": 0.02,
+   "consumer": 0.82,
+   "general": 0.15
+  },
+  "kind": "agent"
  }
 ]

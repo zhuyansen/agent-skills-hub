@@ -4716,5 +4716,19 @@
    "rules": 0.15
   },
   "kind": "detector"
+ },
+ {
+  "repo": "Masai2005/deslop",
+  "stars": 5,
+  "description": "Agent skill that finds and removes AI-slop patterns in web and mobile UI, and builds to a clear standard of great design.",
+  "scores": {
+   "writing": 0.08,
+   "detector": 0.87,
+   "chinese": 0.02,
+   "code": 0.27,
+   "design": 0.95,
+   "rules": 0.88
+  },
+  "kind": "design"
  }
 ]

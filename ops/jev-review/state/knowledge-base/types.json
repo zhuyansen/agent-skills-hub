@@ -5682,5 +5682,61 @@
    "personal": 0.81
   },
   "kind": "graph"
+ },
+ {
+  "repo": "StanislavV01/pdfctx",
+  "stars": 206,
+  "description": "Document retrieval for AI agents (PDF, Word, PowerPoint, HTML). Same FinanceBench accuracy as PageIndex (97%) with no LLM at indexing; local MCP server, ~50 ms search.",
+  "scores": {
+   "llm_wiki": 0.03,
+   "rag_platform": 0.19,
+   "mcp": 0.94,
+   "docs_qa": 0.9,
+   "graph": 0.05,
+   "personal": 0.06
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "JunyangLian/SourceLoom",
+  "stars": 121,
+  "description": "拾源 SourceLoom — 本地优先的个人知识工作台：随手收集、立即解析、按需入库，答案可回到原文核对。A local-first personal knowledge workbench for Windows with answers you can trace back to the source.",
+  "scores": {
+   "llm_wiki": 0.04,
+   "rag_platform": 0.75,
+   "mcp": 0.32,
+   "docs_qa": 0.78,
+   "graph": 0.1,
+   "personal": 0.66
+  },
+  "kind": "docs_qa"
+ },
+ {
+  "repo": "dongsheng123132/gaokao-mentor-wisdom",
+  "stars": 67,
+  "description": "Structured JSON knowledge base of Zhang Xuefeng's gaokao advice: 105 quotes across major selection, job prospects, university picks, life philosophy, study tips and application strategy. Installable as an Agent Skill for RAG or fine-tuning. ｜ 张雪峰语录大全·高考志愿填报指南。",
+  "scores": {
+   "llm_wiki": 0.15,
+   "rag_platform": 0.06,
+   "mcp": 0.87,
+   "docs_qa": 0.5,
+   "graph": 0.04,
+   "personal": 0.2
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "rayanemy/schoolwork-rag",
+  "stars": 5,
+  "description": "Local, privacy-preserving RAG service that turns course materials (PDFs, slides, lecture notes) into a queryable knowledge base. Runs entirely offline on a local Ollama backend.",
+  "scores": {
+   "llm_wiki": 0.03,
+   "rag_platform": 0.34,
+   "mcp": 0.17,
+   "docs_qa": 0.85,
+   "graph": 0.08,
+   "personal": 0.26
+  },
+  "kind": "docs_qa"
  }
 ]

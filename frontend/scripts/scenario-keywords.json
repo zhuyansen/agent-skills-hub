@@ -2760,7 +2760,9 @@
     "maobao-ai/banana3-3d-poster",
     "cayden970207/nb3-pixel-character-craft",
     "burnerous/ai-image-studio",
-    "youngstudent2/img2live2d-skill"
+    "youngstudent2/img2live2d-skill",
+    "zeikar/dotomata",
+    "jutsuhq/ai-media-router"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2973,7 +2975,8 @@
     "PHUMWIWAT/3d-inflate",
     "Frequencyzenrecover/Rust-3D-CAD-MCP-Server",
     "JasmyLab-JANCTION/janction-render",
-    "fournarin/claymation"
+    "fournarin/claymation",
+    "Somiona/OpenVibeModel"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4242,7 +4245,11 @@
     "fynnfluegge/rocketnotes",
     "JinghaoZhao/podlocal",
     "jinchenma94/jinchenma-knowledge-base",
-    "cl0ver012/chatlore"
+    "cl0ver012/chatlore",
+    "StanislavV01/pdfctx",
+    "JunyangLian/SourceLoom",
+    "dongsheng123132/gaokao-mentor-wisdom",
+    "rayanemy/schoolwork-rag"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5589,7 +5596,8 @@
     "Dr-Lay/nsfc-humanizer",
     "F-DK/humanizer-de",
     "vibeeval/deslop",
-    "pedrambuilds/linkedin-agent-skill"
+    "pedrambuilds/linkedin-agent-skill",
+    "Masai2005/deslop"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6150,7 +6158,8 @@
     "abdelkareemkobo/seo_otter",
     "NicoSKOOL/seo-content-writer",
     "jakezward/seo-audit-skill",
-    "Mellowing-Potato/yanji-geo-saas"
+    "Mellowing-Potato/yanji-geo-saas",
+    "tianqishi1/marketing-skills-cn"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6698,7 +6707,8 @@
     "Jaksenc/icon-design",
     "e-fiuza/game-feel-ui",
     "jpoindexter/design-md-extractor",
-    "OstvarH/unvibe"
+    "OstvarH/unvibe",
+    "layoza/layoza"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -7691,7 +7701,8 @@
     "andyluu98/slidefly",
     "taufiquebuilds/nopurple",
     "oil-oil/oil-ppt",
-    "thePlannerIvan/planners-ppt-hell"
+    "thePlannerIvan/planners-ppt-hell",
+    "LiGonghao3/jnu-academic-ppt-skill"
    ],
    "admit_reviewed": [
     "2slides/mcp-2slides",
@@ -7941,7 +7952,10 @@
     "siddharthrath1999/pptx-native",
     "Julien339/pptx-builder-skill",
     "ZhouXing-AI/zhouxing-ppt-skill",
-    "AshenSeeker/lit-report-ppt"
+    "AshenSeeker/lit-report-ppt",
+    "shiquda/open-pptd-skill",
+    "LiGonghao3/jnu-academic-skills",
+    "LameGz/MemoPPT"
    ],
    "featured": [
     "openai/skills",
@@ -9573,7 +9587,8 @@
     "JoasASantos/Raze",
     "eyaltoledano/tokencrunch",
     "ysu7120-lab/Jev-Agent-auto-Orchestration",
-    "slavabars/decision-cascade"
+    "slavabars/decision-cascade",
+    "Ayushmaniar/jev-voice-computer-use"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -10411,7 +10426,13 @@
     "rkstory1/shortcast",
     "omnieditxstudio-IT/antigravity-animation-skill",
     "per-simmons/vox-explainer-skill",
-    "make-pictures/make-pictures-studio"
+    "make-pictures/make-pictures-studio",
+    "aedev-tools/adobe-agent-skills",
+    "kamal20122012/paper-explainer",
+    "manoswe/OpenVibeCut",
+    "lcspaiva87/claude-svg-animation-skill",
+    "YagYk/gemini-animation-skills",
+    "rosasynthesiz/claude-animation-studio"
    ],
    "sub_skills": [
     {

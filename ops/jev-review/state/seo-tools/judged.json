@@ -26316,5 +26316,42 @@
   "days": 29,
   "stars_per_day": 0.1724137931034483,
   "verdict": "admit"
+ },
+ {
+  "repo": "tianqishi1/marketing-skills-cn",
+  "name": "marketing-skills-cn",
+  "stars": 5,
+  "description": "28 个国内营销 Skills（Codex/Claude Code 通用）：巨量/腾讯/快手/百度/聚光投放诊断、千川/万相台电商投放、小红书/抖音/公众号内容、达人种草、直播、企微私域、百度SEO、社交搜索、国内AI可见性(GEO)、广告法合规。零 MCP 依赖。",
+  "topics": [
+   "advertising",
+   "agent-skills",
+   "china",
+   "claude-code",
+   "codex",
+   "douyin",
+   "marketing",
+   "skills",
+   "wechat",
+   "xiaohongshu"
+  ],
+  "created": "2026-11-19",
+  "pushed": "2026-11-30",
+  "source": "topic",
+  "readme_chars": 6046,
+  "names_model": false,
+  "on_subject": 0.58,
+  "is_software": 0.98,
+  "shows_result": 0.04,
+  "one_command_start": 0.88,
+  "specific_outcome": 0.48,
+  "complete_docs": 0.8,
+  "novel_angle": 0.83,
+  "shareable_output": 0.79,
+  "quality": 0.55,
+  "tier": "中",
+  "hit_prior": 0.5533333333333333,
+  "days": 26,
+  "stars_per_day": 0.19230769230769232,
+  "verdict": "admit"
  }
 ]

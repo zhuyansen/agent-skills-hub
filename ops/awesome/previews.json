@@ -1791,6 +1791,14 @@
   "type": "image/png",
   "bytes": 59923
  },
+ "JunyangLian/SourceLoom": {
+  "repo": "JunyangLian/SourceLoom",
+  "url": "https://raw.githubusercontent.com/JunyangLian/SourceLoom/HEAD/docs/assets/sourceloom-wordmark.png",
+  "alt": "拾源 SourceLoom",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 137853
+ },
  "KDB-Wind/gpt-image-2-studio": {
   "repo": "KDB-Wind/gpt-image-2-studio",
   "url": "https://raw.githubusercontent.com/KDB-Wind/gpt-image-2-studio/HEAD/docs/assets/app-preview.png",
@@ -1871,6 +1879,14 @@
   "type": "image/png",
   "bytes": 101959
  },
+ "LameGz/MemoPPT": {
+  "repo": "LameGz/MemoPPT",
+  "url": "https://raw.githubusercontent.com/LameGz/MemoPPT/HEAD/docs/assets/transfer_03_output.png",
+  "alt": "图 3：跨主题同风格真机出图《大模型推理的 KV Cache 显存墙》（PowerPoint COM 渲染）",
+  "score": 1.65,
+  "type": "image/png",
+  "bytes": 1127637
+ },
  "Lanqiao-Luca/ai-video-marker": {
   "repo": "Lanqiao-Luca/ai-video-marker",
   "url": "https://raw.githubusercontent.com/Lanqiao-Luca/ai-video-marker/HEAD/docs/images/rooftop-preview.gif",
@@ -1898,6 +1914,14 @@
  "LiGonghao3/jnu-academic-ppt-skill": {
   "repo": "LiGonghao3/jnu-academic-ppt-skill",
   "url": "https://raw.githubusercontent.com/LiGonghao3/jnu-academic-ppt-skill/HEAD/examples/attention-is-all-you-need/preview/teal-s07.jpg",
+  "alt": "示例：Transformer 结构页",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 157281
+ },
+ "LiGonghao3/jnu-academic-skills": {
+  "repo": "LiGonghao3/jnu-academic-skills",
+  "url": "https://raw.githubusercontent.com/LiGonghao3/jnu-academic-skills/HEAD/examples/attention-is-all-you-need/preview/teal-s07.jpg",
   "alt": "示例：Transformer 结构页",
   "score": 2.0,
   "type": "image/jpeg",
@@ -2703,6 +2727,14 @@
   "type": "image/gif",
   "bytes": 185329
  },
+ "Somiona/OpenVibeModel": {
+  "repo": "Somiona/OpenVibeModel",
+  "url": "https://raw.githubusercontent.com/Somiona/OpenVibeModel/HEAD/examples/snow/input/concept.webp",
+  "alt": "白虎角色设定表",
+  "score": -0.2,
+  "type": "image/webp",
+  "bytes": 310888
+ },
  "SouravBeraAkaSpeed/xiryn": {
   "repo": "SouravBeraAkaSpeed/xiryn",
   "url": "https://raw.githubusercontent.com/SouravBeraAkaSpeed/xiryn/HEAD/docs/assets/workstation.png",
@@ -2758,6 +2790,14 @@
   "score": 5.0,
   "type": "image/gif",
   "bytes": 222471
+ },
+ "StanislavV01/pdfctx": {
+  "repo": "StanislavV01/pdfctx",
+  "url": "https://raw.githubusercontent.com/StanislavV01/pdfctx/main/docs/demo.png",
+  "alt": "pdfctx web demo: a search over 3M's 2018 10-K. The table row with 2018 capex ($1",
+  "score": 1.65,
+  "type": "image/png",
+  "bytes": 359048
  },
  "StarryKit/starry-slides": {
   "repo": "StarryKit/starry-slides",
@@ -3079,6 +3119,14 @@
   "type": "image/webp",
   "bytes": 246634
  },
+ "YagYk/gemini-animation-skills": {
+  "repo": "YagYk/gemini-animation-skills",
+  "url": "https://raw.githubusercontent.com/YagYk/gemini-animation-skills/HEAD/docs/skills.jpg",
+  "alt": "The six skills, one frame each",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 201429
+ },
  "YahyaLendani/motionbrief-claude-skills": {
   "repo": "YahyaLendani/motionbrief-claude-skills",
   "url": "https://raw.githubusercontent.com/YahyaLendani/motionbrief-claude-skills/HEAD/docs/intro.gif",
@@ -3278,6 +3326,14 @@
   "score": 4.6,
   "type": "image/gif",
   "bytes": 931712
+ },
+ "aedev-tools/adobe-agent-skills": {
+  "repo": "aedev-tools/adobe-agent-skills",
+  "url": "https://raw.githubusercontent.com/aedev-tools/adobe-agent-skills/HEAD/assets/demo.gif",
+  "alt": "AE Skills Demo",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 2125814
  },
  "agentgg-dev/agentgg": {
   "repo": "agentgg-dev/agentgg",
@@ -6351,6 +6407,14 @@
   "type": "image/gif",
   "bytes": 2943591
  },
+ "kamal20122012/paper-explainer": {
+  "repo": "kamal20122012/paper-explainer",
+  "url": "https://raw.githubusercontent.com/kamal20122012/paper-explainer/HEAD/docs/demo.gif",
+  "alt": "Demo: clips from the Score SDE explainer the plugin made",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 5825382
+ },
  "kanaworksai-hue/effekseer-vfx-skill": {
   "repo": "kanaworksai-hue/effekseer-vfx-skill",
   "url": "https://raw.githubusercontent.com/kanaworksai-hue/effekseer-vfx-skill/HEAD/docs/brand/kanaworks-mark.png",
@@ -6615,6 +6679,14 @@
   "type": "image/jpeg",
   "bytes": 503213
  },
+ "layoza/layoza": {
+  "repo": "layoza/layoza",
+  "url": "https://raw.githubusercontent.com/layoza/layoza/HEAD/docs/assets/video-preview.webp",
+  "alt": "Animated preview of the showcase video: Layoza next to Claude frontend-design, i",
+  "score": 1.7,
+  "type": "image/webp",
+  "bytes": 1723216
+ },
  "lazypay/Archscribe": {
   "repo": "lazypay/Archscribe",
   "url": "https://raw.githubusercontent.com/lazypay/Archscribe/HEAD/assets/previews/homepage-panorama.gif",
@@ -6622,6 +6694,14 @@
   "score": 2.7,
   "type": "image/gif",
   "bytes": 1334696
+ },
+ "lcspaiva87/claude-svg-animation-skill": {
+  "repo": "lcspaiva87/claude-svg-animation-skill",
+  "url": "https://raw.githubusercontent.com/lcspaiva87/claude-svg-animation-skill/HEAD/samples/cartaz.jpg",
+  "alt": "Vintage poster",
+  "score": 1.2,
+  "type": "image/jpeg",
+  "bytes": 126958
  },
  "leandrodaf/3d-new-era-ai": {
   "repo": "leandrodaf/3d-new-era-ai",
@@ -6966,6 +7046,14 @@
   "score": -0.05,
   "type": "image/jpeg",
   "bytes": 46787
+ },
+ "manoswe/OpenVibeCut": {
+  "repo": "manoswe/OpenVibeCut",
+  "url": "https://media.openvibecut.com/demo/OpenVibeCut_Editor.png",
+  "alt": "The OpenVibeCut editor: media panel, preview, agent chat and a timeline with cap",
+  "score": -0.55,
+  "type": "image/png",
+  "bytes": 2242177
  },
  "maobao-ai/banana3-25d-parallax": {
   "repo": "maobao-ai/banana3-25d-parallax",
@@ -8111,6 +8199,14 @@
   "type": "image/gif",
   "bytes": 1769642
  },
+ "rosasynthesiz/claude-animation-studio": {
+  "repo": "rosasynthesiz/claude-animation-studio",
+  "url": "https://raw.githubusercontent.com/rosasynthesiz/claude-animation-studio/HEAD/assets/what-it-can-do.png",
+  "alt": "Six jobs, one run: write, animate, voice, time, mix, check",
+  "score": -0.25,
+  "type": "image/png",
+  "bytes": 1229397
+ },
  "rsrohan99/presenter": {
   "repo": "rsrohan99/presenter",
   "url": "https://img.youtube.com/vi/q8PAD9IS3Ig/maxresdefault.jpg",
@@ -8398,6 +8494,14 @@
   "score": 1.8,
   "type": "image/png",
   "bytes": 180184
+ },
+ "shiquda/open-pptd-skill": {
+  "repo": "shiquda/open-pptd-skill",
+  "url": "https://raw.githubusercontent.com/shiquda/open-pptd-skill/HEAD/docs/images/example-yu7-pptx.png",
+  "alt": "由 PPTD 生成的小米 YU7 PPTX，在 PowerPoint 中显示可编辑幻灯片",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 757430
  },
  "shuyicc/MathLens": {
   "repo": "shuyicc/MathLens",
@@ -9630,6 +9734,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 80964
+ },
+ "zeikar/dotomata": {
+  "repo": "zeikar/dotomata",
+  "url": "https://raw.githubusercontent.com/zeikar/dotomata/main/docs/images/demo.gif",
+  "alt": "Animated pixel art sprites made with dotomata: two adventurers, a lynx and a tor",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 359704
  },
  "zenitlab/video-as-code": {
   "repo": "zenitlab/video-as-code",

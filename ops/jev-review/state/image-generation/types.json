@@ -4268,5 +4268,33 @@
    "mcp": 0.14
   },
   "kind": "nano_banana"
+ },
+ {
+  "repo": "zeikar/dotomata",
+  "stars": 5,
+  "description": "AI pixel art sprite generator: concept art to a validated, animated, game-ready sprite sheet. Claude Code plugin + Python CLI, image generation via Codex.",
+  "scores": {
+   "gpt_image": 0.49,
+   "nano_banana": 0.01,
+   "open_models": 0.04,
+   "editing": 0.05,
+   "design": 0.1,
+   "mcp": 0.08
+  },
+  "kind": "gpt_image"
+ },
+ {
+  "repo": "jutsuhq/ai-media-router",
+  "stars": 5,
+  "description": "Open-source MCP server for AI video generation and images: Seedance, Kling, Veo, Wan, FLUX and more across 40+ providers (fal, Replicate, kie, Runware or your own ComfyUI) with your own keys, prices compared before spending, and a local library. One Rust binary, MIT.",
+  "scores": {
+   "gpt_image": 0.05,
+   "nano_banana": 0.04,
+   "open_models": 0.32,
+   "editing": 0.03,
+   "design": 0.01,
+   "mcp": 0.98
+  },
+  "kind": "mcp"
  }
 ]

@@ -4094,5 +4094,21 @@
    "gen3d": 0.24
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "Somiona/OpenVibeModel",
+  "stars": 11,
+  "description": "OH MY MODELLING! Quad-mesh character modeling skills for AI Coding Agents (Claude Code, Codex, Cursor, etc.). Install via npx skills. Work with Blender.",
+  "scores": {
+   "blender": 0.96,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.12
+  },
+  "kind": "blender"
  }
 ]

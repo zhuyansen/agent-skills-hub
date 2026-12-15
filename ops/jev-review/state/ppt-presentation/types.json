@@ -4422,5 +4422,47 @@
    "general": 0.06
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "shiquda/open-pptd-skill",
+  "stars": 5,
+  "description": "Offline agent skill + Rust compiler for editable PowerPoint: write slides as PPTD YAML, compile to native .pptx and back in milliseconds. LaTeX math, vector shapes. No browser, no cloud. | 100% 离线 PPT 引擎与 Agent 技能",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.95,
+   "html": 0.03,
+   "business": 0.77,
+   "convert": 0.16,
+   "general": 0.09
+  },
+  "kind": "pptx"
+ },
+ {
+  "repo": "LiGonghao3/jnu-academic-skills",
+  "stars": 5,
+  "description": "暨南大学学术技能与模板：支持组会/答辩可编辑 PPT（附 5 套官方模板）与本科毕业论文/课程论文 LaTeX 排版。兼容 Claude Code 与 Codex，也可不用 AI 直接下载模板。",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.96,
+   "html": 0.03,
+   "business": 0.03,
+   "convert": 0.93,
+   "general": 0.32
+  },
+  "kind": "pptx"
+ },
+ {
+  "repo": "LameGz/MemoPPT",
+  "stars": 5,
+  "description": "跑在 Hermes 上的自学习 PPT 助手套件：学别人的好 PPT 攒自己的模板库、可信复用本地图库与知识库、网页混合画图转原生可编辑 PPTX。| Self-learning Hermes-native Agent-to-PPT kit: reusable HTML+SVG templates, grounded local image reuse, fact-locked editable PPTX.",
+  "scores": {
+   "image": 0.04,
+   "pptx": 0.94,
+   "html": 0.45,
+   "business": 0.8,
+   "convert": 0.26,
+   "general": 0.22
+  },
+  "kind": "pptx"
  }
 ]

@@ -6386,5 +6386,43 @@
   "days": 1,
   "stars_per_day": 101.0,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "aedev-tools/adobe-agent-skills",
+  "name": "adobe-agent-skills",
+  "stars": 122,
+  "description": "Adobe After Effects for AI agents. An open-source Agent Skill for Codex, Claude Code, Cursor and other local agents. 66 scripts for animation, previews, templates and rendering.",
+  "topics": [
+   "adobe-after-effects",
+   "after-effects",
+   "agent-skills",
+   "claude-code",
+   "codex",
+   "cursor",
+   "extendscript",
+   "motion-graphics"
+  ],
+  "created": "2026-02-03",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 7348,
+  "names_model": false,
+  "makes_video": 0.96,
+  "agent_driven": 0.98,
+  "code_rendered": 0.23,
+  "reusable_tool": 0.98,
+  "names_opus": 0.03,
+  "shows_result": 0.4,
+  "one_command_start": 0.5,
+  "specific_outcome": 0.63,
+  "complete_docs": 0.9,
+  "novel_angle": 0.77,
+  "shareable_output": 0.2,
+  "quality": 0.6075,
+  "tier": "中",
+  "hit_prior": 0.4566666666666667,
+  "days": 315,
+  "stars_per_day": 0.3873015873015873,
+  "verdict": "admit"
  }
 ]

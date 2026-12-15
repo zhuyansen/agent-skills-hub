@@ -12796,5 +12796,113 @@
    "general": 0.09
   },
   "kind": "promo"
+ },
+ {
+  "repo": "aedev-tools/adobe-agent-skills",
+  "stars": 122,
+  "description": "Adobe After Effects for AI agents. An open-source Agent Skill for Codex, Claude Code, Cursor and other local agents. 66 scripts for animation, previews, templates and rendering.",
+  "scores": {
+   "promo": 0.18,
+   "explainer": 0.18,
+   "music": 0.08,
+   "motion": 0.74,
+   "shorts": 0.1,
+   "editing": 0.3,
+   "demo": 0.49,
+   "story": 0.07,
+   "avatar": 0.04,
+   "general": 0.18
+  },
+  "kind": "motion"
+ },
+ {
+  "repo": "kamal20122012/paper-explainer",
+  "stars": 34,
+  "description": "Claude Code plugin: turn any research paper into a narrated, animated explainer video",
+  "scores": {
+   "promo": 0.09,
+   "explainer": 0.97,
+   "music": 0.02,
+   "motion": 0.07,
+   "shorts": 0.07,
+   "editing": 0.07,
+   "demo": 0.24,
+   "story": 0.16,
+   "avatar": 0.06,
+   "general": 0.1
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "manoswe/OpenVibeCut",
+  "stars": 7,
+  "description": "Open-source, local-first agentic video editor. Turn Claude Code, Codex, and other coding agents into video editors. Create, edit, and export videos using natural language with full timeline control. Free, extensible, and watermark-free.",
+  "scores": {
+   "promo": 0.44,
+   "explainer": 0.21,
+   "music": 0.17,
+   "motion": 0.19,
+   "shorts": 0.76,
+   "editing": 0.89,
+   "demo": 0.24,
+   "story": 0.09,
+   "avatar": 0.08,
+   "general": 0.56
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "lcspaiva87/claude-svg-animation-skill",
+  "stars": 6,
+  "description": "Claude skill: animate vector SVG video scenes in 24 visual styles, with a keyframe JSON format, validator and preview player.",
+  "scores": {
+   "promo": 0.12,
+   "explainer": 0.2,
+   "music": 0.07,
+   "motion": 0.51,
+   "shorts": 0.25,
+   "editing": 0.03,
+   "demo": 0.19,
+   "story": 0.24,
+   "avatar": 0.03,
+   "general": 0.38
+  },
+  "kind": "motion"
+ },
+ {
+  "repo": "YagYk/gemini-animation-skills",
+  "stars": 5,
+  "description": "Unofficial Gemini CLI & Antigravity port of artemnovitckii/claude-animation-skills",
+  "scores": {
+   "promo": 0.13,
+   "explainer": 0.74,
+   "music": 0.09,
+   "motion": 0.72,
+   "shorts": 0.87,
+   "editing": 0.03,
+   "demo": 0.34,
+   "story": 0.15,
+   "avatar": 0.07,
+   "general": 0.34
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "rosasynthesiz/claude-animation-studio",
+  "stars": 5,
+  "description": "Claude Code skill that turns Opus into a tiny animation studio: script, HTML/GSAP animation, local voice and word timing, plus a sound mix checked by numbers",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.91,
+   "music": 0.06,
+   "motion": 0.37,
+   "shorts": 0.8,
+   "editing": 0.03,
+   "demo": 0.22,
+   "story": 0.39,
+   "avatar": 0.06,
+   "general": 0.08
+  },
+  "kind": "explainer"
  }
 ]

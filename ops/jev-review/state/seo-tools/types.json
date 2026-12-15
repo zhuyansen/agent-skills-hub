@@ -5486,5 +5486,21 @@
    "marketing": 0.34
   },
   "kind": "geo"
+ },
+ {
+  "repo": "tianqishi1/marketing-skills-cn",
+  "stars": 5,
+  "description": "28 个国内营销 Skills（Codex/Claude Code 通用）：巨量/腾讯/快手/百度/聚光投放诊断、千川/万相台电商投放、小红书/抖音/公众号内容、达人种草、直播、企微私域、百度SEO、社交搜索、国内AI可见性(GEO)、广告法合规。零 MCP 依赖。",
+  "scores": {
+   "suite": 0.43,
+   "audit": 0.06,
+   "research": 0.11,
+   "data_mcp": 0.02,
+   "geo": 0.12,
+   "content": 0.12,
+   "links": 0.03,
+   "marketing": 0.98
+  },
+  "kind": "marketing"
  }
 ]
