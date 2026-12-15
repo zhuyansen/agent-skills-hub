@@ -31,6 +31,8 @@ export interface SponsorSlot {
   badge: string;
   /** Optional square icon URL (32x32). */
   logoUrl?: string;
+  /** Show the icon as a circle, for a person's photo. */
+  logoRound?: boolean;
   /** Tinted card surface theme (TrustMRR-style moody glass). */
   theme: SponsorTheme;
   /** True for paid external sponsors (adds rel="sponsored" & disclosure tag). */
@@ -88,6 +90,8 @@ export const LEFT_SPONSORS: SponsorSlot[] = [
     taglineZh: "免费 28 项检测：看看 AI 怎么读取你的网站",
     url: `https://jasonzhu.ai/en/go-global/ai-readiness?${JZ_UTM}`,
     urlZh: `https://jasonzhu.ai/go-global/ai-readiness?${JZ_UTM}`,
+    logoUrl: "/sponsors/jasonzhu-ai.webp", // Jason's photo, sent 12-15 for this card; 96 px, no metadata
+    logoRound: true,
     badge: "JZ",
     theme: "emerald",
     ownSite: true,

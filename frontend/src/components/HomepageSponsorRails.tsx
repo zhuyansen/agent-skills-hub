@@ -132,7 +132,7 @@ function RailCard({ slot, side }: { slot: SponsorSlot; side: "left" | "right" })
             width={28}
             height={28}
             loading="lazy"
-            className="w-7 h-7 rounded-md object-cover border border-gray-200/60 dark:border-white/10"
+            className={`w-7 h-7 ${slot.logoRound ? "rounded-full" : "rounded-md"} object-cover border border-gray-200/60 dark:border-white/10`}
           />
         ) : (
           <span className="w-7 h-7 rounded-md bg-white dark:bg-white/[0.06] border border-gray-200/80 dark:border-white/[0.08] flex items-center justify-center shrink-0">
