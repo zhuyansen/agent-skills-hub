@@ -30,8 +30,9 @@
     {
       "identifier": "urn:air:agentskillshub.top:search:markdown",
       "displayName": "AgentSkillsHub Search for Agents",
-      "type": "text/markdown",
-      "url": "https://agentskillshub.top/.well-known/search?q={query}",
+      "type": "application/openapi+json",
+      "url": "https://agentskillshub.top/openapi.json",
+      "description": "Searches the AgentSkillsHub catalog of security-graded agent skills and MCP servers. Call GET https://agentskillshub.top/.well-known/search?q={query}; it returns ranked Markdown results. The OpenAPI 3.1 document at url describes it as operation searchForAgents.",
       "representativeQueries": [
         "search AgentSkillsHub catalog in Markdown",
         "find top security-graded MCP servers"
