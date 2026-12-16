@@ -4492,5 +4492,19 @@
    "general": 0.47
   },
   "kind": "convert"
+ },
+ {
+  "repo": "coordinate-lab/qifei-proposal-skill",
+  "stars": 140,
+  "description": "QIFEI proposal governance and HTML-first presentation skill",
+  "scores": {
+   "image": 0.17,
+   "pptx": 0.92,
+   "html": 0.96,
+   "business": 0.93,
+   "convert": 0.79,
+   "general": 0.79
+  },
+  "kind": "general"
  }
 ]

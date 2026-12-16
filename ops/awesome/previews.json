@@ -815,6 +815,14 @@
   "type": "image/gif",
   "bytes": 135208
  },
+ "CharlieDreemur/Anyone3D": {
+  "repo": "CharlieDreemur/Anyone3D",
+  "url": "https://raw.githubusercontent.com/CharlieDreemur/Anyone3D/HEAD/media/sam-v2-views.png",
+  "alt": "Sam V2 from the front, at 33° and in profile. Click to download the Blender 4.5 ",
+  "score": 1.95,
+  "type": "image/png",
+  "bytes": 1781077
+ },
  "ChenxiZeng930/editable-ppt-master-skill": {
   "repo": "ChenxiZeng930/editable-ppt-master-skill",
   "url": "https://raw.githubusercontent.com/ChenxiZeng930/editable-ppt-master-skill/HEAD/assets/examples/editable-embodied-harness.png",
@@ -1103,6 +1111,14 @@
   "type": "image/png",
   "bytes": 10618
  },
+ "Eliot5566/paper-radar": {
+  "repo": "Eliot5566/paper-radar",
+  "url": "https://raw.githubusercontent.com/Eliot5566/paper-radar/HEAD/docs/demo.png",
+  "alt": "Paper Radar daily page: 50 papers read, 12 shortlisted, 4 must-read",
+  "score": 1.8,
+  "type": "image/png",
+  "bytes": 306378
+ },
  "Endgame-Labs/cerebro": {
   "repo": "Endgame-Labs/cerebro",
   "url": "https://raw.githubusercontent.com/Endgame-Labs/cerebro/main/docs/art/cerebro.light.gif",
@@ -1170,6 +1186,14 @@
  "Fangx-AI/cut-director": {
   "repo": "Fangx-AI/cut-director",
   "url": "https://raw.githubusercontent.com/Fangx-AI/cut-director/HEAD/assets/showcase/preview.gif",
+  "alt": "模拟录屏中先框选列车素材，再放大播放按钮，小窗里的列车接着驶入全屏",
+  "score": 4.9,
+  "type": "image/gif",
+  "bytes": 2130326
+ },
+ "Fangx-AI/fangxin-cut-skill": {
+  "repo": "Fangx-AI/fangxin-cut-skill",
+  "url": "https://raw.githubusercontent.com/Fangx-AI/fangxin-cut-skill/HEAD/assets/showcase/preview.gif",
   "alt": "模拟录屏中先框选列车素材，再放大播放按钮，小窗里的列车接着驶入全屏",
   "score": 4.9,
   "type": "image/gif",
@@ -1958,6 +1982,14 @@
   "score": 2.75,
   "type": "image/gif",
   "bytes": 3419441
+ },
+ "Liamrjohnston/shotlist": {
+  "repo": "Liamrjohnston/shotlist",
+  "url": "https://raw.githubusercontent.com/Liamrjohnston/shotlist/HEAD/previews/FilmStrip.gif",
+  "alt": "Film Strip",
+  "score": 4.4,
+  "type": "image/gif",
+  "bytes": 2430258
  },
  "Logiaweb/limora-unslop": {
   "repo": "Logiaweb/limora-unslop",
@@ -3335,6 +3367,14 @@
   "type": "image/jpeg",
   "bytes": 358335
  },
+ "adityaarsharma/technical-seo-audit-and-site-monitoring-mcp": {
+  "repo": "adityaarsharma/technical-seo-audit-and-site-monitoring-mcp",
+  "url": "https://i.ytimg.com/vi/1Nn6IZ6MqzY/maxresdefault.jpg",
+  "alt": "Video: how to run an SEO audit inside ChatGPT with Sitewalk",
+  "score": -0.45,
+  "type": "image/jpeg",
+  "bytes": 83648
+ },
  "adityajha2005/decisionkit": {
   "repo": "adityajha2005/decisionkit",
   "url": "https://raw.githubusercontent.com/adityajha2005/decisionkit/HEAD/docs/media/demo-claude-code.gif",
@@ -4343,6 +4383,14 @@
   "type": "image/png",
   "bytes": 196391
  },
+ "coordinate-lab/qifei-proposal-skill": {
+  "repo": "coordinate-lab/qifei-proposal-skill",
+  "url": "https://raw.githubusercontent.com/coordinate-lab/qifei-proposal-skill/HEAD/docs/readme-assets/v033/motion-showcase-reel.webp",
+  "alt": "42秒演示：离线 HTML 讲解台、分层动效、3D 展厅与双屏投屏（点击查看完整 1080p 有声 MP4）",
+  "score": 1.55,
+  "type": "image/webp",
+  "bytes": 3912840
+ },
  "craftlab-ai/forma-skill": {
   "repo": "craftlab-ai/forma-skill",
   "url": "https://raw.githubusercontent.com/craftlab-ai/forma-skill/HEAD/assets/vase.png",
@@ -4655,6 +4703,14 @@
   "type": "image/png",
   "bytes": 81162
  },
+ "dgtldept/claude-marketing": {
+  "repo": "dgtldept/claude-marketing",
+  "url": "https://raw.githubusercontent.com/dgtldept/claude-marketing/HEAD/assets/claude-marketing-hero.png",
+  "alt": "dgtl dept claude-marketing: The marketing expertise layer for Claude Code",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 51048
+ },
  "diegomarino/tui-design": {
   "repo": "diegomarino/tui-design",
   "url": "https://raw.githubusercontent.com/diegomarino/tui-design/HEAD/docs/img/gallery.png",
@@ -4670,6 +4726,14 @@
   "score": 4.8,
   "type": "image/gif",
   "bytes": 2271048
+ },
+ "digitalkeed/blender-agent-skills": {
+  "repo": "digitalkeed/blender-agent-skills",
+  "url": "https://raw.githubusercontent.com/digitalkeed/blender-agent-skills/HEAD/gallery/preview/preview.gif",
+  "alt": "Animated Blender workflow preview: moving watch components, card composition, an",
+  "score": 2.5,
+  "type": "image/gif",
+  "bytes": 5598879
  },
  "digitalsamba/claude-code-video-toolkit": {
   "repo": "digitalsamba/claude-code-video-toolkit",
@@ -4694,6 +4758,14 @@
   "score": 0.0,
   "type": "image/png",
   "bytes": 1464540
+ },
+ "djovanovski/framed": {
+  "repo": "djovanovski/framed",
+  "url": "https://raw.githubusercontent.com/djovanovski/framed/HEAD/assets/app-preview.webp",
+  "alt": "The App Store preview. Each screen of the app fills the picture with its line on",
+  "score": 1.6,
+  "type": "image/webp",
+  "bytes": 3038110
  },
  "dminghao12-dotcom/bluewhite-ppt-skills": {
   "repo": "dminghao12-dotcom/bluewhite-ppt-skills",
@@ -5262,6 +5334,14 @@
   "score": 0.0,
   "type": "image/png",
   "bytes": 71388
+ },
+ "gabazureus/jevextract": {
+  "repo": "gabazureus/jevextract",
+  "url": "https://raw.githubusercontent.com/gabazureus/jevextract/HEAD/docs/assets/visualization.png",
+  "alt": "jevextract output: a Portuguese service contract with every party, amount, date,",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 482080
  },
  "garycaogan/gary-pixel-diary": {
   "repo": "garycaogan/gary-pixel-diary",
@@ -6551,6 +6631,14 @@
   "type": "image/jpeg",
   "bytes": 229623
  },
+ "kenimo49/opencut-mcp": {
+  "repo": "kenimo49/opencut-mcp",
+  "url": "https://raw.githubusercontent.com/kenimo49/opencut-mcp/HEAD/docs/demo.gif",
+  "alt": "opencut-mcp demo (12 second GIF fallback)",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 1066886
+ },
  "kenn-io/roborev": {
   "repo": "kenn-io/roborev",
   "url": "https://roborev.io/docs/assets/generated/web-ui.png",
@@ -6902,6 +6990,14 @@
   "score": 5.0,
   "type": "image/gif",
   "bytes": 6152987
+ },
+ "liaoxing0220-crypto/city-arc-film-skill": {
+  "repo": "liaoxing0220-crypto/city-arc-film-skill",
+  "url": "https://raw.githubusercontent.com/liaoxing0220-crypto/city-arc-film-skill/HEAD/assets/ningbo_ending_sample.jpg",
+  "alt": "片尾定版：中国·宁波 + 书藏古今 港通天下 + 甬城红印",
+  "score": 1.9,
+  "type": "image/jpeg",
+  "bytes": 820788
  },
  "liebridunin1973/meshmuse": {
   "repo": "liebridunin1973/meshmuse",
@@ -7807,6 +7903,14 @@
   "type": "image/webp",
   "bytes": 105440
  },
+ "openclips/skills": {
+  "repo": "openclips/skills",
+  "url": "https://raw.githubusercontent.com/openclips/skills/HEAD/packs/styles/saas-product-demo/moodboard/ref-01-studio-presenter.jpg",
+  "alt": "SaaS Product Demo",
+  "score": 1.6,
+  "type": "image/jpeg",
+  "bytes": 323235
+ },
  "openqa-cn/codexqa": {
   "repo": "openqa-cn/codexqa",
   "url": "https://raw.githubusercontent.com/openqa-cn/codexqa/HEAD/docs/assets/previews/code-analyzer.png",
@@ -8295,6 +8399,14 @@
   "type": "image/jpeg",
   "bytes": 197631
  },
+ "romarayt/make-blender-video": {
+  "repo": "romarayt/make-blender-video",
+  "url": "https://raw.githubusercontent.com/romarayt/make-blender-video/HEAD/docs/img/orbita.webp",
+  "alt": "Ролик «Орбита»: знак и кольцо карточек, очередь, экран собирается",
+  "score": 0.0,
+  "type": "image/webp",
+  "bytes": 3040522
+ },
  "rootstudioyaml/sprag": {
   "repo": "rootstudioyaml/sprag",
   "url": "https://raw.githubusercontent.com/rootstudioyaml/sprag/main/docs/sprag-compare-en.gif",
@@ -8470,6 +8582,14 @@
   "score": 0.0,
   "type": "image/png",
   "bytes": 40392
+ },
+ "seeyouintokyo/science-video-skill": {
+  "repo": "seeyouintokyo/science-video-skill",
+  "url": "https://raw.githubusercontent.com/seeyouintokyo/science-video-skill/main/assets/moon-full.gif",
+  "alt": "示例成片：月亮为什么有阴晴圆缺",
+  "score": 4.95,
+  "type": "image/gif",
+  "bytes": 1262473
  },
  "senlindesign/proof": {
   "repo": "senlindesign/proof",

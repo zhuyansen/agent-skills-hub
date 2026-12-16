@@ -5550,5 +5550,53 @@
    "marketing": 0.06
   },
   "kind": "suite"
+ },
+ {
+  "repo": "dgtldept/claude-marketing",
+  "stars": 259,
+  "description": "57 open-source Claude Code skills for marketers: scored Google Ads, Meta Ads, Klaviyo, GA4, Shopify, SEO and AEO/GEO audits. Agent Skills format; works with Cursor, Copilot, Gemini CLI.",
+  "scores": {
+   "suite": 0.51,
+   "audit": 0.13,
+   "research": 0.09,
+   "data_mcp": 0.03,
+   "geo": 0.16,
+   "content": 0.12,
+   "links": 0.04,
+   "marketing": 0.98
+  },
+  "kind": "marketing"
+ },
+ {
+  "repo": "adityaarsharma/technical-seo-audit-and-site-monitoring-mcp",
+  "stars": 49,
+  "description": "Technical SEO audit and site monitoring MCP server for AI agents (Claude, ChatGPT). Broken links, redirect chains, ranked fixes, PDF and CSV reports. Open-source Screaming Frog alternative: self-host it, or use Sitewalk in ChatGPT.",
+  "scores": {
+   "suite": 0.08,
+   "audit": 0.96,
+   "research": 0.02,
+   "data_mcp": 0.92,
+   "geo": 0.13,
+   "content": 0.04,
+   "links": 0.02,
+   "marketing": 0.03
+  },
+  "kind": "audit"
+ },
+ {
+  "repo": "autominhlinh/web-growth-guard",
+  "stars": 5,
+  "description": "Read-only SEO regression gates, AI search discovery and growth analytics for web developers and MCP agents. MIT, Python, zero runtime dependencies.",
+  "scores": {
+   "suite": 0.09,
+   "audit": 0.83,
+   "research": 0.05,
+   "data_mcp": 0.23,
+   "geo": 0.21,
+   "content": 0.06,
+   "links": 0.02,
+   "marketing": 0.07
+  },
+  "kind": "audit"
  }
 ]

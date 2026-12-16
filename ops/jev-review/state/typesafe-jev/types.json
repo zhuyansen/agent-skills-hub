@@ -5653,5 +5653,35 @@
    "general": 0.18
   },
   "kind": "replica"
+ },
+ {
+  "repo": "Eliot5566/paper-radar",
+  "stars": 48,
+  "description": "Turn research interests or paper links into a ranked reading list in Claude. Retrieve public abstracts, keep reasons and sources, and export HTML/CSV/JSON/RSS. Uploadable skill; no separate model API key. CLI and scheduled Jev/Claude workflows also included.",
+  "scores": {
+   "replica": 0.07,
+   "agent": 0.18,
+   "devtool": 0.66,
+   "sdk": 0.6,
+   "business": 0.04,
+   "consumer": 0.43,
+   "general": 0.06
+  },
+  "kind": "devtool"
+ },
+ {
+  "repo": "gabazureus/jevextract",
+  "stars": 5,
+  "description": "Grounded information extraction that cannot hallucinate: code proposes spans, Jev decides. An open-source alternative to LangExtract, with a bilingual benchmark and paper.",
+  "scores": {
+   "replica": 0.07,
+   "agent": 0.02,
+   "devtool": 0.12,
+   "sdk": 0.75,
+   "business": 0.5,
+   "consumer": 0.04,
+   "general": 0.1
+  },
+  "kind": "sdk"
  }
 ]

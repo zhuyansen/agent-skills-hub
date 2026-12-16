@@ -2978,7 +2978,9 @@
     "JasmyLab-JANCTION/janction-render",
     "fournarin/claymation",
     "Somiona/OpenVibeModel",
-    "doorlessai/explainer-video"
+    "doorlessai/explainer-video",
+    "CharlieDreemur/Anyone3D",
+    "digitalkeed/blender-agent-skills"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -6174,7 +6176,10 @@
     "tianqishi1/marketing-skills-cn",
     "erick-bergamini/Shopify-Theme-Audit-Skill",
     "cooleryu/opengeo",
-    "devkindhq/github-seo-skill"
+    "devkindhq/github-seo-skill",
+    "dgtldept/claude-marketing",
+    "adityaarsharma/technical-seo-audit-and-site-monitoring-mcp",
+    "autominhlinh/web-growth-guard"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6220,7 +6225,9 @@
     "mlsss333/seo-geo-kit",
     "seobeast-co/seobeast-audit",
     "zainsaeeed/ai-website-system",
-    "Hainrixz/claude-seo-ai"
+    "Hainrixz/claude-seo-ai",
+    "adityaarsharma/sitewalk",
+    "thatrebeccarae/claude-marketing"
    ]
   },
   "related": [
@@ -7718,7 +7725,9 @@
     "taufiquebuilds/nopurple",
     "oil-oil/oil-ppt",
     "thePlannerIvan/planners-ppt-hell",
-    "LiGonghao3/jnu-academic-ppt-skill"
+    "LiGonghao3/jnu-academic-ppt-skill",
+    "John-20260101/zgs-ppt",
+    "chenxupeng1990-eng/qifei-proposal-skill"
    ],
    "admit_reviewed": [
     "2slides/mcp-2slides",
@@ -7973,7 +7982,8 @@
     "LiGonghao3/jnu-academic-skills",
     "LameGz/MemoPPT",
     "matteoantoci/google-slides-mcp",
-    "luqiyuan630/campus-ppt-skills"
+    "luqiyuan630/campus-ppt-skills",
+    "coordinate-lab/qifei-proposal-skill"
    ],
    "featured": [
     "openai/skills",
@@ -9607,7 +9617,9 @@
     "ysu7120-lab/Jev-Agent-auto-Orchestration",
     "slavabars/decision-cascade",
     "Ayushmaniar/jev-voice-computer-use",
-    "idiap/optio-audio-jev"
+    "idiap/optio-audio-jev",
+    "Eliot5566/paper-radar",
+    "gabazureus/jevextract"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -10459,7 +10471,19 @@
     "Mocdew/ai-clipper",
     "aldisansss/creative-aldi-stickman-animation",
     "sb-dev/video-production-skills",
-    "tjxj/z-motion-video"
+    "tjxj/z-motion-video",
+    "Fangx-AI/fangxin-cut-skill",
+    "openclips/skills",
+    "djovanovski/framed",
+    "WakeCC/video-replication-1to1-skill",
+    "kenimo49/opencut-mcp",
+    "Liamrjohnston/shotlist",
+    "steseven/vibe-make",
+    "seeyouintokyo/science-video-skill",
+    "aminghaseminia/blender-animation-skill",
+    "q250111061-ops/nlsy77-video-dedup-skill",
+    "liaoxing0220-crypto/city-arc-film-skill",
+    "romarayt/make-blender-video"
    ],
    "sub_skills": [
     {
@@ -10520,7 +10544,9 @@
     "Hainrixz/editor-pro-max",
     "Hainrixz/motion-architect",
     "Hainrixz/video-editor-architect",
-    "kaomei/explainer-video"
+    "kaomei/explainer-video",
+    "AIPMAndy/Andy-Video-Skill",
+    "Fangx-AI/cut-director"
    ],
    "tag_matches": [],
    "required_keywords": [

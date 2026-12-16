@@ -4126,5 +4126,37 @@
    "gen3d": 0.11
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "CharlieDreemur/Anyone3D",
+  "stars": 123,
+  "description": "A portrait to an editable 3D head in Blender. An agent skill for expression sheets, face fitting, shape keys and modeled mouth geometry.",
+  "scores": {
+   "blender": 0.95,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.04,
+   "dcc": 0.02,
+   "web3d": 0.03,
+   "gen3d": 0.78
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "digitalkeed/blender-agent-skills",
+  "stars": 75,
+  "description": "Eight modular agent skills for Blender modeling, materials, lighting, composition and rendering. Includes portfolio artwork, a local installer and an independent scene evaluation.",
+  "scores": {
+   "blender": 0.97,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.08
+  },
+  "kind": "blender"
  }
 ]

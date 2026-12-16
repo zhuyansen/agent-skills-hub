@@ -13048,5 +13048,221 @@
    "general": 0.3
   },
   "kind": "explainer"
+ },
+ {
+  "repo": "Fangx-AI/fangxin-cut-skill",
+  "stars": 184,
+  "description": "Fangxin Cut Skill · 方鑫的口播与录屏剪辑工具。Split recordings, choose takes, edit screen demos and compare covers with Codex or Claude Code.",
+  "scores": {
+   "promo": 0.21,
+   "explainer": 0.77,
+   "music": 0.04,
+   "motion": 0.41,
+   "shorts": 0.72,
+   "editing": 0.98,
+   "demo": 0.8,
+   "story": 0.13,
+   "avatar": 0.04,
+   "general": 0.25
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "openclips/skills",
+  "stars": 61,
+  "description": "OpenClips MCP server and skills for brand-consistent video ads, reels, and carousels. 14 Style Packs. Exact cost before every render.",
+  "scores": {
+   "promo": 0.8,
+   "explainer": 0.2,
+   "music": 0.15,
+   "motion": 0.36,
+   "shorts": 0.76,
+   "editing": 0.16,
+   "demo": 0.25,
+   "story": 0.15,
+   "avatar": 0.11,
+   "general": 0.25
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "djovanovski/framed",
+  "stars": 10,
+  "description": "Store pictures, and a video that talks, from the app you already have. A free skill for Claude Code, Codex and other agents.",
+  "scores": {
+   "promo": 0.93,
+   "explainer": 0.26,
+   "music": 0.13,
+   "motion": 0.22,
+   "shorts": 0.82,
+   "editing": 0.13,
+   "demo": 0.86,
+   "story": 0.04,
+   "avatar": 0.04,
+   "general": 0.08
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "WakeCC/video-replication-1to1-skill",
+  "stars": 10,
+  "description": "Agent skill for 1:1 short-video replication: measure hard numbers, lock first frame, tier templates, keep outfit and music. 一句话复刻爆款短视频。",
+  "scores": {
+   "promo": 0.09,
+   "explainer": 0.25,
+   "music": 0.31,
+   "motion": 0.05,
+   "shorts": 0.5,
+   "editing": 0.1,
+   "demo": 0.12,
+   "story": 0.12,
+   "avatar": 0.12,
+   "general": 0.04
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "Liamrjohnston/shotlist",
+  "stars": 6,
+  "description": "34 cinematic Remotion motion graphics for vertical video, with a skill that picks the right shot for every line.",
+  "scores": {
+   "promo": 0.61,
+   "explainer": 0.2,
+   "music": 0.05,
+   "motion": 0.93,
+   "shorts": 0.9,
+   "editing": 0.24,
+   "demo": 0.43,
+   "story": 0.08,
+   "avatar": 0.05,
+   "general": 0.6
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "steseven/vibe-make",
+  "stars": 5,
+  "description": "从选题到成片，做一条抖音 Vibe知识大赏 知识视频的 Claude Code skill（配合 HyperFrames）",
+  "scores": {
+   "promo": 0.05,
+   "explainer": 0.97,
+   "music": 0.29,
+   "motion": 0.18,
+   "shorts": 0.92,
+   "editing": 0.08,
+   "demo": 0.16,
+   "story": 0.05,
+   "avatar": 0.18,
+   "general": 0.05
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "seeyouintokyo/science-video-skill",
+  "stars": 5,
+  "description": "用代码画科普动画短片：Remotion + MiniMax 中文解说 + CC0 配乐，45 秒横屏 mp4。WorkBuddy/Claude Skill。",
+  "scores": {
+   "promo": 0.06,
+   "explainer": 0.97,
+   "music": 0.06,
+   "motion": 0.36,
+   "shorts": 0.04,
+   "editing": 0.04,
+   "demo": 0.3,
+   "story": 0.1,
+   "avatar": 0.04,
+   "general": 0.09
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "aminghaseminia/blender-animation-skill",
+  "stars": 5,
+  "description": "AI agent skills for Blender 3D animation, motion graphics, Remotion, Manim & FFmpeg — vibe-code animations with Claude Code, Codex, Cursor, or OpenCode.",
+  "scores": {
+   "promo": 0.24,
+   "explainer": 0.44,
+   "music": 0.12,
+   "motion": 0.34,
+   "shorts": 0.3,
+   "editing": 0.17,
+   "demo": 0.24,
+   "story": 0.27,
+   "avatar": 0.06,
+   "general": 0.88
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "q250111061-ops/nlsy77-video-dedup-skill",
+  "stars": 5,
+  "description": "🎬 拒绝毁画质遮罩！三层深度视频去重与过原创 AI Agent Skill（无感音画指纹打散 + 破大模型语义查重 + 高光前置混剪） | 3-layer video deduplication & remix skill for Claude Code / Codex / pi",
+  "scores": {
+   "promo": 0.19,
+   "explainer": 0.21,
+   "music": 0.05,
+   "motion": 0.04,
+   "shorts": 0.8,
+   "editing": 0.97,
+   "demo": 0.09,
+   "story": 0.1,
+   "avatar": 0.04,
+   "general": 0.27
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "liaoxing0220-crypto/city-arc-film-skill",
+  "stars": 5,
+  "description": "AI Agent Skill for producing viral Claude-style City Arc match-cut promotional films (城市弧度宣传片全自动制片 Skill)",
+  "scores": {
+   "promo": 0.68,
+   "explainer": 0.08,
+   "music": 0.6,
+   "motion": 0.1,
+   "shorts": 0.74,
+   "editing": 0.24,
+   "demo": 0.25,
+   "story": 0.25,
+   "avatar": 0.03,
+   "general": 0.05
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "romarayt/make-blender-video",
+  "stars": 5,
+  "description": "ИИ-агент делает 3D-ролики в Blender: любую сцену по описанию или рекламу продукта из ваших экранов, с музыкой и звуками. Agent Skills: cinematic 3D videos in Blender, rendered locally",
+  "scores": {
+   "promo": 0.88,
+   "explainer": 0.17,
+   "music": 0.12,
+   "motion": 0.72,
+   "shorts": 0.08,
+   "editing": 0.04,
+   "demo": 0.39,
+   "story": 0.24,
+   "avatar": 0.03,
+   "general": 0.25
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "kenimo49/opencut-mcp",
+  "stars": 10,
+  "description": "MCP server for OpenCut classic — Claude drives the video editor via Playwright + window.__editor",
+  "scores": {
+   "promo": 0.16,
+   "explainer": 0.43,
+   "music": 0.06,
+   "motion": 0.06,
+   "shorts": 0.07,
+   "editing": 0.74,
+   "demo": 0.9,
+   "story": 0.06,
+   "avatar": 0.03,
+   "general": 0.11
+  },
+  "kind": "promo"
  }
 ]
