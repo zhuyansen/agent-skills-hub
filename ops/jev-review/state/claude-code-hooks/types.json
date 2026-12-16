@@ -3573,5 +3573,18 @@
    "tooling": 0.95
   },
   "kind": "tooling"
+ },
+ {
+  "repo": "prime-radiant-inc/toolsmith",
+  "stars": 124,
+  "description": "Stops coding agents from writing throwaway helper scripts: a toolsmith subagent builds and catalogs reusable tools",
+  "scores": {
+   "hooks": 0.38,
+   "subagents": 0.63,
+   "statusline": 0.02,
+   "collection": 0.72,
+   "tooling": 0.67
+  },
+  "kind": "collection"
  }
 ]

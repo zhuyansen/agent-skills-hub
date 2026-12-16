@@ -5638,5 +5638,20 @@
    "general": 0.15
   },
   "kind": "agent"
+ },
+ {
+  "repo": "idiap/optio-audio-jev",
+  "stars": 6,
+  "description": "Optio-Audio-Jev is an open family of audio decision models that answer choice, yes/no and rating questions about audio with a calibrated probability for every answer, in a single forward pass. This repository contains the code of the paper \"Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions\" to use, fine-tune and train the models",
+  "scores": {
+   "replica": 0.88,
+   "agent": 0.04,
+   "devtool": 0.06,
+   "sdk": 0.7,
+   "business": 0.03,
+   "consumer": 0.08,
+   "general": 0.18
+  },
+  "kind": "replica"
  }
 ]

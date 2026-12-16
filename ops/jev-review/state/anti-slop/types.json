@@ -4730,5 +4730,61 @@
    "rules": 0.88
   },
   "kind": "design"
+ },
+ {
+  "repo": "AISoltani/humanizer-omni",
+  "stars": 5,
+  "description": "Make AI-written text read like a person wrote it, with every fact kept. Detects the genre (academic, professional, social, technical) and 13 languages on its own. One ZIP skill for Claude, ChatGPT and Gemini, plus installers for Claude Code, Codex and Cursor, a CLI, an MCP server and a live 3D demo.",
+  "scores": {
+   "writing": 0.95,
+   "detector": 0.98,
+   "chinese": 0.2,
+   "code": 0.15,
+   "design": 0.13,
+   "rules": 0.61
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "himanshujain112/anti-slop-prose",
+  "stars": 5,
+  "description": "Claude Code skill that cuts filler and generic AI phrasing with the smallest edits, keeping the writer's voice, facts, and meaning. Works on essays, emails, posts, docs, and newsletters, with add-on checklists for Google Play, App Store, and web SEO. Never invents claims. Beat Stop Slop in blind tests.",
+  "scores": {
+   "writing": 0.91,
+   "detector": 0.52,
+   "chinese": 0.03,
+   "code": 0.09,
+   "design": 0.06,
+   "rules": 0.49
+  },
+  "kind": "writing"
+ },
+ {
+  "repo": "oxmumu3/ui-deslop",
+  "stars": 5,
+  "description": "Read-only-first UI smell audit Skill and standalone prompt to strip AI-generated visual & copy slop (EN/ZH).",
+  "scores": {
+   "writing": 0.07,
+   "detector": 0.92,
+   "chinese": 0.2,
+   "code": 0.5,
+   "design": 0.92,
+   "rules": 0.75
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "MoyLab/scislop-scan",
+  "stars": 5,
+  "description": "Quantitative, explainable AI-slop & research-integrity PDF auditor (Agent Skill + standalone Python CLI)",
+  "scores": {
+   "writing": 0.05,
+   "detector": 0.97,
+   "chinese": 0.21,
+   "code": 0.14,
+   "design": 0.09,
+   "rules": 0.08
+  },
+  "kind": "detector"
  }
 ]

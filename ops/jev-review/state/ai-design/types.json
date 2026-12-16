@@ -3330,5 +3330,19 @@
    "review": 0.88
   },
   "kind": "ui"
+ },
+ {
+  "repo": "komako-workshop/awesome-tested-design-skills",
+  "stars": 14,
+  "description": "Awesome Tested Design Skills for Claude Code, Cursor & Codex — 807+ open-source UI, frontend, motion, 3D & video AI design Skills tested side-by-side (with vs. without on the same brief), updated daily with live video previews & publicly excluded duds.",
+  "scores": {
+   "ui": 0.64,
+   "system": 0.2,
+   "tool_mcp": 0.08,
+   "to_code": 0.19,
+   "graphics": 0.54,
+   "review": 0.46
+  },
+  "kind": "ui"
  }
 ]

@@ -4464,5 +4464,33 @@
    "general": 0.22
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "matteoantoci/google-slides-mcp",
+  "stars": 189,
+  "description": "MCP server that lets AI agents create, read, and edit Google Slides",
+  "scores": {
+   "image": 0.02,
+   "pptx": 0.02,
+   "html": 0.06,
+   "business": 0.12,
+   "convert": 0.13,
+   "general": 0.03
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "luqiyuan630/campus-ppt-skills",
+  "stars": 5,
+  "description": "适配大学各场景的PPT-skills ｜ 四个独立的 Codex 技能，覆盖科研组会、国际会议英文报告、科研成果与竞赛答辩、个人评优与奖学金答辩。含中文使用指南和四种版式预览。",
+  "scores": {
+   "image": 0.06,
+   "pptx": 0.49,
+   "html": 0.04,
+   "business": 0.04,
+   "convert": 0.79,
+   "general": 0.47
+  },
+  "kind": "convert"
  }
 ]

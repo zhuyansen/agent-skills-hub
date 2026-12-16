@@ -231,6 +231,14 @@
   "type": "image/png",
   "bytes": 1535839
  },
+ "AISoltani/humanizer-omni": {
+  "repo": "AISoltani/humanizer-omni",
+  "url": "https://raw.githubusercontent.com/AISoltani/humanizer-omni/HEAD/assets/signal.gif",
+  "alt": "Human Signal: an AI paragraph turns the bust into voxels with sparks for each te",
+  "score": 2.15,
+  "type": "image/gif",
+  "bytes": 3564749
+ },
  "AKMessi/vex": {
   "repo": "AKMessi/vex",
   "url": "https://raw.githubusercontent.com/AKMessi/vex/HEAD/assets/terminal.png",
@@ -1158,6 +1166,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 122222
+ },
+ "Fangx-AI/cut-director": {
+  "repo": "Fangx-AI/cut-director",
+  "url": "https://raw.githubusercontent.com/Fangx-AI/cut-director/HEAD/assets/showcase/preview.gif",
+  "alt": "模拟录屏中先框选列车素材，再放大播放按钮，小窗里的列车接着驶入全屏",
+  "score": 4.9,
+  "type": "image/gif",
+  "bytes": 2130326
  },
  "Fangx-AI/geo-doctor": {
   "repo": "Fangx-AI/geo-doctor",
@@ -2118,6 +2134,14 @@
   "score": 1.5,
   "type": "image/jpeg",
   "bytes": 41234
+ },
+ "Mocdew/ai-clipper": {
+  "repo": "Mocdew/ai-clipper",
+  "url": "https://raw.githubusercontent.com/Mocdew/ai-clipper/HEAD/assets/demo.gif",
+  "alt": "Clipsmith demo: one command turns a long video into captioned vertical clips",
+  "score": 4.7,
+  "type": "image/gif",
+  "bytes": 5983835
  },
  "Moessif/code-video-showcase": {
   "repo": "Moessif/code-video-showcase",
@@ -3151,6 +3175,14 @@
   "type": "image/png",
   "bytes": 377323
  },
+ "YuChenLiao/dsh-comfyui-workbench": {
+  "repo": "YuChenLiao/dsh-comfyui-workbench",
+  "url": "https://raw.githubusercontent.com/YuChenLiao/dsh-comfyui-workbench/HEAD/docs/screenshots/demo-chat-gen.webp",
+  "alt": "In-chat live progress and latent preview demo",
+  "score": 1.65,
+  "type": "image/webp",
+  "bytes": 853784
+ },
  "Yuuhann1999/agent-storyboard": {
   "repo": "Yuuhann1999/agent-storyboard",
   "url": "https://raw.githubusercontent.com/Yuuhann1999/agent-storyboard/HEAD/docs/assets/demo-fill.gif",
@@ -3390,6 +3422,14 @@
   "score": -2.75,
   "type": "image/jpeg",
   "bytes": 605945
+ },
+ "aldisansss/creative-aldi-stickman-animation": {
+  "repo": "aldisansss/creative-aldi-stickman-animation",
+  "url": "https://raw.githubusercontent.com/aldisansss/creative-aldi-stickman-animation/HEAD/docs-assets/tutorial-thumbnail.jpg",
+  "alt": "Tutorial Bikin Animasi Stickman",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 217672
  },
  "alex09x/kyb": {
   "repo": "alex09x/kyb",
@@ -4295,6 +4335,14 @@
   "type": "image/png",
   "bytes": 730138
  },
+ "cooleryu/opengeo": {
+  "repo": "cooleryu/opengeo",
+  "url": "https://raw.githubusercontent.com/cooleryu/opengeo/HEAD/docs/images/question-answer-en.png",
+  "alt": "OpenGEO prompt detail showing the buyer question, real ChatGPT and Google AI ans",
+  "score": -0.3,
+  "type": "image/png",
+  "bytes": 196391
+ },
  "craftlab-ai/forma-skill": {
   "repo": "craftlab-ai/forma-skill",
   "url": "https://raw.githubusercontent.com/craftlab-ai/forma-skill/HEAD/assets/vase.png",
@@ -4599,6 +4647,14 @@
   "type": "image/png",
   "bytes": 317356
  },
+ "devkindhq/github-seo-skill": {
+  "repo": "devkindhq/github-seo-skill",
+  "url": "https://raw.githubusercontent.com/devkindhq/github-seo-skill/HEAD/assets/social-preview.png",
+  "alt": "GitHub SEO Skill: get your open-source repo found",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 81162
+ },
  "diegomarino/tui-design": {
   "repo": "diegomarino/tui-design",
   "url": "https://raw.githubusercontent.com/diegomarino/tui-design/HEAD/docs/img/gallery.png",
@@ -4678,6 +4734,14 @@
   "score": 4.95,
   "type": "image/gif",
   "bytes": 1012807
+ },
+ "doorlessai/explainer-video": {
+  "repo": "doorlessai/explainer-video",
+  "url": "https://doorlessai.github.io/explainer-video/cards/fern-3d-crime-room.webp",
+  "alt": "3D Isometric Crime Scene",
+  "score": 1.45,
+  "type": "image/webp",
+  "bytes": 740318
  },
  "dososo/blcaptain-ppt-skill": {
   "repo": "dososo/blcaptain-ppt-skill",
@@ -5543,6 +5607,14 @@
   "type": "image/gif",
   "bytes": 1170253
  },
+ "himanshujain112/anti-slop-prose": {
+  "repo": "himanshujain112/anti-slop-prose",
+  "url": "https://raw.githubusercontent.com/himanshujain112/anti-slop-prose/HEAD/docs/images/search-console-new-domain.png",
+  "alt": "Google Search Console performance for a 16-day-old domain: 525 clicks, 15k impre",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 70125
+ },
  "hitkeeen/blender-ai-mcp-addon": {
   "repo": "hitkeeen/blender-ai-mcp-addon",
   "url": "https://raw.githubusercontent.com/hitkeeen/blender-ai-mcp-addon/HEAD/docs/images/studio.png",
@@ -5903,6 +5975,14 @@
   "type": "image/jpeg",
   "bytes": 138930
  },
+ "idiap/optio-audio-jev": {
+  "repo": "idiap/optio-audio-jev",
+  "url": "https://raw.githubusercontent.com/idiap/optio-audio-jev/HEAD/assets/demo/demo-decisions.png",
+  "alt": "The demo page: a street recording, three questions, and the probability of every",
+  "score": 1.55,
+  "type": "image/png",
+  "bytes": 155700
+ },
  "if-ai/ComfyUI-IF_Gemini": {
   "repo": "if-ai/ComfyUI-IF_Gemini",
   "url": "https://github.com/user-attachments/assets/010a3937-bd79-4577-a3b4-fdf0d6f2762d",
@@ -6014,6 +6094,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 262443
+ },
+ "inkeep/openknowledge": {
+  "repo": "inkeep/openknowledge",
+  "url": "https://raw.githubusercontent.com/inkeep/openknowledge/HEAD/assets/hero.webp",
+  "alt": "OpenKnowledge editor with an AI agent drafting a launch recap",
+  "score": -2.55,
+  "type": "image/webp",
+  "bytes": 603776
  },
  "instruktlabs/kiln": {
   "repo": "instruktlabs/kiln",
@@ -6583,6 +6671,14 @@
   "type": "image/png",
   "bytes": 369303
  },
+ "komako-workshop/awesome-tested-design-skills": {
+  "repo": "komako-workshop/awesome-tested-design-skills",
+  "url": "https://raw.githubusercontent.com/komako-workshop/awesome-tested-design-skills/HEAD/assets/before-after-showcase.png",
+  "alt": "Three real with/without comparisons from the test library: scroll motion, UI, an",
+  "score": 1.65,
+  "type": "image/png",
+  "bytes": 2473441
+ },
  "krisyangdev/motionboard": {
   "repo": "krisyangdev/motionboard",
   "url": "https://raw.githubusercontent.com/krisyangdev/motionboard/HEAD/assets/readme/film.gif",
@@ -6926,6 +7022,14 @@
   "score": 1.75,
   "type": "image/webp",
   "bytes": 2661132
+ },
+ "luqiyuan630/campus-ppt-skills": {
+  "repo": "luqiyuan630/campus-ppt-skills",
+  "url": "https://raw.githubusercontent.com/luqiyuan630/campus-ppt-skills/HEAD/docs/previews/showcase.png",
+  "alt": "比较三个正项数列首次小于 0.01 的项号",
+  "score": 1.9,
+  "type": "image/png",
+  "bytes": 186882
  },
  "lurkar/just-add-z": {
   "repo": "lurkar/just-add-z",
@@ -8303,6 +8407,14 @@
   "type": "image/png",
   "bytes": 471231
  },
+ "sb-dev/video-production-skills": {
+  "repo": "sb-dev/video-production-skills",
+  "url": "https://raw.githubusercontent.com/sb-dev/video-production-skills/HEAD/examples/level-1-midnight-espresso/preview.gif",
+  "alt": "Midnight Espresso",
+  "score": 4.85,
+  "type": "image/gif",
+  "bytes": 2426185
+ },
  "scenario-labs/blender-plugin": {
   "repo": "scenario-labs/blender-plugin",
   "url": "https://raw.githubusercontent.com/scenario-labs/blender-plugin/HEAD/docs/images/panel-image.png",
@@ -8990,6 +9102,14 @@
   "score": -0.5,
   "type": "image/png",
   "bytes": 62846
+ },
+ "tjxj/z-motion-video": {
+  "repo": "tjxj/z-motion-video",
+  "url": "https://raw.githubusercontent.com/tjxj/z-motion-video/HEAD/docs/gallery/demo.gif",
+  "alt": "漫画分镜、电影胶片、孔版印刷、杂志瓷蓝、地铁导视、撞色海报 6 套风格各自示范稿的开头几页，3 列 2 行同时播放，每页只保留第一句口播",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 4116413
  },
  "tmoody1973/pasteup": {
   "repo": "tmoody1973/pasteup",

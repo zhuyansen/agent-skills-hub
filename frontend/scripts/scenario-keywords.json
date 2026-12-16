@@ -2762,7 +2762,8 @@
     "burnerous/ai-image-studio",
     "youngstudent2/img2live2d-skill",
     "zeikar/dotomata",
-    "jutsuhq/ai-media-router"
+    "jutsuhq/ai-media-router",
+    "YuChenLiao/dsh-comfyui-workbench"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2976,7 +2977,8 @@
     "Frequencyzenrecover/Rust-3D-CAD-MCP-Server",
     "JasmyLab-JANCTION/janction-render",
     "fournarin/claymation",
-    "Somiona/OpenVibeModel"
+    "Somiona/OpenVibeModel",
+    "doorlessai/explainer-video"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -2996,7 +2998,10 @@
     "precygtrucqui1981/blender-ai-copilot-lab",
     "tiobeharxi1987/blender-ai-copilot-flow",
     "zovulrira1974/blender-ai-copilot-assets",
-    "okimesem1983/blender-ai-mcp-addon"
+    "okimesem1983/blender-ai-mcp-addon",
+    "Frequencyzenrecover/Rust-3D-CAD-MCP-Server",
+    "kaomei/explainer-video",
+    "liebridunin1973/meshmuse"
    ]
   },
   "related": [
@@ -3265,7 +3270,8 @@
     "explorium-ai/gtm-skills",
     "jaechang-hits/SciAgent-Skills",
     "LegalQuants/lq-skills",
-    "Lifecycle-Innovations-Limited/claude-ops"
+    "Lifecycle-Innovations-Limited/claude-ops",
+    "RTFM-IT-Services-LLC/msp-claude-skills"
    ]
   },
   "related": [
@@ -4249,7 +4255,8 @@
     "StanislavV01/pdfctx",
     "JunyangLian/SourceLoom",
     "dongsheng123132/gaokao-mentor-wisdom",
-    "rayanemy/schoolwork-rag"
+    "rayanemy/schoolwork-rag",
+    "inkeep/openknowledge"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5597,7 +5604,11 @@
     "F-DK/humanizer-de",
     "vibeeval/deslop",
     "pedrambuilds/linkedin-agent-skill",
-    "Masai2005/deslop"
+    "Masai2005/deslop",
+    "AISoltani/humanizer-omni",
+    "himanshujain112/anti-slop-prose",
+    "oxmumu3/ui-deslop",
+    "MoyLab/scislop-scan"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -5612,7 +5623,8 @@
     "proffitteoy/Mathematician-Humanizer",
     "ilien-dev/quiron",
     "zomss/osdi-paper-audit",
-    "Dodaios/ste80-humanizer"
+    "Dodaios/ste80-humanizer",
+    "styrene-lab/lipstyk"
    ]
   },
   "related": [
@@ -6159,7 +6171,10 @@
     "NicoSKOOL/seo-content-writer",
     "jakezward/seo-audit-skill",
     "Mellowing-Potato/yanji-geo-saas",
-    "tianqishi1/marketing-skills-cn"
+    "tianqishi1/marketing-skills-cn",
+    "erick-bergamini/Shopify-Theme-Audit-Skill",
+    "cooleryu/opengeo",
+    "devkindhq/github-seo-skill"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6708,7 +6723,8 @@
     "e-fiuza/game-feel-ui",
     "jpoindexter/design-md-extractor",
     "OstvarH/unvibe",
-    "layoza/layoza"
+    "layoza/layoza",
+    "komako-workshop/awesome-tested-design-skills"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -7955,7 +7971,9 @@
     "AshenSeeker/lit-report-ppt",
     "shiquda/open-pptd-skill",
     "LiGonghao3/jnu-academic-skills",
-    "LameGz/MemoPPT"
+    "LameGz/MemoPPT",
+    "matteoantoci/google-slides-mcp",
+    "luqiyuan630/campus-ppt-skills"
    ],
    "featured": [
     "openai/skills",
@@ -9588,7 +9606,8 @@
     "eyaltoledano/tokencrunch",
     "ysu7120-lab/Jev-Agent-auto-Orchestration",
     "slavabars/decision-cascade",
-    "Ayushmaniar/jev-voice-computer-use"
+    "Ayushmaniar/jev-voice-computer-use",
+    "idiap/optio-audio-jev"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -10432,7 +10451,15 @@
     "manoswe/OpenVibeCut",
     "lcspaiva87/claude-svg-animation-skill",
     "YagYk/gemini-animation-skills",
-    "rosasynthesiz/claude-animation-studio"
+    "rosasynthesiz/claude-animation-studio",
+    "doorlessai/explainer-video",
+    "Fangx-AI/cut-director",
+    "67lisalinale-netizen/Video-Skills",
+    "Denkocut/denkocut",
+    "Mocdew/ai-clipper",
+    "aldisansss/creative-aldi-stickman-animation",
+    "sb-dev/video-production-skills",
+    "tjxj/z-motion-video"
    ],
    "sub_skills": [
     {
@@ -10492,7 +10519,8 @@
     "Win-Hao/music-mv",
     "Hainrixz/editor-pro-max",
     "Hainrixz/motion-architect",
-    "Hainrixz/video-editor-architect"
+    "Hainrixz/video-editor-architect",
+    "kaomei/explainer-video"
    ],
    "tag_matches": [],
    "required_keywords": [
@@ -11254,7 +11282,8 @@
     "sdcenter0/usage-line",
     "aiagentskit/claude-agents-library",
     "jcpsimmons/claude-eta-statusline",
-    "Kiterlin/agy-hud"
+    "Kiterlin/agy-hud",
+    "prime-radiant-inc/toolsmith"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",

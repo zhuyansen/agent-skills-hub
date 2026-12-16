@@ -38545,5 +38545,32 @@
   "days": 83,
   "stars_per_day": 0.12048192771084337,
   "verdict": "admit"
+ },
+ {
+  "repo": "idiap/optio-audio-jev",
+  "name": "optio-audio-jev",
+  "stars": 6,
+  "description": "Optio-Audio-Jev is an open family of audio decision models that answer choice, yes/no and rating questions about audio with a calibrated probability for every answer, in a single forward pass. This repository contains the code of the paper \"Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions\" to use, fine-tune and train the models",
+  "topics": [],
+  "created": "2026-12-09",
+  "pushed": "2026-12-16",
+  "source": "topic",
+  "readme_chars": 14299,
+  "names_model": false,
+  "uses_jev": 0.87,
+  "is_software": 0.97,
+  "reusable_tool": 0.93,
+  "one_command_start": 0.87,
+  "complete_docs": 0.87,
+  "shows_result": 0.95,
+  "specific_outcome": 0.83,
+  "novel_angle": 0.77,
+  "shareable_output": 0.93,
+  "quality": 0.88,
+  "tier": "高",
+  "hit_prior": 0.8833333333333333,
+  "days": 7,
+  "stars_per_day": 0.8571428571428571,
+  "verdict": "admit"
  }
 ]

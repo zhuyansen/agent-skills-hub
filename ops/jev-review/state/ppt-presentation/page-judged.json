@@ -5918,5 +5918,38 @@
   "days": 164,
   "stars_per_day": 1.524390243902439,
   "verdict": "admit"
+ },
+ {
+  "repo": "matteoantoci/google-slides-mcp",
+  "name": "google-slides-mcp",
+  "stars": 189,
+  "description": "MCP server that lets AI agents create, read, and edit Google Slides",
+  "topics": [
+   "claude",
+   "google-slides",
+   "mcp",
+   "model-context-protocol"
+  ],
+  "created": "2025-04-15",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 8798,
+  "names_model": false,
+  "makes_slides": 0.59,
+  "agent_driven": 0.96,
+  "editable_output": 0.72,
+  "reusable_tool": 0.98,
+  "one_command_start": 0.12,
+  "complete_docs": 0.65,
+  "shows_result": 0.01,
+  "specific_outcome": 0.37,
+  "novel_angle": 0.45,
+  "shareable_output": 0.17,
+  "quality": 0.2875,
+  "tier": "低",
+  "hit_prior": 0.21,
+  "days": 610,
+  "stars_per_day": 0.30983606557377047,
+  "verdict": "low_quality"
  }
 ]

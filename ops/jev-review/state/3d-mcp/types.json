@@ -4110,5 +4110,21 @@
    "gen3d": 0.12
   },
   "kind": "blender"
+ },
+ {
+  "repo": "doorlessai/explainer-video",
+  "stars": 887,
+  "description": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity & Cursor.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.91,
+   "gen3d": 0.11
+  },
+  "kind": "web3d"
  }
 ]

@@ -4296,5 +4296,19 @@
    "mcp": 0.98
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "YuChenLiao/dsh-comfyui-workbench",
+  "stars": 73,
+  "description": "MCP server & workbench for ComfyUI (Local + Comfy Cloud / RunningHub) — workflow auto-inference, batch sweep, assets & materials",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.82,
+   "editing": 0.08,
+   "design": 0.03,
+   "mcp": 0.9
+  },
+  "kind": "mcp"
  }
 ]

@@ -18267,5 +18267,31 @@
   "days": 331,
   "stars_per_day": 2.299093655589124,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "prime-radiant-inc/toolsmith",
+  "name": "toolsmith",
+  "stars": 124,
+  "description": "Stops coding agents from writing throwaway helper scripts: a toolsmith subagent builds and catalogs reusable tools",
+  "topics": [],
+  "created": "2026-11-06",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 9178,
+  "names_model": false,
+  "on_subject": 0.85,
+  "is_software": 0.98,
+  "shows_result": 0.03,
+  "one_command_start": 0.7,
+  "specific_outcome": 0.8,
+  "complete_docs": 0.12,
+  "novel_angle": 0.58,
+  "shareable_output": 0.73,
+  "quality": 0.4125,
+  "tier": "低",
+  "hit_prior": 0.4466666666666666,
+  "days": 40,
+  "stars_per_day": 3.1,
+  "verdict": "low_quality"
  }
 ]

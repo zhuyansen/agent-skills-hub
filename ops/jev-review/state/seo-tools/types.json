@@ -5502,5 +5502,53 @@
    "marketing": 0.98
   },
   "kind": "marketing"
+ },
+ {
+  "repo": "erick-bergamini/Shopify-Theme-Audit-Skill",
+  "stars": 20,
+  "description": "Claude Code skill that audits any Shopify theme for performance, SEO, AEO, and GEO in 90 seconds. 80+ checks, scored report, paste-in Liquid fixes",
+  "scores": {
+   "suite": 0.17,
+   "audit": 0.9,
+   "research": 0.03,
+   "data_mcp": 0.02,
+   "geo": 0.32,
+   "content": 0.07,
+   "links": 0.02,
+   "marketing": 0.09
+  },
+  "kind": "audit"
+ },
+ {
+  "repo": "cooleryu/opengeo",
+  "stars": 18,
+  "description": "OpenGEO (getopengeo.com): Free MIT AI SEO & GEO skill for Claude Code, Codex, Antigravity & Cursor. Captures real ChatGPT & Google AI answers (no API key), diffs cited rival pages & drafts verified fixes.",
+  "scores": {
+   "suite": 0.33,
+   "audit": 0.28,
+   "research": 0.19,
+   "data_mcp": 0.21,
+   "geo": 0.98,
+   "content": 0.21,
+   "links": 0.06,
+   "marketing": 0.06
+  },
+  "kind": "geo"
+ },
+ {
+  "repo": "devkindhq/github-seo-skill",
+  "stars": 5,
+  "description": "Agent Skill for GitHub SEO: repo audit, search-ready README, pre-publish scan, MCP registry listings.",
+  "scores": {
+   "suite": 0.75,
+   "audit": 0.11,
+   "research": 0.12,
+   "data_mcp": 0.02,
+   "geo": 0.09,
+   "content": 0.35,
+   "links": 0.12,
+   "marketing": 0.06
+  },
+  "kind": "suite"
  }
 ]
