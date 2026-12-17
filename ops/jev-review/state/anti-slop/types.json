@@ -4786,5 +4786,61 @@
    "rules": 0.08
   },
   "kind": "detector"
+ },
+ {
+  "repo": "DeaglePC/poteto-distilled",
+  "stars": 7,
+  "description": "Distilled AI prompting, X voice & anti-slop writing skill + daily self-evolving Orca Bot blueprint inspired by Lauren Tan (@poteto / 土豆姐).",
+  "scores": {
+   "writing": 0.8,
+   "detector": 0.35,
+   "chinese": 0.55,
+   "code": 0.17,
+   "design": 0.2,
+   "rules": 0.36
+  },
+  "kind": "writing"
+ },
+ {
+  "repo": "HopLittleBunny/write-like-me",
+  "stars": 8,
+  "description": "Open-source writing skill that preserves meaning, learns evidenced voice patterns, and removes generic AI texture.",
+  "scores": {
+   "writing": 0.8,
+   "detector": 0.7,
+   "chinese": 0.06,
+   "code": 0.12,
+   "design": 0.1,
+   "rules": 0.35
+  },
+  "kind": "writing"
+ },
+ {
+  "repo": "antonio0720/writing-intelligence",
+  "stars": 14,
+  "description": "Make your writing sound like you, not a robot. Free editor that runs on your own computer: rewrite stiff drafts, hit exact word counts and lock the names, numbers and quotes that can't change. See every edit before you keep it. No account needed. Includes 4 Claude skills for grants, speeches, novels and more. By Antonio T. Smith Jr.",
+  "scores": {
+   "writing": 0.83,
+   "detector": 0.78,
+   "chinese": 0.04,
+   "code": 0.12,
+   "design": 0.11,
+   "rules": 0.12
+  },
+  "kind": "writing"
+ },
+ {
+  "repo": "rblalock/omakaseagent",
+  "stars": 22,
+  "description": "The chef's standard for AI agent work: twelve rules, a critique gate, and project memory. One skill. Craftsman's taste. Zero AI slop.",
+  "scores": {
+   "writing": 0.09,
+   "detector": 0.32,
+   "chinese": 0.02,
+   "code": 0.62,
+   "design": 0.31,
+   "rules": 0.82
+  },
+  "kind": "rules"
  }
 ]

@@ -4158,5 +4158,37 @@
    "gen3d": 0.08
   },
   "kind": "blender"
+ },
+ {
+  "repo": "TiElixir/blender-anything",
+  "stars": 319,
+  "description": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
+  "scores": {
+   "blender": 0.9,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.04,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.43
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "ArcticCassowary/Rust-3D-CAD-MCP-Server",
+  "stars": 56,
+  "description": "Lightweight Rust 3D modeling CLI server built for AI coding assistants",
+  "scores": {
+   "blender": 0.04,
+   "unity": 0.02,
+   "godot": 0.03,
+   "unreal": 0.03,
+   "cad": 0.87,
+   "dcc": 0.05,
+   "web3d": 0.04,
+   "gen3d": 0.09
+  },
+  "kind": "cad"
  }
 ]

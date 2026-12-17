@@ -1535,6 +1535,14 @@
   "type": "image/webp",
   "bytes": 18580
  },
+ "HelpraDev/helpra-design": {
+  "repo": "HelpraDev/helpra-design",
+  "url": "https://raw.githubusercontent.com/HelpraDev/helpra-design/HEAD/docs/images/demo.gif",
+  "alt": "Drawing a mobile layout, sending the sketch to an agent, and reviewing the finis",
+  "score": 4.75,
+  "type": "image/gif",
+  "bytes": 1443135
+ },
  "HexmosTech/LiveReview": {
   "repo": "HexmosTech/LiveReview",
   "url": "https://raw.githubusercontent.com/HexmosTech/LiveReview/HEAD/assets/screenshots/git-lrc/issue-navigator.gif",
@@ -1694,6 +1702,14 @@
   "score": 4.85,
   "type": "image/gif",
   "bytes": 247506
+ },
+ "Jackywxsz/motioncool": {
+  "repo": "Jackywxsz/motioncool",
+  "url": "https://raw.githubusercontent.com/Jackywxsz/motioncool/HEAD/assets/readme/preview-reel.gif",
+  "alt": "1080p 首发片剪辑。毛线裤拉亮灯光，芽仔从手绘笔记跳进像素关卡、漫画和水彩温室，最后登上巨幕。点击看有声样片",
+  "score": 4.95,
+  "type": "image/gif",
+  "bytes": 4729877
  },
  "JamieJustTang/svg2pptx-skill": {
   "repo": "JamieJustTang/svg2pptx-skill",
@@ -1950,6 +1966,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 21811
+ },
+ "LevapVeeskela/lv24-seo-optimizer": {
+  "repo": "LevapVeeskela/lv24-seo-optimizer",
+  "url": "https://raw.githubusercontent.com/LevapVeeskela/lv24-seo-optimizer/main/.github/assets/banner.png",
+  "alt": "LV24 SEO — SEO insights for humans and AI agents",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 1658885
  },
  "LiGonghao3/jnu-academic-ppt-skill": {
   "repo": "LiGonghao3/jnu-academic-ppt-skill",
@@ -2991,6 +3015,14 @@
   "type": "image/png",
   "bytes": 470192
  },
+ "TiElixir/blender-anything": {
+  "repo": "TiElixir/blender-anything",
+  "url": "https://raw.githubusercontent.com/TiElixir/blender-anything/HEAD/docs/assets/examples.jpg",
+  "alt": "Six pairs of pictures, each with the original film frame on the left and the reb",
+  "score": 1.65,
+  "type": "image/jpeg",
+  "bytes": 159767
+ },
  "TianLin0509/img2ppt-lite": {
   "repo": "TianLin0509/img2ppt-lite",
   "url": "https://raw.githubusercontent.com/TianLin0509/img2ppt-lite/HEAD/docs/selftest-compare.png",
@@ -3230,6 +3262,14 @@
   "score": 1.8,
   "type": "image/jpeg",
   "bytes": 1134190
+ },
+ "ZSeven-W/craft-flow": {
+  "repo": "ZSeven-W/craft-flow",
+  "url": "https://raw.githubusercontent.com/ZSeven-W/craft-flow/HEAD/docs/hero-preview.png",
+  "alt": "A blue paper sailboat and the Google Flow price check in Craft Flow. The account",
+  "score": -0.55,
+  "type": "image/png",
+  "bytes": 1060957
  },
  "Zane-0x5a/remotion-director": {
   "repo": "Zane-0x5a/remotion-director",
@@ -5127,6 +5167,14 @@
   "type": "image/png",
   "bytes": 712104
  },
+ "fahad2bhatti/3d-ai-storytelling-skill": {
+  "repo": "fahad2bhatti/3d-ai-storytelling-skill",
+  "url": "https://raw.githubusercontent.com/fahad2bhatti/3d-ai-storytelling-skill/HEAD/assets/previews/05-streak-phone.jpg",
+  "alt": "FitGenie streak phone preview",
+  "score": 1.6,
+  "type": "image/jpeg",
+  "bytes": 21133
+ },
  "fahmid-juboraj/reelforge": {
   "repo": "fahmid-juboraj/reelforge",
   "url": "https://raw.githubusercontent.com/fahmid-juboraj/reelforge/HEAD/assets/showreel.gif",
@@ -7015,6 +7063,14 @@
   "type": "image/png",
   "bytes": 281009
  },
+ "linnykoleh/claude-code-statusline": {
+  "repo": "linnykoleh/claude-code-statusline",
+  "url": "https://raw.githubusercontent.com/linnykoleh/claude-code-statusline/HEAD/demo/statusline.gif",
+  "alt": "The status line in a terminal, animated: a prompt is sent and three agents start",
+  "score": 2.8,
+  "type": "image/gif",
+  "bytes": 1017931
+ },
  "lintsinghua/paint-mv-skills": {
   "repo": "lintsinghua/paint-mv-skills",
   "url": "https://raw.githubusercontent.com/lintsinghua/paint-mv-skills/HEAD/demo/stills.jpg",
@@ -7614,6 +7670,14 @@
   "score": 1.6,
   "type": "image/jpeg",
   "bytes": 87675
+ },
+ "n4wmachine/creator-distill": {
+  "repo": "n4wmachine/creator-distill",
+  "url": "https://raw.githubusercontent.com/n4wmachine/creator-distill/HEAD/docs/overview.png",
+  "alt": "creator-distill overview",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 1934856
  },
  "naomimetzger/cookbook": {
   "repo": "naomimetzger/cookbook",
@@ -8279,6 +8343,14 @@
   "type": "image/png",
   "bytes": 72314
  },
+ "rblalock/omakaseagent": {
+  "repo": "rblalock/omakaseagent",
+  "url": "https://omakaseagent.com/og.png",
+  "alt": "Omakase Agent: the chef",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 193949
+ },
  "realihang/academic-ppt-skill": {
   "repo": "realihang/academic-ppt-skill",
   "url": "https://raw.githubusercontent.com/realihang/academic-ppt-skill/HEAD/asset/layout-selection.png",
@@ -8758,6 +8830,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 527775
+ },
+ "skillmds/SkillMD": {
+  "repo": "skillmds/SkillMD",
+  "url": "https://skillmd.com/brand/banner.png",
+  "alt": "SkillMD — the open registry of Agent Skills",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 14230
  },
  "slavabars/decision-cascade": {
   "repo": "slavabars/decision-cascade",
@@ -9774,6 +9854,14 @@
   "score": -0.5,
   "type": "image/png",
   "bytes": 208477
+ },
+ "xuboboo/apple-keynote-ppt": {
+  "repo": "xuboboo/apple-keynote-ppt",
+  "url": "https://raw.githubusercontent.com/xuboboo/apple-keynote-ppt/HEAD/assets/preview/slide-01.png",
+  "alt": "暗黑发布会 · 中文戏仿",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 48963
  },
  "xukp20/build-beamer-slides": {
   "repo": "xukp20/build-beamer-slides",

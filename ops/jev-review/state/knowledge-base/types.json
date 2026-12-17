@@ -5752,5 +5752,19 @@
    "personal": 0.28
   },
   "kind": "llm_wiki"
+ },
+ {
+  "repo": "n4wmachine/creator-distill",
+  "stars": 122,
+  "description": "Distill a YouTube creator's channel into a reusable, updatable Markdown knowledge base for AI agents.",
+  "scores": {
+   "llm_wiki": 0.77,
+   "rag_platform": 0.09,
+   "mcp": 0.76,
+   "docs_qa": 0.44,
+   "graph": 0.06,
+   "personal": 0.31
+  },
+  "kind": "llm_wiki"
  }
 ]

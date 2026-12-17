@@ -4506,5 +4506,19 @@
    "general": 0.79
   },
   "kind": "general"
+ },
+ {
+  "repo": "xuboboo/apple-keynote-ppt",
+  "stars": 5,
+  "description": "🍎 苹果发布会风格 PPT 生成 Skill — 把任意主题变成 Keynote 级演示文稿。标准 Agent Skills 格式，兼容 WorkBuddy / ZCode / Claude Code。14 种版式 · 四色渐变标题 · 内容样式分离 · 双道 QA",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.93,
+   "html": 0.02,
+   "business": 0.41,
+   "convert": 0.16,
+   "general": 0.08
+  },
+  "kind": "pptx"
  }
 ]

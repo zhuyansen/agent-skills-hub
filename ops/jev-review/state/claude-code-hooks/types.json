@@ -3586,5 +3586,18 @@
    "tooling": 0.67
   },
   "kind": "collection"
+ },
+ {
+  "repo": "linnykoleh/claude-code-statusline",
+  "stars": 5,
+  "description": "Claude Code status line that shows what every prompt costs and why: context and 5-hour/weekly usage limits, tools, subagents, todos, tokens and cost per project and across all projects, commits and PRs. Zero dependencies, local, one-line install.",
+  "scores": {
+   "hooks": 0.11,
+   "subagents": 0.07,
+   "statusline": 0.97,
+   "collection": 0.43,
+   "tooling": 0.89
+  },
+  "kind": "statusline"
  }
 ]

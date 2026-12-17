@@ -2266,7 +2266,8 @@
     "edwardjones7/keepos",
     "RSaied/telegram-bot-serverless",
     "Vicious-Cycle/shirdal",
-    "keyvanarasteh/workers-lab"
+    "keyvanarasteh/workers-lab",
+    "Moorgan21/bluechat"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2763,7 +2764,8 @@
     "youngstudent2/img2live2d-skill",
     "zeikar/dotomata",
     "jutsuhq/ai-media-router",
-    "YuChenLiao/dsh-comfyui-workbench"
+    "YuChenLiao/dsh-comfyui-workbench",
+    "ZSeven-W/craft-flow"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2980,7 +2982,9 @@
     "Somiona/OpenVibeModel",
     "doorlessai/explainer-video",
     "CharlieDreemur/Anyone3D",
-    "digitalkeed/blender-agent-skills"
+    "digitalkeed/blender-agent-skills",
+    "TiElixir/blender-anything",
+    "ArcticCassowary/Rust-3D-CAD-MCP-Server"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -3553,7 +3557,8 @@
     "Alice53211/auth-codex-plugin",
     "Matchameleon/gpt-codex-plugin",
     "angieruiz17/codex-gpt-plugin",
-    "mturac/everything-openai-codex"
+    "mturac/everything-openai-codex",
+    "tuannvm/codex-mcp-server"
    ]
   },
   "related": [
@@ -4258,7 +4263,8 @@
     "JunyangLian/SourceLoom",
     "dongsheng123132/gaokao-mentor-wisdom",
     "rayanemy/schoolwork-rag",
-    "inkeep/openknowledge"
+    "inkeep/openknowledge",
+    "n4wmachine/creator-distill"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -4637,7 +4643,8 @@
     "soulsteads/soulsteads-agent-skillstore",
     "ilang-ai/autocode",
     "sunix/diderot",
-    "soyenriquerocha/skill-vault"
+    "soyenriquerocha/skill-vault",
+    "skillmds/SkillMD"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -5610,7 +5617,11 @@
     "AISoltani/humanizer-omni",
     "himanshujain112/anti-slop-prose",
     "oxmumu3/ui-deslop",
-    "MoyLab/scislop-scan"
+    "MoyLab/scislop-scan",
+    "rblalock/omakaseagent",
+    "antonio0720/writing-intelligence",
+    "HopLittleBunny/write-like-me",
+    "DeaglePC/poteto-distilled"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6179,7 +6190,8 @@
     "devkindhq/github-seo-skill",
     "dgtldept/claude-marketing",
     "adityaarsharma/technical-seo-audit-and-site-monitoring-mcp",
-    "autominhlinh/web-growth-guard"
+    "autominhlinh/web-growth-guard",
+    "LevapVeeskela/lv24-seo-optimizer"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6731,7 +6743,9 @@
     "jpoindexter/design-md-extractor",
     "OstvarH/unvibe",
     "layoza/layoza",
-    "komako-workshop/awesome-tested-design-skills"
+    "komako-workshop/awesome-tested-design-skills",
+    "matheusmongarde/chicote",
+    "HelpraDev/helpra-design"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -7983,7 +7997,8 @@
     "LameGz/MemoPPT",
     "matteoantoci/google-slides-mcp",
     "luqiyuan630/campus-ppt-skills",
-    "coordinate-lab/qifei-proposal-skill"
+    "coordinate-lab/qifei-proposal-skill",
+    "xuboboo/apple-keynote-ppt"
    ],
    "featured": [
     "openai/skills",
@@ -10483,7 +10498,10 @@
     "aminghaseminia/blender-animation-skill",
     "q250111061-ops/nlsy77-video-dedup-skill",
     "liaoxing0220-crypto/city-arc-film-skill",
-    "romarayt/make-blender-video"
+    "romarayt/make-blender-video",
+    "Jackywxsz/motioncool",
+    "mangaflow-drama/mangaflow-cli-skills",
+    "fahad2bhatti/3d-ai-storytelling-skill"
    ],
    "sub_skills": [
     {
@@ -11309,7 +11327,8 @@
     "aiagentskit/claude-agents-library",
     "jcpsimmons/claude-eta-statusline",
     "Kiterlin/agy-hud",
-    "prime-radiant-inc/toolsmith"
+    "prime-radiant-inc/toolsmith",
+    "linnykoleh/claude-code-statusline"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",

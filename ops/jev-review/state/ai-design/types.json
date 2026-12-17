@@ -3344,5 +3344,33 @@
    "review": 0.46
   },
   "kind": "ui"
+ },
+ {
+  "repo": "matheusmongarde/chicote",
+  "stars": 62,
+  "description": "Skill para agentes de IA que cria sites que vendem: conta a história do negócio, calcula cada medida pro público, monta a página e mede num celular de 360px com 4G ruim. Só para quando bate 100. Funciona no Claude Code, Codex e Cursor.",
+  "scores": {
+   "ui": 0.83,
+   "system": 0.24,
+   "tool_mcp": 0.06,
+   "to_code": 0.48,
+   "graphics": 0.1,
+   "review": 0.78
+  },
+  "kind": "ui"
+ },
+ {
+  "repo": "HelpraDev/helpra-design",
+  "stars": 5,
+  "description": "AI-first local design studio & MCP server for visual interfaces",
+  "scores": {
+   "ui": 0.22,
+   "system": 0.77,
+   "tool_mcp": 0.44,
+   "to_code": 0.76,
+   "graphics": 0.18,
+   "review": 0.17
+  },
+  "kind": "system"
  }
 ]

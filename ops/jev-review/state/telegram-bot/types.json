@@ -3848,5 +3848,19 @@
    "business": 0.34
   },
   "kind": "framework"
+ },
+ {
+  "repo": "Moorgan21/bluechat",
+  "stars": 5,
+  "description": "Open-source anonymous Telegram chat bot featuring random matching, user profiles, secure messaging, anonymous communication, targeted discovery, and AI-powered moderation.",
+  "scores": {
+   "assistant": 0.12,
+   "remote": 0.05,
+   "framework": 0.06,
+   "utility": 0.04,
+   "fun": 0.33,
+   "business": 0.03
+  },
+  "kind": "fun"
  }
 ]

@@ -44293,5 +44293,39 @@
   "days": 196,
   "stars_per_day": 25.53061224489796,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "n4wmachine/creator-distill",
+  "name": "creator-distill",
+  "stars": 122,
+  "description": "Distill a YouTube creator's channel into a reusable, updatable Markdown knowledge base for AI agents.",
+  "topics": [
+   "agent-skills",
+   "ai-agents",
+   "claude-code",
+   "codex",
+   "knowledge-base",
+   "youtube",
+   "yt-dlp"
+  ],
+  "created": "2026-12-15",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 8299,
+  "names_model": false,
+  "on_subject": 0.96,
+  "is_software": 0.96,
+  "shows_result": 0.52,
+  "one_command_start": 0.31,
+  "specific_outcome": 0.83,
+  "complete_docs": 0.15,
+  "novel_angle": 0.69,
+  "shareable_output": 0.78,
+  "quality": 0.4525,
+  "tier": "低",
+  "hit_prior": 0.6633333333333333,
+  "days": 2,
+  "stars_per_day": 61.0,
+  "verdict": "low_quality"
  }
 ]

@@ -13264,5 +13264,59 @@
    "general": 0.11
   },
   "kind": "promo"
+ },
+ {
+  "repo": "Jackywxsz/motioncool",
+  "stars": 255,
+  "description": "Art-driven, IP-ready motion graphics Agent Skill — 10 art styles (3 free open-source), local watermark-free MP4s. Works with DeepSeek, Claude, Gemini & ChatGPT.",
+  "scores": {
+   "promo": 0.43,
+   "explainer": 0.92,
+   "music": 0.06,
+   "motion": 0.43,
+   "shorts": 0.38,
+   "editing": 0.06,
+   "demo": 0.36,
+   "story": 0.1,
+   "avatar": 0.13,
+   "general": 0.09
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "mangaflow-drama/mangaflow-cli-skills",
+  "stars": 11,
+  "description": "这个 Skill 让你用自然语言指挥 Codex 或 Claude Code，在 MangaFlow 里把剧本拆成分镜、生成视频镜头，再剪辑导出漫剧成片。 | This skill lets you ask Codex or Claude Code to turn scripts into storyboards, generate video clips, and edit and export animated comic episodes in MangaFlow.",
+  "scores": {
+   "promo": 0.58,
+   "explainer": 0.59,
+   "music": 0.06,
+   "motion": 0.09,
+   "shorts": 0.15,
+   "editing": 0.16,
+   "demo": 0.81,
+   "story": 0.58,
+   "avatar": 0.13,
+   "general": 0.08
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "fahad2bhatti/3d-ai-storytelling-skill",
+  "stars": 5,
+  "description": "Open-source AI skill for creating cinematic 3D animated storytelling videos using Remotion.",
+  "scores": {
+   "promo": 0.23,
+   "explainer": 0.77,
+   "music": 0.04,
+   "motion": 0.5,
+   "shorts": 0.96,
+   "editing": 0.08,
+   "demo": 0.33,
+   "story": 0.31,
+   "avatar": 0.83,
+   "general": 0.08
+  },
+  "kind": "shorts"
  }
 ]

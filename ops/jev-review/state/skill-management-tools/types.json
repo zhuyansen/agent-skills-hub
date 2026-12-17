@@ -2980,5 +2980,19 @@
    "general": 0.1
   },
   "kind": "general"
+ },
+ {
+  "repo": "skillmds/SkillMD",
+  "stars": 45,
+  "description": "Search, install and audit Agent Skills (SKILL.md) 📝 CLI + MCP server + Engine",
+  "scores": {
+   "cli": 0.88,
+   "sync": 0.5,
+   "app": 0.09,
+   "registry": 0.8,
+   "team": 0.49,
+   "general": 0.12
+  },
+  "kind": "cli"
  }
 ]

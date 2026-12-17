@@ -4310,5 +4310,19 @@
    "mcp": 0.9
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "ZSeven-W/craft-flow",
+  "stars": 215,
+  "description": "AI-native creative studio for Google Antigravity. Use your Google Flow credits to generate images and videos without an API key or Chrome extension. Edit layers, SVG text and timelines locally. Lyria 4 music is in preview.",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.36,
+   "open_models": 0.06,
+   "editing": 0.11,
+   "design": 0.08,
+   "mcp": 0.36
+  },
+  "kind": "nano_banana"
  }
 ]
