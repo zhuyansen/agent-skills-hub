@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-17
+1. EschatiaLabs/localdive — 🆕 用本地语音模型操控电脑桌面，实现完全离线的开源跨平台智能体交互（297★ 136.4/day）
+2. nexu-io/opendesign-tv — 🆕 调用两百余套短剧与漫剧模板，让编程智能体一键混剪生成视频内容（264★ 103.6/day）
+3. deonmenezes/hinge-skillAll — 🆕 模仿个人语气撰写 Hinge 约会回复，让 Claude Code 辅助高效破冰（91★ 81.1/day）
+4. Valen-Team/open-skydive — 🆕 结合本地语音识别与 OCR 控制桌面，支持点击确认的跨平台智能体工具（162★ 79.7/day）
+5. ZSeven-W/craft-flow — 🆕 直连 Google Flow 额度生成音视频，免 API Key 本地剪辑图层时间轴（215★ 74.8/day）
+6. 0xSero/obliterate-model — 🆕 执行主流开源大模型拒绝方向消融，配合量化感知安全微调模型权重（123★ 70.6/day）
+7. CharlieDreemur/Anyone3D — 🆕 将单张人像照片转为 Blender 可编辑 3D 头部，自动拟合表情与口腔结构（123★ 70.4/day）
+8. kunchenguid/reav — 🆕 拆解任意视频的钩子、节奏与镜头语言，带时间码输出可复刻创作配方（183★ 37.2/day）
+9. facebookresearch/code-proof — 🆕 结合 Lean 4 形式化验证排查真实代码缺陷，严格证明 C 程序无漏洞（224★ 29.4/day）
+10. qiao/openpiano — 🆕 提供 WebGL 逼真钢琴渲染与自动指法，支持通过 MCP 接口编程弹奏（54★ 27.6/day）
+🎯 今日趋势：近期高赞新技能正从纯对话转向 **本地桌面操控** 与 **多模态创作**，同时出现用 Lean 4 做代码证明等硬核工程工具。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 169 个日期段，比对 1,666 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 122 条、去重后 114 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 27 个。**代码硬规则剔除**：crispens/fanqiecli：名字或描述像破解 / 激活 / 外挂类诱饵；S3NIC/microsoft-onenote-deployment：刷星嫌疑：223★ 却 0 个 fork；hardikrana111h-spec/trade-stories-dsl：刷星嫌疑：111★ 却 0 个 fork；1 个 security_grade 为 unknown。**模型排除项**：①lymvista/DeskDive（871★ 475.0/day）：作者其余 2 个仓库均为 0 星，单仓却达 1424 星突然爆红，符合刷星特征；②icodehq/icode-dive（501★ 258.6/day）：组织仅 3 粉且创建于 2 个月前，描述堆砌十余款 AI 工具名且仅 2 个 open issue；③RitOnchain/awesome-claude-certifications（278★ 157.5/day）：category 为 uncategorized，实为 Claude 认证考试学习指南，非智能体技能或开发工具；④TiElixir/blender-anything（128★ 128.0/day）：作者其余仓库最高仅 1 星且只有 9 粉，单仓 312 星突然爆红且仅 1 个 open issue；⑤phannho1232/bct-compliance（62★ 62.0/day）：作者仅 2 粉且其余仓库最高 2 星，71 星却有 61 fork 比例异常，且为越南电商合规专用；⑥openwaka/openwaka（180★ 61.4/day）：组织创建于 2 个月前、仅 1 粉且名下只有这 1 个仓库，符合刷星嫌疑特征；⑦nanfeng081/ShiJieMath（117★ 45.6/day）：作者仅 1 粉且名下只有 1 个仓库，内容为高中数学互动教材，非开发者或智能体工具；⑧0xkaka/homeport（1013★ 33.8/day）：内容为机场改造住宅 IP 的翻墙代理链式生成器，属不推荐的代理类工具，且作者仅 1 粉；⑨Bochyn/LiDAR-to-CAD（100★ 29.8/day）：作者其余仓库最高仅 3 星、仅 8 fork 且 0 issue，单仓破百星存在刷星嫌疑。**轻红旗**（保留）：EschatiaLabs/localdive：组织仅 6 粉且创建于 2 个月前，但有 55 fork 与 39 issue 的真实使用痕迹。🆕 判定＝created_at 距今 14 天内：localdive（2.2 天）、opendesign-tv（2.5 天）、hinge-skillAll（1.1 天）、open-skydive（2.0 天）、craft-flow（2.9 天）、obliterate-model（1.7 天）、Anyone3D（1.7 天）、reav（4.9 天）、code-proof（7.6 天）、openpiano（2.0 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-16
 1. saadkamal/opensky — 🆕 用语音或文字控制跨平台桌面，作为 OpenAI Skydive 的开源替代。（144★ 144.0/day）
 2. openbot-hub/openbot — 在本地桌面工作区集结多款主流 AI 编程智能体协同工作。（16994★ 136.0/day）
