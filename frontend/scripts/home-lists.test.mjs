@@ -1,6 +1,6 @@
 /**
  * scripts/home-lists.mjs: the build writes crawlable skill lists into the home page's
- * pre-hydration copy, linking only to indexable skill pages and never to NSFW repos.
+ * pre-hydration copy, using the pre-B2 list criteria and never to NSFW repos.
  *
  * Run: node --test scripts/home-lists.test.mjs
  */
@@ -14,7 +14,7 @@ const skill = (name, extra = {}) => ({
   star_momentum: 5, category: "mcp-server", topics: [], ...extra,
 });
 
-test("lists link to indexable skill pages only", () => {
+test("home lists keep the original star floor independent of search performance", () => {
   const html = homeListsHtml([
     skill("acme/indexed"),
     skill("acme/under-the-floor", { stars: 499 }),

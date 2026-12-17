@@ -44,6 +44,9 @@
   },
   {
    "id": "audit-title-grade-date",
+   "status": "stopped",
+   "stop_decision": "2026-12-17",
+   "stop_reason": "Jason 选择 B2。部署时全部 /audit/ 页退出索引、恢复对照标题。取消原定中期和终期读数，不据此判断标题效果。",
    "kind": "seo-title",
    "note": "/audit/ 页标题加上安全评级和扫描月份，看 Google 的点击和 CTR 会不会变。依据 Eli Schwartz《Product-Led SEO》p.192：模板页按页面稳定分组做标题测试，其余保持一样。",
    "logged": "2026-11-26",
@@ -63,7 +66,7 @@
    },
    "primary_metric": "Google Search Console：每组的点击、展示、CTR、平均排名。比较开始前 28 天和开始后，只算开始前有展示的页面（两期同一批页面），估计量是 CTR 的双重差分（处理组变化 − 对照组变化），按页面 bootstrap 给 95% 区间。读数：python ops/gsc/audit_title_test.py --end <日期>（复用 ops/gsc/token.json，和 seo-scoreboard 同一套授权）。",
    "secondary_metric": "GA4：referrer 是 /audit/ 页的 /analyzer/ 页面浏览（Run a live scan）和 /skill/ 页面浏览（Full details & install），按组、按期计数，同一个脚本输出（没有 ops/ga/adc.json 就跳过并注明）。/audit/ 页没有安装命令复制按钮，所以不看 install_command_copied。",
-   "readout": {
+   "cancelled_readout": {
     "interim": "2026-12-31 读 11-30 到 12-27（4 周），只看不决定",
     "final": "2027-01-14 读 11-30 到 2027-01-10（6 周），按这次结果决定全量换还是撤回"
    },
@@ -191,6 +194,10 @@
   {
    "date": "2026-12-13",
    "note": "非冻结页改动（不是实验，没有对照组；/submit/ 的 SubmitPage.tsx 不在 check_frozen.py 名单里，首页侧栏组件 HomepageSponsorRails.tsx 没动；Jason 12-13 从 TrustMRR 对照里选了 1 和 2）：分支 feat/submit-pay-first。① 加急审核 $19 从「标准免费队列 / 加急」两条通道改成免费提交表单里的一个勾选项：勾上才出现邮箱和付款按钮，后面的流程不变（先记 submit_fasttrack 留资，再跳 Stripe）；/submit/#fasttrack 进来时自动勾上；fasttrack_lane_select 改为勾选时发，带 ui=checkbox。② 首页侧栏赞助位改成先付款、后补资料：删掉 5 项表单（产品名、链接、标语、邮箱、左右侧），改成一个按钮直接去 Stripe（ref sponsor--homepage-rail；用按钮不用链接，免得爬虫打开付款页），付款后按订单 issue 的清单发邮件收 Logo、卖点和链接；价格、剩余席位、28 天访客数照旧显示；sponsor_checkout_click 改为即时发送并带 flow=pay_first。原因：11-18 至 12-12 有 10 人选了加急通道、0 人提交；赞助表单 3 份（真实的 1 家）、0 人付款。读 /submit/ 的加急和赞助漏斗时，把上线日起算作变量；以后赞助的「结账没完成」提醒不再有对应留资，target 是 homepage-rail。"
+  },
+  {
+   "date": "2026-12-17",
+   "note": "B2 决策日，生效时间以合并后首次成功部署为准。/audit/ 和 /browse/ 全部 noindex, follow，撤下审计站点地图和目录网址，保留页面和旧名跳转。/skill/ 在原候选范围内保留精选、置顶、对比、收录未满 28 天、GSC 至少 1 点击或超过 5 展示的仓库，子技能规则不变。技能页推荐只连可索引仓库，审计页停止互推。首份 GSC 快照为 09-14 至 12-16，按月运行 ops/gsc/skill_search.py 更新。停止 audit-title-grade-date。GIGALinks 冻结页内容和首页选取规则不变，01-01 复测时记录这次全站索引变化。"
   }
  ]
 }

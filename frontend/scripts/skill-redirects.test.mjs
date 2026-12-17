@@ -126,5 +126,5 @@ test("an audit redirect page points at the new audit URL", () => {
   assert.match(html, /content="0; url=\/audit\/ahujasid\/mcp-for-blender\/"/);
   assert.match(html, /location\.replace\("\/audit\/ahujasid\/mcp-for-blender\/"\)/);
   assert.ok(!html.includes("/skill/"));
-  assert.ok(!html.includes("noindex"));
+  assert.ok(html.includes('<meta name="robots" content="noindex, follow" />'));
 });
