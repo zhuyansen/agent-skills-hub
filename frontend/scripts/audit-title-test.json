@@ -1,5 +1,6 @@
 {
- "_about": "The /audit/ title test (ops/geo/experiments.json, id audit-title-grade-date). generate-audit-pages.mjs reads this file; ops/gsc/audit_title_test.py reads it for the result. Do not edit id, share_percent or excluded while the test runs: they decide which page is in which group.",
+ "_about": "Stopped by B2. Keep the original assignment for historical reads in ops/gsc/audit_title_test.py. No live title variants.",
+ "stop_decision": "2026-12-17",
  "id": "audit-title-grade-date",
  "start": "2026-11-30",
  "share_percent": 10,

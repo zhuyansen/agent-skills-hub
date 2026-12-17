@@ -13,9 +13,12 @@ import { DESCRIPTION_LIMIT, TITLE_MAX_WIDTH, displayWidth, fitName } from "../sr
 import { brandedName } from "../src/lib/repoBrand.mjs";
 import { hash32, seeded } from "./related-links.mjs";
 
+/** Report names for the A–Z directory, excluding rename stubs. */
+export const AUDIT_MANIFEST = ".audit-pages.json";
+
 /*
  * Title test (2026-11, audit-title-test.json; logged in ops/geo/experiments.json before it went
- * live). A stable 10% of audit pages put the grade and the month of the scan in the title; the
+ * live, stopped with B2). For historical reads only. A stable 10% of audit pages put the grade and the month of the scan in the title; the
  * rest keep the title below. Search Console clicks and CTR per group are the result
  * (ops/gsc/audit_title_test.py). Product-Led SEO (p. 192): test a template on a share of its
  * pages, decided by the page, and keep both groups alike in everything else.
@@ -121,31 +124,4 @@ export function auditDescription(skill, gradeLabel, flagCount) {
   if (fitted) return fitted;
   const budget = DESCRIPTION_LIMIT - suffix.length;
   return budget >= 12 ? `${fitName(skill.repo_full_name, budget)}${suffix}` : candidates[candidates.length - 1];
-}
-
-/**
- * dist/sitemap-audit.xml: every audit page, most-starred first. Uses the repo's real
- * last_commit_at date (same signal as /skill/ in sitemap-top.xml) and omits <lastmod> when
- * absent — never the rescan or build date, which would create noise Google ignores.
- */
-export function auditSitemap(skills, site) {
-  const urls = [...skills]
-    .sort((a, b) => (b.stars || 0) - (a.stars || 0))
-    .map((s) => {
-      const m = typeof s.last_commit_at === "string" ? s.last_commit_at.match(/^(\d{4}-\d{2}-\d{2})/) : null;
-      const lastmod = m ? `\n    <lastmod>${m[1]}</lastmod>` : "";
-      return `  <url>
-    <loc>${xmlText(`${site}/audit/${s.repo_full_name}/`)}</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>${lastmod}
-  </url>`;
-    });
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.join("\n")}
-</urlset>`;
-}
-
-function xmlText(text) {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }

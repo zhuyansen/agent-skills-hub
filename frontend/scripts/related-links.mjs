@@ -1,5 +1,5 @@
 /**
- * Which other pages a /skill/ or /audit/ page links to, beyond the most-starred repos of its
+ * Which other pages a /skill/ page links to, beyond the most-starred repos of its
  * category. Until 2026-11 every page of a category linked the same top-10 (/skill/) or top-6
  * (/audit/) repos, so most pages had no internal link from anywhere but their category list,
  * and that list stops at 100. Eli Schwartz, Product-Led SEO (pp. 129–132): keep some popular
@@ -15,9 +15,8 @@
  * Test: node --test scripts/related-links.test.mjs
  */
 
-/** How many links each block shows on a /skill/ page and on an /audit/ page. */
+/** How many links each block shows on a /skill/ page. */
 export const SKILL_LINKS = { popular: 5, language: 3, random: 8, recent: 5 };
-export const AUDIT_LINKS = { popular: 3, random: 6, recent: 4 };
 
 /** How many recently added pages each category keeps, so a page can skip itself and repeats. */
 const RECENT_POOL = 20;
