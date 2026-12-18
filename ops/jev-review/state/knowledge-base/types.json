@@ -5766,5 +5766,19 @@
    "personal": 0.31
   },
   "kind": "llm_wiki"
+ },
+ {
+  "repo": "atukunare/Ywiky",
+  "stars": 20,
+  "description": "Your AI forgets. A wiki doesn't. Turn chat-pasted text/links into a verified, translated, searchable wiki knowledge base — verify links, filter ads, summarize in your language, save to a wiki, and alert on time-sensitive items. Zero dependencies (curl + Python stdlib), platform-independent agent skill for Claude Code / Codex / Cursor / Hermes.",
+  "scores": {
+   "llm_wiki": 0.86,
+   "rag_platform": 0.08,
+   "mcp": 0.65,
+   "docs_qa": 0.4,
+   "graph": 0.07,
+   "personal": 0.79
+  },
+  "kind": "llm_wiki"
  }
 ]

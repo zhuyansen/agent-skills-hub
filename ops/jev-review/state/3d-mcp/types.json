@@ -4190,5 +4190,53 @@
    "gen3d": 0.09
   },
   "kind": "cad"
+ },
+ {
+  "repo": "matinsizen/ai-3d-animator-skill",
+  "stars": 105,
+  "description": "🎬 AI Agent Skill that turns any LLM into a professional 3D artist & animator — Three.js + Blender pipelines, 14 art styles, 5 rigged example models (human, cat, jet, robot, car), film-grade animation & sound design. Live demos included.",
+  "scores": {
+   "blender": 0.18,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.03,
+   "dcc": 0.05,
+   "web3d": 0.73,
+   "gen3d": 0.14
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "viczx1/viczx-sculpt",
+  "stars": 19,
+  "description": "Text-to-3D modelling engine for AI agents: scripts become textured, rigged glTF models. MCP server, no GPU, 5 MB, Rust.",
+  "scores": {
+   "blender": 0.04,
+   "unity": 0.06,
+   "godot": 0.07,
+   "unreal": 0.05,
+   "cad": 0.22,
+   "dcc": 0.04,
+   "web3d": 0.12,
+   "gen3d": 0.77
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "ahmettasdemirusa/threejs-product-skills",
+  "stars": 5,
+  "description": "🧊 Agent skills for 3D product pages with three.js: product viewer, configurator, glTF optimization, <model-viewer> AR and 360° spins, with tested templates for Claude Code, Codex and other AI agents.",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.98,
+   "gen3d": 0.03
+  },
+  "kind": "web3d"
  }
 ]

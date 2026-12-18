@@ -13318,5 +13318,59 @@
    "general": 0.08
   },
   "kind": "shorts"
+ },
+ {
+  "repo": "matinsizen/ai-3d-animator-skill",
+  "stars": 105,
+  "description": "🎬 AI Agent Skill that turns any LLM into a professional 3D artist & animator — Three.js + Blender pipelines, 14 art styles, 5 rigged example models (human, cat, jet, robot, car), film-grade animation & sound design. Live demos included.",
+  "scores": {
+   "promo": 0.28,
+   "explainer": 0.32,
+   "music": 0.14,
+   "motion": 0.39,
+   "shorts": 0.12,
+   "editing": 0.04,
+   "demo": 0.5,
+   "story": 0.31,
+   "avatar": 0.12,
+   "general": 0.26
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "synthixx/motion-graphics-master-skill",
+  "stars": 5,
+  "description": "Autonomous AI motion graphics skill for Claude Code, Codex, Gemini CLI & Cursor: one line in, a finished Remotion video out. Storyboard, any design look, 3D camera, beat-synced cuts, licensed media, sound and measured anti-flat QA gates. Shorts, Reels, YouTube, promos.",
+  "scores": {
+   "promo": 0.89,
+   "explainer": 0.45,
+   "music": 0.2,
+   "motion": 0.47,
+   "shorts": 0.83,
+   "editing": 0.45,
+   "demo": 0.53,
+   "story": 0.25,
+   "avatar": 0.04,
+   "general": 0.46
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "aimvgg/claude-video-editing-skills",
+  "stars": 5,
+  "description": "Claude video editing skills from AI Music Videos. Find the second someone said a line, restyle a reference video shot for shot, swap a person in with V2V video-to-video, clean up AI video, and check the render. Installs into Claude Code and 70+ agents with npx skills.",
+  "scores": {
+   "promo": 0.34,
+   "explainer": 0.37,
+   "music": 0.5,
+   "motion": 0.07,
+   "shorts": 0.24,
+   "editing": 0.86,
+   "demo": 0.35,
+   "story": 0.07,
+   "avatar": 0.13,
+   "general": 0.18
+  },
+  "kind": "editing"
  }
 ]

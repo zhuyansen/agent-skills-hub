@@ -3599,5 +3599,31 @@
    "tooling": 0.89
   },
   "kind": "statusline"
+ },
+ {
+  "repo": "stepanowon/zcar-statusline",
+  "stars": 24,
+  "description": "A Claude Code statusline plugin that puts KITT's red scanner from Knight Rider in your terminal. The more tokens you burn, the faster it sweeps. Shows session tokens and cost, with a campfire or candle mode for fire-gazing. Also works with Codex CLI (experimental).",
+  "scores": {
+   "hooks": 0.12,
+   "subagents": 0.02,
+   "statusline": 0.96,
+   "collection": 0.13,
+   "tooling": 0.91
+  },
+  "kind": "statusline"
+ },
+ {
+  "repo": "kmkarakaya/qwen-subagent-for-claude",
+  "stars": 18,
+  "description": "Let a local, free model (Qwen Code) write real code in your repo while Claude plans each task and checks the result",
+  "scores": {
+   "hooks": 0.12,
+   "subagents": 0.28,
+   "statusline": 0.03,
+   "collection": 0.72,
+   "tooling": 0.81
+  },
+  "kind": "tooling"
  }
 ]

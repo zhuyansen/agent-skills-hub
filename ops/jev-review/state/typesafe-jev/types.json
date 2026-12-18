@@ -5683,5 +5683,20 @@
    "general": 0.1
   },
   "kind": "sdk"
+ },
+ {
+  "repo": "mpuig/system-one",
+  "stars": 6,
+  "description": "An open-source System One decision model — Kahneman's term for the fast, automatic judgment faculty. Calibrated choice/score/noul probabilities in one forward pass on small fine-tuned open models. Local on Apple Silicon (MLX), Jev-compatible API, audited experiment log.",
+  "scores": {
+   "replica": 0.94,
+   "agent": 0.07,
+   "devtool": 0.11,
+   "sdk": 0.7,
+   "business": 0.34,
+   "consumer": 0.15,
+   "general": 0.24
+  },
+  "kind": "replica"
  }
 ]

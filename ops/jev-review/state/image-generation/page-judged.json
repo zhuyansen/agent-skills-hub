@@ -10553,5 +10553,38 @@
   "days": 3,
   "stars_per_day": 71.66666666666667,
   "verdict": "admit"
+ },
+ {
+  "repo": "cayden970207/nb3-pixel-scene-craft",
+  "name": "nb3-pixel-scene-craft",
+  "stars": 71,
+  "description": "🏛️ Nano Banana 3 Pixel Scene Craft — Turn 3D orthographic greyboxes or 2D layouts into razor-sharp 5.25x hand-pixeled 2:1 isometric game scenes with (+0, +0) lock, zero tile seams & lossless prop patching.",
+  "topics": [
+   "agent-skills",
+   "blender",
+   "game-dev",
+   "isometric",
+   "nano-banana-3",
+   "pixel-art"
+  ],
+  "created": "2026-12-17",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 11114,
+  "names_model": false,
+  "on_subject": 0.82,
+  "is_software": 0.9,
+  "shows_result": 0.63,
+  "one_command_start": 0.1,
+  "specific_outcome": 0.88,
+  "complete_docs": 0.19,
+  "novel_angle": 0.73,
+  "shareable_output": 0.8,
+  "quality": 0.45,
+  "tier": "低",
+  "hit_prior": 0.7200000000000001,
+  "days": 1,
+  "stars_per_day": 71.0,
+  "verdict": "low_quality"
  }
 ]

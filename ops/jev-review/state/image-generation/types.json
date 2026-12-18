@@ -4324,5 +4324,19 @@
    "mcp": 0.36
   },
   "kind": "nano_banana"
+ },
+ {
+  "repo": "cayden970207/nb3-pixel-scene-craft",
+  "stars": 71,
+  "description": "🏛️ Nano Banana 3 Pixel Scene Craft — Turn 3D orthographic greyboxes or 2D layouts into razor-sharp 5.25x hand-pixeled 2:1 isometric game scenes with (+0, +0) lock, zero tile seams & lossless prop patching.",
+  "scores": {
+   "gpt_image": 0.1,
+   "nano_banana": 0.27,
+   "open_models": 0.2,
+   "editing": 0.16,
+   "design": 0.08,
+   "mcp": 0.2
+  },
+  "kind": "nano_banana"
  }
 ]

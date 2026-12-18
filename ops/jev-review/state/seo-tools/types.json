@@ -5614,5 +5614,21 @@
    "marketing": 0.06
   },
   "kind": "data_mcp"
+ },
+ {
+  "repo": "open-aeo/open-aeo",
+  "stars": 5,
+  "description": "Self-hosted AEO citation monitor as an MCP server. Track if your domain is cited by Perplexity, runs inside Claude Desktop.",
+  "scores": {
+   "suite": 0.11,
+   "audit": 0.08,
+   "research": 0.25,
+   "data_mcp": 0.4,
+   "geo": 0.98,
+   "content": 0.16,
+   "links": 0.06,
+   "marketing": 0.06
+  },
+  "kind": "geo"
  }
 ]

@@ -4842,5 +4842,47 @@
    "rules": 0.82
   },
   "kind": "rules"
+ },
+ {
+  "repo": "jordan-gibbs/prosode",
+  "stars": 98,
+  "description": "Open-source AI humanizer and writing-style LoRA trainer (pre-RLHF Qwen3.5-9B-Base, 8GB GPU llama.cpp + MCP) for Claude, ChatGPT & Codex. Passes Pangram 4.1.",
+  "scores": {
+   "writing": 0.85,
+   "detector": 0.24,
+   "chinese": 0.11,
+   "code": 0.14,
+   "design": 0.13,
+   "rules": 0.18
+  },
+  "kind": "writing"
+ },
+ {
+  "repo": "ZhejiangF/dsh-humanizer-zh",
+  "stars": 5,
+  "description": "On-demand Chinese editing skill for DSH that preserves facts, uncertainty, genre, and author voice.",
+  "scores": {
+   "writing": 0.43,
+   "detector": 0.08,
+   "chinese": 0.92,
+   "code": 0.09,
+   "design": 0.07,
+   "rules": 0.25
+  },
+  "kind": "chinese"
+ },
+ {
+  "repo": "taoxee/renxinghua",
+  "stars": 5,
+  "description": "人性化 / AI人性化：中文 AI 写作去痕技能，给 AI 生成的中文做人性化改写，去掉 AI 味，让文字像真人写的（Claude Code skill）",
+  "scores": {
+   "writing": 0.97,
+   "detector": 0.83,
+   "chinese": 0.99,
+   "code": 0.07,
+   "design": 0.05,
+   "rules": 0.76
+  },
+  "kind": "chinese"
  }
 ]

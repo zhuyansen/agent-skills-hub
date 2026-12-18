@@ -2765,7 +2765,8 @@
     "zeikar/dotomata",
     "jutsuhq/ai-media-router",
     "YuChenLiao/dsh-comfyui-workbench",
-    "ZSeven-W/craft-flow"
+    "ZSeven-W/craft-flow",
+    "cayden970207/nb3-pixel-scene-craft"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2984,7 +2985,10 @@
     "CharlieDreemur/Anyone3D",
     "digitalkeed/blender-agent-skills",
     "TiElixir/blender-anything",
-    "ArcticCassowary/Rust-3D-CAD-MCP-Server"
+    "ArcticCassowary/Rust-3D-CAD-MCP-Server",
+    "matinsizen/ai-3d-animator-skill",
+    "viczx1/viczx-sculpt",
+    "ahmettasdemirusa/threejs-product-skills"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4264,7 +4268,8 @@
     "dongsheng123132/gaokao-mentor-wisdom",
     "rayanemy/schoolwork-rag",
     "inkeep/openknowledge",
-    "n4wmachine/creator-distill"
+    "n4wmachine/creator-distill",
+    "atukunare/Ywiky"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -4294,7 +4299,8 @@
     "Cashara-io/eunomia",
     "appleweiping/WEIPING_WIKI",
     "appleweiping/VeriWiki",
-    "ArihantDeva/heimdall"
+    "ArihantDeva/heimdall",
+    "atukunare/wiki-knowledge-agent"
    ]
   },
   "related": [
@@ -5621,7 +5627,10 @@
     "rblalock/omakaseagent",
     "antonio0720/writing-intelligence",
     "HopLittleBunny/write-like-me",
-    "DeaglePC/poteto-distilled"
+    "DeaglePC/poteto-distilled",
+    "jordan-gibbs/prosode",
+    "ZhejiangF/dsh-humanizer-zh",
+    "taoxee/renxinghua"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6191,7 +6200,8 @@
     "dgtldept/claude-marketing",
     "adityaarsharma/technical-seo-audit-and-site-monitoring-mcp",
     "autominhlinh/web-growth-guard",
-    "LevapVeeskela/lv24-seo-optimizer"
+    "LevapVeeskela/lv24-seo-optimizer",
+    "open-aeo/open-aeo"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -9634,7 +9644,8 @@
     "Ayushmaniar/jev-voice-computer-use",
     "idiap/optio-audio-jev",
     "Eliot5566/paper-radar",
-    "gabazureus/jevextract"
+    "gabazureus/jevextract",
+    "mpuig/system-one"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -10501,7 +10512,10 @@
     "romarayt/make-blender-video",
     "Jackywxsz/motioncool",
     "mangaflow-drama/mangaflow-cli-skills",
-    "fahad2bhatti/3d-ai-storytelling-skill"
+    "fahad2bhatti/3d-ai-storytelling-skill",
+    "matinsizen/ai-3d-animator-skill",
+    "synthixx/motion-graphics-master-skill",
+    "aimvgg/claude-video-editing-skills"
    ],
    "sub_skills": [
     {
@@ -11328,7 +11342,9 @@
     "jcpsimmons/claude-eta-statusline",
     "Kiterlin/agy-hud",
     "prime-radiant-inc/toolsmith",
-    "linnykoleh/claude-code-statusline"
+    "linnykoleh/claude-code-statusline",
+    "stepanowon/zcar-statusline",
+    "kmkarakaya/qwen-subagent-for-claude"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",
