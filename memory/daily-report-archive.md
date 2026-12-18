@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-18
+1. colonelpanic8/freefall — 🆕 用语音或文字操控桌面应用，为 OpenAI Skydive 提供跨平台实时屏幕提示。（168★ 54.9/day）
+2. Prithvi-Web/cinematic-city-blender — 🆕 用 Claude Code 技能全代码驱动 Blender 生成 8K 城市电影级短片。（81★ 40.5/day）
+3. LambdaTest/embody — 🆕 通过单一 MCP 服务器为智能体提供真实 Mac、Linux 及手机测试沙盒。（109★ 28.8/day）
+4. DeadInternetStudios/unslop-godot — 在 Godot 4 中定位损坏的脚本与场景连接，并用副本自动测试修复。（388★ 26.6/day）
+5. firefly-hefeng/scientific-figures — 🆕 生成可编辑 SVG 和 PDF 科研配图，内含配色、多面板布局与示例。（67★ 15.9/day）
+6. Snailclimb/xg-tech-diagrams — 🆕 为技术文章生成多种风格配图及可编辑 draw.io 流程图，支持多模型。（56★ 11.5/day）
+7. Chisiki1/muse-agent-operations-kit — 用机械门禁与自改进循环管理个人智能体全生命周期，确保运行可验证。（409★ 11.2/day）
+8. crmne/takt — 调度并管理编码智能体的定时与后台任务，让自动化开发流程有序运行。（125★ 7.5/day）
+9. tornikeo/declaude — 只读扫描 Claude 遗留的隐藏规则、静默覆盖与密钥泄露，辅助安全排查。（97★ 4.9/day）
+10. officecli/officedex — 在本地用 AI 桌面工作区直接编辑 Word、Excel 和 PPT 原生文档。（998★ 4.7/day）
+🎯 今日趋势：入选项集中在**跨平台桌面操控**、**专业领域内容生成**与**智能体工程化运维**，正从单纯对话走向真实环境执行与安全审计。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 170 个日期段，比对 1,676 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 78 条、去重后 75 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 37 个。**代码硬规则剔除**：quiet-debug-south/videoscribe-pro：刷星嫌疑：114★ 却 0 个 fork；UcheKulkarni94/cinema-4d-2025：刷星嫌疑：110★ 却 0 个 fork；rainclientbuild/phase-one-capture-one-enterprise：刷星嫌疑：109★ 却 0 个 fork；cloudfirecommit/phase-one-capture-one-for-canon：刷星嫌疑：109★ 却 0 个 fork；owl-client/quest-toad-for-sql-server-8：刷星嫌疑：189★ 却 0 个 fork；Semenov1800/boris-fx-imagineer-mocha：刷星嫌疑：103★ 却 0 个 fork；marinajackson09/phase-one-capture-one-for-nikon：刷星嫌疑：102★ 却 0 个 fork；Roycarolyn4/quest-spotlight-for-sql-server-14：刷星嫌疑：188★ 却 0 个 fork；Jiandev271/on1-portrait-ai-2025：刷星嫌疑：101★ 却 0 个 fork；High-old-link/clip-studio-tabmate：刷星嫌疑：作者 1 粉、其余仓库最高 0★，99★ 只有 0 个 fork；Junshukla78/golaem-crowd：刷星嫌疑：188★ 却 0 个 fork；firehillsnow/strongdm：刷星嫌疑：188★ 却 0 个 fork；1 个 security_grade 为 caution。**模型排除项**：①TiElixir/blender-anything（556★ 330.9/day）：作者其余 26 个仓库最高仅 1 星（[1, 1, 1]）且仅 12 粉，该仓库 1.7 天突然涨至 660 星且 0 issue，符合异常爆星特征。；②challmy/Sharkode（277★ 273.3/day）：作者 0 粉、名下仅 2 个仓库且其余为 0 星，1 天内突然涨至 339 星，符合刷星特征。；③xuliang2024/lowb（188★ 117.2/day）：内容涉及 AI 订阅卡网比价与非官方 API 中转站监控，属于灰产及规避平台规则范畴，不宜推荐。；④bigai-nlco/Doppio（91★ 91.0/day）：category 为 uncategorized 且描述为空，无法确认具体功能与智能体相关性。；⑤vbc-official/vn-tmdt-compliance（66★ 66.0/day）：账号创建不足一个月（2026-11-20）却有 1157 个仓库且其余最高 0 星，0.8 天获 84 星，明显异常。；⑥n4wmachine/creator-distill（128★ 48.4/day）：作者 0 粉且名下仅此 1 个仓库，2.6 天突然获 138 星且 0 issue，符合刷星特征。；⑦nanfeng081/ShiJieMath（132★ 37.3/day）：主体为高中数学互动教材，与智能体/开发工具关联弱，且作者仅 1 粉、名下仅此 1 个仓库却获 139 星。；⑧phannho1232/bct-compliance（62★ 32.3/day）：作者仅 2 粉、其余仓库最高 2 星，1.9 天获 77 星且 fork 数（62）异常接近星数。；⑨darrenprx/lolPing（1989★ 26.0/day）：作者仅 13 粉、其余 4 个仓库均为 0 星，该仓库却高达 1990 星，存在刷星嫌疑。；⑩Mars-CRM-Agent/OpenSkydive（68★ 25.0/day）：组织仅 1 粉且其余仓库最高 1 星（[1, 0, 0]），2.7 天突然获 92 星，符合刷星特征。；11.Bochyn/LiDAR-to-CAD（100★ 23.1/day）：作者其余 11 个仓库最高仅 3 星（[3, 1, 1]），该仓库 4.3 天突然获 110 星且 0 issue，存在刷星嫌疑。；12.dario-codes/dario（80★ 12.6/day）：组织创建仅 7 天（2026-12-11）、仅 1 粉且名下只有这 1 个仓库，符合刚建账号孤品爆星特征。；13.GUYI-AI/gugu（506★ 8.8/day）：组织创建于近期（2026-10-30）仅 2 粉，且其余仓库最高仅 3 星（[3, 2, 1]），存在刷星嫌疑。；14.Amishgangsta/File-Lens-Open-Anything（85★ 6.3/day）：作者仅 9 粉、其余 5 个仓库均为 0 星，该仓库突然获 87 星且 0 issue，存在刷星嫌疑。；15.chongyangzhang92-hub/codex-go（134★ 5.1/day）：作者仅 3 粉、名下 40 个仓库其余最高均为 0 星，该仓库突然获 136 星，符合刷星特征。。🆕 判定＝created_at 距今 14 天内：freefall（3.1 天）、cinematic-city-blender（2.0 天）、embody（3.8 天）、scientific-figures（4.2 天）、xg-tech-diagrams（4.9 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-17
 1. EschatiaLabs/localdive — 🆕 用本地语音模型操控电脑桌面，实现完全离线的开源跨平台智能体交互（297★ 136.4/day）
 2. nexu-io/opendesign-tv — 🆕 调用两百余套短剧与漫剧模板，让编程智能体一键混剪生成视频内容（264★ 103.6/day）
