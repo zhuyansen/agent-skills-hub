@@ -31,20 +31,6 @@ export function skillLinkBlocks({ recent, random }, c, catText) {
   ].filter(Boolean).join("\n      ");
 }
 
-/** The same two blocks on an /audit/ page (English, like the rest of it). */
-export function auditLinkBlocks({ recent, random }, catLabel, gradeLabel) {
-  const item = (r) => `<li><a href="/audit/${esc(r.repo_full_name)}/" style="${LINK}">Is ${esc(displayName(r.repo_full_name, r.repo_name))} safe?</a> <span style="color:var(--subtle,#94a3b8)">— ${gradeLabel(r)} · ★ ${starsK(r.stars)}</span></li>`;
-  const block = (title, list) => `
-    <h2 style="font-size:18px;margin:24px 0 8px">${title}</h2>
-    <ul style="line-height:1.9;color:var(--body,#475569);padding-left:20px;font-size:14px">
-      ${list.map(item).join("\n      ")}
-    </ul>`;
-  return [
-    recent.length ? block(`Recently added ${esc(catLabel)} audits`, recent) : "",
-    random.length ? block("More security audits", random) : "",
-  ].join("");
-}
-
 /** The line under a static page that links the A–Z directory. `labels` = [skills, audits]. */
 export function browseFooter([skills, audits], style = "") {
   const nav = [

@@ -2,7 +2,7 @@
  * Build-time static HTML generator for SEO — V2 (Quality-First).
  *
  * Key changes from V1:
- *   - noindex for low-quality pages (stars < 50 or no README + no description)
+ *   - repository search eligibility and sitemap membership from skill-index.mjs
  *   - "Same Category" links block (top 5 by stars in same category; 10 until 2026-11)
  *   - "Same Language" links block (top 3 by stars in same language; 5 until 2026-11)
  *   - "Recently added" and "More from the catalog" blocks (related-links.mjs, 2026-11): every
@@ -23,6 +23,7 @@
  */
 
 import { installCommands, installSectionHtml } from "./skill-install.mjs";
+import { skillIndexRule, SKILL_MANIFEST } from "./skill-index.mjs";
 import { skillPageRule } from "./skill-page-rule.mjs";
 import { testedEntries, testedHtml, testedMeta } from "./skill-tested.mjs";
 import { spotlightHtml } from "./skill-spotlight.mjs";
@@ -45,7 +46,7 @@ import { goneCopy, matchGoneGuide, rewriteMirrorCommand } from "../src/lib/goneR
 import {
   SUPABASE_URL, SUPABASE_ANON_KEY, SITE, CATEGORY_LABELS,
   esc, starsK, formatDate, stripMarkdown, truncate, parseJsonArray, biAttrs,
-  extractAssetTags, shouldIndex, isIndexedSkillPage, fetchAllSkills, fetchReadmeMap, MIN_STARS_FOR_PAGE, MIN_CATEGORY_INDEX, trustBlock, gradeState,
+  extractAssetTags, fetchAllSkills, fetchReadmeMap, MIN_STARS_FOR_PAGE, MIN_CATEGORY_INDEX, trustBlock, gradeState,
   hasAuditPage,
 } from "./shared-utils.mjs";
 
@@ -156,7 +157,6 @@ function findAlternatives(skill, categoryIndex, topicIndex, limit = 6) {
     if (candidate.repo_full_name === skill.repo_full_name) return;
     if (candidate.author_name && skill.author_name && candidate.author_name === skill.author_name) return;
     if (candidate.stars < minStars || candidate.stars > maxStars) return;
-    if (!shouldIndex(candidate)) return;
 
     // Topic overlap bonus
     const candTopics = parseJsonArray(candidate.topics).map((t) => t.toLowerCase());
@@ -225,7 +225,7 @@ function rotatingLinks(skill, links, shown) {
   return { recent, random };
 }
 
-function buildSkillHtml(skill, assetTags, compositions, skillById, categoryIndex, languageIndex, topicIndex, links) {
+function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryIndex, languageIndex, topicIndex, links) {
   const {
     repo_full_name, repo_url, repo_name, author_name, author_avatar_url,
     stars, forks, description, category, language, score, license,
@@ -234,7 +234,7 @@ function buildSkillHtml(skill, assetTags, compositions, skillById, categoryIndex
     security_grade,
   } = skill;
 
-  const indexed = isIndexedSkillPage(skill);
+  const indexed = indexedById.has(skill.id);
   const catLabel = CATEGORY_LABELS[category] || "AI Tool";
   // A repo that describes itself in Chinese gets a Chinese page (skill-page-copy.mjs);
   // title, meta description and JSON-LD stay as they are.
@@ -248,7 +248,7 @@ function buildSkillHtml(skill, assetTags, compositions, skillById, categoryIndex
   // to disagree with it, so crawlers saw a stale link the hydrated page didn't.
   const ghUrl = repo_url || `https://github.com/${repo_full_name}`;
   // Repos that 404 on GitHub (deleted, or the owning account was removed).
-  // These pages stay indexed on purpose: "what happened to <repo>?" is a real
+  // These pages stay available: "what happened to <repo>?" is a real
   // query with real volume — /skill/Manavarya09/design-extract/ still ranks
   // pos 4.3 for its own name — and nowhere else on the web answers it. What we
   // owe the visitor is an honest label, not a link that dumps them on a 404.
@@ -412,20 +412,20 @@ function buildSkillHtml(skill, assetTags, compositions, skillById, categoryIndex
 
   // Compatible skills internal links (only to indexed pages)
   const compLinks = compositions.slice(0, 8).map((c) => {
-    const target = skillById.get(c.compatible_skill_id);
-    if (!target || !shouldIndex(target)) return null;
+    const target = indexedById.get(c.compatible_skill_id);
+    if (!target) return null;
     return { name: target.repo_name, slug: target.repo_full_name, score: c.compatibility_score, reason: c.reason };
   }).filter(Boolean).slice(0, 5);
 
   // Same-category links (the most-starred few, excluding self, only indexed pages)
   const sameCatSkills = (categoryIndex.get(category) || [])
-    .filter((s) => s.repo_full_name !== repo_full_name && shouldIndex(s))
+    .filter((s) => s.repo_full_name !== repo_full_name)
     .slice(0, SKILL_LINKS.popular);
 
   // Same-language links (the most-starred few, excluding self, only indexed pages)
   const sameLangSkills = language
     ? (languageIndex.get(language) || [])
-      .filter((s) => s.repo_full_name !== repo_full_name && shouldIndex(s))
+      .filter((s) => s.repo_full_name !== repo_full_name)
       .slice(0, SKILL_LINKS.language)
     : [];
 
@@ -546,7 +546,7 @@ function buildSkillHtml(skill, assetTags, compositions, skillById, categoryIndex
       </section>`
     : "";
 
-  // noindex meta tag for low-quality pages
+  // B2 keeps withdrawn pages available at the same URL
   const robotsMeta = indexed
     ? ""
     : `\n  <meta name="robots" content="noindex, follow" />`;
@@ -931,12 +931,33 @@ async function main() {
   const compositions = await fetchAllCompositions();
   console.log(`Fetched compositions for ${compositions.size} skills`);
 
-  // Build lookup maps
-  const skillById = new Map(skills.map((s) => [s.id, s]));
+  // Repos a scenario page lists under the star floor need a page to link to.
+  const scenarioDefs = JSON.parse(
+    readFileSync(join(dirname(fileURLToPath(import.meta.url)), "scenario-keywords.json"), "utf-8"),
+  );
+  /** Whether this run writes a /skill/ page for the repo; links elsewhere must agree
+   *  (skill-page-rule.mjs, shared with the creator pages). */
+  const hasPage = skillPageRule(scenarioDefs);
+
+  // All recommendation blocks draw from the same set as the page robots tags.
+  const day = buildDay();
+  const classify = skillIndexRule(day);
+  const manifest = [];
+  const linkable = [];
+  for (const skill of skills) {
+    if (!hasPage(skill)) continue;
+    const policy = classify(skill);
+    if (policy === "unlisted") continue;
+    const { repo_full_name, stars, last_commit_at } = skill;
+    manifest.push({ repo_full_name, stars, last_commit_at, indexed: policy === "index" });
+    if (policy === "index") linkable.push(skill);
+  }
+  const indexedById = new Map(linkable.map((s) => [s.id, s]));
+  const byStars = [...linkable].sort((a, b) => b.stars - a.stars);
 
   // Build category index: category → top skills (by stars)
   const categoryIndex = new Map();
-  for (const s of skills) {
+  for (const s of byStars) {
     if (!categoryIndex.has(s.category)) categoryIndex.set(s.category, []);
     const arr = categoryIndex.get(s.category);
     if (arr.length < 15) arr.push(s); // already sorted by stars desc
@@ -944,7 +965,7 @@ async function main() {
 
   // Build language index: language → top skills (by stars)
   const languageIndex = new Map();
-  for (const s of skills) {
+  for (const s of byStars) {
     if (!s.language) continue;
     if (!languageIndex.has(s.language)) languageIndex.set(s.language, []);
     const arr = languageIndex.get(s.language);
@@ -954,7 +975,7 @@ async function main() {
   // Build topic index: topic(lowercase) → top skills (by stars) that have it.
   // Cap per-topic list to keep Alternatives lookup O(topics * limit).
   const topicIndex = new Map();
-  for (const s of skills) {
+  for (const s of byStars) {
     if (!s.topics) continue;
     const topics = parseJsonArray(s.topics);
     for (const t of topics) {
@@ -965,14 +986,6 @@ async function main() {
     }
   }
 
-  // Repos a scenario page lists under the star floor need a page to link to.
-  const scenarioDefs = JSON.parse(
-    readFileSync(join(dirname(fileURLToPath(import.meta.url)), "scenario-keywords.json"), "utf-8"),
-  );
-  /** Whether this run writes a /skill/ page for the repo; links elsewhere must agree
-   *  (skill-page-rule.mjs, shared with the creator pages). */
-  const hasPage = skillPageRule(scenarioDefs);
-
   for (const s of skills) {
     if (s.repo_status === "gone" || !hasPage(s)) continue;
     const k = descriptionKey(s);
@@ -980,8 +993,6 @@ async function main() {
   }
 
   // The pool the recently-added and random blocks draw from: pages this run writes without noindex.
-  const day = buildDay();
-  const linkable = skills.filter((s) => hasPage(s) && isIndexedSkillPage(s) && s.repo_full_name.split("/").length === 2);
   const links = { day, ring: linkRing(linkable, day, (s) => s.repo_full_name), recent: recentByCategory(linkable) };
   console.log(`Rotating links: ${linkable.length} indexable pages to draw from, seeded by ${day}`);
 
@@ -1000,7 +1011,7 @@ async function main() {
     }
 
     // Phase 2.1: Only generate pages for skills worth crawling (stars >= MIN_STARS_FOR_PAGE)
-    const indexed = isIndexedSkillPage(skill);
+    const indexed = indexedById.has(skill.id);
     if (!hasPage(skill)) {
       skipped++;
       continue;
@@ -1013,7 +1024,7 @@ async function main() {
     const skillComps = compositions.get(skill.id) || [];
     writeFileSync(
       join(dir, "index.html"),
-      buildSkillHtml(skill, assetTags, skillComps, skillById, categoryIndex, languageIndex, topicIndex, links),
+      buildSkillHtml(skill, assetTags, skillComps, indexedById, categoryIndex, languageIndex, topicIndex, links),
     );
     ok++;
 
@@ -1021,6 +1032,9 @@ async function main() {
     else noindexCount++;
   }
 
+  // The directory needs the pre-pruning list. The sitemap takes only indexed
+  // pages from this same build, even if a sync runs before it is assembled.
+  writeFileSync(join(distDir, SKILL_MANIFEST), JSON.stringify(manifest));
   const elapsed1 = ((Date.now() - t0) / 1000).toFixed(1);
   console.log(`Skill pages: ${ok} generated (${indexedCount} indexed, ${noindexCount} noindex), ${skipped} skipped (${elapsed1}s)`);
 

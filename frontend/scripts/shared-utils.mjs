@@ -366,20 +366,11 @@ export const MIN_CATEGORY_INDEX = 10;
 /** Minimum stars to generate a static page at all */
 export const MIN_STARS_FOR_PAGE = 50;
 
-/**
- * Minimum stars for a skill page to ask to be indexed. Pages from 50 to 499 stars
- * stay live and keep their links (noindex, follow). Over 90 days to 2026-10-14 those
- * 10,826 URLs (55% of what we offered Google) earned 58 clicks, 0.005 per URL,
- * against 0.07 for the pages above 500 stars; Google knew about 6,000 of our
- * ~19,600 indexable URLs. Owner's decision (option A): withdraw them from the index
- * first, measure N / M / X again in a month (ops/research/nmx-2026-10-14.md).
- */
+/** Original candidate floor. Sub-skills and the frozen home lists still use it.
+ * Repository pages must also pass the B2 rule in skill-index.mjs. */
 export const MIN_STARS_TO_INDEX = 500;
 
-/** Whether a skill page carries no robots noindex. Gone repos follow the same floor. A repo a
- *  live /best/ guide tested or recommends is indexed from the page floor up (featured-repos.mjs):
- *  its page carries the test result or the pick, which no other page has. */
-export const isIndexedSkillPage = (skill) =>
+export const isHomeListCandidate = (skill) =>
   shouldIndex(skill) && (skill.stars >= MIN_STARS_TO_INDEX || isFeaturedRepo(skill.repo_full_name));
 
 // Audit pages (generate-audit-pages.mjs)
@@ -404,10 +395,15 @@ export const MIN_STARS_FOR_AUDIT = 50; // floor for the flagged path
 export const POPULAR_STARS_FOR_AUDIT = 500; // "is X safe?" has real query volume here
 export const FLAGGED_GRADES = new Set(["caution", "unsafe", "reject"]);
 
+// This report was in the Dec 17 withdrawal inventory but fell below 500★
+// before the build. Keep its existing URL serving a report, like its peers.
+const RETAINED_AUDITS = new Set(["orwa-mahmoud/nightshift"]);
+
 function isAuditWorthy(skill) {
   const stars = skill.stars || 0;
   if (stars >= POPULAR_STARS_FOR_AUDIT) return true;
-  return stars >= MIN_STARS_FOR_AUDIT && FLAGGED_GRADES.has(skill.security_grade);
+  return stars >= MIN_STARS_FOR_AUDIT &&
+    (FLAGGED_GRADES.has(skill.security_grade) || RETAINED_AUDITS.has(skill.repo_full_name.toLowerCase()));
 }
 
 const AUDIT_GRADES = new Set(["safe", ...FLAGGED_GRADES]);
@@ -512,7 +508,7 @@ export async function fetchAllSkills() {
     // equity) survives. Generators must render repo_url, never re-derive it.
     "id", "repo_full_name", "repo_url", "repo_status", "repo_name", "author_name", "author_avatar_url",
     "stars", "forks", "description", "category", "language", "score", "license",
-    "last_commit_at", "created_at", "topics", "tags",
+    "last_commit_at", "created_at", "first_seen", "topics", "tags",
     "quality_score", "platforms", "star_momentum", "estimated_tokens",
     "open_issues", "total_commits", "security_grade", "security_flags",
     // When the grade was last computed, and the grader's last look since (049): the audit page's

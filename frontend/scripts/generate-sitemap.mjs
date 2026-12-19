@@ -1,39 +1,16 @@
 /**
- * Build-time sitemap generator — V3 (Aggressive crawl-budget conservation).
- *
- * Changes from V2 (2026-04-29):
- *   - sitemap-top.xml threshold: stars >= 100 → stars >= 500
- *   - sitemap-authors.xml: WITHDRAWN 2026-08-16 (0.052 clicks per submitted URL)
- *     OR ≥ 5 skills (~50-150 authors)
- *   - Reason: GSC showed 4,592 "Discovered – not indexed" pages — Google's
- *     quality bar exceeded average page quality. Goal: shrink sitemap from
- *     ~6,400 → ~2,000 URLs to redirect crawl budget to higher-signal pages.
- *
- * Output:
- *   dist/sitemap.xml           — sitemap index
- *   dist/sitemap-static.xml    — homepage + static routes
- *   dist/sitemap-categories.xml — category pages
- *   dist/sitemap-top.xml       — Skills with stars >= 500
- *   dist/sitemap-mid.xml       — SKIPPED (stars 50-499 reachable via internal links)
- *   dist/sitemap-scenarios.xml — /best/{slug}/ pages
- *   dist/sitemap-comparisons.xml — /compare/{slug}/ pages
- *   (no author sitemap — pages stay live and linked, just not prioritised for crawl)
- *   dist/sitemap-book.xml      — /book/ + 12 chapters + 4 appendices
- *   dist/sitemap-audit.xml     — /audit/{owner}/{repo}/, written by generate-audit-pages.mjs and
- *                                registered here (withdrawn 2026-08-16, back 2026-11-21)
- *   /browse/ (the A–Z directory) goes into sitemap-top.xml with the other hub pages (2026-11)
- *
- * Run: node scripts/generate-sitemap.mjs
+ * Build sitemaps after the page generators. B2 uses the repository manifest
+ * to shrink the sitemap without changing page availability. The separate catalog
+ * read supplies category counts and dates only. Audit and A–Z pages stay live
+ * with noindex, follow and have no sitemap entries.
  */
-
 import { writeFileSync, readdirSync, existsSync, rmSync, readFileSync } from "fs";
 import { HOW_WE_GRADE_PATH } from "../src/lib/howWeGradeMeta.mjs";
 import { DIRECTORIES_PATH } from "../src/lib/directoriesMeta.mjs";
 import { SUB_SKILL_MANIFEST } from "./sub-skills.mjs";
 import { buildSitemapIndex } from "./sitemap-index.mjs";
 import { MODIFIED_PATH, declaredDateIn } from "./scenario-modified.mjs";
-import { isFeaturedRepo } from "./featured-repos.mjs";
-import { isPinnedTopSkill } from "./pinned-top-skills.mjs";
+import { SKILL_MANIFEST } from "./skill-index.mjs";
 import { MIN_CATEGORY_INDEX } from "./shared-utils.mjs";
 import { withoutCloneCampaigns } from "./clone-campaigns.mjs";
 
@@ -58,13 +35,6 @@ function getPriority(stars) {
   if (stars >= 100) return "0.7";
   if (stars >= 50) return "0.6";
   return "0.5";
-}
-
-/** Unified indexing logic — matches generate-skill-pages.mjs shouldIndex().
- *  Only 50+ star pages get indexed and submitted in sitemap. */
-function shouldIndex(skill) {
-  if (skill.stars >= 50 || isPinnedTopSkill(skill.repo_full_name)) return true;
-  return false;
 }
 
 async function fetchAllSkills() {
@@ -288,30 +258,8 @@ function articleEntries(path, today) {
 }
 
 /**
- * The A–Z directory written by generate-browse-pages.mjs: /browse/ and every letter page. Hub
- * pages like the categories, so they go into sitemap-top.xml. No lastmod: the lists change with
- * the catalog on every build, and a date that moves on every build is the noise described above.
- */
-function browseEntries() {
-  const root = "dist/browse";
-  if (!existsSync(`${root}/index.html`)) return [];
-  const paths = [];
-  const walk = (rel) => {
-    if (existsSync(`${root}${rel}index.html`)) paths.push(`/browse${rel}`);
-    for (const d of readdirSync(`${root}${rel}`, { withFileTypes: true })) if (d.isDirectory()) walk(`${rel}${d.name}/`);
-  };
-  walk("/");
-  return paths.sort().map((path) => `  <url>
-    <loc>${SITE}${path}</loc>
-    <changefreq>daily</changefreq>
-    <priority>${path === "/browse/" ? "0.7" : "0.5"}</priority>
-  </url>`);
-}
-
-/**
  * Pages for single skills inside multi-skill repositories: the list generate-sub-skill-pages.mjs
- * wrote of the pages it actually published (their repositories have 500+ stars, the bar the
- * skill URLs in sitemap-top.xml meet).
+ * wrote of the pages it actually published, independent of the parent’s B2 status.
  */
 function subSkillEntries() {
   const file = `dist/${SUB_SKILL_MANIFEST}`;
@@ -335,22 +283,9 @@ async function main() {
     );
   }
 
-  // Filter to only indexed skills
-  const indexedSkills = allSkills.filter(shouldIndex);
-  const noindexCount = allSkills.length - indexedSkills.length;
-  console.log(`Indexed: ${indexedSkills.length}, Noindex: ${noindexCount}`);
-
   const today = new Date().toISOString().split("T")[0];
-
-  // Split by tier — prioritize crawl budget for higher-value pages.
-  // 2026-04-29 update: GSC showed 4,592 "Discovered – not indexed" pages.
-  // Tightened threshold from 100 → 500 to redirect Google's crawl budget to
-  // the top ~1,500 pages instead of spreading across 4,000+ similar-looking
-  // template pages. Expected effect: indexing rate 30% → 60-70% within 30 days.
-  // 2026-11-10: a page a live guide tested or recommends is indexed under 500 stars too, so it is
-  // offered here with them (featured-repos.mjs, shared-utils.mjs isIndexedSkillPage).
-  const topSkills = indexedSkills.filter((s) => s.stars >= 500 || isFeaturedRepo(s.repo_full_name) || isPinnedTopSkill(s.repo_full_name));
-  const midSkills = indexedSkills.filter((s) => s.stars >= 50 && s.stars < 500 && !isFeaturedRepo(s.repo_full_name) && !isPinnedTopSkill(s.repo_full_name));
+  const topSkills = JSON.parse(readFileSync(`dist/${SKILL_MANIFEST}`, "utf8")).filter((s) => s.indexed);
+  if (!topSkills.length) throw new Error("No indexable skill pages. Refusing to publish an empty skill sitemap.");
 
   // 1. sitemap-static.xml
   const staticEntries = [
@@ -439,30 +374,10 @@ async function main() {
   const hubEntries = [...catEntries];
   console.log(`sitemap-categories.xml: ${catsWithSkills.length} URLs (derived from data)`);
 
-  // 3. sitemap-top.xml (stars >= 500), written after the hub pages are known (see 6b-bis)
+  // 3. sitemap-top.xml is assembled after the hub pages are known.
   const topEntries = buildUrlEntries(topSkills);
-
-  // Clean up any stale sitemap-mid.xml from previous builds so Google stops
-  // seeing it. (GitHub Pages serves whatever is in dist/; orphan files persist.)
-  try {
-    const { unlinkSync, existsSync } = await import("fs");
-    if (existsSync("dist/sitemap-mid.xml")) {
-      unlinkSync("dist/sitemap-mid.xml");
-      console.log("  (removed stale dist/sitemap-mid.xml from previous build)");
-    }
-  } catch (e) {
-    // non-fatal
-  }
-
-  // NOTE: sitemap-mid.xml is intentionally NOT generated.
-  // Decision 2026-04-29 (v2): GSC showed 4,592 "discovered-not-indexed" even
-  // with the prior 100-star threshold — Google's quality bar exceeded our
-  // average page quality. Tightened to stars >= 500 to give Google a leaner,
-  // higher-signal set. Mid pages (stars 50-499) are still reachable via
-  // internal links + /category/ + /best/ pages — Google just isn't pushed
-  // to crawl them via sitemap. Revisit in 30 days; if "discovered-not-indexed"
-  // drops below 1,500 we may relax back to 200 or 300.
-  console.log(`sitemap-mid.xml: SKIPPED (${midSkills.length} URLs intentionally excluded, stars 50-499)`);
+  // Incremental builds may still have these withdrawn files.
+  for (const file of ["sitemap-mid.xml", "sitemap-audit.xml"]) rmSync(`dist/${file}`, { force: true });
 
   // 5. sitemap-scenarios.xml — scenario landing pages (/best/{slug}/)
   let scenarioCount = 0;
@@ -663,9 +578,6 @@ async function main() {
     hubEntries.push(...entries);
     if (entries.length) console.log(`${path}: into sitemap-top.xml`);
   }
-  const browse = browseEntries();
-  hubEntries.push(...browse);
-  if (browse.length) console.log(`/browse/: ${browse.length} directory pages into sitemap-top.xml`);
   // /pro/, the Pro offer page, indexable from 2026-12-11. Before that it was a noindex member-tool
   // page, and URL Inspection still answered "URL is unknown to Google" on 2026-12-10.
   hubEntries.push(`  <url>
@@ -674,19 +586,17 @@ async function main() {
     <priority>0.7</priority>
   </url>`);
 
-  // 6b-bis. sitemap-top.xml: hub pages first, then skills with stars >= 500. The i18n wrapper
+  // 6b-bis. sitemap-top.xml: hub pages first, then indexable skills. The i18n wrapper
   // declares the xhtml namespace the scenario entries' hreflang links need.
   const subSkills = subSkillEntries();
   writeFileSync("dist/sitemap-top.xml", wrapUrlsetI18n([...hubEntries, ...topEntries, ...subSkills]));
-  const featuredUnder = topSkills.filter((s) => s.stars < 500).length;
-  console.log(`sitemap-top.xml: ${hubEntries.length} hub + ${topSkills.length} skill (${featuredUnder} under 500★, tested or recommended on a guide) + ${subSkills.length} sub-skill URLs`);
+  console.log(`sitemap-top.xml: ${hubEntries.length} hub + ${topSkills.length} skill + ${subSkills.length} sub-skill URLs`);
 
   // 7. sitemap.xml (index) — only top-tier to conserve crawl budget
   const sitemapFiles = [
     "sitemap-static.xml",
     "sitemap-categories.xml",
     "sitemap-top.xml",
-    // "sitemap-mid.xml" intentionally excluded — see comment above
   ];
   if (scenarioCount > 0) {
     sitemapFiles.push("sitemap-scenarios.xml");
@@ -706,27 +616,17 @@ async function main() {
   if (existsSync("dist/sitemap-daily.xml")) {
     sitemapFiles.push("sitemap-daily.xml");
   }
-  // sitemap-audit.xml is written by generate-audit-pages.mjs, which runs first. Withdrawn
-  // 2026-08-16 (9 impressions and 0 clicks in 90 days), back 2026-11-21 (322 clicks on 14,438
-  // impressions from 08-18 to 11-18); the reasons are in that file.
-  const auditCount = existsSync("dist/sitemap-audit.xml")
-    ? (readFileSync("dist/sitemap-audit.xml", "utf-8").match(/<url>/g) || []).length
-    : 0;
-  if (auditCount > 0) {
-    sitemapFiles.push("sitemap-audit.xml");
-  }
-
   // Each sub-sitemap is dated by its newest URL, read back from what was just written.
   writeFileSync("dist/sitemap.xml", buildSitemapIndex(SITE, sitemapFiles, (f) => readFileSync(`dist/${f}`, "utf-8")));
   console.log(`\nsitemap.xml (index): ${sitemapFiles.length} sub-sitemaps`);
 
-  // Count what is actually EMITTED, not what qualified. This line used to add
-  // midSkills (6,963 URLs deliberately skipped) into the "indexed" total and
-  // reported 9,896 when 2,974 were submitted — a build log that overstates the
-  // ask by 3.3x is how crawl-budget problems stay invisible.
-  const totalUrls = 1 + catsWithSkills.length + topSkills.length + scenarioCount + comparisonCount + authorCount + bookCount + auditCount;
-  console.log(`Total sitemap URLs SUBMITTED: ${totalUrls} (top ${topSkills.length} + categories ${catsWithSkills.length} + scenarios ${scenarioCount} + comparisons ${comparisonCount} + authors ${authorCount} + book ${bookCount} + audit ${auditCount})`);
-  console.log(`  withheld on purpose: mid ${midSkills.length} (50-499★) + authors — pages stay live, just not prioritised for crawl`);
+  // Hub URLs appear in more than one file. Count distinct submitted URLs.
+  const submitted = new Set();
+  for (const file of sitemapFiles) {
+    const xml = readFileSync(`dist/${file}`, "utf8");
+    for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) submitted.add(loc);
+  }
+  console.log(`Total distinct sitemap URLs: ${submitted.size}`);
 }
 
 main().catch((err) => {

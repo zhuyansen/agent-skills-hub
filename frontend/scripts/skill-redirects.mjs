@@ -90,15 +90,13 @@ export function lowercaseStubs(canonicalNames, hasPage) {
 
 /** The page at an old /skill/ URL (or /audit/, `section`): an instant meta refresh (Google reads
  *  it as a permanent redirect), a canonical pointing the same way, and a script for visitors.
- *  Unlike the other redirect pages (generate-static-pages.mjs) it has no robots noindex: the
- *  redirect takes the old URL out of the index by itself, and a noindex next to it could stop
- *  Google from passing the old URL's signals on to the new one. */
+ *  Keep skill redirects unchanged. Audit aliases follow the entire section into noindex. */
 export function redirectStubHtml(newName, section = "skill") {
   const path = `/${section}/${newName}/`;
   return `<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
+<meta charset="utf-8" />${section === "audit" ? '\n<meta name="robots" content="noindex, follow" />' : ""}
 <title>Redirecting… — AgentSkillsHub</title>
 <link rel="canonical" href="${esc(SITE + path)}" />
 <meta http-equiv="refresh" content="0; url=${esc(path)}" />
