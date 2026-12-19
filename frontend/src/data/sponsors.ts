@@ -7,11 +7,16 @@
  *   - Sponsorship buys homepage visibility ONLY — never a SAFE grade, audit override,
  *     or organic ranking slot on /best/* guides.
  *
- * Unfilled paid seats automatically render sleek house cards (pointing to our own
- * internal tools/products) above the TrustMRR-style dashed "Advertise" card so the
- * desktop rails always look balanced and complete. Adding a paid sponsor to
- * `LEFT_SPONSORS` or `RIGHT_SPONSORS` seamlessly takes over a seat.
+ * Every card says what it is (2026-12-15, Jason: 「学习trustmrr 付费的就老老实实标出来」, then
+ * 「突出对比」): a paid sponsor says "Sponsored" and keeps its tint, a seat given to our own other
+ * site says "Our site", our own paid product shows its price, our own free tool says "Free", and
+ * an open seat is a solid "Ad slot" card with the price and the seats left.
+ * While seats are open, that card takes the first seat of the right rail (TrustMRR keeps its
+ * "Advertise" card in the right rail), and unsold seats show our house cards. Adding a paid
+ * sponsor to `LEFT_SPONSORS` or `RIGHT_SPONSORS` takes over a seat.
  */
+
+import { PRO_LABEL_PRICE, USD_PRICING } from "../lib/pricing.mjs";
 
 export type SponsorTheme = "emerald" | "indigo" | "violet" | "rose" | "blue" | "amber" | "teal" | "sky";
 
@@ -26,10 +31,18 @@ export interface SponsorSlot {
   badge: string;
   /** Optional square icon URL (32x32). */
   logoUrl?: string;
+  /** Show the icon as a circle, for a person's photo. */
+  logoRound?: boolean;
   /** Tinted card surface theme (TrustMRR-style moody glass). */
   theme: SponsorTheme;
   /** True for paid external sponsors (adds rel="sponsored" & disclosure tag). */
   sponsored?: boolean;
+  /** House cards only: the price of our own paid product, shown as the card's label. */
+  price?: string;
+  /** A seat given to one of our own other sites: labelled "Our site", never "Sponsored". */
+  ownSite?: boolean;
+  /** The link for the Chinese UI, when the advertised site has a Chinese page. */
+  urlZh?: string;
 }
 
 export interface TopBannerConfig {
@@ -62,8 +75,28 @@ export const TOP_BANNER_SPONSOR: TopBannerConfig = {
 export const SLOTS_PER_SIDE = 5;
 export const TOTAL_SPONSOR_SLOTS = SLOTS_PER_SIDE * 2;
 
-/** Paid external sponsors on the left rail (add here as slots sell). */
-export const LEFT_SPONSORS: SponsorSlot[] = [];
+const JZ_UTM = "utm_source=agentskillshub&utm_medium=referral&utm_campaign=sponsor_card";
+
+/**
+ * Sponsors on the left rail (add here as slots sell). The first seat goes to our own jasonzhu.ai
+ * until a paying sponsor wants it (Jason, 2026-12-15: 「用我们的jasonzhu.ai当第一个先」); it is
+ * labelled "Our site", not "Sponsored", because nobody paid for it.
+ */
+export const LEFT_SPONSORS: SponsorSlot[] = [
+  {
+    id: "jasonzhu-ai",
+    name: "JasonZhu.AI",
+    tagline: "Free 28-check scan: see how AI reads your website",
+    taglineZh: "免费 28 项检测：看看 AI 怎么读取你的网站",
+    url: `https://jasonzhu.ai/en/go-global/ai-readiness?${JZ_UTM}`,
+    urlZh: `https://jasonzhu.ai/go-global/ai-readiness?${JZ_UTM}`,
+    logoUrl: "/sponsors/jasonzhu-ai.webp", // Jason's photo, sent 12-15 for this card; 96 px, no metadata
+    logoRound: true,
+    badge: "JZ",
+    theme: "emerald",
+    ownSite: true,
+  },
+];
 
 /** Paid external sponsors on the right rail (add here as slots sell). */
 export const RIGHT_SPONSORS: SponsorSlot[] = [];
@@ -82,13 +115,14 @@ export const LEFT_HOUSE_CARDS: SponsorSlot[] = [
   },
   {
     id: "house-fasttrack",
-    name: "Fast-Track · $19",
-    nameZh: "加急收录 · $19",
+    name: "Fast-Track",
+    nameZh: "加急收录",
     tagline: "48h priority security review & verdict card (was $49)",
     taglineZh: "48 小时优先安全初审与实测卡片（原价 $49）",
     url: "/submit/#fasttrack",
     badge: "⚡",
     theme: "violet",
+    price: USD_PRICING.fastTrack,
   },
   {
     id: "house-bluebook",
@@ -123,6 +157,7 @@ export const RIGHT_HOUSE_CARDS: SponsorSlot[] = [
     url: "/pro/",
     badge: "✦",
     theme: "rose",
+    price: PRO_LABEL_PRICE,
   },
   {
     id: "house-cigate",
@@ -133,6 +168,7 @@ export const RIGHT_HOUSE_CARDS: SponsorSlot[] = [
     url: "/ci-gate/",
     badge: "🔒",
     theme: "indigo",
+    price: USD_PRICING.ciGate,
   },
   {
     id: "house-guides",

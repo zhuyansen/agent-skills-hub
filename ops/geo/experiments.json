@@ -191,6 +191,10 @@
   {
    "date": "2026-12-13",
    "note": "非冻结页改动（不是实验，没有对照组；/submit/ 的 SubmitPage.tsx 不在 check_frozen.py 名单里，首页侧栏组件 HomepageSponsorRails.tsx 没动；Jason 12-13 从 TrustMRR 对照里选了 1 和 2）：分支 feat/submit-pay-first。① 加急审核 $19 从「标准免费队列 / 加急」两条通道改成免费提交表单里的一个勾选项：勾上才出现邮箱和付款按钮，后面的流程不变（先记 submit_fasttrack 留资，再跳 Stripe）；/submit/#fasttrack 进来时自动勾上；fasttrack_lane_select 改为勾选时发，带 ui=checkbox。② 首页侧栏赞助位改成先付款、后补资料：删掉 5 项表单（产品名、链接、标语、邮箱、左右侧），改成一个按钮直接去 Stripe（ref sponsor--homepage-rail；用按钮不用链接，免得爬虫打开付款页），付款后按订单 issue 的清单发邮件收 Logo、卖点和链接；价格、剩余席位、28 天访客数照旧显示；sponsor_checkout_click 改为即时发送并带 flow=pay_first。原因：11-18 至 12-12 有 10 人选了加急通道、0 人提交；赞助表单 3 份（真实的 1 家）、0 人付款。读 /submit/ 的加急和赞助漏斗时，把上线日起算作变量；以后赞助的「结账没完成」提醒不再有对应留资，target 是 homepage-rail。"
+  },
+  {
+   "date": "2027-01-02",
+   "note": "冻结页改动，2027-01-02 才合并（首页侧栏组件 HomepageSponsorRails.tsx 在 check_frozen.py 名单里，等 1 月 1 日 GIGALinks 复测完；合并那天如果不是 01-02，改这里的日期）。Jason 12-15 定「学习trustmrr 付费的就老老实实标出来」「突出对比」「用我们的jasonzhu.ai当第一个先」。分支 feat/rail-honest-ad-slot，改 HomepageSponsorRails.tsx 和 data/sponsors.ts，首页（/、/zh/）和 /submit/ 两侧的侧栏都跟着变（只在 1280 宽以上显示，静态 HTML 里没有侧栏）：① 空赞助位从两侧最底下的小卡「Sponsor this directory · $69/mo · 10/10 open」改成右栏第一张实心靛蓝卡「AD SLOT / Your tool here / $69/mo · 9/10 spots left / Book this slot →」（中文「广告位 / 你的工具可以放这里 / 余 9/10 席 / 预订这个位置 →」），和其它卡一样大；点了仍去 /submit/#sponsor，不直接开 Stripe；sponsor_rail_advertise_click 加 placement=rail_top。② 每张卡的角标说清楚是什么（原来都写 TOOL）：付费赞助写 Sponsored / 广告（实心靛蓝角标，卡片用赞助商自己的浅色底），我们自己的付费产品用琥珀色角标写价格（Fast-Track $19、Pro $29/yr、CI/CD Gate $49/mo），免费工具写 Free / 免费；Fast-Track 卡标题去掉「· $19」。③ 左栏第一张给 jasonzhu.ai（自家网站，角标 Our site / 自家网站，不写 Sponsored，因为没人付钱；图标用 Jason 12-15 发的头像照片 frontend/public/sponsors/jasonzhu-ai.webp，96 px，圆形，去掉了照片元数据）：「Free 28-check scan: see how AI reads your website」，英文链 /en/go-global/ai-readiness、中文链 /go-global/ai-readiness，带 utm_source=agentskillshub&utm_medium=referral&utm_campaign=sponsor_card，rel=sponsored。它占一个席位，所以剩余席位从 10 变 9。原因：11-29 至 12-14 首页 2,502 人，侧栏自家工具卡 137 人点，赞助卡 9 人点、0 人填表。读首页和侧栏点击、赞助漏斗时，把合并日起算作变量；jasonzhu.ai 从这天起多一个来源（agentskillshub / referral），读它的流量和 AI 网站检测时也算变量。"
   }
  ]
 }
