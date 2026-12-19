@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-19
+1. web-casa/divemakeup — 🆕 用约30MB的轻量 Go 工具实现语音与穿透屏幕标注控电脑，替代 OpenAI Skydive。（704★ 347.6/day）
+2. xuliang2024/lowb — 🆕 聚合比价全球 AI 订阅与 API 中转站可用率，并内置 Agent 自动采购 CLI。（513★ 197.6/day）
+3. ndragun92/gamedev-craft — 🆕 注入实战沉淀的游戏开发技能与规范，兼容 Claude Code 与 Codex 造真游戏。（166★ 123.2/day）
+4. erkamyaman/rustify — 🆕 选定仓库并自带 AI 将函数、CLI 或 HTTP 服务迁移为 Rust，支持对照校验。（111★ 78.7/day）
+5. bigai-nlco/Doppio — 🆕 实现边听边说并同步执行操作的全双工语音交互，开源替代 OpenAI Skydive。（128★ 64.6/day）
+6. cayden970207/nb3-pixel-scene-craft — 🆕 将 3D 灰盒或 2D 布局转为无缝等距像素游戏场景，锁定坐标并支持无损贴图。（71★ 47.2/day）
+7. elreco/opendive — 🆕 用语音或文本跨平台操控桌面应用，支持云端模型及本地 Ollama 与 Whisper。（68★ 24.9/day）
+8. strelov1/freehire — 直连公司官网抓取科技岗位，提供爬虫、MCP 服务与浏览器插件免费找工作。（4040★ 20.7/day）
+9. jameshyojaelee/pStash — 🆕 打造本地 AI 生信工作台，借助 50 个 MCP 工具完成质粒设计与分子克隆。（55★ 17.9/day）
+10. ArtificialAnalysis/Tokedex — 按基准评测智能路由大模型，为 Claude Code 与 Codex 提供自托管网关。（287★ 17.6/day）
+🎯 今日趋势：入选项目集中在 **开源 Skydive 桌面语音控机替代** 与 **垂直领域 MCP 工作流**，14 天内新建的 19 个候选里多款聚焦游戏、生信与多模型网关。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 171 个日期段，比对 1,686 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 110 条、去重后 104 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 37 个。**代码硬规则剔除**：ZeeMaicee/project-blueprint：名字或描述像破解 / 激活 / 外挂类诱饵；owl-client/quest-toad-for-sql-server-8：刷星嫌疑：189★ 却 0 个 fork；Roycarolyn4/quest-spotlight-for-sql-server-14：刷星嫌疑：188★ 却 0 个 fork；quiet-debug-south/videoscribe-pro：刷星嫌疑：114★ 却 0 个 fork；Junshukla78/golaem-crowd：刷星嫌疑：188★ 却 0 个 fork；firehillsnow/strongdm：刷星嫌疑：188★ 却 0 个 fork；UcheKulkarni94/cinema-4d-2025：刷星嫌疑：110★ 却 0 个 fork；rainclientbuild/phase-one-capture-one-enterprise：刷星嫌疑：109★ 却 0 个 fork；cloudfirecommit/phase-one-capture-one-for-canon：刷星嫌疑：109★ 却 0 个 fork；Semenov1800/boris-fx-imagineer-mocha：仓库已删除或不可访问；marinajackson09/phase-one-capture-one-for-nikon：刷星嫌疑：102★ 却 0 个 fork；Jiandev271/on1-portrait-ai-2025：刷星嫌疑：101★ 却 0 个 fork；High-old-link/clip-studio-tabmate：刷星嫌疑：作者 2 粉、其余仓库最高 0★，99★ 只有 0 个 fork；1 个 security_grade 为 caution。**模型排除项**：①challmy/Sharkode（383★ 190.9/day）：作者仅 1 粉、名下只有 2 个仓库且其余仓库为 0 星，单一仓库突然爆到 394 星，符合刷星疑点。；②rustyardorg/rustyard（368★ 79.0/day）：组织于 2026-12-14 刚建且只有 8 粉，其余仓库均为 0 星，单一仓库突增至 439 星，符合新号爆星特征。；③ycwdjb599-hub/anime-character-studio（128★ 61.5/day）：作者仅 2 粉、其余仓库最高仅 2 星且 0 个 open_issues，单一仓库突增至 145 星，符合刷星特征。；④vbc-official/vn-tmdt-compliance（93★ 50.9/day）：账号建于 2026-11-20 却有 1170 个公开仓库且其余仓库全 0 星，0 个 open_issues，有批量刷库刷星嫌疑。；⑤n4wmachine/creator-distill（142★ 39.0/day）：作者 0 粉、仅 2 个仓库且另一仓库 0 星，0 个 open_issues，单一仓库突增至 149 星，符合刷星特征。；⑥NVIDIA-Omniverse/usd-brep（2222★ 31.1/day）：属于纯 C++/Python 的 CAD 实体建模库，与 AI 智能体或开发技能工具无关。；⑦Mars-CRM-Agent/OpenSkydive（110★ 29.7/day）：组织仅 1 粉、其余仓库最高仅 1 星且 0 个 open_issues，单一仓库突增至 113 星，符合刷星特征。；⑧dev-district/awesome-roblox-skills（54★ 26.0/day）：组织于 2026-12-16 刚建且仅 1 粉，其余仓库全 0 星、0 个 open_issues，符合新号爆星特征。；⑨AutonomOps/OpenDevv（79★ 23.3/day）：组织仅 1 粉且名下只有这 1 个仓库（owner_public_repos=1），同时仓库描述过于空泛。；⑩gosuda/The-Dalcom-Skills（954★ 18.3/day）：live_stars 高达 954 但仅 1 个 fork，星数与 fork 比例严重失衡。；11.Harrypatria/senior-fde（58★ 18.0/day）：描述仅有「senior forward deployed engineer skills」五个词，过于空泛且 0 个 open_issues。。🆕 判定＝created_at 距今 14 天内：divemakeup（2.0 天）、lowb（2.6 天）、gamedev-craft（1.3 天）、rustify（1.4 天）、Doppio（2.0 天）、nb3-pixel-scene-craft（1.5 天）、opendive（2.7 天）、pStash（3.1 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-18
 1. colonelpanic8/freefall — 🆕 用语音或文字操控桌面应用，为 OpenAI Skydive 提供跨平台实时屏幕提示。（168★ 54.9/day）
 2. Prithvi-Web/cinematic-city-blender — 🆕 用 Claude Code 技能全代码驱动 Blender 生成 8K 城市电影级短片。（81★ 40.5/day）
