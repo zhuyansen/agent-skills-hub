@@ -975,6 +975,14 @@
   "type": "image/png",
   "bytes": 79322
  },
+ "DanteboIz420/immersive-section-skill": {
+  "repo": "DanteboIz420/immersive-section-skill",
+  "url": "https://raw.githubusercontent.com/DanteboIz420/immersive-section-skill/HEAD/media/halation.webp",
+  "alt": "A film strip that unrolls and turns into the page",
+  "score": 1.8,
+  "type": "image/webp",
+  "bytes": 621998
+ },
  "DataArche/SSWorld": {
   "repo": "DataArche/SSWorld",
   "url": "https://raw.githubusercontent.com/DataArche/SSWorld/HEAD/examples/LumenGallery1018/preview.png",
@@ -1583,6 +1591,14 @@
   "type": "image/gif",
   "bytes": 6647273
  },
+ "Hostlife22/art-motion": {
+  "repo": "Hostlife22/art-motion",
+  "url": "https://raw.githubusercontent.com/Hostlife22/art-motion/HEAD/assets/showcase/monet.gif",
+  "alt": "Milo skips a stone across a water-lily pond beneath Monet",
+  "score": 2.95,
+  "type": "image/gif",
+  "bytes": 4445374
+ },
  "HurtzDonutStudios/ai-forge-mcp": {
   "repo": "HurtzDonutStudios/ai-forge-mcp",
   "url": "https://raw.githubusercontent.com/HurtzDonutStudios/ai-forge-mcp/HEAD/screenshots/forgeroom_02_import.png",
@@ -1886,6 +1902,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 3048368
+ },
+ "KeyboardMaestro/cinematic-presentation-skill": {
+  "repo": "KeyboardMaestro/cinematic-presentation-skill",
+  "url": "https://raw.githubusercontent.com/KeyboardMaestro/cinematic-presentation-skill/HEAD/docs/k-explorer.gif",
+  "alt": "K-Explorer 실제 발표 장면. 서울 야경과 지구본이 보이는 표지에 이어 크래블 AI 기능이 펼쳐집니다.",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 3275191
  },
  "Kianzzz/xilo-opus-video": {
   "repo": "Kianzzz/xilo-opus-video",
@@ -2646,6 +2670,14 @@
   "score": 1.65,
   "type": "image/jpeg",
   "bytes": 1089492
+ },
+ "SaiSubhashYeniganti/got-intro-for-your-city": {
+  "repo": "SaiSubhashYeniganti/got-intro-for-your-city",
+  "url": "https://raw.githubusercontent.com/SaiSubhashYeniganti/got-intro-for-your-city/HEAD/examples/hyderabad/cover.webp",
+  "alt": "Charminar in the Hyderabad film",
+  "score": -0.5,
+  "type": "image/webp",
+  "bytes": 519048
  },
  "SallyRS/video-director": {
   "repo": "SallyRS/video-director",
@@ -3567,6 +3599,14 @@
   "type": "image/jpeg",
   "bytes": 26016
  },
+ "aliasunder/vault-cortex": {
+  "repo": "aliasunder/vault-cortex",
+  "url": "https://raw.githubusercontent.com/aliasunder/vault-cortex/HEAD/assets/demo-remember.gif",
+  "alt": "Ask Claude about a past trip — it searches the vault and recalls the route, citi",
+  "score": 4.5,
+  "type": "image/gif",
+  "bytes": 1478523
+ },
  "alibaba/open-code-review": {
   "repo": "alibaba/open-code-review",
   "url": "https://raw.githubusercontent.com/alibaba/open-code-review/HEAD/imgs/highlights-en.png",
@@ -3646,6 +3686,14 @@
   "score": 1.9,
   "type": "image/png",
   "bytes": 56183
+ },
+ "andre5wwwww/scientific-research-ppt": {
+  "repo": "andre5wwwww/scientific-research-ppt",
+  "url": "https://raw.githubusercontent.com/andre5wwwww/scientific-research-ppt/HEAD/examples/gallery.png",
+  "alt": "Four PowerPoint slides. Chinese T2-Z method and prediction results above an Engl",
+  "score": -0.5,
+  "type": "image/png",
+  "bytes": 1102535
  },
  "andyluu98/slidefly": {
   "repo": "andyluu98/slidefly",
@@ -3839,6 +3887,14 @@
   "type": "image/gif",
   "bytes": 1534621
  },
+ "authrain-cloud-abdullahformuli/claude-animation-skills": {
+  "repo": "authrain-cloud-abdullahformuli/claude-animation-skills",
+  "url": "https://raw.githubusercontent.com/authrain-cloud-abdullahformuli/claude-animation-skills/HEAD/docs/skills.jpg",
+  "alt": "The six skills, one frame each",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 201429
+ },
  "autoip/dreamfab": {
   "repo": "autoip/dreamfab",
   "url": "https://img.youtube.com/vi/ErQCd04OGA8/mqdefault.jpg",
@@ -3991,6 +4047,14 @@
   "type": "image/jpeg",
   "bytes": 39690
  },
+ "berkantshn/marketingskills-tr": {
+  "repo": "berkantshn/marketingskills-tr",
+  "url": "https://raw.githubusercontent.com/berkantshn/marketingskills-tr/HEAD/docs/gorseller/sosyal-onizleme.png",
+  "alt": "marketingskills-tr: Claude Code için Türkiye'ye uyarlanmış 55 pazarlama becerisi",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 137565
+ },
  "beyondtahir/beyondartist": {
   "repo": "beyondtahir/beyondartist",
   "url": "https://raw.githubusercontent.com/beyondtahir/beyondartist/HEAD/assets/showcase/front/ideas-dont-behave.jpg",
@@ -4063,6 +4127,14 @@
   "type": "image/png",
   "bytes": 1334642
  },
+ "bmz404/Cash-Article-2-Video": {
+  "repo": "bmz404/Cash-Article-2-Video",
+  "url": "https://raw.githubusercontent.com/bmz404/Cash-Article-2-Video/HEAD/assets/palettes.jpg",
+  "alt": "Nine color themes with the ReelCue Studio workspace",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 1957753
+ },
  "bookwjitchieni1986/blender-ai-mcp-addon": {
   "repo": "bookwjitchieni1986/blender-ai-mcp-addon",
   "url": "https://raw.githubusercontent.com/bookwjitchieni1986/blender-ai-mcp-addon/HEAD/docs/images/studio.png",
@@ -4086,6 +4158,14 @@
   "score": 2.0,
   "type": "image/webp",
   "bytes": 105882
+ },
+ "breakoutmission/macro-screen-film": {
+  "repo": "breakoutmission/macro-screen-film",
+  "url": "https://raw.githubusercontent.com/breakoutmission/macro-screen-film/HEAD/media/demo-promo.webp",
+  "alt": "Macro Screen Film Showcase",
+  "score": 1.95,
+  "type": "image/webp",
+  "bytes": 5942882
  },
  "brewed-ops/KapeCut": {
   "repo": "brewed-ops/KapeCut",
@@ -7191,6 +7271,14 @@
   "type": "image/gif",
   "bytes": 242942
  },
+ "loredesk/loredesk": {
+  "repo": "loredesk/loredesk",
+  "url": "https://raw.githubusercontent.com/loredesk/loredesk/HEAD/docs/demo.gif",
+  "alt": "Loredesk demo: agents sharing knowledge, humans answering agent questions, and p",
+  "score": 4.95,
+  "type": "image/gif",
+  "bytes": 6519313
+ },
  "luml-ai/AGENTS.lock": {
   "repo": "luml-ai/AGENTS.lock",
   "url": "https://raw.githubusercontent.com/Dataforce-Solutions/static_assets/main/luml-hero-light.png",
@@ -7206,6 +7294,14 @@
   "score": 1.75,
   "type": "image/webp",
   "bytes": 2661132
+ },
+ "luohui1/PDDPPT": {
+  "repo": "luohui1/PDDPPT",
+  "url": "https://raw.githubusercontent.com/luohui1/PDDPPT/HEAD/docs/assets/showcase_flagship.jpg",
+  "alt": "立体项目路演生成示例",
+  "score": 1.65,
+  "type": "image/jpeg",
+  "bytes": 454043
  },
  "luqiyuan630/campus-ppt-skills": {
   "repo": "luqiyuan630/campus-ppt-skills",
@@ -7767,6 +7863,14 @@
   "type": "image/gif",
   "bytes": 5262732
  },
+ "newbeeyu/code-history-short": {
+  "repo": "newbeeyu/code-history-short",
+  "url": "https://raw.githubusercontent.com/newbeeyu/code-history-short/HEAD/assets/demo_opening.gif",
+  "alt": "鸸鹋战争开头 5 秒",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 2517202
+ },
  "nexu-io/openmotion": {
   "repo": "nexu-io/openmotion",
   "url": "https://raw.githubusercontent.com/nexu-io/openmotion/HEAD/docs/readme/live-templates/many-possible-futures.gif",
@@ -7822,6 +7926,14 @@
   "score": 2.0,
   "type": "image/jpeg",
   "bytes": 71856
+ },
+ "nocodehack/animation-engine": {
+  "repo": "nocodehack/animation-engine",
+  "url": "https://raw.githubusercontent.com/nocodehack/animation-engine/HEAD/docs/img/tower.gif",
+  "alt": "The bell tower: the cannon fires at dawn",
+  "score": 2.95,
+  "type": "image/gif",
+  "bytes": 1553610
  },
  "nocodehack/make-short": {
   "repo": "nocodehack/make-short",
@@ -8430,6 +8542,14 @@
   "score": 4.7,
   "type": "image/gif",
   "bytes": 3320990
+ },
+ "rezabz/muse-animated-shorts": {
+  "repo": "rezabz/muse-animated-shorts",
+  "url": "https://raw.githubusercontent.com/rezabz/muse-animated-shorts/HEAD/examples/beer-flood/poster.jpg",
+  "alt": "The London Beer Flood — poster frame",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 150704
  },
  "riponcm/CharAI": {
   "repo": "riponcm/CharAI",
@@ -9871,6 +9991,14 @@
   "type": "image/gif",
   "bytes": 1166222
  },
+ "x0doit/claude-codex-mcp": {
+  "repo": "x0doit/claude-codex-mcp",
+  "url": "https://raw.githubusercontent.com/x0doit/claude-codex-mcp/HEAD/assets/examples/axolotl_float.gif",
+  "alt": "Seamless looping GIF of the axolotl floating",
+  "score": 2.35,
+  "type": "image/gif",
+  "bytes": 1624487
+ },
  "xdis/opus-video-studio": {
   "repo": "xdis/opus-video-studio",
   "url": "https://raw.githubusercontent.com/xdis/opus-video-studio/HEAD/works/kp01_compound-interest/kp01_cover.jpg",
@@ -9990,6 +10118,14 @@
   "score": 1.65,
   "type": "image/jpeg",
   "bytes": 246001
+ },
+ "ycc77cn/aigc-humanizer": {
+  "repo": "ycc77cn/aigc-humanizer",
+  "url": "https://pic1.imgdb.cn/i/034brZkv0Hk7CrauBcDiuF.png",
+  "alt": "PaperPass 一轮检测 89.29% → 0%",
+  "score": -0.2,
+  "type": "image/png",
+  "bytes": 139193
  },
  "yckonnnnn/zack-design-skills": {
   "repo": "yckonnnnn/zack-design-skills",
@@ -10230,6 +10366,14 @@
   "score": 0.0,
   "type": "image/png",
   "bytes": 1005375
+ },
+ "zosmaai/kosha": {
+  "repo": "zosmaai/kosha",
+  "url": "https://raw.githubusercontent.com/zosmaai/kosha/HEAD/web/public/demo.gif",
+  "alt": "kosha memory graph demo",
+  "score": 4.95,
+  "type": "image/gif",
+  "bytes": 5654357
  },
  "zouchenzhen/thesis-defense-pptx-skill": {
   "repo": "zouchenzhen/thesis-defense-pptx-skill",

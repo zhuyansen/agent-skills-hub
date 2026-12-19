@@ -8754,5 +8754,31 @@
   "days": 310,
   "stars_per_day": 0.8354838709677419,
   "verdict": "admit"
+ },
+ {
+  "repo": "kirillgreen/seo-machine",
+  "name": "seo-machine",
+  "stars": 64,
+  "description": "SEO skill for Claude Code and Codex: from a product profile to published pages and weekly runs",
+  "topics": [],
+  "created": "2026-12-01",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 7527,
+  "names_model": false,
+  "on_subject": 0.98,
+  "is_software": 0.98,
+  "shows_result": 0.03,
+  "one_command_start": 0.61,
+  "specific_outcome": 0.89,
+  "complete_docs": 0.41,
+  "novel_angle": 0.62,
+  "shareable_output": 0.76,
+  "quality": 0.485,
+  "tier": "低",
+  "hit_prior": 0.47,
+  "days": 18,
+  "stars_per_day": 3.5555555555555554,
+  "verdict": "low_quality"
  }
 ]

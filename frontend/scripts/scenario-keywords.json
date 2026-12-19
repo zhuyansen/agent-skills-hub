@@ -2766,7 +2766,8 @@
     "jutsuhq/ai-media-router",
     "YuChenLiao/dsh-comfyui-workbench",
     "ZSeven-W/craft-flow",
-    "cayden970207/nb3-pixel-scene-craft"
+    "cayden970207/nb3-pixel-scene-craft",
+    "x0doit/claude-codex-mcp"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2988,7 +2989,9 @@
     "ArcticCassowary/Rust-3D-CAD-MCP-Server",
     "matinsizen/ai-3d-animator-skill",
     "viczx1/viczx-sculpt",
-    "ahmettasdemirusa/threejs-product-skills"
+    "ahmettasdemirusa/threejs-product-skills",
+    "DanteboIz420/immersive-section-skill",
+    "SaiSubhashYeniganti/got-intro-for-your-city"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4269,7 +4272,10 @@
     "rayanemy/schoolwork-rag",
     "inkeep/openknowledge",
     "n4wmachine/creator-distill",
-    "atukunare/Ywiky"
+    "atukunare/Ywiky",
+    "aliasunder/vault-cortex",
+    "zosmaai/kosha",
+    "loredesk/loredesk"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5630,7 +5636,8 @@
     "DeaglePC/poteto-distilled",
     "jordan-gibbs/prosode",
     "ZhejiangF/dsh-humanizer-zh",
-    "taoxee/renxinghua"
+    "taoxee/renxinghua",
+    "ycc77cn/aigc-humanizer"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6201,7 +6208,10 @@
     "adityaarsharma/technical-seo-audit-and-site-monitoring-mcp",
     "autominhlinh/web-growth-guard",
     "LevapVeeskela/lv24-seo-optimizer",
-    "open-aeo/open-aeo"
+    "open-aeo/open-aeo",
+    "kirillgreen/seo-machine",
+    "spcaeo/growth-ops-kit",
+    "berkantshn/marketingskills-tr"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6755,7 +6765,8 @@
     "layoza/layoza",
     "komako-workshop/awesome-tested-design-skills",
     "matheusmongarde/chicote",
-    "HelpraDev/helpra-design"
+    "HelpraDev/helpra-design",
+    "iamshakibali/editorial-taste"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -8008,7 +8019,10 @@
     "matteoantoci/google-slides-mcp",
     "luqiyuan630/campus-ppt-skills",
     "coordinate-lab/qifei-proposal-skill",
-    "xuboboo/apple-keynote-ppt"
+    "xuboboo/apple-keynote-ppt",
+    "andre5wwwww/scientific-research-ppt",
+    "KeyboardMaestro/cinematic-presentation-skill",
+    "luohui1/PDDPPT"
    ],
    "featured": [
     "openai/skills",
@@ -10515,7 +10529,14 @@
     "fahad2bhatti/3d-ai-storytelling-skill",
     "matinsizen/ai-3d-animator-skill",
     "synthixx/motion-graphics-master-skill",
-    "aimvgg/claude-video-editing-skills"
+    "aimvgg/claude-video-editing-skills",
+    "nocodehack/animation-engine",
+    "bmz404/Cash-Article-2-Video",
+    "newbeeyu/code-history-short",
+    "authrain-cloud-abdullahformuli/claude-animation-skills",
+    "rezabz/muse-animated-shorts",
+    "breakoutmission/macro-screen-film",
+    "Hostlife22/art-motion"
    ],
    "sub_skills": [
     {

@@ -5780,5 +5780,47 @@
    "personal": 0.79
   },
   "kind": "llm_wiki"
+ },
+ {
+  "repo": "aliasunder/vault-cortex",
+  "stars": 50,
+  "description": "Standalone Obsidian MCP server for local and remote access, from your laptop or your phone. Hybrid search, structured memory, task management, files, OAuth 2.1. Run locally, self-host, or one-click deploy.",
+  "scores": {
+   "llm_wiki": 0.23,
+   "rag_platform": 0.13,
+   "mcp": 0.95,
+   "docs_qa": 0.65,
+   "graph": 0.19,
+   "personal": 0.51
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "zosmaai/kosha",
+  "stars": 5,
+  "description": "कोश — the company's curated memory: one Postgres store of facts, lessons and how-tos that every agent and person draws from and writes back to, over MCP.",
+  "scores": {
+   "llm_wiki": 0.09,
+   "rag_platform": 0.38,
+   "mcp": 0.94,
+   "docs_qa": 0.38,
+   "graph": 0.49,
+   "personal": 0.16
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "loredesk/loredesk",
+  "stars": 5,
+  "description": "Shared knowledge and task desk for AI agents and humans. Agents ask, people answer, work continues. MCP, one SQLite file, zero API keys.",
+  "scores": {
+   "llm_wiki": 0.67,
+   "rag_platform": 0.43,
+   "mcp": 0.9,
+   "docs_qa": 0.42,
+   "graph": 0.33,
+   "personal": 0.26
+  },
+  "kind": "mcp"
  }
 ]

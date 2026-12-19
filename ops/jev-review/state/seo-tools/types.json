@@ -5630,5 +5630,53 @@
    "marketing": 0.06
   },
   "kind": "geo"
+ },
+ {
+  "repo": "kirillgreen/seo-machine",
+  "stars": 64,
+  "description": "SEO skill for Claude Code and Codex: from a product profile to published pages and weekly runs",
+  "scores": {
+   "suite": 0.93,
+   "audit": 0.15,
+   "research": 0.28,
+   "data_mcp": 0.04,
+   "geo": 0.07,
+   "content": 0.88,
+   "links": 0.03,
+   "marketing": 0.05
+  },
+  "kind": "suite"
+ },
+ {
+  "repo": "berkantshn/marketingskills-tr",
+  "stars": 5,
+  "description": "Claude Code için Türkiye'ye uyarlanmış pazarlama becerileri: e-ticaret, SEO, reklam, abonelik, mobil uygulama. Made By FALCREB",
+  "scores": {
+   "suite": 0.22,
+   "audit": 0.07,
+   "research": 0.05,
+   "data_mcp": 0.02,
+   "geo": 0.06,
+   "content": 0.13,
+   "links": 0.03,
+   "marketing": 0.97
+  },
+  "kind": "marketing"
+ },
+ {
+  "repo": "spcaeo/growth-ops-kit",
+  "stars": 14,
+  "description": "An open-source growth book and kit for any website: the order of work, page rules that run as checks, playbooks, lessons, and a page tracker. Built for AI coding agents (Claude Code).",
+  "scores": {
+   "suite": 0.73,
+   "audit": 0.43,
+   "research": 0.09,
+   "data_mcp": 0.12,
+   "geo": 0.07,
+   "content": 0.5,
+   "links": 0.05,
+   "marketing": 0.64
+  },
+  "kind": "suite"
  }
 ]

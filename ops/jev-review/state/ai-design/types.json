@@ -3372,5 +3372,19 @@
    "review": 0.17
   },
   "kind": "system"
+ },
+ {
+  "repo": "iamshakibali/editorial-taste",
+  "stars": 52,
+  "description": "Claude Code plugin for building and redesigning sites in a monochrome, editorial, photography-led style: Geist type, a 5px rhythm, glass instead of shadows, buttery motion, and isometric hairline illustrations.",
+  "scores": {
+   "ui": 0.97,
+   "system": 0.93,
+   "tool_mcp": 0.71,
+   "to_code": 0.27,
+   "graphics": 0.27,
+   "review": 0.66
+  },
+  "kind": "ui"
  }
 ]

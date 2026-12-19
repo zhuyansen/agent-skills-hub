@@ -4338,5 +4338,19 @@
    "mcp": 0.2
   },
   "kind": "nano_banana"
+ },
+ {
+  "repo": "x0doit/claude-codex-mcp",
+  "stars": 6,
+  "description": "🎨 MCP server that gives Claude a paintbrush: connects Claude Code / Claude Desktop to the OpenAI Codex app — image generation, transparent PNG, GIF animations, second opinions. By x0doit.",
+  "scores": {
+   "gpt_image": 0.48,
+   "nano_banana": 0.02,
+   "open_models": 0.05,
+   "editing": 0.1,
+   "design": 0.41,
+   "mcp": 0.66
+  },
+  "kind": "mcp"
  }
 ]

@@ -4238,5 +4238,37 @@
    "gen3d": 0.03
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "SaiSubhashYeniganti/got-intro-for-your-city",
+  "stars": 21,
+  "description": "Create a Game of Thrones-inspired intro for your own city with Blender and an AI agent. Includes an editable Charminar example and a guided city workflow.",
+  "scores": {
+   "blender": 0.86,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.04,
+   "dcc": 0.02,
+   "web3d": 0.03,
+   "gen3d": 0.21
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "DanteboIz420/immersive-section-skill",
+  "stars": 29,
+  "description": "Free skill for Claude and ChatGPT: turn one reference image and a messy idea into a 3D, scroll-driven website section. By Oversight Supply.",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.02,
+   "dcc": 0.03,
+   "web3d": 0.87,
+   "gen3d": 0.22
+  },
+  "kind": "web3d"
  }
 ]

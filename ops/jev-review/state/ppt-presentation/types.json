@@ -4520,5 +4520,47 @@
    "general": 0.08
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "andre5wwwww/scientific-research-ppt",
+  "stars": 10,
+  "description": "A Codex skill for creating dense, editable research presentations from papers, with Chinese and English PowerPoint examples.",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.86,
+   "html": 0.02,
+   "business": 0.03,
+   "convert": 0.88,
+   "general": 0.07
+  },
+  "kind": "convert"
+ },
+ {
+  "repo": "KeyboardMaestro/cinematic-presentation-skill",
+  "stars": 10,
+  "description": "Turn a topic, paper, research files or URL into cinematic web slides with sources, speaker notes and a photorealistic cover film. For Codex and Claude Code.",
+  "scores": {
+   "image": 0.05,
+   "pptx": 0.02,
+   "html": 0.96,
+   "business": 0.17,
+   "convert": 0.87,
+   "general": 0.13
+  },
+  "kind": "html"
+ },
+ {
+  "repo": "luohui1/PDDPPT",
+  "stars": 5,
+  "description": "Dual-mode 3D Flagship and Scientific native editable PPTX engine plus AI Agent Skill",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.96,
+   "html": 0.02,
+   "business": 0.8,
+   "convert": 0.8,
+   "general": 0.09
+  },
+  "kind": "pptx"
  }
 ]

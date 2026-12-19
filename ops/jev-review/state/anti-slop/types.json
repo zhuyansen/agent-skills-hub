@@ -4884,5 +4884,19 @@
    "rules": 0.76
   },
   "kind": "chinese"
+ },
+ {
+  "repo": "ycc77cn/aigc-humanizer",
+  "stars": 5,
+  "description": "Agent skill that humanizes Chinese AI text and reduces thesis AIGC detection rates (降AIGC/论文AI率). Tested: PaperPass 88.53%→11.11%, CNKI 0.0%. For Claude Code / Trae / any AI assistant. Open source + paid edition.",
+  "scores": {
+   "writing": 0.83,
+   "detector": 0.74,
+   "chinese": 0.98,
+   "code": 0.08,
+   "design": 0.05,
+   "rules": 0.78
+  },
+  "kind": "chinese"
  }
 ]
