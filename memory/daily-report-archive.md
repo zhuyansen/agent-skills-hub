@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-20
+1. Bndrwe/bob — 🆕 为智能体提供轻量级 3D 建模、光照与路径追踪渲染引擎（970★ 728.4/day）
+2. ZhuLinsen/daily_stock_analysis — 整合多源行情与实时新闻，自动生成股票分析看板并定时推送（77628★ 225.7/day）
+3. nekt0/free-trading-apis — 🆕 聚合 42 个免费交易 API，支持策略回测并导出 MCP 提示词（237★ 158.0/day）
+4. rustyardorg/rustyard — 🆕 搭建开源 Rust 应用商店与包管理器，内置供智能体调用的 MCP 服务（610★ 107.9/day）
+5. JoasASantos/artex-arsenal-kit — 🆕 提供 ARTEX 全套升级工具包，含技能、MCP 预设与跨平台安装器（125★ 57.5/day）
+6. NVIDIA-Omniverse/usd-brep — 提供基于 NURBS 的边界表示 CAD 实体建模库，支持 C++ 与 Python（2222★ 30.7/day）
+7. githubnext/pdd-kit — 🆕 赋予编程智能体形式化验证能力，辅助规范编写、证明并交付可靠软件（235★ 21.9/day）
+8. AutonomOps/OpenDevv — 🆕 部署开源的个人 AI 软件工程师，协助自动化完成日常开发任务（83★ 19.0/day）
+9. nocodehack/animation-engine — 🆕 让 Claude Code 自动生成竖屏动画短视频，涵盖剧本、配音与运镜（52★ 15.8/day）
+10. Harrypatria/senior-fde — 🆕 强制编程智能体先输出可追溯规格与架构图，再安全执行 ERP 写入（62★ 14.7/day）
+🎯 今日趋势：74 个候选中入选项高度聚焦于 **MCP 服务集成** 与 **编程智能体工程化规范**，覆盖 3D 渲染、金融分析到形式化验证等垂直场景。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 172 个日期段，比对 1,696 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 79 条、去重后 74 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 30 个。**代码硬规则剔除**：ccarter01011/traxagent-plugin：刷星嫌疑：作者 0 粉、其余仓库最高 0★，245★ 只有 1 个 fork；alphadl/mesh-repair-mcp：刷星嫌疑：152★ 却 0 个 fork；AhmadHassan-BTed/MyAgentIsSchizophrenic：刷星嫌疑：1388★ 却 0 个 fork；aicraft-industrial/aicraft-injection-molding-studio：刷星嫌疑：作者 0 粉、其余仓库最高 0★，55★ 只有 1 个 fork；zhang1564253869/phone-relay：刷星嫌疑：作者 0 粉、其余仓库最高 0★，53★ 只有 1 个 fork；1 个 security_grade 为 caution；1 个 security_grade 为 unsafe。**模型排除项**：①gosuda/The-Dalcom-Skills（953★ 18.0/day）：刷星嫌疑：953★ 但仅 1 个 fork 且 0 个 open_issues，星数与真实使用痕迹严重不符。**轻红旗**（保留）：nekt0/free-trading-apis：作者名下仅此 1 个公开仓库且粉丝较少，但已有 26 个 fork；AutonomOps/OpenDevv：组织仅 1 粉且名下只有这 1 个仓库，但已有 30 个 fork。🆕 判定＝created_at 距今 14 天内：bob（1.3 天）、free-trading-apis（1.5 天）、rustyard（5.7 天）、artex-arsenal-kit（2.2 天）、pdd-kit（10.8 天）、OpenDevv（4.4 天）、animation-engine（3.3 天）、senior-fde（4.2 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-19
 1. web-casa/divemakeup — 🆕 用约30MB的轻量 Go 工具实现语音与穿透屏幕标注控电脑，替代 OpenAI Skydive。（704★ 347.6/day）
 2. xuliang2024/lowb — 🆕 聚合比价全球 AI 订阅与 API 中转站可用率，并内置 Agent 自动采购 CLI。（513★ 197.6/day）
