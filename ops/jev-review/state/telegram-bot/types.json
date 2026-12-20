@@ -3862,5 +3862,19 @@
    "business": 0.03
   },
   "kind": "fun"
+ },
+ {
+  "repo": "metawka/tg-bot-ultra-skill",
+  "stars": 5,
+  "description": "Claude Code skill for building Telegram bots on Bot API 10.x rich messages, with a BotFather MCP server",
+  "scores": {
+   "assistant": 0.11,
+   "remote": 0.48,
+   "framework": 0.94,
+   "utility": 0.09,
+   "fun": 0.08,
+   "business": 0.13
+  },
+  "kind": "framework"
  }
 ]

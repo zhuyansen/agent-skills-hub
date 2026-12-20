@@ -4898,5 +4898,33 @@
    "rules": 0.78
   },
   "kind": "chinese"
+ },
+ {
+  "repo": "Rimagination/easyunslop",
+  "stars": 24,
+  "description": "中英文论文润色，去除 AI 味和重复表达，保留专业术语、作者风格与证据强度。Academic editing skill for Chinese and English research writing.",
+  "scores": {
+   "writing": 0.75,
+   "detector": 0.19,
+   "chinese": 0.51,
+   "code": 0.05,
+   "design": 0.06,
+   "rules": 0.8
+  },
+  "kind": "rules"
+ },
+ {
+  "repo": "yungSNAT/Laconic",
+  "stars": 5,
+  "description": "An Australian English prose linter and writing skill for AI agents.",
+  "scores": {
+   "writing": 0.83,
+   "detector": 0.84,
+   "chinese": 0.04,
+   "code": 0.12,
+   "design": 0.06,
+   "rules": 0.84
+  },
+  "kind": "detector"
  }
 ]

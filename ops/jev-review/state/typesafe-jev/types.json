@@ -5698,5 +5698,20 @@
    "general": 0.24
   },
   "kind": "replica"
+ },
+ {
+  "repo": "tacticodotai/Jevbridge",
+  "stars": 53,
+  "description": "ACP and MCP adapter that bridges TypeSafe Jev with any LLM — computer use and typed decisions alongside Codex, Claude, Grok, and OpenCode.",
+  "scores": {
+   "replica": 0.55,
+   "agent": 0.75,
+   "devtool": 0.93,
+   "sdk": 0.96,
+   "business": 0.11,
+   "consumer": 0.17,
+   "general": 0.65
+  },
+  "kind": "general"
  }
 ]

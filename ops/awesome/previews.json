@@ -711,6 +711,14 @@
   "type": "image/png",
   "bytes": 167752
  },
+ "Bndrwe/bob": {
+  "repo": "Bndrwe/bob",
+  "url": "https://raw.githubusercontent.com/Bndrwe/bob/HEAD/bench/results/figures/summary.png",
+  "alt": "Bob against Sculta and Blender",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 194360
+ },
  "Bruce-7/douyin-science-video": {
   "repo": "Bruce-7/douyin-science-video",
   "url": "https://raw.githubusercontent.com/Bruce-7/douyin-science-video/HEAD/demo/whiteboard-showcase.png",
@@ -2095,6 +2103,14 @@
   "type": "image/png",
   "bytes": 297124
  },
+ "Lynays/tressform": {
+  "repo": "Lynays/tressform",
+  "url": "https://raw.githubusercontent.com/Lynays/tressform/HEAD/docs/showcase/braided-side-bun-astra.jpg",
+  "alt": "Tressform 侧编发低发髻 - 贴图版",
+  "score": -0.05,
+  "type": "image/jpeg",
+  "bytes": 170499
+ },
  "M1n-n9/academic-ppt-master": {
   "repo": "M1n-n9/academic-ppt-master",
   "url": "https://raw.githubusercontent.com/M1n-n9/academic-ppt-master/HEAD/assets/previews/attention_demo_01_06.png",
@@ -2790,6 +2806,14 @@
   "score": -2.5,
   "type": "image/png",
   "bytes": 2075713
+ },
+ "ShuaixinHuang/sculta-rattle": {
+  "repo": "ShuaixinHuang/sculta-rattle",
+  "url": "https://raw.githubusercontent.com/ShuaixinHuang/sculta-rattle/HEAD/showcase/demo.webp",
+  "alt": "Pulse Squad · English",
+  "score": 1.35,
+  "type": "image/webp",
+  "bytes": 1869312
  },
  "Shugar86/vids-studio": {
   "repo": "Shugar86/vids-studio",
@@ -4174,6 +4198,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 433430
+ },
+ "brianlee0113/hire-your-mck": {
+  "repo": "brianlee0113/hire-your-mck",
+  "url": "https://raw.githubusercontent.com/brianlee0113/hire-your-mck/HEAD/docs/readme/demo.gif",
+  "alt": "From a short brief to a storyline to a finished deck with its source workbook",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 1328119
  },
  "brookejlacey/boring-tools": {
   "repo": "brookejlacey/boring-tools",
@@ -5855,6 +5887,14 @@
   "type": "image/png",
   "bytes": 136874
  },
+ "hiwise/qm-video-baimo": {
+  "repo": "hiwise/qm-video-baimo",
+  "url": "https://raw.githubusercontent.com/hiwise/qm-video-baimo/HEAD/docs/assets/v4_compare_preview.gif",
+  "alt": "v4 Side-by-Side Preview",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 4056388
+ },
  "hlibsuslov/telegram-bot-ui": {
   "repo": "hlibsuslov/telegram-bot-ui",
   "url": "https://raw.githubusercontent.com/hlibsuslov/telegram-bot-ui/HEAD/docs/assets/demo.gif",
@@ -6390,6 +6430,14 @@
   "score": 4.55,
   "type": "image/gif",
   "bytes": 824750
+ },
+ "itailiors/donewell": {
+  "repo": "itailiors/donewell",
+  "url": "https://raw.githubusercontent.com/itailiors/donewell/HEAD/assets/demo.gif",
+  "alt": "DoneWell on a test repo: it asks for a brief, blocks an edit until the brief exi",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 54032
  },
  "itsmesherry/claude-audit": {
   "repo": "itsmesherry/claude-audit",
@@ -7558,6 +7606,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 75993
+ },
+ "metawka/tg-bot-ultra-skill": {
+  "repo": "metawka/tg-bot-ultra-skill",
+  "url": "https://raw.githubusercontent.com/metawka/tg-bot-ultra-skill/HEAD/docs/screenshots/search.png",
+  "alt": "Search results",
+  "score": 1.85,
+  "type": "image/png",
+  "bytes": 19474
  },
  "mgiovani/stopslop": {
   "repo": "mgiovani/stopslop",

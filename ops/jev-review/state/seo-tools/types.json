@@ -5678,5 +5678,37 @@
    "marketing": 0.64
   },
   "kind": "suite"
+ },
+ {
+  "repo": "freyships/directory-seo-audits",
+  "stars": 5,
+  "description": "8 SEO audits for directory sites, from idea to after launch. Skills for Letaido, Claude Code and any agent. Uses Ahrefs.",
+  "scores": {
+   "suite": 0.91,
+   "audit": 0.14,
+   "research": 0.84,
+   "data_mcp": 0.06,
+   "geo": 0.05,
+   "content": 0.41,
+   "links": 0.15,
+   "marketing": 0.07
+  },
+  "kind": "suite"
+ },
+ {
+  "repo": "oyusypenko/creo",
+  "stars": 5,
+  "description": "AI-powered design review, UX analysis, SEO audit, content generation, DevOps & testing toolkit for Claude Code. 12 skills, 12 parallel subagents. One-liner install.",
+  "scores": {
+   "suite": 0.67,
+   "audit": 0.32,
+   "research": 0.07,
+   "data_mcp": 0.04,
+   "geo": 0.08,
+   "content": 0.16,
+   "links": 0.03,
+   "marketing": 0.79
+  },
+  "kind": "marketing"
  }
 ]

@@ -4270,5 +4270,53 @@
    "gen3d": 0.22
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "Bndrwe/bob",
+  "stars": 1493,
+  "description": "3D modeling, lighting and path tracing for AI agents. One 1.08 MB file, no dependencies.",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.46,
+   "dcc": 0.03,
+   "web3d": 0.03,
+   "gen3d": 0.52
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "ShuaixinHuang/sculta-rattle",
+  "stars": 60,
+  "description": "Open-source AI-native 3D modeling engine built with Rattle. MCP integration, parametric CAD, mechanical assemblies, gear animation, interference detection, large-model visualization and OBJ/STL export.",
+  "scores": {
+   "blender": 0.03,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.82,
+   "dcc": 0.04,
+   "web3d": 0.03,
+   "gen3d": 0.14
+  },
+  "kind": "cad"
+ },
+ {
+  "repo": "Lynays/tressform",
+  "stars": 10,
+  "description": "An Agent Skill for stylized continuous thin-sheet anime hair modeling in Blender.",
+  "scores": {
+   "blender": 0.98,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.61
+  },
+  "kind": "blender"
  }
 ]

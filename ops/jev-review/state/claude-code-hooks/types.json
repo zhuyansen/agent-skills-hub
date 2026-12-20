@@ -3625,5 +3625,18 @@
    "tooling": 0.81
   },
   "kind": "tooling"
+ },
+ {
+  "repo": "itailiors/donewell",
+  "stars": 9,
+  "description": "A Claude Code setup that won't say done until it has checked: a short brief before edits, proof before \"done\", handoffs for long sessions.",
+  "scores": {
+   "hooks": 0.93,
+   "subagents": 0.1,
+   "statusline": 0.03,
+   "collection": 0.28,
+   "tooling": 0.72
+  },
+  "kind": "hooks"
  }
 ]

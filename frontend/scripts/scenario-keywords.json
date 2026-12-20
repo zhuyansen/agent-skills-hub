@@ -2267,7 +2267,8 @@
     "RSaied/telegram-bot-serverless",
     "Vicious-Cycle/shirdal",
     "keyvanarasteh/workers-lab",
-    "Moorgan21/bluechat"
+    "Moorgan21/bluechat",
+    "metawka/tg-bot-ultra-skill"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2991,7 +2992,10 @@
     "viczx1/viczx-sculpt",
     "ahmettasdemirusa/threejs-product-skills",
     "DanteboIz420/immersive-section-skill",
-    "SaiSubhashYeniganti/got-intro-for-your-city"
+    "SaiSubhashYeniganti/got-intro-for-your-city",
+    "Bndrwe/bob",
+    "ShuaixinHuang/sculta-rattle",
+    "Lynays/tressform"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4275,7 +4279,8 @@
     "atukunare/Ywiky",
     "aliasunder/vault-cortex",
     "zosmaai/kosha",
-    "loredesk/loredesk"
+    "loredesk/loredesk",
+    "neul-labs/stratafs"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5637,7 +5642,9 @@
     "jordan-gibbs/prosode",
     "ZhejiangF/dsh-humanizer-zh",
     "taoxee/renxinghua",
-    "ycc77cn/aigc-humanizer"
+    "ycc77cn/aigc-humanizer",
+    "Rimagination/easyunslop",
+    "yungSNAT/Laconic"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6211,7 +6218,9 @@
     "open-aeo/open-aeo",
     "kirillgreen/seo-machine",
     "spcaeo/growth-ops-kit",
-    "berkantshn/marketingskills-tr"
+    "berkantshn/marketingskills-tr",
+    "freyships/directory-seo-audits",
+    "oyusypenko/creo"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -8022,7 +8031,8 @@
     "xuboboo/apple-keynote-ppt",
     "andre5wwwww/scientific-research-ppt",
     "KeyboardMaestro/cinematic-presentation-skill",
-    "luohui1/PDDPPT"
+    "luohui1/PDDPPT",
+    "brianlee0113/hire-your-mck"
    ],
    "featured": [
     "openai/skills",
@@ -9659,7 +9669,8 @@
     "idiap/optio-audio-jev",
     "Eliot5566/paper-radar",
     "gabazureus/jevextract",
-    "mpuig/system-one"
+    "mpuig/system-one",
+    "tacticodotai/Jevbridge"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -10536,7 +10547,10 @@
     "authrain-cloud-abdullahformuli/claude-animation-skills",
     "rezabz/muse-animated-shorts",
     "breakoutmission/macro-screen-film",
-    "Hostlife22/art-motion"
+    "Hostlife22/art-motion",
+    "ban-ge/living-poem",
+    "hiwise/qm-video-baimo",
+    "jzferrell26/auto-video-agent"
    ],
    "sub_skills": [
     {
@@ -10599,7 +10613,8 @@
     "Hainrixz/video-editor-architect",
     "kaomei/explainer-video",
     "AIPMAndy/Andy-Video-Skill",
-    "Fangx-AI/cut-director"
+    "Fangx-AI/cut-director",
+    "dy-hashiqi/VibeDS-skill"
    ],
    "tag_matches": [],
    "required_keywords": [
@@ -11365,7 +11380,8 @@
     "prime-radiant-inc/toolsmith",
     "linnykoleh/claude-code-statusline",
     "stepanowon/zcar-statusline",
-    "kmkarakaya/qwen-subagent-for-claude"
+    "kmkarakaya/qwen-subagent-for-claude",
+    "itailiors/donewell"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",

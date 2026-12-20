@@ -4562,5 +4562,19 @@
    "general": 0.09
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "brianlee0113/hire-your-mck",
+  "stars": 1945,
+  "description": "Brief it like a partner. Get the deck in minutes. McKinsey-style decks with editable charts and a source for every number — built by an ex-McKinsey consultant. Not affiliated with McKinsey & Company.",
+  "scores": {
+   "image": 0.02,
+   "pptx": 0.94,
+   "html": 0.02,
+   "business": 0.97,
+   "convert": 0.91,
+   "general": 0.08
+  },
+  "kind": "business"
  }
 ]

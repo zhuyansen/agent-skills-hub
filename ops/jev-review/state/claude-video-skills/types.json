@@ -13498,5 +13498,59 @@
    "general": 0.62
   },
   "kind": "general"
+ },
+ {
+  "repo": "ban-ge/living-poem",
+  "stars": 15,
+  "description": "让古诗词动起来。一个将中国古诗词自动转化为水彩绘本、童声朗诵和动画视频的 AI Agent Skill。Turn classical Chinese poetry into illustrated stories and animated videos.",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.64,
+   "music": 0.06,
+   "motion": 0.1,
+   "shorts": 0.13,
+   "editing": 0.08,
+   "demo": 0.15,
+   "story": 0.79,
+   "avatar": 0.09,
+   "general": 0.05
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "hiwise/qm-video-baimo",
+  "stars": 9,
+  "description": "Local 3D sculptural white-clay video pipeline & Agent Skill (SAM 3D Body MHR + Blender 5.4 Cycles OptiX/EEVEE + Cloth PC2 cache + auto framing)",
+  "scores": {
+   "promo": 0.16,
+   "explainer": 0.18,
+   "music": 0.06,
+   "motion": 0.11,
+   "shorts": 0.64,
+   "editing": 0.19,
+   "demo": 0.69,
+   "story": 0.11,
+   "avatar": 0.16,
+   "general": 0.09
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "jzferrell26/auto-video-agent",
+  "stars": 5,
+  "description": "Local video editing toolkit for Codex, Claude Code and Cursor. Create captioned reels and lessons with Remotion, FFmpeg, six motion styles and optional HeyGen avatars.",
+  "scores": {
+   "promo": 0.16,
+   "explainer": 0.77,
+   "music": 0.05,
+   "motion": 0.23,
+   "shorts": 0.83,
+   "editing": 0.74,
+   "demo": 0.46,
+   "story": 0.12,
+   "avatar": 0.31,
+   "general": 0.64
+  },
+  "kind": "general"
  }
 ]
