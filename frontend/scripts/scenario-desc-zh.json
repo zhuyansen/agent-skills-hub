@@ -1687,7 +1687,7 @@
  "ZSA233/frida-analykit": "Frida 工具包：面向安卓逆向，管理 Frida 环境版本，封装 Agent 常用底层工具，支持 MCP。",
  "ZSeven-W/craft-flow": "Google Antigravity 创意工作室，用 Google Flow 额度免 API key 生成图像视频，本地编辑图层、SVG 文本与时间轴，Lyr…",
  "ZSeven-W/h3-gpt-image-mv": "用于 GPT Image 关键帧、ComfyUI 中的 MiniMax H3 及精确到帧的音乐视频剪辑的 Agent Skill。",
- "ZSeven-W/openpencil": "开源 AI 原生矢量设计工具，支持并发 Agent Teams。Design-as-Code。在实时画布上将提示词转换为 UI，替代 Pencil。",
+ "ZSeven-W/op-studio": "开源 AI 原生矢量设计工具，支持并发 Agent Teams。Design-as-Code。在实时画布上将提示词转换为 UI，替代 Pencil。",
  "Zane-0x5a/remotion-director": "Claude Code 插件:从一句话需求设计并制作完整动效作品,按真实渲染帧做评审循环",
  "Zefan-Cai/Open-Jev": "Open-Jev-27B-v1.1：为应用提供带概率的决策，直接获取类型化概率，无需生成或解析 JSON。",
  "ZenSystemAI/Zengram": "连接不同系统和机器上 Agent 的 Multi Agent Memory MCP",
