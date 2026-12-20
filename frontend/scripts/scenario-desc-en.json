@@ -70,6 +70,7 @@
  "Miint-Sunny/nai5-prompting": "AI prompt-writing skill for NovelAI Diffusion V5: ideation + writing, based on 2,226 tested gallery images and 962 real prompts. Agent Skills standard.",
  "Moore-developers/moore-wechat-article-downloader": "Local-first WeChat content library: sync public-account articles, save selected comments and engagement data for Codex/Claude Code content research.",
  "Mr-Q526/PPTMaker-skill": "Generate PPTs from topics, Markdown, or drafts; edit pages and components in natural language; export editable PPTX with deck.json and HTML previews.",
+ "MrGeDiao/shuorenhua": "Remove the AI tone from drafts and keep your own voice. Turn a few notes into a first draft. A writing skill for Chinese and English.",
  "NanmiCoder/MediaCrawler": "Comment crawlers for Xiaohongshu posts, Douyin/Kuaishou/Bilibili videos, Weibo posts, Baidu Tieba posts/replies, and Zhihu questions/articles.",
  "NanmiCoder/jev-arena": "Jev: Choice/Score/Noul convert text to typed judgments/probabilities for classification/scoring/routing; model comparison, CSV/Excel, replay, offline",
  "NatsuFox/Tapestry": "Tapestry - a lightweight bookmark knowledge base based on an Agent Skill Bundle",
