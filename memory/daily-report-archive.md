@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-21
+1. Sudhendra/pretrain-index — 🆕 通过 Markdown 知识库与 MCP 接口快速检索大模型预训练前沿数据（231★ 171.7/day）
+2. JLSteenwyk/iris — 🆕 让 Claude Code 与 Codex 直接绘制科研图表与信息图（178★ 78.4/day）
+3. bizbox-asia/box-adb — 🆕 用 Rust 重写 ADB 并提供 30 个 MCP 工具加速智能体操控安卓设备（79★ 72.2/day）
+4. ShuaixinHuang/sculta-rattle — 🆕 借助 MCP 驱动开源 3D 建模引擎完成参数化设计与装配干涉检查（115★ 58.4/day）
+5. chen9965/shift — 在 Git worktree 中并行运行多个编码智能体补丁并对比测试差异（968★ 47.2/day）
+6. brianlee0113/hire-your-mck — 像合伙人一样下达简报，几分钟生成带可编辑图表的麦肯锡风演示文稿（1945★ 43.9/day）
+7. Naton1/printer — 🆕 自托管长周期自主交易智能体运行时，支持独立记忆与风控限额（53★ 36.6/day）
+8. HarukiExplorer/TsubuNova — 🆕 在浏览器离线编辑 3D 粒子特效并通过 MCP 接入 AI 辅助创作（182★ 31.7/day）
+9. Correr-Zhou/code2image-master — 🆕 让编码智能体将你的想法直接转化为高质量可编辑的视觉作品（171★ 24.1/day）
+10. ethanplusai/tempu — 🆕 配合 Codex、Claude Code 或本地模型在 macOS 上创作可编辑多轨音乐（113★ 21.6/day）
+🎯 今日趋势：去重后的 88 个候选中，MCP 与编码智能体工具正在向**科研绘图、3D 建模、音频制作等专业垂直场景**加速渗透。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 173 个日期段，比对 1,706 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 91 条、去重后 88 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 29 个。**代码硬规则剔除**：vreauestimare/vreauestimare-mcp：刷星嫌疑：作者 0 粉、其余仓库最高 0★，71★ 只有 1 个 fork；aninstein/openskydive：刷星嫌疑：作者 35 粉、其余仓库最高 1★，60★ 只有 1 个 fork；ccarter01011/traxagent-plugin：刷星嫌疑：作者 0 粉、其余仓库最高 0★，244★ 只有 1 个 fork；alphadl/mesh-repair-mcp：刷星嫌疑：160★ 却 0 个 fork。**模型排除项**：①getcheap-dev/get-cheap-claude（334★ 52.2/day）：内容为 Claude API 中转站测评与分组对比，非 AI 智能体技能或开发工具；②getcheap-dev/get-cheap-gpt（319★ 49.9/day）：内容为 GPT/Codex 中转站走势与价格测评，非 AI 智能体技能或开发工具。**轻红旗**（保留）：Sudhendra/pretrain-index：作者其余仓库最高仅7★，但本项目已有333个fork；bizbox-asia/box-adb：新创建组织且仅1粉丝，但已有25个fork；chen9965/shift：作者其余仓库最高仅5★，但本项目已有97个fork；HarukiExplorer/TsubuNova：作者仅2粉丝且其余仓库最高1★，但本项目已有19个fork。🆕 判定＝created_at 距今 14 天内：pretrain-index（1.3 天）、iris（2.3 天）、box-adb（1.1 天）、sculta-rattle（2.0 天）、printer（1.4 天）、TsubuNova（5.7 天）、code2image-master（7.1 天）、tempu（5.2 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-20
 1. Bndrwe/bob — 🆕 为智能体提供轻量级 3D 建模、光照与路径追踪渲染引擎（970★ 728.4/day）
 2. ZhuLinsen/daily_stock_analysis — 整合多源行情与实时新闻，自动生成股票分析看板并定时推送（77628★ 225.7/day）
