@@ -385,7 +385,7 @@
  "zander-zyx/claude-mini-hud": "Based on claude-hud's core features, this lighter tool fits within 7 lines, checks 13 Chinese LLM platforms, and shows proxy users real-time quota use.",
  "zenstory-ai/drama-skills": "Skills for AI short dramas and motion comics: novel-to-script, character views, storyboards, image/video prompts, and final-video review for Claude Code/Codex.",
  "zenstory-ai/novel-to-game": "Agent skills to turn novels into playable games: plans, runnable code, tests for text adventures, strategy sims, interactive films. Claude Code/Codex.",
- "zenstory-ai/oh-story-claudecode": "Agent skill pack for Chinese web novels: hit analysis, outlines/settings, foreshadowing, twists, de-AI, covers; Claude Code/Codex/Antigravity/OpenCode.",
+ "zenstory-ai/oh-story": "Agent skill pack for Chinese web novels: hit analysis, outlines/settings, foreshadowing, twists, de-AI, covers; Claude Code/Codex/Antigravity/OpenCode.",
  "zenstory-ai/video-recap-skills": "AI video narration skill: auto scene cuts, writes narration from visuals, synthesizes voiceovers, exports editable CapCut drafts, no GPU required.",
  "zhaji2333/CkSKILLS": "An SRC vulnerability-hunting Agent skill system based on Claude Code/Codex: system prompts and a knowledge base of 14 specialized security testing skills",
  "zhizhuodemao/frida-mcp": "An MCP tool for frida dynamic debugging, supporting custom frida paths, names, and ports, with automatic frida management.",

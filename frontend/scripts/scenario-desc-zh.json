@@ -5690,7 +5690,7 @@
  "zenoyang-ai/nihaixia-knowledge-graph": "倪海厦中医（人纪）与天纪知识图谱：在线图谱网站、Obsidian 双链笔记、AI 语料包与分章阅读资料",
  "zenstory-ai/drama-skills": "开源 AI 短剧/漫剧创作 skill：剧本、角色资产、分镜、图片/视频提示词、审查，适配 Claude Code、Codex。MIT。",
  "zenstory-ai/novel-to-game": "小说改编游戏agent skills：引用设计文档、目标运行时构建、基于证据的QA；含三个浏览器示例，适用于Claude Code、Codex、Kimi Co…",
- "zenstory-ai/oh-story-claudecode": "Claude Code、Codex、OpenCode 的网文写作 agent skills：扫榜、拆文、写作、去AI味、封面，支持长短篇；13个含文件式连贯性…",
+ "zenstory-ai/oh-story": "Claude Code、Codex、OpenCode 的网文写作 agent skills：扫榜、拆文、写作、去AI味、封面，支持长短篇；13个含文件式连贯性…",
  "zenstory-ai/video-recap-skills": "用 Claude Code skills 把视频做成中文解说成片，可选一键导出可编辑剪映草稿",
  "zeroclaw-labs/zeroclaw-skills": "ZeroClaw 官方 skill 注册库：社区贡献的 AI agent skill、工具和工作流",
  "zertac/TeleClaude": "Windows 上的 Telegram 机器人，用于 Claude CLI，支持远程控制、对话持久化、工作目录管理、文件传输和自动重启服务。",
