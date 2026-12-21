@@ -4926,5 +4926,47 @@
    "rules": 0.84
   },
   "kind": "detector"
+ },
+ {
+  "repo": "TegarTheGreat/SuperMD",
+  "stars": 5,
+  "description": "A universal anti-slop system prompt — composable for any profession.",
+  "scores": {
+   "writing": 0.3,
+   "detector": 0.89,
+   "chinese": 0.03,
+   "code": 0.16,
+   "design": 0.15,
+   "rules": 0.95
+  },
+  "kind": "rules"
+ },
+ {
+  "repo": "Miki000000/deslopfy",
+  "stars": 5,
+  "description": "Deterministic static linter that blocks AI slop and bug-prone Rust the compiler and clippy miss",
+  "scores": {
+   "writing": 0.04,
+   "detector": 0.92,
+   "chinese": 0.02,
+   "code": 0.75,
+   "design": 0.07,
+   "rules": 0.3
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "tisankanj/slop-check",
+  "stars": 5,
+  "description": "Linter for leftovers of AI-generated code in your git diff: swallowed errors, placeholder code, debug logs. CLI, GitHub Action and pre-commit hook.",
+  "scores": {
+   "writing": 0.03,
+   "detector": 0.97,
+   "chinese": 0.02,
+   "code": 0.4,
+   "design": 0.04,
+   "rules": 0.08
+  },
+  "kind": "detector"
  }
 ]

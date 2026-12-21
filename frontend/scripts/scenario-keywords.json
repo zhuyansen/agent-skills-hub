@@ -4280,7 +4280,9 @@
     "aliasunder/vault-cortex",
     "zosmaai/kosha",
     "loredesk/loredesk",
-    "neul-labs/stratafs"
+    "neul-labs/stratafs",
+    "Sudhendra/pretrain-index",
+    "elsefind/dir2mcp"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5644,7 +5646,10 @@
     "taoxee/renxinghua",
     "ycc77cn/aigc-humanizer",
     "Rimagination/easyunslop",
-    "yungSNAT/Laconic"
+    "yungSNAT/Laconic",
+    "TegarTheGreat/SuperMD",
+    "Miki000000/deslopfy",
+    "tisankanj/slop-check"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -5660,7 +5665,8 @@
     "ilien-dev/quiron",
     "zomss/osdi-paper-audit",
     "Dodaios/ste80-humanizer",
-    "styrene-lab/lipstyk"
+    "styrene-lab/lipstyk",
+    "MoyLab/scislop-scan"
    ]
   },
   "related": [
@@ -6220,7 +6226,9 @@
     "spcaeo/growth-ops-kit",
     "berkantshn/marketingskills-tr",
     "freyships/directory-seo-audits",
-    "oyusypenko/creo"
+    "oyusypenko/creo",
+    "frankchiu-dev/proof-first-seo",
+    "jackzhang1314/b2b-seo-onpage"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -8032,7 +8040,9 @@
     "andre5wwwww/scientific-research-ppt",
     "KeyboardMaestro/cinematic-presentation-skill",
     "luohui1/PDDPPT",
-    "brianlee0113/hire-your-mck"
+    "brianlee0113/hire-your-mck",
+    "Rimagination/easyslides",
+    "andyluu98/slidemotion"
    ],
    "featured": [
     "openai/skills",
@@ -10550,7 +10560,12 @@
     "Hostlife22/art-motion",
     "ban-ge/living-poem",
     "hiwise/qm-video-baimo",
-    "jzferrell26/auto-video-agent"
+    "jzferrell26/auto-video-agent",
+    "tayyab-ilyas/trailerkit",
+    "paytonbilodeau/vibe-edit",
+    "yucOx/yuxor-3d-v3",
+    "siyuan-liu31/animeflow",
+    "dropjoin/bebas-render-muse"
    ],
    "sub_skills": [
     {

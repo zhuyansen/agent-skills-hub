@@ -2223,6 +2223,14 @@
   "type": "image/png",
   "bytes": 285659
  },
+ "Miki000000/deslopfy": {
+  "repo": "Miki000000/deslopfy",
+  "url": "https://raw.githubusercontent.com/Miki000000/deslopfy/HEAD/assets/demo.png",
+  "alt": "Plausible AI-written Rust that compiles, passes clippy and its test, and still h",
+  "score": -0.5,
+  "type": "image/png",
+  "bytes": 734779
+ },
  "MiniMax-AI/MiniMax-H3-Image": {
   "repo": "MiniMax-AI/MiniMax-H3-Image",
   "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-H3-Image/HEAD/assets/showcase/tiles/multi-ref-group-a-output.jpg",
@@ -2614,6 +2622,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 470724
+ },
+ "Rimagination/easyslides": {
+  "repo": "Rimagination/easyslides",
+  "url": "https://raw.githubusercontent.com/Rimagination/easyslides/HEAD/assets/readme/previews/native-editable.webp",
+  "alt": "原生路线示例：绿色学术论文汇报，比较两幅原图，文字和版式直接构建为可编辑对象",
+  "score": 1.8,
+  "type": "image/webp",
+  "bytes": 42798
  },
  "RohanRatwani/explainer-video-opus-5.5": {
   "repo": "RohanRatwani/explainer-video-opus-5.5",
@@ -3014,6 +3030,14 @@
   "score": 2.15,
   "type": "image/gif",
   "bytes": 1705519
+ },
+ "TegarTheGreat/SuperMD": {
+  "repo": "TegarTheGreat/SuperMD",
+  "url": "https://raw.githubusercontent.com/TegarTheGreat/SuperMD/HEAD/docs/assets/eval-full.png",
+  "alt": "Per-scenario table: hard slop hits, word counts, blind judge winner, and probe r",
+  "score": 1.25,
+  "type": "image/png",
+  "bytes": 532549
  },
  "Tejashmakwana/motionmaxxing": {
   "repo": "Tejashmakwana/motionmaxxing",
@@ -3726,6 +3750,14 @@
   "score": 2.0,
   "type": "image/jpeg",
   "bytes": 161552
+ },
+ "andyluu98/slidemotion": {
+  "repo": "andyluu98/slidemotion",
+  "url": "https://raw.githubusercontent.com/andyluu98/slidemotion/HEAD/docs/assets/demo-cat-token.gif",
+  "alt": "Kéo cắt câu thành token, dựng bằng SlideMotion",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 272481
  },
  "anhnx000/viet-nhu-nguoi": {
   "repo": "anhnx000/viet-nhu-nguoi",
@@ -5015,6 +5047,14 @@
   "type": "image/png",
   "bytes": 46384
  },
+ "dropjoin/bebas-render-muse": {
+  "repo": "dropjoin/bebas-render-muse",
+  "url": "https://raw.githubusercontent.com/dropjoin/bebas-render-muse/HEAD/banner.png",
+  "alt": "BebasRender Muse",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 50220
+ },
  "droppedoutofcontext/claude-3d-character-skill": {
   "repo": "droppedoutofcontext/claude-3d-character-skill",
   "url": "https://raw.githubusercontent.com/droppedoutofcontext/claude-3d-character-skill/HEAD/docs/demo.gif",
@@ -5142,6 +5182,14 @@
   "score": 1.55,
   "type": "image/webp",
   "bytes": 31502
+ },
+ "elsefind/dir2mcp": {
+  "repo": "elsefind/dir2mcp",
+  "url": "https://raw.githubusercontent.com/elsefind/dir2mcp/HEAD/assets/demo.gif",
+  "alt": "Terminal demo: a folder holds three Markdown notes. dir2mcp up starts the server",
+  "score": 4.7,
+  "type": "image/gif",
+  "bytes": 199694
  },
  "embabel/decker": {
   "repo": "embabel/decker",
@@ -8287,6 +8335,14 @@
   "type": "image/webp",
   "bytes": 1473454
  },
+ "paytonbilodeau/vibe-edit": {
+  "repo": "paytonbilodeau/vibe-edit",
+  "url": "https://raw.githubusercontent.com/paytonbilodeau/vibe-edit/HEAD/assets/readme/studio-hero.png",
+  "alt": "Vibe Edit Studio reviewing a cut: the player, the cut list with play and put bac",
+  "score": -2.7,
+  "type": "image/png",
+  "bytes": 584903
+ },
  "pddamq/ReelFlow": {
   "repo": "pddamq/ReelFlow",
   "url": "https://raw.githubusercontent.com/pddamq/ReelFlow/HEAD/docs/images/preview-douyin-cli.png",
@@ -9039,6 +9095,14 @@
   "type": "image/jpeg",
   "bytes": 1521407
  },
+ "siyuan-liu31/animeflow": {
+  "repo": "siyuan-liu31/animeflow",
+  "url": "https://raw.githubusercontent.com/siyuan-liu31/animeflow/HEAD/docs/showcase/showcase.webp",
+  "alt": "Three silent excerpts from a finished edit, playing side by side",
+  "score": 2.0,
+  "type": "image/webp",
+  "bytes": 491736
+ },
  "skailabinfo/claude-video-harness": {
   "repo": "skailabinfo/claude-video-harness",
   "url": "https://raw.githubusercontent.com/skailabinfo/claude-video-harness/HEAD/demo-frames.png",
@@ -9415,6 +9479,14 @@
   "type": "image/png",
   "bytes": 163366
  },
+ "tayyab-ilyas/trailerkit": {
+  "repo": "tayyab-ilyas/trailerkit",
+  "url": "https://raw.githubusercontent.com/tayyab-ilyas/trailerkit/main/docs/media/styles/classic.gif",
+  "alt": "The classic style",
+  "score": 4.7,
+  "type": "image/gif",
+  "bytes": 1346745
+ },
  "techwithtk/nopurple": {
   "repo": "techwithtk/nopurple",
   "url": "https://raw.githubusercontent.com/techwithtk/nopurple/HEAD/docs/themes.png",
@@ -9526,6 +9598,14 @@
   "score": -3.0,
   "type": "image/png",
   "bytes": 265243
+ },
+ "tisankanj/slop-check": {
+  "repo": "tisankanj/slop-check",
+  "url": "https://raw.githubusercontent.com/tisankanj/slop-check/HEAD/docs/demo.png",
+  "alt": "slop-check output on a 16-line change: 10 findings, slop score 100, Pure slop",
+  "score": 1.65,
+  "type": "image/png",
+  "bytes": 234013
  },
  "tjxj/dsh-wanghong-handwritten-ppt": {
   "repo": "tjxj/dsh-wanghong-handwritten-ppt",
@@ -10270,6 +10350,14 @@
   "score": -2.5,
   "type": "image/png",
   "bytes": 760459
+ },
+ "yucOx/yuxor-3d-v3": {
+  "repo": "yucOx/yuxor-3d-v3",
+  "url": "https://raw.githubusercontent.com/yucOx/yuxor-3d-v3/HEAD/docs/demo/ours/goddard-liftoff.gif",
+  "alt": "The Saturn V lifting off",
+  "score": 2.9,
+  "type": "image/gif",
+  "bytes": 4547378
  },
  "z1fex/3D-Cartoon-Style-Animation-Claude-Skill": {
   "repo": "z1fex/3D-Cartoon-Style-Animation-Claude-Skill",

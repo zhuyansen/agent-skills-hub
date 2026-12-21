@@ -13552,5 +13552,95 @@
    "general": 0.64
   },
   "kind": "general"
+ },
+ {
+  "repo": "tayyab-ilyas/trailerkit",
+  "stars": 29,
+  "description": "Turn a repo into a launch video. An agent skill and MCP server read your code, storyboard it, rebuild your UI as HTML and render it to MP4 with music.",
+  "scores": {
+   "promo": 0.97,
+   "explainer": 0.16,
+   "music": 0.57,
+   "motion": 0.3,
+   "shorts": 0.1,
+   "editing": 0.05,
+   "demo": 0.96,
+   "story": 0.11,
+   "avatar": 0.03,
+   "general": 0.11
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "paytonbilodeau/vibe-edit",
+  "stars": 9,
+  "description": "Free, open-source AI video editor for any AI subscription. Articulation-safe cutting, best-take picker, camera Log color & scopes, pro audio, 125 MCP tools, 34 skills, full CLI & Creative Stack.",
+  "scores": {
+   "promo": 0.39,
+   "explainer": 0.39,
+   "music": 0.09,
+   "motion": 0.1,
+   "shorts": 0.43,
+   "editing": 0.97,
+   "demo": 0.73,
+   "story": 0.06,
+   "avatar": 0.07,
+   "general": 0.48
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "yucOx/yuxor-3d-v3",
+  "stars": 7,
+  "description": "Yuxor 3D v3: Linux-validated cartoon short skills (three.js + Remotion) with Turkish voice notes and an optional Forma prop pipeline; fork of fahniazz/claude-shorts-skills <- mromidev/claude-animated-shorts",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.76,
+   "music": 0.04,
+   "motion": 0.13,
+   "shorts": 0.86,
+   "editing": 0.03,
+   "demo": 0.26,
+   "story": 0.89,
+   "avatar": 0.05,
+   "general": 0.17
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "siyuan-liu31/animeflow",
+  "stars": 7,
+  "description": "Four Codex skills for anime edits, music videos, recaps and news. Plan speed ramps, match action across cuts and check captions with English and Chinese guides.",
+  "scores": {
+   "promo": 0.17,
+   "explainer": 0.4,
+   "music": 0.71,
+   "motion": 0.07,
+   "shorts": 0.25,
+   "editing": 0.91,
+   "demo": 0.25,
+   "story": 0.5,
+   "avatar": 0.05,
+   "general": 0.2
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "dropjoin/bebas-render-muse",
+  "stars": 5,
+  "description": "BebasRender Muse — AI video without region blocks. Agent skill for vertical videos rendered locally.",
+  "scores": {
+   "promo": 0.17,
+   "explainer": 0.87,
+   "music": 0.15,
+   "motion": 0.31,
+   "shorts": 0.94,
+   "editing": 0.06,
+   "demo": 0.21,
+   "story": 0.14,
+   "avatar": 0.27,
+   "general": 0.08
+  },
+  "kind": "shorts"
  }
 ]

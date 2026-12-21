@@ -5836,5 +5836,33 @@
    "personal": 0.11
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "Sudhendra/pretrain-index",
+  "stars": 1184,
+  "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+  "scores": {
+   "llm_wiki": 0.71,
+   "rag_platform": 0.16,
+   "mcp": 0.85,
+   "docs_qa": 0.83,
+   "graph": 0.87,
+   "personal": 0.47
+  },
+  "kind": "graph"
+ },
+ {
+  "repo": "elsefind/dir2mcp",
+  "stars": 5,
+  "description": "Turn any folder into an MCP knowledge server: local-first indexing, hybrid search, answers with span-level citations.",
+  "scores": {
+   "llm_wiki": 0.04,
+   "rag_platform": 0.18,
+   "mcp": 0.93,
+   "docs_qa": 0.76,
+   "graph": 0.06,
+   "personal": 0.18
+  },
+  "kind": "mcp"
  }
 ]

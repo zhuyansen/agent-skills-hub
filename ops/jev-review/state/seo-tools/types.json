@@ -5710,5 +5710,37 @@
    "marketing": 0.79
   },
   "kind": "marketing"
+ },
+ {
+  "repo": "frankchiu-dev/proof-first-seo",
+  "stars": 8,
+  "description": "Proof-First SEO｜白話文商學院的 10 組 SEO Agent Skills、52 項可驗算的 SEO 檢測。有資料就驗證，缺資料就說明，能做的繼續做。支援 Codex、Claude Code 與離線 CSV 練習。",
+  "scores": {
+   "suite": 0.92,
+   "audit": 0.31,
+   "research": 0.45,
+   "data_mcp": 0.06,
+   "geo": 0.19,
+   "content": 0.14,
+   "links": 0.08,
+   "marketing": 0.06
+  },
+  "kind": "suite"
+ },
+ {
+  "repo": "jackzhang1314/b2b-seo-onpage",
+  "stars": 5,
+  "description": "独立可安装的 B2B On-page SEO Skill：行业词库、SERP与竞品研究、Title和正文优化。",
+  "scores": {
+   "suite": 0.3,
+   "audit": 0.09,
+   "research": 0.46,
+   "data_mcp": 0.05,
+   "geo": 0.04,
+   "content": 0.91,
+   "links": 0.02,
+   "marketing": 0.07
+  },
+  "kind": "content"
  }
 ]

@@ -44374,5 +44374,42 @@
   "days": 232,
   "stars_per_day": 0.21551724137931033,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "Sudhendra/pretrain-index",
+  "name": "pretrain-index",
+  "stars": 1184,
+  "description": "Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+  "topics": [
+   "ai-agents",
+   "cloudflare-pages",
+   "foundation-models",
+   "knowledge-base",
+   "llm",
+   "machine-learning",
+   "mcp",
+   "mcp-server",
+   "multimodal",
+   "pretraining"
+  ],
+  "created": "2026-12-19",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 9863,
+  "names_model": false,
+  "on_subject": 0.95,
+  "is_software": 0.74,
+  "shows_result": 0.62,
+  "one_command_start": 0.16,
+  "specific_outcome": 0.49,
+  "complete_docs": 0.08,
+  "novel_angle": 0.81,
+  "shareable_output": 0.61,
+  "quality": 0.3375,
+  "tier": "低",
+  "hit_prior": 0.68,
+  "days": 2,
+  "stars_per_day": 592.0,
+  "verdict": "low_quality"
  }
 ]

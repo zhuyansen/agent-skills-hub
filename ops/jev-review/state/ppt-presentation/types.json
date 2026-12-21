@@ -4576,5 +4576,33 @@
    "general": 0.08
   },
   "kind": "business"
+ },
+ {
+  "repo": "Rimagination/easyslides",
+  "stars": 260,
+  "description": "把论文 PDF 转成可编辑的组会 PPT、文献汇报或答辩幻灯片，保留论文原图和出处。Agent skill to turn a research paper into editable PowerPoint slides (PPTX) with original figures and citations.",
+  "scores": {
+   "image": 0.1,
+   "pptx": 0.95,
+   "html": 0.02,
+   "business": 0.06,
+   "convert": 0.96,
+   "general": 0.08
+  },
+  "kind": "convert"
+ },
+ {
+  "repo": "andyluu98/slidemotion",
+  "stars": 14,
+  "description": "Skill cho Claude Code: gõ chủ đề, AI làm đạo diễn, ra deck HTML có chuyển động GSAP. 86 style, không khung dựng sẵn.",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.02,
+   "html": 0.98,
+   "business": 0.46,
+   "convert": 0.09,
+   "general": 0.17
+  },
+  "kind": "html"
  }
 ]
