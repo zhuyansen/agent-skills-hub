@@ -339,6 +339,34 @@
   "2026-12-13": {
    "count": 0,
    "uniques": 0
+  },
+  "2026-12-14": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-15": {
+   "count": 2,
+   "uniques": 2
+  },
+  "2026-12-16": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-17": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-18": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-19": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-20": {
+   "count": 0,
+   "uniques": 0
   }
  },
  "clones": {
@@ -681,6 +709,34 @@
   "2026-12-13": {
    "count": 20,
    "uniques": 13
+  },
+  "2026-12-14": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-15": {
+   "count": 9,
+   "uniques": 7
+  },
+  "2026-12-16": {
+   "count": 34,
+   "uniques": 17
+  },
+  "2026-12-17": {
+   "count": 16,
+   "uniques": 13
+  },
+  "2026-12-18": {
+   "count": 16,
+   "uniques": 13
+  },
+  "2026-12-19": {
+   "count": 12,
+   "uniques": 9
+  },
+  "2026-12-20": {
+   "count": 24,
+   "uniques": 15
   }
  },
  "referrers": {
@@ -783,6 +839,18 @@
     "referrer": "github.com",
     "count": 2,
     "uniques": 2
+   }
+  ],
+  "2026-12-21": [
+   {
+    "referrer": "Google",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 1,
+    "uniques": 1
    }
   ]
  },
@@ -918,6 +986,13 @@
     "path": "/zhuyansen/awesome-claude-code-hooks/blob/main/README.zh-CN.md",
     "count": 1,
     "uniques": 1
+   }
+  ],
+  "2026-12-21": [
+   {
+    "path": "/zhuyansen/awesome-claude-code-hooks",
+    "count": 9,
+    "uniques": 9
    }
   ]
  }

@@ -283,6 +283,34 @@
   "2026-12-13": {
    "count": 72,
    "uniques": 46
+  },
+  "2026-12-14": {
+   "count": 71,
+   "uniques": 55
+  },
+  "2026-12-15": {
+   "count": 97,
+   "uniques": 66
+  },
+  "2026-12-16": {
+   "count": 62,
+   "uniques": 48
+  },
+  "2026-12-17": {
+   "count": 84,
+   "uniques": 53
+  },
+  "2026-12-18": {
+   "count": 34,
+   "uniques": 28
+  },
+  "2026-12-19": {
+   "count": 50,
+   "uniques": 36
+  },
+  "2026-12-20": {
+   "count": 85,
+   "uniques": 53
   }
  },
  "clones": {
@@ -569,6 +597,34 @@
   "2026-12-13": {
    "count": 67,
    "uniques": 60
+  },
+  "2026-12-14": {
+   "count": 33,
+   "uniques": 27
+  },
+  "2026-12-15": {
+   "count": 58,
+   "uniques": 40
+  },
+  "2026-12-16": {
+   "count": 52,
+   "uniques": 36
+  },
+  "2026-12-17": {
+   "count": 45,
+   "uniques": 29
+  },
+  "2026-12-18": {
+   "count": 34,
+   "uniques": 30
+  },
+  "2026-12-19": {
+   "count": 43,
+   "uniques": 36
+  },
+  "2026-12-20": {
+   "count": 48,
+   "uniques": 33
   }
  },
  "referrers": {
@@ -982,6 +1038,58 @@
    {
     "referrer": "perplexity.ai",
     "count": 3,
+    "uniques": 2
+   }
+  ],
+  "2026-12-21": [
+   {
+    "referrer": "Google",
+    "count": 295,
+    "uniques": 233
+   },
+   {
+    "referrer": "github.com",
+    "count": 65,
+    "uniques": 53
+   },
+   {
+    "referrer": "t.co",
+    "count": 34,
+    "uniques": 29
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 16,
+    "uniques": 14
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 10,
+    "uniques": 8
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 9,
+    "uniques": 4
+   },
+   {
+    "referrer": "Bing",
+    "count": 5,
+    "uniques": 5
+   },
+   {
+    "referrer": "DuckDuckGo",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "referrer": "yandex.ru",
+    "count": 3,
+    "uniques": 1
+   },
+   {
+    "referrer": "Baidu",
+    "count": 2,
     "uniques": 2
    }
   ]
@@ -1446,6 +1554,58 @@
    },
    {
     "path": "/zhuyansen/awesome-ai-reverse-engineering/blob/main/assets/previews/NOTICE.md",
+    "count": 3,
+    "uniques": 3
+   }
+  ],
+  "2026-12-21": [
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering",
+    "count": 653,
+    "uniques": 502
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/blob/main/README.zh-CN.md",
+    "count": 143,
+    "uniques": 101
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/tree/main",
+    "count": 13,
+    "uniques": 13
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/blob/main/README.md",
+    "count": 12,
+    "uniques": 9
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/tree/main/assets/previews",
+    "count": 11,
+    "uniques": 11
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/tree/main/data",
+    "count": 11,
+    "uniques": 11
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/blob/main/data/skills.json",
+    "count": 8,
+    "uniques": 7
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/blob/main/assets/previews/NOTICE.md",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/issues",
+    "count": 4,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-ai-reverse-engineering/tree/main/assets",
     "count": 3,
     "uniques": 3
    }

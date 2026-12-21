@@ -339,6 +339,34 @@
   "2026-12-13": {
    "count": 147,
    "uniques": 88
+  },
+  "2026-12-14": {
+   "count": 112,
+   "uniques": 85
+  },
+  "2026-12-15": {
+   "count": 145,
+   "uniques": 114
+  },
+  "2026-12-16": {
+   "count": 148,
+   "uniques": 105
+  },
+  "2026-12-17": {
+   "count": 184,
+   "uniques": 117
+  },
+  "2026-12-18": {
+   "count": 205,
+   "uniques": 137
+  },
+  "2026-12-19": {
+   "count": 143,
+   "uniques": 97
+  },
+  "2026-12-20": {
+   "count": 140,
+   "uniques": 98
   }
  },
  "clones": {
@@ -681,6 +709,34 @@
   "2026-12-13": {
    "count": 44,
    "uniques": 36
+  },
+  "2026-12-14": {
+   "count": 54,
+   "uniques": 50
+  },
+  "2026-12-15": {
+   "count": 91,
+   "uniques": 70
+  },
+  "2026-12-16": {
+   "count": 83,
+   "uniques": 58
+  },
+  "2026-12-17": {
+   "count": 71,
+   "uniques": 62
+  },
+  "2026-12-18": {
+   "count": 68,
+   "uniques": 54
+  },
+  "2026-12-19": {
+   "count": 59,
+   "uniques": 49
+  },
+  "2026-12-20": {
+   "count": 48,
+   "uniques": 35
   }
  },
  "referrers": {
@@ -1022,6 +1078,58 @@
    },
    {
     "referrer": "l.meta.ai",
+    "count": 2,
+    "uniques": 2
+   }
+  ],
+  "2026-12-21": [
+   {
+    "referrer": "Google",
+    "count": 1262,
+    "uniques": 1028
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 90,
+    "uniques": 68
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 41,
+    "uniques": 36
+   },
+   {
+    "referrer": "github.com",
+    "count": 28,
+    "uniques": 25
+   },
+   {
+    "referrer": "Bing",
+    "count": 10,
+    "uniques": 5
+   },
+   {
+    "referrer": "storage.googleapis.com",
+    "count": 8,
+    "uniques": 1
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 6,
+    "uniques": 6
+   },
+   {
+    "referrer": "ecosia.org",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "referrer": "l.meta.ai",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "referrer": "claude.ai",
     "count": 2,
     "uniques": 2
    }
@@ -1419,6 +1527,58 @@
     "path": "/zhuyansen/awesome-claude-design-skills/tree/main/.github",
     "count": 8,
     "uniques": 8
+   }
+  ],
+  "2026-12-21": [
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills",
+    "count": 1848,
+    "uniques": 1320
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/README.zh-CN.md",
+    "count": 45,
+    "uniques": 31
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/assets/previews",
+    "count": 33,
+    "uniques": 21
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main",
+    "count": 26,
+    "uniques": 17
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/README.md",
+    "count": 25,
+    "uniques": 19
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/data",
+    "count": 23,
+    "uniques": 22
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/.github/ISSUE_TEMPLATE",
+    "count": 15,
+    "uniques": 12
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/data/skills.json",
+    "count": 10,
+    "uniques": 10
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/.github",
+    "count": 7,
+    "uniques": 7
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/assets",
+    "count": 6,
+    "uniques": 5
    }
   ]
  }

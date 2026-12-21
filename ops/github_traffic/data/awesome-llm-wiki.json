@@ -339,6 +339,34 @@
   "2026-12-13": {
    "count": 2,
    "uniques": 1
+  },
+  "2026-12-14": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-15": {
+   "count": 4,
+   "uniques": 2
+  },
+  "2026-12-16": {
+   "count": 10,
+   "uniques": 6
+  },
+  "2026-12-17": {
+   "count": 6,
+   "uniques": 6
+  },
+  "2026-12-18": {
+   "count": 3,
+   "uniques": 3
+  },
+  "2026-12-19": {
+   "count": 3,
+   "uniques": 3
+  },
+  "2026-12-20": {
+   "count": 2,
+   "uniques": 1
   }
  },
  "clones": {
@@ -681,6 +709,34 @@
   "2026-12-13": {
    "count": 12,
    "uniques": 9
+  },
+  "2026-12-14": {
+   "count": 4,
+   "uniques": 4
+  },
+  "2026-12-15": {
+   "count": 21,
+   "uniques": 13
+  },
+  "2026-12-16": {
+   "count": 35,
+   "uniques": 18
+  },
+  "2026-12-17": {
+   "count": 20,
+   "uniques": 15
+  },
+  "2026-12-18": {
+   "count": 16,
+   "uniques": 13
+  },
+  "2026-12-19": {
+   "count": 13,
+   "uniques": 10
+  },
+  "2026-12-20": {
+   "count": 15,
+   "uniques": 12
   }
  },
  "referrers": {
@@ -791,6 +847,33 @@
    },
    {
     "referrer": "agentskillshub.top",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-21": [
+   {
+    "referrer": "Google",
+    "count": 24,
+    "uniques": 21
+   },
+   {
+    "referrer": "Bing",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "github.com",
     "count": 1,
     "uniques": 1
    }
@@ -936,6 +1019,33 @@
    {
     "path": "/zhuyansen/awesome-llm-wiki/blob/main/README.zh-CN.md",
     "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-llm-wiki/blob/main/data/skills.json",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-llm-wiki/tree/main/data",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-21": [
+   {
+    "path": "/zhuyansen/awesome-llm-wiki",
+    "count": 53,
+    "uniques": 38
+   },
+   {
+    "path": "/zhuyansen/awesome-llm-wiki/blob/main/README.zh-CN.md",
+    "count": 6,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-llm-wiki/blob/main/README.md",
+    "count": 1,
     "uniques": 1
    },
    {

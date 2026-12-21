@@ -335,6 +335,34 @@
   "2026-12-13": {
    "count": 0,
    "uniques": 0
+  },
+  "2026-12-14": {
+   "count": 4,
+   "uniques": 3
+  },
+  "2026-12-15": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-16": {
+   "count": 2,
+   "uniques": 1
+  },
+  "2026-12-17": {
+   "count": 2,
+   "uniques": 2
+  },
+  "2026-12-18": {
+   "count": 1,
+   "uniques": 1
+  },
+  "2026-12-19": {
+   "count": 0,
+   "uniques": 0
+  },
+  "2026-12-20": {
+   "count": 3,
+   "uniques": 2
   }
  },
  "clones": {
@@ -673,6 +701,34 @@
   "2026-12-13": {
    "count": 12,
    "uniques": 10
+  },
+  "2026-12-14": {
+   "count": 20,
+   "uniques": 11
+  },
+  "2026-12-15": {
+   "count": 15,
+   "uniques": 12
+  },
+  "2026-12-16": {
+   "count": 36,
+   "uniques": 18
+  },
+  "2026-12-17": {
+   "count": 25,
+   "uniques": 17
+  },
+  "2026-12-18": {
+   "count": 18,
+   "uniques": 14
+  },
+  "2026-12-19": {
+   "count": 14,
+   "uniques": 11
+  },
+  "2026-12-20": {
+   "count": 21,
+   "uniques": 13
   }
  },
  "referrers": {
@@ -893,6 +949,28 @@
    },
    {
     "referrer": "yandex.ru",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-21": [
+   {
+    "referrer": "github.com",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 3,
+    "uniques": 2
+   },
+   {
+    "referrer": "Bing",
     "count": 2,
     "uniques": 1
    },
@@ -1187,6 +1265,28 @@
    },
    {
     "path": "/zhuyansen/awesome-obsidian-ai-skills/tree/main/data",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-21": [
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills",
+    "count": 19,
+    "uniques": 18
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/blob/main/README.zh-CN.md",
+    "count": 6,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/blob/22a65db8f5a1393a647cee4db44d9593b8421f2d/data/skills.json",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-obsidian-ai-skills/blob/main/LICENSE",
     "count": 1,
     "uniques": 1
    }

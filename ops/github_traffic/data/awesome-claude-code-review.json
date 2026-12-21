@@ -279,6 +279,34 @@
   "2026-12-13": {
    "count": 21,
    "uniques": 10
+  },
+  "2026-12-14": {
+   "count": 20,
+   "uniques": 13
+  },
+  "2026-12-15": {
+   "count": 10,
+   "uniques": 7
+  },
+  "2026-12-16": {
+   "count": 9,
+   "uniques": 7
+  },
+  "2026-12-17": {
+   "count": 4,
+   "uniques": 3
+  },
+  "2026-12-18": {
+   "count": 9,
+   "uniques": 9
+  },
+  "2026-12-19": {
+   "count": 3,
+   "uniques": 3
+  },
+  "2026-12-20": {
+   "count": 12,
+   "uniques": 9
   }
  },
  "clones": {
@@ -561,6 +589,34 @@
   "2026-12-13": {
    "count": 11,
    "uniques": 9
+  },
+  "2026-12-14": {
+   "count": 16,
+   "uniques": 9
+  },
+  "2026-12-15": {
+   "count": 14,
+   "uniques": 11
+  },
+  "2026-12-16": {
+   "count": 26,
+   "uniques": 15
+  },
+  "2026-12-17": {
+   "count": 20,
+   "uniques": 12
+  },
+  "2026-12-18": {
+   "count": 97,
+   "uniques": 23
+  },
+  "2026-12-19": {
+   "count": 19,
+   "uniques": 14
+  },
+  "2026-12-20": {
+   "count": 24,
+   "uniques": 17
   }
  },
  "referrers": {
@@ -773,6 +829,28 @@
    },
    {
     "referrer": "search.brave.com",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-21": [
+   {
+    "referrer": "Google",
+    "count": 104,
+    "uniques": 76
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "referrer": "claude.ai",
     "count": 1,
     "uniques": 1
    }
@@ -1013,6 +1091,53 @@
    },
    {
     "path": "/zhuyansen/awesome-claude-code-review/blob/main/data/skills.json",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-21": [
+   {
+    "path": "/zhuyansen/awesome-claude-code-review",
+    "count": 137,
+    "uniques": 94
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/blob/main/README.zh-CN.md",
+    "count": 19,
+    "uniques": 13
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/blob/main/data/skills.json",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/tree/main",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/tree/main/data",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/commit/10501b3f99575e8c6dbe88baaf6c9b5135685f90",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/blob/main/README.md",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/blob/main/assets/previews/truskovskiyk__pr-reviewer.jpg",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/tree/main/assets/previews",
     "count": 1,
     "uniques": 1
    }

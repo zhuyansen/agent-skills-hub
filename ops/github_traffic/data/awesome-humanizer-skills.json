@@ -335,6 +335,34 @@
   "2026-12-13": {
    "count": 44,
    "uniques": 31
+  },
+  "2026-12-14": {
+   "count": 60,
+   "uniques": 35
+  },
+  "2026-12-15": {
+   "count": 56,
+   "uniques": 45
+  },
+  "2026-12-16": {
+   "count": 64,
+   "uniques": 32
+  },
+  "2026-12-17": {
+   "count": 30,
+   "uniques": 21
+  },
+  "2026-12-18": {
+   "count": 19,
+   "uniques": 12
+  },
+  "2026-12-19": {
+   "count": 23,
+   "uniques": 15
+  },
+  "2026-12-20": {
+   "count": 23,
+   "uniques": 17
   }
  },
  "clones": {
@@ -673,6 +701,34 @@
   "2026-12-13": {
    "count": 28,
    "uniques": 24
+  },
+  "2026-12-14": {
+   "count": 13,
+   "uniques": 13
+  },
+  "2026-12-15": {
+   "count": 28,
+   "uniques": 24
+  },
+  "2026-12-16": {
+   "count": 45,
+   "uniques": 29
+  },
+  "2026-12-17": {
+   "count": 45,
+   "uniques": 32
+  },
+  "2026-12-18": {
+   "count": 22,
+   "uniques": 18
+  },
+  "2026-12-19": {
+   "count": 24,
+   "uniques": 20
+  },
+  "2026-12-20": {
+   "count": 24,
+   "uniques": 19
   }
  },
  "referrers": {
@@ -1020,6 +1076,58 @@
     "referrer": "DuckDuckGo",
     "count": 3,
     "uniques": 2
+   },
+   {
+    "referrer": "l.meta.ai",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "yandex.ru",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-21": [
+   {
+    "referrer": "Google",
+    "count": 230,
+    "uniques": 196
+   },
+   {
+    "referrer": "github.com",
+    "count": 26,
+    "uniques": 20
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 16,
+    "uniques": 10
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 13,
+    "uniques": 12
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 7,
+    "uniques": 6
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 4,
+    "uniques": 3
+   },
+   {
+    "referrer": "Bing",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "referrer": "DuckDuckGo",
+    "count": 1,
+    "uniques": 1
    },
    {
     "referrer": "l.meta.ai",
@@ -1469,6 +1577,58 @@
     "path": "/zhuyansen/awesome-humanizer-skills/activity",
     "count": 1,
     "uniques": 1
+   }
+  ],
+  "2026-12-21": [
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills",
+    "count": 410,
+    "uniques": 314
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/blob/main/README.zh-CN.md",
+    "count": 50,
+    "uniques": 38
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main/data",
+    "count": 10,
+    "uniques": 9
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main/assets/previews",
+    "count": 8,
+    "uniques": 7
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main",
+    "count": 6,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/tree/main/.github/ISSUE_TEMPLATE",
+    "count": 5,
+    "uniques": 5
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/blob/main/data/skills.json",
+    "count": 4,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/issues",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/blob/597355d9588cefc4c01c3efea881e8a5ca60bb71/README.zh-CN.md",
+    "count": 3,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-humanizer-skills/commits",
+    "count": 2,
+    "uniques": 2
    }
   ]
  }
