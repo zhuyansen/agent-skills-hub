@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-22
+1. 10291124jcjc-dotcom/ai-anime-series — 输入一句话生成固定角色设定、分镜图并驱动即梦动画制作（619★ 11.3/day）
+2. tisfeng/Easydict — 提供 macOS 划词与离线 OCR 翻译，接入 Codex 等多种大模型服务（15698★ 10.5/day）
+3. Rimagination/scansci-pdf — 批量检索下载学术论文 PDF 并导出引用，适配 MCP 与智能体技能（1324★ 5.7/day）
+4. Arcadia-1/virtuoso-bridge-lite — 连接智能体与 Cadence Virtuoso 及 Spectre，实现本地或远程自动化仿真（1288★ 4.9/day）
+5. FeijiangHan/PaperForge — 辅助智能体精读科研论文，系统重构作者推导逻辑并提出质疑（932★ 4.9/day）
+6. mintdotgg/mint-playground — 结合 Mint MCP 与九千余免费 3D 模型快速构建可交互的网页 3D 游戏（487★ 3.0/day）
+7. alpkeskin/mosint — 聚合并溯源十四路邮箱泄露情报，通过 MCP 为安全智能体提供证据图谱（6128★ 2.7/day）
+8. Rimagination/instsci — 支持通过开放获取与机构授权下载学术论文，提供 MCP 与 CLI 工具（437★ 1.9/day）
+9. linsumaxwl/5.0-Ai-Engineering-Toolkit — 提供模型训练流水线与大模型优化工具，快速构建可扩展的 AI 系统（476★ 1.7/day）
+10. henrydaum/second-brain — 构建微内核插件化智能体系统，在确保安全下动态扩展技能（704★ 1.5/day）
+🎯 今日趋势：入选项目集中将**科研检索、芯片仿真与安全情报**等垂直专业工作流封装为可直接调用的 **MCP 服务与智能体技能**，加速告别泛用对话转向生产力工具化。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 174 个日期段，比对 1,716 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 144 条、去重后 143 条，过了硬规则的不足 20 个，放宽到 72h（去重后共 146 条）。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 17 个。**代码硬规则剔除**：ScottyTakahashi42/remix-react-router-kit：名字或描述像破解 / 激活 / 外挂类诱饵；128 个 security_grade 为 unknown。**模型排除项**：①getcheap-dev/get-cheap-claude（334★ 44.9/day）：内容为 API 中转站测评引流而非智能体技能，且该组织仅 11 粉丝却在 7.4 天内有 3 个仓库暴涨至近 900★（live_stars 894），刷星嫌疑明显。；②getcheap-dev/get-cheap-gpt（319★ 42.9/day）：内容为 API 中转站价格对比而非技能工具，同属 11 粉丝组织在 7.4 天暴涨至 882★ 且 open_issues 为 0，存在刷星嫌疑。；③jidouqie/goldcage（369★ 41.4/day）：主打全部流量走代理、每台身份随机与一机多开，属于规避平台风控的隔离多开工具，按规则不予推荐。；④ZhFahim/anchor（1917★ 5.0/day）：描述为纯离线笔记应用且未提及 AI 或智能体，同时作者仅 19 粉丝、其余仓库均仅 1★，该仓库却达 1918★，存在刷星与不相关问题。；⑤EpicenterHQ/epicenter（4859★ 3.5/day）：描述仅称用 TypeScript 在本地构建个人应用，未体现与 AI 智能体或 MCP 的关联，且组织仅 2 个公开仓库（另一库仅 3★）。；⑥NexusFox88/iso-topology（316★ 1.6/day）：虽然描述提及支持 MCP，但 319★ 仅对应 3 fork，且作者仅 8 粉丝、其余仓库最高 23★，星与 fork 比例异常。。**轻红旗**（保留）：henrydaum/second-brain：作者仅 28 粉丝且其余仓库最高 31★，但有 91 fork 且建库超一年。🆕 判定＝created_at 距今 14 天内：无。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-21
 1. Sudhendra/pretrain-index — 🆕 通过 Markdown 知识库与 MCP 接口快速检索大模型预训练前沿数据（231★ 171.7/day）
 2. JLSteenwyk/iris — 🆕 让 Claude Code 与 Codex 直接绘制科研图表与信息图（178★ 78.4/day）
