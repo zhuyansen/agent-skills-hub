@@ -4352,5 +4352,61 @@
    "mcp": 0.66
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "EvoLinkAI/Awesome-Nano-Banana-3-use-cases-and-prompts-library",
+  "stars": 487,
+  "description": "🍌 1,696 Nano Banana 3 use cases and 305 original prompts for Live2D, web design, games, 3D textures, comics and 360° panoramas, each linked to the original post. Includes 5 Nano Banana 3 agent skills and Nano Banana 3 API access through EvoLink",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.49,
+   "open_models": 0.06,
+   "editing": 0.14,
+   "design": 0.35,
+   "mcp": 0.13
+  },
+  "kind": "nano_banana"
+ },
+ {
+  "repo": "imagine-art/skills",
+  "stars": 14,
+  "description": "Claude Code, Claude, Codex and Cursor plugin + skills for AI image, video, voiceover and SFX generation via the ImagineArt MCP.",
+  "scores": {
+   "gpt_image": 0.03,
+   "nano_banana": 0.1,
+   "open_models": 0.09,
+   "editing": 0.09,
+   "design": 0.46,
+   "mcp": 0.49
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "whiteboxlab/whitebox-live2d",
+  "stars": 10,
+  "description": "一张图做成全场景 Live2D 皮套与真 Cubism 5 模型（开源 Agent Skill）/ Turn one illustration into full-scene WebGL2 Live2D & Cubism 5 moc3 with Nano Banana 3",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.87,
+   "open_models": 0.07,
+   "editing": 0.1,
+   "design": 0.05,
+   "mcp": 0.29
+  },
+  "kind": "nano_banana"
+ },
+ {
+  "repo": "FernandoGomes83/claude-imagegen",
+  "stars": 5,
+  "description": "Image generation for Claude Code. Borrows the Codex CLI's built-in image_gen tool — runs on your existing ChatGPT plan, no API key, no per-image billing.",
+  "scores": {
+   "gpt_image": 0.76,
+   "nano_banana": 0.02,
+   "open_models": 0.05,
+   "editing": 0.11,
+   "design": 0.53,
+   "mcp": 0.17
+  },
+  "kind": "gpt_image"
  }
 ]

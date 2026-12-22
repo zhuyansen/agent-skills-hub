@@ -1183,6 +1183,14 @@
   "type": "image/png",
   "bytes": 85710
  },
+ "EvoLinkAI/Awesome-Nano-Banana-3-use-cases-and-prompts-library": {
+  "repo": "EvoLinkAI/Awesome-Nano-Banana-3-use-cases-and-prompts-library",
+  "url": "https://raw.githubusercontent.com/EvoLinkAI/Awesome-Nano-Banana-3-use-cases-and-prompts-library/HEAD/assets/promo/nb3-overall.gif",
+  "alt": "Nano Banana 3 use case library video",
+  "score": 2.3,
+  "type": "image/gif",
+  "bytes": 3354477
+ },
  "F-DK/humanizer-de": {
   "repo": "F-DK/humanizer-de",
   "url": "https://raw.githubusercontent.com/F-DK/humanizer-de/HEAD/assets/humanizer-de-hero.png",
@@ -1254,6 +1262,14 @@
   "score": -0.5,
   "type": "image/jpeg",
   "bytes": 119977
+ },
+ "FernandoGomes83/claude-imagegen": {
+  "repo": "FernandoGomes83/claude-imagegen",
+  "url": "https://raw.githubusercontent.com/FernandoGomes83/claude-imagegen/HEAD/examples/fox.jpg",
+  "alt": "",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 72372
  },
  "Finderchangchang/promo-video-skill": {
   "repo": "Finderchangchang/promo-video-skill",
@@ -1967,6 +1983,14 @@
   "type": "image/png",
   "bytes": 101959
  },
+ "LY2260879/routegraph-skill": {
+  "repo": "LY2260879/routegraph-skill",
+  "url": "https://raw.githubusercontent.com/LY2260879/routegraph-skill/HEAD/assets/examples/photonion_exterior/preview.png",
+  "alt": "Editable Photonion instrument exterior",
+  "score": 1.65,
+  "type": "image/png",
+  "bytes": 58018
+ },
  "LameGz/MemoPPT": {
   "repo": "LameGz/MemoPPT",
   "url": "https://raw.githubusercontent.com/LameGz/MemoPPT/HEAD/docs/assets/transfer_03_output.png",
@@ -2062,6 +2086,14 @@
   "score": -2.5,
   "type": "image/jpeg",
   "bytes": 346160
+ },
+ "Lother13501350/throughline": {
+  "repo": "Lother13501350/throughline",
+  "url": "https://raw.githubusercontent.com/Lother13501350/throughline/HEAD/docs/film.webp",
+  "alt": "A kettle in a frame changes price and shape, two people drink from cups that tak",
+  "score": 1.9,
+  "type": "image/webp",
+  "bytes": 1714338
  },
  "LuCheremisina/marketing-skills": {
   "repo": "LuCheremisina/marketing-skills",
@@ -2439,6 +2471,14 @@
   "type": "image/gif",
   "bytes": 60167
  },
+ "Open-Source-Legal/OpenContracts": {
+  "repo": "Open-Source-Legal/OpenContracts",
+  "url": "https://raw.githubusercontent.com/Open-Source-Legal/OpenContracts/HEAD/docs/assets/images/gifs/demo-2-explore-and-ask.gif",
+  "alt": "Explore the citation graph — inline citations, the references panel, and grounde",
+  "score": 4.55,
+  "type": "image/gif",
+  "bytes": 9762418
+ },
  "OrenFang/orencut": {
   "repo": "OrenFang/orencut",
   "url": "https://raw.githubusercontent.com/OrenFang/orencut/HEAD/docs/orencut-showcase.gif",
@@ -2742,6 +2782,14 @@
   "score": -2.65,
   "type": "image/png",
   "bytes": 40788
+ },
+ "SandeshYaar/antigravity-animated-shorts": {
+  "repo": "SandeshYaar/antigravity-animated-shorts",
+  "url": "https://raw.githubusercontent.com/SandeshYaar/antigravity-animated-shorts/HEAD/docs/demo/bridge-preview.gif",
+  "alt": "Preview of The Bridge That Fell for a Song 60s short (click to watch with sound)",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 8959151
  },
  "SandroHub013/awwwards-skill": {
   "repo": "SandroHub013/awwwards-skill",
@@ -3535,6 +3583,14 @@
   "type": "image/png",
   "bytes": 130905
  },
+ "ahmadaryanto/tourisment-promotion-template": {
+  "repo": "ahmadaryanto/tourisment-promotion-template",
+  "url": "https://raw.githubusercontent.com/ahmadaryanto/tourisment-promotion-template/HEAD/references/dusk.gif",
+  "alt": "Animated sunset and moonrise excerpt",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 1865114
+ },
  "ahmdd4vd/MotionCraft": {
   "repo": "ahmdd4vd/MotionCraft",
   "url": "https://raw.githubusercontent.com/ahmdd4vd/MotionCraft/HEAD/media/pi-v2-loop.gif",
@@ -3743,6 +3799,14 @@
   "type": "image/png",
   "bytes": 1102535
  },
+ "andyhuo520/puffle-brand-cut": {
+  "repo": "andyhuo520/puffle-brand-cut",
+  "url": "https://raw.githubusercontent.com/andyhuo520/puffle-brand-cut/HEAD/docs/showcase.webp",
+  "alt": "六支品牌片的动态预览，点击打开有声放映页",
+  "score": 2.0,
+  "type": "image/webp",
+  "bytes": 533058
+ },
  "andyluu98/slidefly": {
   "repo": "andyluu98/slidefly",
   "url": "https://raw.githubusercontent.com/andyluu98/slidefly/HEAD/docs/gallery.jpg",
@@ -3950,6 +4014,14 @@
   "score": 2.0,
   "type": "image/jpeg",
   "bytes": 201429
+ },
+ "authrain-cloud-abdullahformuli/claude-blender-skills": {
+  "repo": "authrain-cloud-abdullahformuli/claude-blender-skills",
+  "url": "https://raw.githubusercontent.com/authrain-cloud-abdullahformuli/claude-blender-skills/HEAD/docs/img/thumbnail.jpg",
+  "alt": "Clay vs final render of the night FPV drone shot",
+  "score": 1.8,
+  "type": "image/jpeg",
+  "bytes": 119610
  },
  "autoip/dreamfab": {
   "repo": "autoip/dreamfab",
@@ -5367,6 +5439,14 @@
   "type": "image/gif",
   "bytes": 8869831
  },
+ "fahniazz/shorts-studio-skills": {
+  "repo": "fahniazz/shorts-studio-skills",
+  "url": "https://raw.githubusercontent.com/fahniazz/shorts-studio-skills/HEAD/docs/demo/cut-the-rope.gif",
+  "alt": "Cut the Rope",
+  "score": 2.85,
+  "type": "image/gif",
+  "bytes": 2401649
+ },
  "famfamfam/code-cartoon": {
   "repo": "famfamfam/code-cartoon",
   "url": "https://raw.githubusercontent.com/famfamfam/code-cartoon/HEAD/docs/media/lubok-sun-ship.webp",
@@ -6366,6 +6446,14 @@
   "score": 4.9,
   "type": "image/gif",
   "bytes": 405174
+ },
+ "imagine-art/skills": {
+  "repo": "imagine-art/skills",
+  "url": "https://raw.githubusercontent.com/imagine-art/skills/HEAD/assets/demo.gif",
+  "alt": "A pixel-art knight runs through a forest, jumps, swings his sword and collects c",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 4453876
  },
  "imbue-ai/vet": {
   "repo": "imbue-ai/vet",
@@ -7998,6 +8086,14 @@
   "score": 0.0,
   "type": "image/png",
   "bytes": 1396691
+ },
+ "nikhilbhima/ai-video-editor": {
+  "repo": "nikhilbhima/ai-video-editor",
+  "url": "https://raw.githubusercontent.com/nikhilbhima/ai-video-editor/HEAD/media/reel.webp",
+  "alt": "Moments from films made with this workflow: a product launch, a UI story, a hype",
+  "score": -0.5,
+  "type": "image/webp",
+  "bytes": 4564818
  },
  "ningzimu/codex-ppt-skill": {
   "repo": "ningzimu/codex-ppt-skill",
@@ -9998,6 +10094,14 @@
   "score": -0.25,
   "type": "image/png",
   "bytes": 201130
+ },
+ "whiteboxlab/whitebox-live2d": {
+  "repo": "whiteboxlab/whitebox-live2d",
+  "url": "https://raw.githubusercontent.com/whiteboxlab/whitebox-live2d/HEAD/assets/lumi-character-sheet.png",
+  "alt": "Lumi 角色设定表",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 4570404
  },
  "whiteg2030-alt/BWC-XIXI-PPT-HTML": {
   "repo": "whiteg2030-alt/BWC-XIXI-PPT-HTML",

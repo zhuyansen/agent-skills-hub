@@ -2768,7 +2768,11 @@
     "YuChenLiao/dsh-comfyui-workbench",
     "ZSeven-W/craft-flow",
     "cayden970207/nb3-pixel-scene-craft",
-    "x0doit/claude-codex-mcp"
+    "x0doit/claude-codex-mcp",
+    "EvoLinkAI/Awesome-Nano-Banana-3-use-cases-and-prompts-library",
+    "imagine-art/skills",
+    "whiteboxlab/whitebox-live2d",
+    "FernandoGomes83/claude-imagegen"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2995,7 +2999,8 @@
     "SaiSubhashYeniganti/got-intro-for-your-city",
     "Bndrwe/bob",
     "ShuaixinHuang/sculta-rattle",
-    "Lynays/tressform"
+    "Lynays/tressform",
+    "fahniazz/shorts-studio-skills"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4282,7 +4287,9 @@
     "loredesk/loredesk",
     "neul-labs/stratafs",
     "Sudhendra/pretrain-index",
-    "elsefind/dir2mcp"
+    "elsefind/dir2mcp",
+    "Open-Source-Legal/OpenContracts",
+    "GenesysBrainLLD/brain_core"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -7779,7 +7786,8 @@
     "thePlannerIvan/planners-ppt-hell",
     "LiGonghao3/jnu-academic-ppt-skill",
     "John-20260101/zgs-ppt",
-    "chenxupeng1990-eng/qifei-proposal-skill"
+    "chenxupeng1990-eng/qifei-proposal-skill",
+    "LY2260789/routegraph-skill"
    ],
    "admit_reviewed": [
     "2slides/mcp-2slides",
@@ -8042,7 +8050,8 @@
     "luohui1/PDDPPT",
     "brianlee0113/hire-your-mck",
     "Rimagination/easyslides",
-    "andyluu98/slidemotion"
+    "andyluu98/slidemotion",
+    "LY2260879/routegraph-skill"
    ],
    "featured": [
     "openai/skills",
@@ -10565,7 +10574,16 @@
     "paytonbilodeau/vibe-edit",
     "yucOx/yuxor-3d-v3",
     "siyuan-liu31/animeflow",
-    "dropjoin/bebas-render-muse"
+    "dropjoin/bebas-render-muse",
+    "fahniazz/shorts-studio-skills",
+    "SandeshYaar/antigravity-animated-shorts",
+    "Romeoonchain/recut",
+    "Lother13501350/throughline",
+    "NajmiHamdi/mesin-viral",
+    "ahmadaryanto/tourisment-promotion-template",
+    "nikhilbhima/ai-video-editor",
+    "authrain-cloud-abdullahformuli/claude-blender-skills",
+    "andyhuo520/puffle-brand-cut"
    ],
    "sub_skills": [
     {
@@ -10629,7 +10647,8 @@
     "kaomei/explainer-video",
     "AIPMAndy/Andy-Video-Skill",
     "Fangx-AI/cut-director",
-    "dy-hashiqi/VibeDS-skill"
+    "dy-hashiqi/VibeDS-skill",
+    "29Sandesh/antigravity-animated-shorts"
    ],
    "tag_matches": [],
    "required_keywords": [

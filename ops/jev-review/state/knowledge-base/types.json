@@ -5864,5 +5864,33 @@
    "personal": 0.18
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "Open-Source-Legal/OpenContracts",
+  "stars": 1588,
+  "description": "The open-source document backend for legal AI: ingestion, annotation, permissions, citation graph and agents behind GraphQL, REST and MCP. Part of the Open Source Legal stack.",
+  "scores": {
+   "llm_wiki": 0.09,
+   "rag_platform": 0.61,
+   "mcp": 0.73,
+   "docs_qa": 0.71,
+   "graph": 0.97,
+   "personal": 0.04
+  },
+  "kind": "graph"
+ },
+ {
+  "repo": "GenesysBrainLLD/brain_core",
+  "stars": 50,
+  "description": "Private memory infrastructure for AI agents and applications. Share knowledge across agents with fine-grained access control, traceable sources, and built-in data masking.",
+  "scores": {
+   "llm_wiki": 0.18,
+   "rag_platform": 0.64,
+   "mcp": 0.3,
+   "docs_qa": 0.56,
+   "graph": 0.64,
+   "personal": 0.21
+  },
+  "kind": "rag_platform"
  }
 ]

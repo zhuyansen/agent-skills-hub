@@ -11559,5 +11559,41 @@
   "days": 1,
   "stars_per_day": 60.0,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "fahniazz/shorts-studio-skills",
+  "name": "shorts-studio-skills",
+  "stars": 1020,
+  "description": "Agent skills for Claude Code, Codex and Gemini CLI to create vertical shorts with 3D animation, Minecraft stories and word-synced captions using Remotion and three.js.",
+  "topics": [
+   "agent-skills",
+   "animation",
+   "claude-code",
+   "claude-skills",
+   "codex",
+   "gemini-cli",
+   "remotion",
+   "threejs",
+   "youtube-shorts"
+  ],
+  "created": "2026-11-18",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 15643,
+  "names_model": false,
+  "on_subject": 0.83,
+  "is_software": 0.96,
+  "shows_result": 0.86,
+  "one_command_start": 0.05,
+  "specific_outcome": 0.8,
+  "complete_docs": 0.07,
+  "novel_angle": 0.78,
+  "shareable_output": 0.85,
+  "quality": 0.445,
+  "tier": "低",
+  "hit_prior": 0.8300000000000001,
+  "days": 34,
+  "stars_per_day": 30.0,
+  "verdict": "low_quality"
  }
 ]

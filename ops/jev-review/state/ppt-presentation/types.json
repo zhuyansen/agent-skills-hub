@@ -4604,5 +4604,19 @@
    "general": 0.17
   },
   "kind": "html"
+ },
+ {
+  "repo": "LY2260879/routegraph-skill",
+  "stars": 10,
+  "description": "Agent skill for creating editable PowerPoint technical route diagrams, flowcharts, and scientific illustrations from images or text—featuring a Visio-inspired component & template library, native bound connectors, and visual review.",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.94,
+   "html": 0.02,
+   "business": 0.16,
+   "convert": 0.44,
+   "general": 0.07
+  },
+  "kind": "pptx"
  }
 ]

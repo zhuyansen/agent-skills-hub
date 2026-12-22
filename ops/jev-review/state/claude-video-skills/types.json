@@ -13642,5 +13642,167 @@
    "general": 0.08
   },
   "kind": "shorts"
+ },
+ {
+  "repo": "fahniazz/shorts-studio-skills",
+  "stars": 1020,
+  "description": "Agent skills for Claude Code, Codex and Gemini CLI to create vertical shorts with 3D animation, Minecraft stories and word-synced captions using Remotion and three.js.",
+  "scores": {
+   "promo": 0.17,
+   "explainer": 0.28,
+   "music": 0.08,
+   "motion": 0.2,
+   "shorts": 0.91,
+   "editing": 0.06,
+   "demo": 0.2,
+   "story": 0.92,
+   "avatar": 0.07,
+   "general": 0.3
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "SandeshYaar/antigravity-animated-shorts",
+  "stars": 30,
+  "description": "Antigravity skill for 2D-in-3D vertical animated story shorts using Three.js and Remotion",
+  "scores": {
+   "promo": 0.09,
+   "explainer": 0.4,
+   "music": 0.13,
+   "motion": 0.14,
+   "shorts": 0.76,
+   "editing": 0.04,
+   "demo": 0.49,
+   "story": 0.91,
+   "avatar": 0.05,
+   "general": 0.05
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "Romeoonchain/recut",
+  "stars": 20,
+  "description": "Recut: a video editing skill for Claude. Learn any creator's edit, recut your clips in it.",
+  "scores": {
+   "promo": 0.49,
+   "explainer": 0.25,
+   "music": 0.4,
+   "motion": 0.27,
+   "shorts": 0.88,
+   "editing": 0.96,
+   "demo": 0.17,
+   "story": 0.15,
+   "avatar": 0.05,
+   "general": 0.74
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "Lother13501350/throughline",
+  "stars": 10,
+  "description": "A Claude skill that makes a brand film from one idea: research, metaphor, storyboard, footage, motion, sound, preview, final",
+  "scores": {
+   "promo": 0.97,
+   "explainer": 0.14,
+   "music": 0.07,
+   "motion": 0.14,
+   "shorts": 0.07,
+   "editing": 0.45,
+   "demo": 0.16,
+   "story": 0.31,
+   "avatar": 0.07,
+   "general": 0.04
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "NajmiHamdi/mesin-viral",
+  "stars": 7,
+  "description": "⚡ Mesin Viral — taip cerita, keluar video animasi. Claude Code skill to direct animated short videos: story first, script approval, one voice take, sample shot, measured QA. BM + English.",
+  "scores": {
+   "promo": 0.2,
+   "explainer": 0.41,
+   "music": 0.05,
+   "motion": 0.09,
+   "shorts": 0.47,
+   "editing": 0.06,
+   "demo": 0.22,
+   "story": 0.76,
+   "avatar": 0.08,
+   "general": 0.25
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "nikhilbhima/ai-video-editor",
+  "stars": 5,
+  "description": "One skill file that turns your AI coding agent into a video editor: launch films, clips from talks and podcasts, reels, recaps, any style you love. Works with Claude Code, Codex, Grok, Gemini CLI and free agents.",
+  "scores": {
+   "promo": 0.79,
+   "explainer": 0.23,
+   "music": 0.29,
+   "motion": 0.18,
+   "shorts": 0.82,
+   "editing": 0.82,
+   "demo": 0.42,
+   "story": 0.13,
+   "avatar": 0.1,
+   "general": 0.56
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "authrain-cloud-abdullahformuli/claude-blender-skills",
+  "stars": 5,
+  "description": "Realistic 3D Blender animation & cinematography skills for Claude Code — autonomous set building, physics paths, lighting, and Cycles rendering",
+  "scores": {
+   "promo": 0.22,
+   "explainer": 0.69,
+   "music": 0.07,
+   "motion": 0.1,
+   "shorts": 0.09,
+   "editing": 0.04,
+   "demo": 0.63,
+   "story": 0.8,
+   "avatar": 0.03,
+   "general": 0.25
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "andyhuo520/puffle-brand-cut",
+  "stars": 5,
+  "description": "Puffle · 品牌定点快切 Skill | Cut short brand films with Codex, Renoise MCP and FFmpeg. Six films, bilingual setup and a frame-by-frame gallery.",
+  "scores": {
+   "promo": 0.95,
+   "explainer": 0.14,
+   "music": 0.14,
+   "motion": 0.49,
+   "shorts": 0.11,
+   "editing": 0.62,
+   "demo": 0.39,
+   "story": 0.29,
+   "avatar": 0.04,
+   "general": 0.08
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "ahmadaryanto/tourisment-promotion-template",
+  "stars": 7,
+  "description": "Tourisment Promotion Template | Codex skill for animated destination films, curved match cuts, sunset, moonrise, local food and synchronized sound",
+  "scores": {
+   "promo": 0.24,
+   "explainer": 0.09,
+   "music": 0.08,
+   "motion": 0.12,
+   "shorts": 0.09,
+   "editing": 0.09,
+   "demo": 0.1,
+   "story": 0.19,
+   "avatar": 0.04,
+   "general": 0.06
+  },
+  "kind": "general"
  }
 ]

@@ -13799,5 +13799,32 @@
   "days": 9,
   "stars_per_day": 2.2222222222222223,
   "verdict": "off_topic"
+ },
+ {
+  "repo": "loon9685/claude-opus-reasoning-claude-sonnet-coding-kit",
+  "name": "claude-opus-reasoning-claude-sonnet-coding-kit",
+  "stars": 75,
+  "description": "Production Agent Skills for Claude Opus Reasoning & Claude Sonnet Coding Agent Skills Kit (Claude Code, Cursor, Codex, Windsurf).",
+  "topics": [
+   "agent-skills",
+   "claude-code",
+   "claude-opus-reasonin",
+   "claude-sonnet-coding",
+   "codex",
+   "cursor"
+  ],
+  "created": "2026-12-21",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 0,
+  "names_model": false,
+  "quality": 0.0,
+  "tier": "低",
+  "hit_prior": 0.0,
+  "days": 1,
+  "stars_per_day": 75.0,
+  "on_subject": 0.0,
+  "is_software": 0.0,
+  "verdict": "no_readme"
  }
 ]

@@ -4318,5 +4318,21 @@
    "gen3d": 0.61
   },
   "kind": "blender"
+ },
+ {
+  "repo": "fahniazz/shorts-studio-skills",
+  "stars": 1020,
+  "description": "Agent skills for Claude Code, Codex and Gemini CLI to create vertical shorts with 3D animation, Minecraft stories and word-synced captions using Remotion and three.js.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.54,
+   "gen3d": 0.04
+  },
+  "kind": "web3d"
  }
 ]
