@@ -65,3 +65,11 @@ test("the static line carries both languages and the tag carries the facts", () 
   const meta = glanceMeta(facts).match(/content="([^"]*)"/)[1].replaceAll("&quot;", '"');
   assert.deepEqual(JSON.parse(meta).cat, CAT);
 });
+
+test("a Chinese category label that ends in Latin letters keeps a space before 多", () => {
+  const stats = categoryStats(peers(100, (i) => i, (i) => (i + 1) * 1000)).get("agent-tool");
+  const facts = glanceFacts({ security_grade: "safe", security_flags: "[]", quality_score: 50, estimated_tokens: 30000 },
+    stats, undefined, ["Claude Skill", "Claude Skill"]);
+  assert.match(glanceText(facts, "zh"), /比 29% 的 Claude Skill 多。$/);
+  assert.match(glanceText(facts, "zh"), /高于 50% 的 Claude Skill；/);
+});

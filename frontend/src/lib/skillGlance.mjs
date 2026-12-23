@@ -96,8 +96,9 @@ function scanPart(f) {
   return [`${en}: our ${RULE_COUNT}-rule README scan flagged ${what}${when[0]}`, `${RULE_COUNT} 条规则的 README 扫描命中 ${f.flags} 项，评级${zh}${when[1]}`];
 }
 
-/** A space where Chinese meets a Latin word: "的 Agent 工具". */
+/** A space where Chinese meets a Latin word on either side: "的 Agent 工具", "的 Claude Skill 多". */
 const lead = (s) => (/^[A-Za-z0-9]/.test(s) ? " " : "") + s;
+const trail = (s) => s + (/[A-Za-z0-9]$/.test(s) ? " " : "");
 
 // A share of 0 says nothing useful ("higher than 0%"), so it is left out like a missing one.
 function qualityPart(f) {
@@ -111,7 +112,7 @@ function qualityPart(f) {
 function tokensPart(f) {
   if (f.tokens === null) return null;
   const versus = f.tokensPct
-    ? [`, more than ${f.tokensPct}% of listed ${f.cat[0]} projects`, `，比 ${f.tokensPct}% 的${lead(f.cat[1])}多`]
+    ? [`, more than ${f.tokensPct}% of listed ${f.cat[0]} projects`, `，比 ${f.tokensPct}% 的${trail(lead(f.cat[1]))}多`]
     : ["", ""];
   return [`an estimated ${thousands(f.tokens)} tokens to load${versus[0]}`, `估计加载约 ${wan(f.tokens)} token${versus[1]}`];
 }
