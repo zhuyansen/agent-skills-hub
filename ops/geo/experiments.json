@@ -196,8 +196,8 @@
    "note": "非冻结页改动（不是实验，没有对照组；/submit/ 的 SubmitPage.tsx 不在 check_frozen.py 名单里，首页侧栏组件 HomepageSponsorRails.tsx 没动；Jason 12-13 从 TrustMRR 对照里选了 1 和 2）：分支 feat/submit-pay-first。① 加急审核 $19 从「标准免费队列 / 加急」两条通道改成免费提交表单里的一个勾选项：勾上才出现邮箱和付款按钮，后面的流程不变（先记 submit_fasttrack 留资，再跳 Stripe）；/submit/#fasttrack 进来时自动勾上；fasttrack_lane_select 改为勾选时发，带 ui=checkbox。② 首页侧栏赞助位改成先付款、后补资料：删掉 5 项表单（产品名、链接、标语、邮箱、左右侧），改成一个按钮直接去 Stripe（ref sponsor--homepage-rail；用按钮不用链接，免得爬虫打开付款页），付款后按订单 issue 的清单发邮件收 Logo、卖点和链接；价格、剩余席位、28 天访客数照旧显示；sponsor_checkout_click 改为即时发送并带 flow=pay_first。原因：11-18 至 12-12 有 10 人选了加急通道、0 人提交；赞助表单 3 份（真实的 1 家）、0 人付款。读 /submit/ 的加急和赞助漏斗时，把上线日起算作变量；以后赞助的「结账没完成」提醒不再有对应留资，target 是 homepage-rail。"
   },
   {
-   "date": "2026-12-17",
-   "note": "B2 决策日，生效时间以合并后首次成功部署为准。/audit/ 和 /browse/ 全部 noindex, follow，撤下审计站点地图和目录网址，保留页面和旧名跳转。/skill/ 在原候选范围内保留精选、置顶、对比、收录未满 28 天、GSC 至少 1 点击或超过 5 展示的仓库，子技能规则不变。技能页推荐只连可索引仓库，审计页停止互推。首份 GSC 快照为 09-14 至 12-16，按月运行 ops/gsc/skill_search.py 更新。停止 audit-title-grade-date。GIGALinks 冻结页内容和首页选取规则不变，01-01 复测时记录这次全站索引变化。"
+   "date": "2026-12-23",
+   "note": "B2 上线：12-17 定方案，12-23 Jason 批准按原方案上线（「1」，不按金字塔再收紧），生效时间以合并后首次成功部署为准。背景：12-05 和 12-13 两次整站被压（各类页面展示只剩约 1%，仍有展示的页面排名没变差），上线时还没恢复。/audit/ 和 /browse/ 全部 noindex, follow，撤下审计站点地图和目录网址，保留页面和旧名跳转。/skill/ 在原候选范围内保留精选、置顶、对比、收录未满 28 天、GSC 至少 1 点击或超过 5 展示的仓库，子技能规则不变。技能页推荐只连可索引仓库，审计页停止互推。首份 GSC 快照为 09-14 至 12-16，按月运行 ops/gsc/skill_search.py 更新。停止 audit-title-grade-date。GIGALinks 冻结页内容和首页选取规则不变，01-01 复测时记录这次全站索引变化。"
   }
  ]
 }
