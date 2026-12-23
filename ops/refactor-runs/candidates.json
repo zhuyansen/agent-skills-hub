@@ -1,0 +1,23 @@
+{
+ "read": "2026-12-23",
+ "control": "Claude Code, no tool",
+ "candidates": [
+  {"repo": "ciembor/agent-rules-books", "stars": 3472, "why": "AGENTS.md rules and skills from Clean Code and Refactoring"},
+  {"repo": "codemod/codemod", "stars": 1145, "why": "CLI for multi-step code transformations (ast-grep)"},
+  {"repo": "EL4CTEO/shrink-anything", "stars": 647, "why": "delete dead code, files and dependencies while tests keep passing"},
+  {"repo": "tt-a1i/simplify-codebase", "stars": 534, "why": "remove accidental complexity without breaking behaviour"},
+  {"repo": "saurabhkumar8112/cyclomatic-complexity-skill", "stars": 436, "why": "refactor code to reduce cyclomatic complexity"},
+  {"repo": "jlevy/repren", "stars": 375, "why": "rename and refactor tool for CLI and agent use"},
+  {"repo": "Zhen-Bo/smell-check", "stars": 242, "why": "code and test smell audit from Refactoring and Clean Code"},
+  {"repo": "wbern/agent-instructions", "stars": 169, "why": "TDD slash commands including /refactor"},
+  {"repo": "INDXDev/jevlint", "stars": 156, "why": "model-based linter that ranks what to refactor first"},
+  {"repo": "nathankim0/clean-architecture-skills", "stars": 122, "why": "Clean Architecture and Kent Beck refactoring skills"},
+  {"repo": "LeonardNJU/code-humanizer", "stars": 117, "why": "removes AI-generated code slop: duplicated helpers, dead branches"}
+ ],
+ "left_out": {
+  "design-book skills": ["s0xDk/refactoring-ui-skill", "edisonmbli/refactoring-ui-skill", "gnurio/refactoring-ui-plugin"],
+  "unknown-grade kits": ["flagstone87/cursor-rules-workflows-kit", "Hicks102/swift-refactor-kit"],
+  "code intelligence, a possible second route": ["repowise-dev/repowise", "redhat-et/ripwire", "Cranot/roam-code", "SimplyLiz/ckb", "Reim-developer/Sephera"],
+  "on the page on 12-23 but not refactoring tools": ["tw93/Mole", "linshenkx/prompt-optimizer", "camel-ai/owl", "erkamyaman/rust-anything", "microsoft/SkillOpt", "zuharz/ccode-to-codex"]
+ }
+}
