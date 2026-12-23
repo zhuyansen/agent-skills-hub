@@ -48,9 +48,12 @@ export function browseFooter([skills, audits], style = "") {
       </p>`;
 }
 
-/** The two related lists as JSON for <meta name="ash:related">, which the React page reads. */
-export function relatedMeta({ recent, random }) {
+/** The related lists as JSON for <meta name="ash:related">, which the React page reads: recently
+ *  added, random, and (since 12-23) the topic-matched alternatives, which replaced the React
+ *  page's same-category list of the biggest repositories. */
+export function relatedMeta({ recent, random, alts = [] }) {
   const row = (s) => [s.repo_full_name, displayName(s.repo_full_name, s.repo_name), s.stars || 0];
-  if (!recent.length && !random.length) return "";
-  return `\n  <meta name="ash:related" content="${esc(JSON.stringify({ recent: recent.map(row), random: random.map(row) }))}" />`;
+  if (!recent.length && !random.length && !alts.length) return "";
+  const lists = { recent: recent.map(row), random: random.map(row), alts: alts.map(row) };
+  return `\n  <meta name="ash:related" content="${esc(JSON.stringify(lists))}" />`;
 }

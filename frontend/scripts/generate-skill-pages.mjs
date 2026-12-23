@@ -45,7 +45,7 @@ import { goneCopy, matchGoneGuide, rewriteMirrorCommand } from "../src/lib/goneR
 import {
   SUPABASE_URL, SUPABASE_ANON_KEY, SITE, CATEGORY_LABELS,
   esc, starsK, formatDate, stripMarkdown, truncate, parseJsonArray, biAttrs,
-  extractAssetTags, fetchAllSkills, fetchReadmeMap, MIN_STARS_FOR_PAGE, MIN_CATEGORY_INDEX, trustBlock, gradeState,
+  extractAssetTags, fetchAllSkills, fetchReadmeMap, MIN_STARS_FOR_PAGE, MIN_CATEGORY_INDEX, gradeState,
   hasAuditPage,
 } from "./shared-utils.mjs";
 
@@ -356,8 +356,7 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
     const rules = `<a href="${HOW_WE_GRADE_PATH}" style="color:${fg}">${c.rulesLink(RULE_COUNT)}</a>`;
     return `<section style="margin:0 0 16px;padding:14px 16px;border:1px solid ${br};background:${bg};border-radius:10px">
         <h2 style="font-size:16px;color:${fg};margin:0 0 6px">${c.verdictTitle(security_grade, gradeLabel, q)}</h2>
-        <p style="margin:0;line-height:1.6;color:${fg};font-size:14px">${finding}${c.scanned(rules)}${hasAudit ? ` <a href="${esc(auditUrl)}" style="color:${fg};font-weight:600">${c.fullAudit}</a>` : ""}</p>${q !== null ? `
-        <p style="margin:6px 0 0;line-height:1.6;color:${fg};font-size:13px">${esc(c.qualityNote)}</p>` : ""}
+        <p style="margin:0;line-height:1.6;color:${fg};font-size:14px">${finding}${c.scanned(rules)}${hasAudit ? ` <a href="${esc(auditUrl)}" style="color:${fg};font-weight:600">${c.fullAudit}</a>` : ""}</p>
       </section>`;
   })();
   const qualityPart = typeof quality_score === "number"
@@ -511,12 +510,14 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
         <h2 style="font-size:18px;color:#1e293b;margin-bottom:8px">${c.altTitle(repo_name, alternatives.length)}</h2>
         <p style="color:#64748b;font-size:14px;margin-bottom:12px">${c.altIntro(repo_name, catText, alternatives.length)}</p>
         <ul style="list-style:none;padding:0">${alternatives.map((a) => {
-          const altDesc = a.description ? esc(a.description.slice(0, 110)) : "";
+          // Our numbers, not the other repository's own description (12-23: a /skill/ page
+          // was 14-15% other repositories' descriptions).
+          const grade = c.gradeName(a.security_grade);
+          const quality = typeof a.quality_score === "number" ? c.qualityShort(Math.round(a.quality_score)) : "";
           return `
           <li style="margin:8px 0;padding:10px 12px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0">
             <a href="/skill/${esc(a.repo_full_name)}/" style="color:#4f46e5;text-decoration:none;font-weight:600">${esc(displayName(a.repo_full_name, a.repo_name))}</a>
-            <span style="color:#94a3b8;font-size:13px">${c.byAuthor(a.author_name)} · ⭐ ${starsK(a.stars)}</span>
-            ${altDesc ? `<p style="margin:4px 0 0;color:#475569;font-size:13px;line-height:1.5">${altDesc}</p>` : ""}
+            <span style="color:#94a3b8;font-size:13px">${c.byAuthor(a.author_name)} · ⭐ ${starsK(a.stars)}${grade ? ` · ${grade}` : ""}${quality ? ` · ${quality}` : ""}</span>
           </li>`;
         }).join("")}
         </ul>
@@ -559,7 +560,7 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
   <meta name="referrer" content="strict-origin-when-cross-origin" />${robotsMeta}
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(metaDesc)}" />${installs.length ? `
-  <meta name="ash:install" content="${esc(JSON.stringify(installs))}" />` : ""}${testedMeta(tested)}${guidesMeta(guides)}${relatedMeta(rotating)}
+  <meta name="ash:install" content="${esc(JSON.stringify(installs))}" />` : ""}${testedMeta(tested)}${guidesMeta(guides)}${relatedMeta({ ...rotating, alts: alternatives })}
   <meta name="keywords" content="${esc(keywords)}" />
 
   <!-- Open Graph -->
@@ -683,8 +684,9 @@ ${breadcrumbLd}
       <!-- Recently added + a daily random selection (related-links.mjs) -->
       ${skillLinkBlocks(rotating, c, catText)}
 
-      <!-- Trust / methodology (E-E-A-T: how the grade is made, who is responsible) -->
-      ${trustBlock(lang)}
+      <!-- Who made the numbers. The full method lives on /how-we-grade/; until 12-23 every
+           /skill/ page repeated it (trustBlock, ~780 characters of the same text). -->
+      <p style="margin:24px 0 0;font-size:13px;color:#64748b">${c.attribution} <a href="${HOW_WE_GRADE_PATH}" style="color:#4f46e5">${c.howWeGrade}</a> · <a href="/about/" style="color:#4f46e5">${c.whoRuns}</a></p>
 
       <!-- Links -->
       <div style="margin:24px 0;display:flex;gap:16px;flex-wrap:wrap">
