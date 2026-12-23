@@ -349,7 +349,8 @@ async function main() {
     if (!arr) { arr = []; catSkillsMap.set(s.category, arr); }
     arr.push(s);
   }
-  // Same cut as generate-skill-pages.mjs: small categories ship noindex, so they stay out of here.
+  // Same cut as generate-skill-pages.mjs: categories under MIN_CATEGORY_INDEX ship noindex, so they
+  // stay out of here. Since 2026-12-23 that is every category, and this file is an empty urlset.
   const catsWithSkills = [...catSkillsMap].filter(([, arr]) => arr.length >= MIN_CATEGORY_INDEX).map(([cat]) => cat);
   // Real lastmod = newest last_commit_at among the top-20 displayed skills (matches CollectionPage.dateModified).
   const catLastmod = (cat) => {

@@ -7,7 +7,6 @@ import { Pagination } from "../components/Pagination";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { StaticShell } from "../components/StaticShell";
-import { CategoryMonetizationStrip } from "../components/CategoryMonetizationStrip";
 import { useI18n } from "../i18n/I18nContext";
 import { CATEGORY_COPY } from "../data/categoryCopy";
 import { useStats } from "../hooks/useStats";
@@ -164,13 +163,6 @@ function CategoryView() {
             </Link>
           ))}
         </div>
-
-        <CategoryMonetizationStrip
-          contextKey={slug || "ai-tools"}
-          category={slug}
-          text={catLabel}
-          pageType="category"
-        />
 
         {/* Skills grid */}
         {loading ? (

@@ -33,7 +33,6 @@ import { homeListsHtml, stampHomeLists } from "./home-lists.mjs";
 import { skillPageLang, skillCopy, flagName, findingText } from "./skill-page-copy.mjs";
 import { SKILL_LINKS, buildDay, firstPicks, linkRing, randomPicks, recentByCategory } from "./related-links.mjs";
 import { browseFooter, relatedMeta, skillLinkBlocks } from "./related-links-html.mjs";
-import { categoryMonetizationHtml } from "./category-partners.mjs";
 import { skillPageTitle, skillPageDescription, headingClause, brandedHeading, fallbackTitle, TITLE_FALLBACK, DESCRIPTION_LIMIT } from "../src/lib/skillMeta.mjs";
 import { comparisonsForRepo, comparisonsForCategory } from "../src/data/comparisonLinks.mjs";
 import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
@@ -684,9 +683,6 @@ ${breadcrumbLd}
       <!-- Recently added + a daily random selection (related-links.mjs) -->
       ${skillLinkBlocks(rotating, c, catText)}
 
-      <!-- Category-matched SaaS/AI partner stack & featured sponsor slot -->
-      ${categoryMonetizationHtml({ slug: skill.repo_full_name, category, text: [skill.repo_name, skill.description, ...(parseJsonArray(skill.topics) || [])].filter(Boolean).join(" "), lang })}
-
       <!-- Trust / methodology (E-E-A-T: how the grade is made, who is responsible) -->
       ${trustBlock(lang)}
 
@@ -741,8 +737,8 @@ function buildCategoryHtml(catSlug, catSkills, assetTags, allCategories, hasPage
   const metaDesc = copy
     ? copy.metaDescription || copy.intro
     : `Browse ${catSkills.length}+ open-source ${catLabel} — quality-scored, ranked by stars, compared side-by-side. Updated every 8 hours.`;
-  // A category with a handful of entries is a thin list page (education had 1
-  // → 125 words). Keep it reachable, but out of the index until it fills up.
+  // Thin list pages stay reachable but out of the index (MIN_CATEGORY_INDEX;
+  // since 2026-12-23 that is every category page).
   const robotsMeta = catSkills.length < MIN_CATEGORY_INDEX
     ? `\n  <meta name="robots" content="noindex, follow" />`
     : "";
@@ -873,8 +869,6 @@ ${breadcrumbLd}
         <div>${chips}<a href="/compare/" style="display:inline-block;padding:5px 10px;color:#4f46e5;text-decoration:none;font-size:13px">All comparisons &rarr;</a></div>
       </section>`;
       })()}
-
-      ${categoryMonetizationHtml({ slug: catSlug, category: catSlug, text: catLabel, lang: "en" })}
 
       <table style="width:100%;border-collapse:collapse">
         <thead>
