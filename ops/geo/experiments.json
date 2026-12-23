@@ -202,6 +202,10 @@
   {
    "date": "2026-12-23",
    "note": "非冻结页改动（不是实验，没有对照组），和 B2 同一天上线，分支 seo/drop-affiliate-cards。Jason 12-23 选了「2」和「/category/ 16 个页 noindex」。① 所有 /skill/ 和 /category/ 页撤掉联盟合作卡片（静态页的 category-partners.mjs 和 React 的 CategoryMonetizationStrip，每页 3 个 rel=sponsored 外链：HeyGen、ElevenLabs、Runway 等），模块保留，留给 01-01 解冻后测过的 /best/ 页用。② 所有 /category/ 页 noindex, follow，退出站点地图（sitemap-categories.xml 变成空表，sitemap-top 也不再列），页面和站内链接保留。依据：整站被压诊断里，每个薄页都挂联盟卡是怀疑原因第二名；/category/ 页 82% 是别的仓库的简介，掉量前 91 天（09-05 至 12-04）一共 10 次点击。affiliate_partner_click 事件从上线起不再有数据。和 B2 同日叠加，后面还有 /skill/ 页改版，以后如果恢复，分不清是哪一项起的作用。"
+    },
+  {
+   "date": "2026-12-23",
+   "note": "非冻结页改动（不是实验，没有对照组），分支 seo/skill-data-first。Jason 12-23 选的「保留的 /skill/ 页改成以我们的数据为主，做好就上」的第一步：去掉模板块和机器痕迹。React 页（Google 渲染后收录的版本）：① 删掉组合推荐（每页一样的 AI Agent Starter Kit 等套装，和页面主题无关）；② 兼容技能不再显示匹配器的原始打分串（semantic(0.37)+complementary+…）；③「相关技能」原来是同分类星数最多的几个仓库加它们自己的简介，换成按话题匹配的替代品（和静态页同一份，经 ash:related 元数据传给 React）；④ 安全结论卡去掉「5 维深度审计（企业版）」链接；⑤ 提交数为 0 时不再显示「0 Commits」。静态页：每页重复的评级方法块（trustBlock，约 780 字）换成一行出处说明，加评级方法和关于页链接；去掉质量分方法说明段；替代品不再抄对方的简介，改为显示我们的评级和质量分。/best/ 等冻结页不受影响（/best/ 上的 trustBlock 还在）。依据：12-23 渲染 hugohe3/ppt-master，React 页大部分是模板和机器痕迹。和 B2、撤联盟卡同日上线，以后如果恢复，分不清各自起的作用。"
   }
  ]
 }

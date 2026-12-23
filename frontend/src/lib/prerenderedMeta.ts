@@ -32,7 +32,7 @@ let description: string | null = null;
 let installs: string[] = [];
 let tested: TestedEntry[] = [];
 let guides: GuideLink[] = [];
-let related: RelatedLinks = { recent: [], random: [] };
+let related: RelatedLinks = { recent: [], random: [], alts: [] };
 let path: string | null = null;
 let initialPath: string | null = null;
 let shell: string | null = null;
@@ -74,7 +74,11 @@ export type RelatedLink = [slug: string, name: string, stars: number];
 export interface RelatedLinks {
   recent: RelatedLink[];
   random: RelatedLink[];
+  /** Topic-matched alternatives (findAlternatives in generate-skill-pages.mjs), since 12-23. */
+  alts: RelatedLink[];
 }
+
+const NO_RELATED: RelatedLinks = { recent: [], random: [], alts: [] };
 
 // An owner/repo that is safe to put in a /skill/<owner>/<repo>/ link.
 const REPO_SLUG = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
@@ -87,11 +91,11 @@ function isRelatedLink(v: unknown): v is RelatedLink {
 function parseRelated(json: string | null): RelatedLinks {
   try {
     const value: unknown = json ? JSON.parse(json) : null;
-    if (!isRecord(value)) return { recent: [], random: [] };
+    if (!isRecord(value)) return NO_RELATED;
     const list = (v: unknown) => (Array.isArray(v) ? v.filter(isRelatedLink) : []);
-    return { recent: list(value.recent), random: list(value.random) };
+    return { recent: list(value.recent), random: list(value.random), alts: list(value.alts) };
   } catch {
-    return { recent: [], random: [] };
+    return NO_RELATED;
   }
 }
 
@@ -174,9 +178,10 @@ export function prerenderedGuides(): GuideLink[] {
   return onPrerenderedPage() ? guides : [];
 }
 
-/** The recently added and random links of the pre-rendered page while the browser is on it. */
+/** The recently added, random and alternative links of the pre-rendered page while the browser
+ *  is on it. */
 export function prerenderedRelated(): RelatedLinks {
-  return onPrerenderedPage() ? related : { recent: [], random: [] };
+  return onPrerenderedPage() ? related : NO_RELATED;
 }
 
 /** The pre-rendered page body (#root before React mounted) while the browser is on that

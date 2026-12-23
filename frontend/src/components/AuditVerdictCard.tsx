@@ -142,12 +142,8 @@ export function AuditVerdictCard({ skill }: { skill: SkillDetail }) {
         >
           {t("auditCard.rescan")} →
         </Link>
-        <Link
-          to="/enterprise/"
-          className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
-        >
-          {t("auditCard.deepAudit")}
-        </Link>
+        {/* No "5-dimension deep audit (Enterprise)" link since 12-23: the same upsell on every
+            skill page, and Jason's 12-05 direction rules out enterprise. */}
       </div>
     </section>
   );

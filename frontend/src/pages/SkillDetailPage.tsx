@@ -34,8 +34,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { StaticShell } from "../components/StaticShell";
 import { isSsrShell } from "../lib/ssrShell.mjs";
 import { SiteFooter } from "../components/SiteFooter";
-import { ComboRecommendation } from "../components/ComboRecommendation";
-import { RelatedSkills } from "../components/RelatedSkills";
+import { SkillAlternatives } from "../components/SkillAlternatives";
 import { RotatingLinks } from "../components/RotatingLinks";
 import { VerifiedBadge } from "../components/VerifiedBadge";
 import { ContactCreatorModal } from "../components/ContactCreatorModal";
@@ -456,12 +455,16 @@ export function SkillDetailPage() {
                   icon: "M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z",
                   color: "text-gray-400 dark:text-gray-500",
                 },
-                {
-                  label: t("detail.commits"),
-                  value: detail.total_commits.toLocaleString(),
-                  icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2",
-                  color: "text-gray-400 dark:text-gray-500",
-                },
+                // The sync does not count commits for most repositories, and "0 Commits" on a
+                // repository with thousands (hugohe3/ppt-master, 12-23) reads as a broken page.
+                ...(detail.total_commits > 0
+                  ? [{
+                      label: t("detail.commits"),
+                      value: detail.total_commits.toLocaleString(),
+                      icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2",
+                      color: "text-gray-400 dark:text-gray-500",
+                    }]
+                  : []),
                 {
                   label: t("detail.followers"),
                   value: detail.author_followers.toLocaleString(),
@@ -558,17 +561,9 @@ export function SkillDetailPage() {
           <SkillComparisons repoFullName={detail.repo_full_name} />
         )}
 
-        {/* Combo Recommendations */}
-        <ComboRecommendation
-          currentSkill={{
-            repo_full_name: detail.repo_full_name,
-            topics: detail.topics,
-            description: detail.description,
-            repo_name: detail.repo_name,
-          }}
-        />
-
-        {/* Compatible Skills */}
+        {/* Compatible Skills. The combo stacks that stood above them (ComboRecommendation:
+            the same "AI Agent Starter Kit" on thousands of pages, whatever the page was about)
+            are gone since 12-23. */}
         {(() => {
           const list = compatSkills.length > 0 ? compatSkills : (detail.compatible_skills ?? []);
           if (list.length === 0) return null;
@@ -592,12 +587,11 @@ export function SkillDetailPage() {
                   <div className="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs font-bold shrink-0">
                     {cs.skill_score.toFixed(0)}
                   </div>
+                  {/* No reason line: it was the matcher's raw terms
+                      ("semantic(0.37)+complementary+rare_topics+…"), not words for a reader. */}
                   <div className="flex-1 min-w-0">
                     <span className="text-sm font-medium text-gray-900 dark:text-gray-100 block truncate">
                       {cs.skill_name}
-                    </span>
-                    <span className="text-xs text-gray-400 dark:text-gray-500 block truncate">
-                      {cs.reason}
                     </span>
                   </div>
                   <span className="text-xs text-green-600 dark:text-green-400 font-medium whitespace-nowrap">
@@ -610,12 +604,8 @@ export function SkillDetailPage() {
           );
         })()}
 
-        {/* Related Skills (same category) */}
-        <RelatedSkills
-          category={detail.category}
-          currentRepo={detail.repo_full_name}
-          stars={detail.stars}
-        />
+        {/* Topic-matched alternatives, as on the static page */}
+        <SkillAlternatives />
 
         {/* Recently added + random pages, picked at build time (scripts/related-links.mjs) */}
         <RotatingLinks />

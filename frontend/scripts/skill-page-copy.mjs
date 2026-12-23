@@ -115,8 +115,13 @@ const EN = {
   rulesLink: (rules) => `${rules} published rules`,
   scanned: (link) => ` Scanned against ${link} built on the SlowMist agent-security taxonomy. The scan reads the README, not the code.`,
   fullAudit: "Full audit &rarr;",
-  // What the quality number means, shown next to it (backend/app/services/quality_analyzer.py).
-  qualityNote: "The quality score combines nine heuristic checks of the repo and its README: completeness, clarity, specificity, examples, structure, agent readiness, step-by-step content, instruction quality and security notes. It rates how well the project explains itself to an agent, not the code.",
+  // Next to each alternative: our grade and quality number, in place of its own description.
+  gradeName: (grade) => ({ safe: "SAFE", caution: "CAUTION", unsafe: "UNSAFE", reject: "REJECT" })[grade] || "",
+  qualityShort: (q) => `quality ${q}/100`,
+  // Under the page, in place of the method block every page used to repeat (trustBlock).
+  attribution: "The grade and the numbers on this page come from our own scan and catalog sync.",
+  howWeGrade: "How we grade",
+  whoRuns: "Who runs this",
   quickFacts: "Quick Facts",
   facts: { stars: "Stars", forks: "Forks", language: "Language", category: "Category", license: "License", quality: "Quality Score", commits: "Total Commits", issues: "Open Issues", updated: "Last Updated", created: "Created", platforms: "Platforms", tokens: "Est. Tokens" },
   about: (name) => `About ${esc(name)}`,
@@ -158,7 +163,11 @@ const ZH = {
   rulesLink: (rules) => `${rules} 条公开规则`,
   scanned: (link) => `按慢雾（SlowMist）agent 安全分类法建立的 ${link}扫描。只读 README，不读代码。`,
   fullAudit: "完整审计 &rarr;",
-  qualityNote: "质量分综合九项启发式检查：完整度、清晰度、具体程度、示例、结构、对 agent 的友好度、分步内容、指令质量和安全提示。它衡量的是项目把自己讲清楚的程度，不是代码质量。",
+  gradeName: (grade) => GRADE_ZH[grade] || "",
+  qualityShort: (q) => `质量分 ${q}/100`,
+  attribution: "本页的评级和数字来自我们自己的扫描和目录同步。",
+  howWeGrade: "评级方法",
+  whoRuns: "谁在维护",
   quickFacts: "基本信息",
   facts: { stars: "Star 数", forks: "Fork 数", language: "语言", category: "分类", license: "许可证", quality: "质量分", commits: "提交数", issues: "未关闭的 Issue", updated: "最后更新", created: "创建时间", platforms: "支持平台", tokens: "估计 Token 数" },
   about: (name) => `关于 ${esc(name)}`,
