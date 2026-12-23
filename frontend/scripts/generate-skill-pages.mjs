@@ -33,6 +33,7 @@ import { homeListsHtml, stampHomeLists } from "./home-lists.mjs";
 import { skillPageLang, skillCopy, flagName, findingText } from "./skill-page-copy.mjs";
 import { SKILL_LINKS, buildDay, firstPicks, linkRing, randomPicks, recentByCategory } from "./related-links.mjs";
 import { browseFooter, relatedMeta, skillLinkBlocks } from "./related-links-html.mjs";
+import { alternativesContext, findAlternatives, guideGroups } from "./skill-alternatives.mjs";
 import { categoryStats, glanceFacts } from "../src/lib/skillGlance.mjs";
 import { glanceHtml, glanceMeta } from "./skill-glance-html.mjs";
 import { skillPageTitle, skillPageDescription, headingClause, brandedHeading, fallbackTitle, TITLE_FALLBACK, DESCRIPTION_LIMIT } from "../src/lib/skillMeta.mjs";
@@ -145,52 +146,6 @@ function creatorLinkHtml(author) {
   return `<a href="https://github.com/${name}" style="color:#4f46e5;text-decoration:none">${name}</a>`;
 }
 
-function findAlternatives(skill, categoryIndex, topicIndex, limit = 6) {
-  const currentTopics = parseJsonArray(skill.topics).map((t) => t.toLowerCase());
-  const minStars = Math.max(50, Math.floor(skill.stars * 0.2));
-  const maxStars = Math.max(100, Math.ceil(skill.stars * 5));
-
-  const scored = new Map(); // repo_full_name -> {skill, score}
-
-  const consider = (candidate, baseScore) => {
-    if (!candidate) return;
-    if (candidate.repo_full_name === skill.repo_full_name) return;
-    if (candidate.author_name && skill.author_name && candidate.author_name === skill.author_name) return;
-    if (candidate.stars < minStars || candidate.stars > maxStars) return;
-
-    // Topic overlap bonus
-    const candTopics = parseJsonArray(candidate.topics).map((t) => t.toLowerCase());
-    let overlap = 0;
-    for (const t of currentTopics) {
-      if (candTopics.includes(t)) overlap++;
-    }
-
-    const starsBoost = Math.log10(Math.max(candidate.stars, 1));
-    const total = baseScore + overlap * 4 + starsBoost;
-    const existing = scored.get(candidate.repo_full_name);
-    if (!existing || existing.score < total) {
-      scored.set(candidate.repo_full_name, { skill: candidate, score: total });
-    }
-  };
-
-  // Pass 1: skills sharing any topic
-  for (const topic of currentTopics) {
-    const sharers = topicIndex.get(topic) || [];
-    for (const s of sharers) consider(s, 5);
-  }
-
-  // Pass 2: same-category top-star fallback (weighted lower so topic matches win)
-  const sameCat = categoryIndex.get(skill.category) || [];
-  for (const s of sameCat) consider(s, 1);
-
-  const sorted = [...scored.values()]
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map((x) => x.skill);
-
-  return sorted;
-}
-
 /* ── build HTML for one skill ──────────────────── */
 
 /** How many repos with a page share a rendered meta description (filled in main()). */
@@ -225,7 +180,7 @@ function rotatingLinks(skill, links, shown) {
   return { recent, random };
 }
 
-function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryIndex, languageIndex, topicIndex, links, glanceStats) {
+function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryIndex, languageIndex, altsContext, links, glanceStats) {
   const {
     repo_full_name, repo_url, repo_name, author_name, author_avatar_url,
     stars, forks, description, category, language, score, license,
@@ -431,7 +386,7 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
     : [];
 
   // Alternatives — topic overlap + similar size, different author, same category preferred
-  const alternatives = findAlternatives(skill, categoryIndex, topicIndex, 6);
+  const alternatives = findAlternatives(skill, altsContext, 6);
 
   // Recently added + random: whatever the blocks above do not already link
   const shown = new Set([...compLinks.map((x) => x.slug), ...alternatives, ...sameCatSkills, ...sameLangSkills]
@@ -973,19 +928,11 @@ async function main() {
     if (arr.length < 10) arr.push(s);
   }
 
-  // Build topic index: topic(lowercase) → top skills (by stars) that have it.
-  // Cap per-topic list to keep Alternatives lookup O(topics * limit).
-  const topicIndex = new Map();
-  for (const s of byStars) {
-    if (!s.topics) continue;
-    const topics = parseJsonArray(s.topics);
-    for (const t of topics) {
-      const key = t.toLowerCase();
-      if (!topicIndex.has(key)) topicIndex.set(key, []);
-      const arr = topicIndex.get(key);
-      if (arr.length < 40) arr.push(s); // already sorted by stars desc
-    }
-  }
+  // Alternatives: rare shared topics and the /best/ guides that list both repos (skill-alternatives.mjs).
+  const scenarioRuns = JSON.parse(
+    readFileSync(join(dirname(fileURLToPath(import.meta.url)), "scenario-runs.json"), "utf-8"),
+  );
+  const altsContext = alternativesContext(linkable, guideGroups(scenarioRuns, scenarioDefs));
 
   for (const s of skills) {
     if (s.repo_status === "gone" || !hasPage(s)) continue;
@@ -1025,7 +972,7 @@ async function main() {
     const skillComps = compositions.get(skill.id) || [];
     writeFileSync(
       join(dir, "index.html"),
-      buildSkillHtml(skill, assetTags, skillComps, indexedById, categoryIndex, languageIndex, topicIndex, links, glanceStats),
+      buildSkillHtml(skill, assetTags, skillComps, indexedById, categoryIndex, languageIndex, altsContext, links, glanceStats),
     );
     ok++;
 
