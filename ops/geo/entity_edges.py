@@ -114,8 +114,8 @@ RETIRED_SAME_AS = frozenset({
 })
 
 # The Person's sameAs on jasonzhu.ai from 2027-01-02 (2026-11-25 list plus yansenzhu.cv and the Companies House
-# appointment, Jason 2026-12-08, plus two Google kgmid links, Jason 2026-12-12: the knowledge panel and the name-only
-# "Yansen Zhu" node); used only when that page cannot be read.
+# appointment, Jason 2026-12-08, plus three Google kgmid links: /g/11_1x5y0my, /g/11zc017g7t, and /g/11_0_5h0zj,
+# updated 2026-12-23); used only when that page cannot be read.
 FALLBACK_PROFILES = frozenset({
     "https://orcid.org/0009-0000-2894-6285",
     "https://scholar.google.com/citations?user=AlP5JacAAAAJ",
@@ -133,6 +133,7 @@ FALLBACK_PROFILES = frozenset({
     "https://www.xiaohongshu.com/user/profile/5bffc7d70000000008003b90",
     "https://www.google.com/search?kgmid=/g/11_1x5y0my",
     "https://www.google.com/search?kgmid=/g/11zc017g7t",
+    "https://www.google.com/search?kgmid=/g/11_0_5h0zj",
 })
 
 PAGES_SRC = "frontend/index.html（首页）、frontend/scripts/generate-static-pages.mjs（/about/、/ai-info/）、frontend/public/contact/index.html"
