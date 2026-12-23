@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "fs";
 import { join } from "path";
 import {
   SUPABASE_URL, SUPABASE_ANON_KEY, SITE, CATEGORY_LABELS, esc, starsK, formatDate, analyticsTags,
-  replaceShellContent, hasAuditPage,
+  replaceShellContent,
 } from "./shared-utils.mjs";
 import { cleanDescription, fitClause } from "../src/lib/skillMeta.mjs";
 import {
@@ -243,19 +243,14 @@ function buildSeoNoScript(group, master = null, isOrg = false) {
   const listItems = group.skills
     .slice(0, SHELL_SKILLS)
     .map((s) => {
-      const safe = esc(s.repo_full_name);
-      const kind = [CATEGORY_LABELS[s.category], s.language].filter(Boolean).join(", ");
+      const kind =[CATEGORY_LABELS[s.category], s.language].filter(Boolean).join(", ");
       const desc = esc(fitClause(cleanDescription(s.description, s.repo_name), SHELL_DESCRIPTION_WIDTH));
       const what = [kind && esc(kind), desc].filter(Boolean).join(". ");
       const q = typeof s.quality_score === "number" ? ` · quality ${Math.round(s.quality_score)}/100` : "";
-      // The grade links to the repo's audit page where one exists (generate-audit-pages.mjs
-      // applies the same hasAuditPage rule later in the build).
+      // Plain text since 12-23: a repository's audit URL redirects to its /skill/ page, which the
+      // name already links (generate-audit-pages.mjs).
       const graded = s.security_grade && s.security_grade !== "unknown";
-      const grade = !graded
-        ? ""
-        : hasAuditPage(s)
-          ? ` · <a href="${SITE}/audit/${safe}/">security audit: ${esc(s.security_grade)}</a>`
-          : ` · security: ${esc(s.security_grade)}`;
+      const grade = graded ? ` · security: ${esc(s.security_grade)}` : "";
       return `<li>${repoLink(s)}${what ? ` — ${what}` : ""} (${starsK(s.stars || 0)}★${q}${grade})</li>`;
     })
     .join("");

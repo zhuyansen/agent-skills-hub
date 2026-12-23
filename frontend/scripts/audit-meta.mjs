@@ -78,6 +78,24 @@ export function auditTitleVariant(skill, gradeLabel, sharedNames = new Set()) {
   return `Is ${fitName(full, TITLE_MAX_WIDTH - displayWidth(`Is  Safe? ${short}`))} Safe? ${short}`;
 }
 
+/**
+ * One page per repository since 12-23 (Jason: 「把 /audit/ 的安全报告并进 /skill/ 页」): a report
+ * whose repository has a /skill/ page becomes a redirect to it, because the /skill/ page carries
+ * the same verdict. The few without a /skill/ page keep their report.
+ */
+export function splitReports(graded, hasSkillPage) {
+  const merged = [];
+  const reports = [];
+  for (const s of graded) (hasSkillPage(s.repo_full_name) ? merged : reports).push(s);
+  return { merged, reports };
+}
+
+/** Where an old repository name's /audit/ URL points: the new name's /skill/ page when it has
+ *  one, else the new name's report. One hop either way. */
+export function oldNameSection(newName, hasSkillPage) {
+  return hasSkillPage(newName) ? "skill" : "audit";
+}
+
 /** Lowercased repo names that more than one of these repos has ("skills", "mcp"): a title
  *  without the owner would be the same on each of their pages. */
 export function sharedRepoNames(skills) {

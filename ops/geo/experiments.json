@@ -206,6 +206,10 @@
   {
    "date": "2026-12-23",
    "note": "非冻结页改动（不是实验，没有对照组），分支 seo/skill-data-first。Jason 12-23 选的「保留的 /skill/ 页改成以我们的数据为主，做好就上」的第一步：去掉模板块和机器痕迹。React 页（Google 渲染后收录的版本）：① 删掉组合推荐（每页一样的 AI Agent Starter Kit 等套装，和页面主题无关）；② 兼容技能不再显示匹配器的原始打分串（semantic(0.37)+complementary+…）；③「相关技能」原来是同分类星数最多的几个仓库加它们自己的简介，换成按话题匹配的替代品（和静态页同一份，经 ash:related 元数据传给 React）；④ 安全结论卡去掉「5 维深度审计（企业版）」链接；⑤ 提交数为 0 时不再显示「0 Commits」。静态页：每页重复的评级方法块（trustBlock，约 780 字）换成一行出处说明，加评级方法和关于页链接；去掉质量分方法说明段；替代品不再抄对方的简介，改为显示我们的评级和质量分。/best/ 等冻结页不受影响（/best/ 上的 trustBlock 还在）。依据：12-23 渲染 hugohe3/ppt-master，React 页大部分是模板和机器痕迹。和 B2、撤联盟卡同日上线，以后如果恢复，分不清各自起的作用。"
+    },
+  {
+   "date": "2026-12-23",
+   "note": "非冻结页改动（不是实验，没有对照组），分支 seo/audit-into-skill。Jason 12-23 选的「把 /audit/ 的安全报告并进 /skill/ 页」：一个仓库只留一个页面。有 /skill/ 页的仓库，/audit/ 网址改成跳转页（立即 meta refresh + canonical 指向 /skill/，Google 按永久跳转处理；GitHub Pages 做不了服务器 301，没动 Cloudflare Worker），/skill/ 页本来就有同样的安全结论；没有 /skill/ 页的少数仓库保留报告（noindex, follow）。改名仓库的旧 /audit/ 网址直接跳到新名字的 /skill/ 页，不绕两跳。/skill/ 页和作者页不再链接 /audit/。A–Z 目录的报告部分只列保留下来的报告。依据：4,705 个仓库同时有 /skill/ 和 /audit/ 两个页，像门页；/audit/ 页大部分是模板，独有内容约 65 词。这推翻了 2026-10-14「安全结论放在 /audit/」的决定。和 B2、撤联盟卡、/skill/ 去模板同一天，分不清各自的作用。"
   }
  ]
 }
