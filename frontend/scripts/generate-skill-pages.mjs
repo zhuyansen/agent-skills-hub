@@ -46,7 +46,6 @@ import {
   SUPABASE_URL, SUPABASE_ANON_KEY, SITE, CATEGORY_LABELS,
   esc, starsK, formatDate, stripMarkdown, truncate, parseJsonArray, biAttrs,
   extractAssetTags, fetchAllSkills, fetchReadmeMap, MIN_STARS_FOR_PAGE, MIN_CATEGORY_INDEX, gradeState,
-  hasAuditPage,
 } from "./shared-utils.mjs";
 
 // Hand-written per-category copy (mirror of src/data/categoryCopy.ts); the
@@ -274,9 +273,8 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
     unsafe: ["#991b1b", "#fef2f2", "#fecaca"],
     reject: ["#991b1b", "#fef2f2", "#fecaca"],
   };
-  const hasAudit = hasAuditPage(skill);
-  const auditUrl = `/audit/${repo_full_name}/`;
-  const guides = GUIDES.get(repo_full_name.toLowerCase()) || [];
+  // No links to /audit/ since 12-23: that URL now redirects here (generate-audit-pages.mjs).
+  const guides =GUIDES.get(repo_full_name.toLowerCase()) || [];
   const ogImage = `${SITE}/og-image.png`;
 
   const gone = isGone ? goneCopy(repo_full_name, repo_url) : null;
@@ -356,7 +354,7 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
     const rules = `<a href="${HOW_WE_GRADE_PATH}" style="color:${fg}">${c.rulesLink(RULE_COUNT)}</a>`;
     return `<section style="margin:0 0 16px;padding:14px 16px;border:1px solid ${br};background:${bg};border-radius:10px">
         <h2 style="font-size:16px;color:${fg};margin:0 0 6px">${c.verdictTitle(security_grade, gradeLabel, q)}</h2>
-        <p style="margin:0;line-height:1.6;color:${fg};font-size:14px">${finding}${c.scanned(rules)}${hasAudit ? ` <a href="${esc(auditUrl)}" style="color:${fg};font-weight:600">${c.fullAudit}</a>` : ""}</p>
+        <p style="margin:0;line-height:1.6;color:${fg};font-size:14px">${finding}${c.scanned(rules)}</p>
       </section>`;
   })();
   const qualityPart = typeof quality_score === "number"
@@ -627,13 +625,10 @@ ${breadcrumbLd}
       <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">
         ${last_commit_at ? `${c.lastUpdated}<time datetime="${last_commit_at}">${formatDate(last_commit_at)}</time> &middot; ` : ""}${c.synced}
       </p>
-      ${hasAudit && !verdictBlock ? `<p style="margin:0 0 16px">
-        <a href="${esc(auditUrl)}" style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#4f46e5;text-decoration:none">${c.auditLink(repo_name)}</a>
-      </p>` : ""}
       ${guidesHtml(guides, lang, c.featuredIn)}
 
       <!-- What only this page has comes first: the install command we found, then the scan verdict -->
-      ${installSectionHtml(repo_name, installs, hasAudit ? auditUrl : null, lang)}
+      ${installSectionHtml(repo_name, installs, null, lang)}
       ${verdictBlock}
       ${testedHtml(tested, lang)}
       ${isGone ? "" : spotlightHtml(repo_full_name, lang)}

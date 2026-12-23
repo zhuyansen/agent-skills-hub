@@ -89,9 +89,14 @@ test("the HTML, related links, A–Z directory and sitemap agree on B2", async (
   assert.ok(read("skill/owner/quiet/index.html").includes(robots));
   assert.ok(!read("skill/owner/new/index.html").includes(robots));
   assert.ok(!read("skill/owner/new/index.html").includes("/skill/owner/quiet/"));
-  assert.ok(read("audit/owner/new/index.html").includes(robots));
+  // 12-23: a report whose repository has a /skill/ page is a redirect to it, and the A–Z
+  // directory of reports no longer lists it.
+  const auditStub = read("audit/owner/new/index.html");
+  assert.ok(auditStub.includes('content="0; url=/skill/owner/new/"'));
+  assert.ok(auditStub.includes('rel="canonical" href="https://agentskillshub.top/skill/owner/new/"'));
+  assert.ok(!existsSync(join(dist, "browse/audits/o/index.html"))
+    || !read("browse/audits/o/index.html").includes("/audit/owner/new/"));
   assert.ok(read("browse/skills/o/index.html").includes("/skill/owner/quiet/"));
-  assert.ok(read("browse/audits/o/index.html").includes("/audit/owner/new/"));
   assert.ok(!existsSync(join(dist, "sitemap-audit.xml")));
   assert.ok(!read("sitemap.xml").includes("sitemap-audit"));
   const top = read("sitemap-top.xml");

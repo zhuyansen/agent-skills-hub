@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  auditDescription, auditTitle, auditTitleVariant, loadTitleTest, scanMonth, sharedRepoNames, titleBucket, titleTestGroup,
-  withAuditDate,
+  auditDescription, auditTitle, auditTitleVariant, loadTitleTest, oldNameSection, scanMonth, sharedRepoNames, splitReports,
+  titleBucket, titleTestGroup, withAuditDate,
 } from "./audit-meta.mjs";
 import { DESCRIPTION_LIMIT, TITLE_MAX_WIDTH, displayWidth } from "../src/lib/skillMeta.mjs";
 
@@ -150,4 +150,18 @@ test("a row with no look, or never scanned, keeps its date (or none: the title t
   const never = withAuditDate({ security_scanned_at: null, security_checks: { checked_at: "2026-12-08T09:30:00+00:00" } });
   assert.equal(never.security_scanned_at, null);
   assert.ok(!("security_checks" in never));
+});
+
+test("a report whose repository has a /skill/ page is merged into it; the rest stay reports", () => {
+  const withPage = new Set(["a/one", "c/three"]);
+  const graded = ["a/one", "b/two", "c/three"].map((repo_full_name) => ({ repo_full_name }));
+  const { merged, reports } = splitReports(graded, (name) => withPage.has(name));
+  assert.deepEqual(merged.map((s) => s.repo_full_name), ["a/one", "c/three"]);
+  assert.deepEqual(reports.map((s) => s.repo_full_name), ["b/two"]);
+});
+
+test("an old name's audit URL goes straight to the new name's /skill/ page when there is one", () => {
+  const hasSkillPage = (name) => name === "new/with-page";
+  assert.equal(oldNameSection("new/with-page", hasSkillPage), "skill");
+  assert.equal(oldNameSection("new/report-only", hasSkillPage), "audit");
 });

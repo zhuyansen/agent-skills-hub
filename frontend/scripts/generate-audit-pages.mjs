@@ -16,6 +16,12 @@
  * Un-audited skills get no page — a page whose answer is "nobody knows" is
  * thin content; the long tail is served by the live /analyzer instead.
  *
+ * Since 2026-12-23 (Jason) one page per repository: an audit URL whose
+ * repository has a /skill/ page is a redirect to it, which shows the same
+ * verdict. 4,705 repositories had both pages, a doorway-like pair on thin
+ * pages; the "distinct framing" above did not survive the December drop.
+ * Only reports without a /skill/ page are still written in full.
+ *
  * Run: node scripts/generate-audit-pages.mjs  (after vite build)
  */
 
@@ -30,7 +36,7 @@ import {
 import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
 import { TITLE_MAX_WIDTH, displayWidth } from "../src/lib/skillMeta.mjs";
 import {
-  AUDIT_MANIFEST, auditDescription, auditTitle, sharedRepoNames,
+  AUDIT_MANIFEST, auditDescription, auditTitle, oldNameSection, sharedRepoNames, splitReports,
 } from "./audit-meta.mjs";
 import { fetchSkillRedirects, redirectStubHtml, stubsToWrite } from "./skill-redirects.mjs";
 import { displayName } from "../src/lib/repoBrand.mjs";
@@ -246,18 +252,26 @@ async function main() {
       `(>=${POPULAR_STARS_FOR_AUDIT}★ or flagged/retained>=${MIN_STARS_FOR_AUDIT}★; ${flaggedCount} flagged)`,
   );
 
-  // B2: keep the reports and the A–Z directory, stop the title experiment
-  // and the rotating links between withdrawn reports. Exclude rename stubs.
+  // B2: keep the A–Z directory, stop the title experiment and the rotating links between
+  // withdrawn reports. Exclude rename stubs. 12-23: a report whose repository has a /skill/
+  // page (written earlier in the build) is a redirect to it (splitReports).
   const sharedNames = sharedRepoNames(graded);
   const distDir = "dist";
-  const titles = graded.map((s) => auditTitle(s, sharedNames));
-  for (const [i, skill] of graded.entries()) {
-    const dir = join(distDir, "audit", ...skill.repo_full_name.split("/"));
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, "index.html"), pageHtml(skill, titles[i]));
+  const skillPage = (name) => join(distDir, "skill", ...name.split("/"), "index.html");
+  const hasSkillPage = (name) => existsSync(skillPage(name));
+  const auditDir = (name) => join(distDir, "audit", ...name.split("/"));
+  const { merged, reports } = splitReports(graded, hasSkillPage);
+  for (const skill of merged) {
+    mkdirSync(auditDir(skill.repo_full_name), { recursive: true });
+    writeFileSync(join(auditDir(skill.repo_full_name), "index.html"), redirectStubHtml(skill.repo_full_name, "skill"));
   }
-  writeFileSync(join(distDir, AUDIT_MANIFEST), JSON.stringify(graded.map((s) => s.repo_full_name)));
-  console.log(`  ✓ ${graded.length} audit pages → dist/audit/ (noindex, follow)`);
+  const titles = reports.map((s) => auditTitle(s, sharedNames));
+  for (const [i, skill] of reports.entries()) {
+    mkdirSync(auditDir(skill.repo_full_name), { recursive: true });
+    writeFileSync(join(auditDir(skill.repo_full_name), "index.html"), pageHtml(skill, titles[i]));
+  }
+  writeFileSync(join(distDir, AUDIT_MANIFEST), JSON.stringify(reports.map((s) => s.repo_full_name)));
+  console.log(`  ✓ ${merged.length} audit URLs → redirect to their /skill/ page; ${reports.length} reports kept (noindex, follow)`);
   // A title only stays over the limit when the owner/repo alone does not fit.
   const tooLong = titles.filter((t) => displayWidth(t) > TITLE_MAX_WIDTH).length;
   const repeated = titles.length - new Set(titles.map((t) => t.toLowerCase())).size;
@@ -267,14 +281,15 @@ async function main() {
   // pages since 2026-11-01; their /audit/ URLs had none and answered 404. Search Console, 08-18
   // to 11-18: 185 audit URLs that no longer have a page drew 46 clicks and 2,182 impressions, most
   // of them old names (/audit/MCPBlender/blender-mcp/ alone: 430 impressions). An old name gets a
-  // redirect page when its new name has an audit page in this build.
-  const auditPage = (name) => join(distDir, "audit", ...name.split("/"), "index.html");
+  // redirect page when its new name has an audit URL in this build, straight to the new name's
+  // /skill/ page where there is one (oldNameSection), so that there is never a second hop.
+  const auditPage = (name) => join(auditDir(name), "index.html");
   const redirects = await fetchSkillRedirects();
   const stubs = stubsToWrite(redirects, (name) => existsSync(auditPage(name)))
     .filter(([, to]) => existsSync(auditPage(to)));
   for (const [from, to] of stubs) {
-    mkdirSync(join(distDir, "audit", ...from.split("/")), { recursive: true });
-    writeFileSync(auditPage(from), redirectStubHtml(to, "audit"));
+    mkdirSync(auditDir(from), { recursive: true });
+    writeFileSync(auditPage(from), redirectStubHtml(to, oldNameSection(to, hasSkillPage)));
   }
   console.log(`  ✓ ${stubs.length} audit redirect pages at old repository names (${redirects.length} redirects)`);
 }
