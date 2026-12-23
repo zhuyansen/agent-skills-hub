@@ -33,6 +33,8 @@ import { homeListsHtml, stampHomeLists } from "./home-lists.mjs";
 import { skillPageLang, skillCopy, flagName, findingText } from "./skill-page-copy.mjs";
 import { SKILL_LINKS, buildDay, firstPicks, linkRing, randomPicks, recentByCategory } from "./related-links.mjs";
 import { browseFooter, relatedMeta, skillLinkBlocks } from "./related-links-html.mjs";
+import { categoryStats, glanceFacts } from "../src/lib/skillGlance.mjs";
+import { glanceHtml, glanceMeta } from "./skill-glance-html.mjs";
 import { skillPageTitle, skillPageDescription, headingClause, brandedHeading, fallbackTitle, TITLE_FALLBACK, DESCRIPTION_LIMIT } from "../src/lib/skillMeta.mjs";
 import { comparisonsForRepo, comparisonsForCategory } from "../src/data/comparisonLinks.mjs";
 import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
@@ -223,7 +225,7 @@ function rotatingLinks(skill, links, shown) {
   return { recent, random };
 }
 
-function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryIndex, languageIndex, topicIndex, links) {
+function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryIndex, languageIndex, topicIndex, links, glanceStats) {
   const {
     repo_full_name, repo_url, repo_name, author_name, author_avatar_url,
     stars, forks, description, category, language, score, license,
@@ -346,6 +348,9 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
 
   // End-to-end tests this repo was in (scenario-runs.json), under the verdict (skill-tested.mjs).
   const tested = isGone ? [] : testedEntries(repo_full_name);
+  // One sentence of our own numbers under the byline (src/lib/skillGlance.mjs), since 12-23.
+  const glance = isGone ? null : glanceFacts(skill, glanceStats?.get(category), tested.map((e) => e.date).sort().at(-1),
+    [skillCopy("en").catLabel(category), skillCopy("zh").catLabel(category)]);
   const verdictBlock = (() => {
     if (isGone || !gradeLabel) return "";
     const [fg, bg, br] = GRADE_STYLE[security_grade] || GRADE_STYLE.caution;
@@ -558,7 +563,7 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
   <meta name="referrer" content="strict-origin-when-cross-origin" />${robotsMeta}
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(metaDesc)}" />${installs.length ? `
-  <meta name="ash:install" content="${esc(JSON.stringify(installs))}" />` : ""}${testedMeta(tested)}${guidesMeta(guides)}${relatedMeta({ ...rotating, alts: alternatives })}
+  <meta name="ash:install" content="${esc(JSON.stringify(installs))}" />` : ""}${testedMeta(tested)}${guidesMeta(guides)}${relatedMeta({ ...rotating, alts: alternatives })}${glanceMeta(glance)}
   <meta name="keywords" content="${esc(keywords)}" />
 
   <!-- Open Graph -->
@@ -625,6 +630,7 @@ ${breadcrumbLd}
       <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">
         ${last_commit_at ? `${c.lastUpdated}<time datetime="${last_commit_at}">${formatDate(last_commit_at)}</time> &middot; ` : ""}${c.synced}
       </p>
+      ${glanceHtml(glance, lang)}
       ${guidesHtml(guides, lang, c.featuredIn)}
 
       <!-- What only this page has comes first: the install command we found, then the scan verdict -->
@@ -935,14 +941,18 @@ async function main() {
   const classify = skillIndexRule(day);
   const manifest = [];
   const linkable = [];
+  const listed = [];
   for (const skill of skills) {
     if (!hasPage(skill)) continue;
     const policy = classify(skill);
     if (policy === "unlisted") continue;
     const { repo_full_name, stars, last_commit_at } = skill;
     manifest.push({ repo_full_name, stars, last_commit_at, indexed: policy === "index" });
+    listed.push(skill);
     if (policy === "index") linkable.push(skill);
   }
+  // The "At a glance" percentiles compare a repository with every listed page of its category.
+  const glanceStats = categoryStats(listed);
   const indexedById = new Map(linkable.map((s) => [s.id, s]));
   const byStars = [...linkable].sort((a, b) => b.stars - a.stars);
 
@@ -1015,7 +1025,7 @@ async function main() {
     const skillComps = compositions.get(skill.id) || [];
     writeFileSync(
       join(dir, "index.html"),
-      buildSkillHtml(skill, assetTags, skillComps, indexedById, categoryIndex, languageIndex, topicIndex, links),
+      buildSkillHtml(skill, assetTags, skillComps, indexedById, categoryIndex, languageIndex, topicIndex, links, glanceStats),
     );
     ok++;
 
