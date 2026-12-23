@@ -358,10 +358,13 @@ export function shouldIndex(skill) {
 
 /**
  * Category pages with fewer entries than this are emitted noindex, follow and
- * left out of the sitemaps: a 1-entry category is a thin list page (OpenSEO
- * audit 2026-11-18: /category/education/ at 125 words).
+ * left out of the sitemaps. Until 2026-12-23 it was 10: a 1-entry category is a
+ * thin list page (OpenSEO audit 2026-11-18: /category/education/ at 125 words).
+ * Since 2026-12-23 (Jason) no category qualifies: 82% of a category page is other
+ * repositories' descriptions, and category pages had 10 Google clicks in the 91
+ * days before the December drop. Set it back to a number to index them again.
  */
-export const MIN_CATEGORY_INDEX = 10;
+export const MIN_CATEGORY_INDEX = Infinity;
 
 /** Minimum stars to generate a static page at all */
 export const MIN_STARS_FOR_PAGE = 50;

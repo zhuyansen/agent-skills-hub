@@ -2,9 +2,13 @@
  * Build-time static HTML generator for category-matched white-hat SaaS/AI
  * affiliate partners.
  *
- * Mirrors `src/data/categoryPartners.ts` so static /skill/*, /category/*,
- * and (when unfrozen) /best/* pages carry zero-JS partner cards with strict
- * `rel="sponsored noopener noreferrer"` and explicit disclosure.
+ * Mirrors `src/data/categoryPartners.ts` so static pages carry zero-JS partner
+ * cards with strict `rel="sponsored noopener noreferrer"` and explicit disclosure.
+ *
+ * Since 2026-12-23 no page renders them. They were on every /skill/* and
+ * /category/* page, a thin-affiliate pattern suspected in the December drop, and
+ * Jason kept them only for the tested /best/* pages once the freeze ends
+ * (2027-01-01).
  */
 import { esc } from "./shared-utils.mjs";
 

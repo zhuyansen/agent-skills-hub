@@ -9,6 +9,9 @@
  *
  * Drop approved affiliate tracking URLs into GitHub Actions repo variables (`VITE_AFF_*_URL`)
  * at any time — defaults cleanly to UTM-tagged partner landing pages until overridden.
+ *
+ * Since 2026-12-23 no page renders CategoryMonetizationStrip: it was on every /skill/ and
+ * /category/ page (thin-affiliate pattern). Kept for the tested /best/ pages after the freeze.
  */
 
 export type PartnerVertical =

@@ -198,6 +198,10 @@
   {
    "date": "2026-12-23",
    "note": "B2 上线：12-17 定方案，12-23 Jason 批准按原方案上线（「1」，不按金字塔再收紧），生效时间以合并后首次成功部署为准。背景：12-05 和 12-13 两次整站被压（各类页面展示只剩约 1%，仍有展示的页面排名没变差），上线时还没恢复。/audit/ 和 /browse/ 全部 noindex, follow，撤下审计站点地图和目录网址，保留页面和旧名跳转。/skill/ 在原候选范围内保留精选、置顶、对比、收录未满 28 天、GSC 至少 1 点击或超过 5 展示的仓库，子技能规则不变。技能页推荐只连可索引仓库，审计页停止互推。首份 GSC 快照为 09-14 至 12-16，按月运行 ops/gsc/skill_search.py 更新。停止 audit-title-grade-date。GIGALinks 冻结页内容和首页选取规则不变，01-01 复测时记录这次全站索引变化。"
+  },
+  {
+   "date": "2026-12-23",
+   "note": "非冻结页改动（不是实验，没有对照组），和 B2 同一天上线，分支 seo/drop-affiliate-cards。Jason 12-23 选了「2」和「/category/ 16 个页 noindex」。① 所有 /skill/ 和 /category/ 页撤掉联盟合作卡片（静态页的 category-partners.mjs 和 React 的 CategoryMonetizationStrip，每页 3 个 rel=sponsored 外链：HeyGen、ElevenLabs、Runway 等），模块保留，留给 01-01 解冻后测过的 /best/ 页用。② 所有 /category/ 页 noindex, follow，退出站点地图（sitemap-categories.xml 变成空表，sitemap-top 也不再列），页面和站内链接保留。依据：整站被压诊断里，每个薄页都挂联盟卡是怀疑原因第二名；/category/ 页 82% 是别的仓库的简介，掉量前 91 天（09-05 至 12-04）一共 10 次点击。affiliate_partner_click 事件从上线起不再有数据。和 B2 同日叠加，后面还有 /skill/ 页改版，以后如果恢复，分不清是哪一项起的作用。"
   }
  ]
 }
