@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-23
+1. aels/redcat — 开展 AI 智能体红队安全测试，提供确定性路由、证据门控与安全技能库（361★ 16.5/day）
+2. darkzOGx/youtube-automation-agent — 自动生成解说视频与短视频，将文章或仓库一键转为带字幕和封面的成片（5761★ 11.6/day）
+3. Emanuele-web04/synara — 搭建开源智能体开发环境，统一调度 Claude Code、Codex 与 Cursor 编程工作流（2472★ 9.1/day）
+4. Blazity/next-enterprise — 提供面向编程智能体的企业级 Next.js 模板，内置任务指南、代码规范与 CI 检查（7469★ 5.6/day）
+5. jamesstringer90/appsandbox — 分配本地虚拟机沙盒运行桌面任务，让智能体后台操作而不抢占键鼠（1226★ 4.4/day）
+6. Inverx/Inverx-Lab — 汇集自研 Agent Skill 与安全研究方案，辅助开展 AI 安全分析与逆向工程（433★ 3.6/day）
+7. openonion/connectonion — 运行纯命令行智能体框架，通过单一 CLI 即可构建、测试并管理代理工具（1575★ 3.1/day）
+8. swcstudiospace/PumpDesk — 运行智能体驱动的加密对冲交易台，支持模拟盘演练与受控实盘切换（316★ 2.7/day）
+9. samsantosb/ship-it — 串联从想法到 PR 合并的自动化交付流水线，适配多款主流编程智能体（330★ 2.0/day）
+10. BeaniePlatform/beanie — 构建基于 MongoDB 的应用感知数据平台，原生集成异步 ODM、管理后台与 MCP（2715★ 1.3/day）
+🎯 今日趋势：本期精选整体偏向**开发流水线、隔离运行环境与垂直业务落地**，覆盖编程沙盒、CLI 调度底座、红队安全测试及 MCP 数据平台。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 175 个日期段，比对 1,726 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 139 条、去重后 138 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 24 个。**代码硬规则剔除**：114 个 security_grade 为 unknown。**模型排除项**：①binkljinokef/rea（394★ 84.8/day）：疑似站群刷星：4.6 天涨至 394 星却仅 12 fork、0 issue，账号创建于 2026-03-30 且主页与星数特征与 artex 等同批仓库高度雷同；②vunokfertoas/artex（393★ 84.6/day）：疑似站群刷星：4.6 天 393 星仅 11 fork，账号创建日期、42 粉丝及 11 个仓库数与 rea 完全一致，同批模板特征明显；③bharinosha/t3code（393★ 84.6/day）：疑似站群刷星：4.6 天 393 星仅 9 fork、0 issue，同属 2026-03-30 创建账号且主页与星数曲线与 rea、artex 高度一致；④khang99kl/orca（392★ 84.4/day）：疑似刷星账号：账号创建于 2026-04-20 与仓库同日，4.6 天 392 星仅 8 fork，主页与其它高星仓库分布与同批站群一致；⑤zeeekh35k/skills（392★ 84.4/day）：疑似刷星账号：账号创建于 2026-04-20 与仓库同日，4.6 天 392 星仅 11 fork，名下其余仓库星数与 orca 几乎完全相同；⑥jidouqie/goldcage（369★ 36.5/day）：涉及规避平台风控：描述主打为 Claude 提供全部流量走代理、每台身份随机与一机多开的隔离环境，不宜推荐；⑦paullarionov/claude-certified-architect（5635★ 19.9/day）：属于考试练习题库与多语种学习指南，非 AI 智能体技能或工具，且作者 0 粉丝、0 open issue、其余仓库最高仅 16 星；⑧DevnorsAI/devnors-data-python（1049★ 6.9/day）：刷星嫌疑：1049 星却仅 3 fork、1 open issue，组织仅 4 粉丝且名下只有 2 个仓库；⑨ZhFahim/anchor（1917★ 5.0/day）：离线跨端笔记应用，描述未体现与 AI 智能体或 MCP 的关联，且作者其余仓库均仅 1 星、仅 19 粉丝；⑩Snailclimb/guide-rpc-framework（4450★ 1.8/day）：主体为手写 Java RPC 框架学习教程且 0 open issue，仅附带 Spring AI 实战，与独立智能体技能定位不符；11.EvoLinkAI/Awesome-Nano-Banana-3-use-cases-and-prompts-library（497★ 1.7/day）：主体为特定文生图模型的提示词与案例合集，并非独立的 MCP 服务或智能体开发工具；12.NexusFox88/iso-topology（328★ 1.7/day）：刷星嫌疑：328 星却仅 3 fork，作者仅 8 粉丝且其余仓库最高仅 23 星（其余均 1 星）；13.one-ea/Monolith（359★ 1.4/day）：个人博客建站项目，且作者仅 4 粉丝、其余仓库最高仅 3 星。**轻红旗**（保留）：Inverx/Inverx-Lab：含安全研究与逆向笔记整理且 0 open issue，但有 113 fork 与 99 粉丝；swcstudiospace/PumpDesk：组织仅 20 粉丝，但有 116 fork、38 open issue 且名下 87 个仓库。🆕 判定＝created_at 距今 14 天内：无。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-22
 1. 10291124jcjc-dotcom/ai-anime-series — 输入一句话生成固定角色设定、分镜图并驱动即梦动画制作（619★ 11.3/day）
 2. tisfeng/Easydict — 提供 macOS 划词与离线 OCR 翻译，接入 Codex 等多种大模型服务（15698★ 10.5/day）
