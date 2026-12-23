@@ -1,5 +1,5 @@
 /**
- * The A–Z directory: plain pages that link every indexable /skill/ and /audit/ page, so each
+ * The A–Z directory: plain pages that link the catalog and security reports, so each
  * one is two clicks from the footer of any static page (Eli Schwartz, Product-Led SEO,
  * pp. 129–130, on HTML sitemaps). Category pages list only their first 100 repos, and the
  * sitemaps leave out most skill pages on purpose (generate-sitemap.mjs), so without this a page
@@ -30,8 +30,8 @@ export const SECTIONS = {
   skills: {
     base: "/skill/",
     en: "Skill pages", zh: "技能页",
-    introEn: "Every indexed skill and MCP server page on Agent Skills Hub, sorted by owner/repo.",
-    introZh: "Agent Skills Hub 所有可被索引的技能和 MCP 服务器页面，按 owner/repo 排序。",
+    introEn: "Skills and MCP servers on Agent Skills Hub, sorted by owner/repo.",
+    introZh: "Agent Skills Hub 的技能和 MCP 服务器页面，按 owner/repo 排序。",
   },
   audits: {
     base: "/audit/",
@@ -228,6 +228,7 @@ function shell({ title, description, path, prev, next, body, extraStyle = "", ex
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)}</title>
@@ -284,7 +285,7 @@ export function hubHtml(sections) {
   const intro = ["Explore verified Claude Code, Codex & MCP skills by use case, role, output, or agent — or jump straight into the full A–Z directory below.", "按场景、角色、交付物或 Agent 4 维度发现安全审计过的技能，或直接浏览下方全站 A–Z 目录。"];
   return shell({
     title: "Browse Skills by Role, Use Case, Output & A–Z | Agent Skills Hub",
-    description: `Explore verified AI agent skills by use case, role stack, output, or agent — plus every indexed skill page and security audit A–Z (${count.toLocaleString("en-US")} pages).`,
+    description: `Explore verified AI agent skills by use case, role stack, output, or agent — plus skills and security audits A–Z (${count.toLocaleString("en-US")} pages).`,
     path: BROWSE_PATH,
     extraStyle: EXPLORER_CSS,
     extraScript: EXPLORER_SCRIPT,

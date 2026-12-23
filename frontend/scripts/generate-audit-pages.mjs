@@ -19,7 +19,7 @@
  * Run: node scripts/generate-audit-pages.mjs  (after vite build)
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
+import { existsSync, mkdirSync, writeFileSync } from "fs";
 import { join } from "path";
 import {
   SITE, CATEGORY_LABELS, esc, starsK, formatDate, parseJsonArray,
@@ -30,12 +30,11 @@ import {
 import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
 import { TITLE_MAX_WIDTH, displayWidth } from "../src/lib/skillMeta.mjs";
 import {
-  auditDescription, auditSitemap, auditTitle, auditTitleVariant, loadTitleTest, sharedRepoNames, titleTestGroup,
+  AUDIT_MANIFEST, auditDescription, auditTitle, sharedRepoNames,
 } from "./audit-meta.mjs";
 import { fetchSkillRedirects, redirectStubHtml, stubsToWrite } from "./skill-redirects.mjs";
 import { displayName } from "../src/lib/repoBrand.mjs";
-import { AUDIT_LINKS, buildDay, firstPicks, linkRing, randomPicks, recentByCategory } from "./related-links.mjs";
-import { auditLinkBlocks, browseFooter } from "./related-links-html.mjs";
+import { browseFooter } from "./related-links-html.mjs";
 
 const GRADES = {
   safe: {
@@ -111,37 +110,7 @@ function flagLabel(f) {
   return String(f).replace(/[_-]+/g, " ");
 }
 
-const gradeLabel = (r) => GRADES[r.security_grade]?.label || "?";
-
-/** Recently added and random audit pages for one page (related-links.mjs), minus what it already links. */
-function rotatingAudits(skill, links, related) {
-  const shown = new Set([skill.repo_full_name, ...related.map((r) => r.repo_full_name)]);
-  const skip = (s) => shown.has(s.repo_full_name);
-  const recent = firstPicks(links.recent.get(skill.category || "other"), AUDIT_LINKS.recent, skip);
-  for (const s of recent) shown.add(s.repo_full_name);
-  return { recent, random: randomPicks(links.ring, links.day, skill.repo_full_name, AUDIT_LINKS.random, skip) };
-}
-
-/** The /audit/ title test (audit-meta.mjs): which group each page is in, read once per run. */
-const TITLE_TEST = loadTitleTest(JSON.parse(readFileSync(new URL("./audit-title-test.json", import.meta.url), "utf-8")));
-
-/** The page's title: the test's variant on a treated page once the test has started, else the usual one. */
-function titleFor(skill, sharedNames, day) {
-  const live = day >= TITLE_TEST.start && titleTestGroup(skill, TITLE_TEST) === "treated";
-  return (live && auditTitleVariant(skill, GRADES[skill.security_grade].label, sharedNames)) || auditTitle(skill, sharedNames);
-}
-
-/** Pages per title-test group, and how many treated pages carry the variant in this build. */
-function titleTestCounts(graded, titles, sharedNames) {
-  const counts = { treated: 0, control: 0, excluded: 0, variantLive: 0 };
-  graded.forEach((s, i) => {
-    counts[titleTestGroup(s, TITLE_TEST)]++;
-    if (titles[i] !== auditTitle(s, sharedNames)) counts.variantLive++;
-  });
-  return counts;
-}
-
-function pageHtml(skill, related = [], sharedNames = new Set(), rotating = { recent: [], random: [] }, pageTitle = null) {
+function pageHtml(skill, title) {
   const {
     repo_full_name, repo_name, author_name, description, stars, category,
     language, license, last_commit_at, quality_score, security_grade,
@@ -154,7 +123,6 @@ function pageHtml(skill, related = [], sharedNames = new Set(), rotating = { rec
   const analyzerUrl = `/analyzer/?repo=${encodeURIComponent(`https://github.com/${repo_full_name}`)}`;
   const flags = parseJsonArray(skill.security_flags);
 
-  const title = pageTitle || auditTitle(skill, sharedNames);
   const metaDesc = auditDescription(skill, g.label, flags.length);
 
   const breadcrumbLd = JSON.stringify({
@@ -178,6 +146,7 @@ function pageHtml(skill, related = [], sharedNames = new Set(), rotating = { rec
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -252,13 +221,7 @@ ${analyticsTags()}
       <a href="${skillUrl}" style="border:1px solid var(--btn-border,#cbd5e1);color:var(--heading,#334155);text-decoration:none;padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px">Full details &amp; install</a>
       <a href="/enterprise/" style="border:1px solid var(--btn-border,#cbd5e1);color:var(--heading,#334155);text-decoration:none;padding:10px 20px;border-radius:10px;font-weight:600;font-size:14px">5-dimension deep audit</a>
     </div>
-${related.length ? `
-    <h2 style="font-size:18px;margin:24px 0 8px">Related ${esc(catLabel)} audits</h2>
-    <ul style="line-height:1.9;color:var(--body,#475569);padding-left:20px;font-size:14px">
-      ${related.map((r) => `<li><a href="/audit/${esc(r.repo_full_name)}/" style="color:var(--link,#4f46e5);text-decoration:none">Is ${esc(displayName(r.repo_full_name, r.repo_name))} safe?</a> <span style="color:var(--subtle,#94a3b8)">— ${gradeLabel(r)} · ★ ${starsK(r.stars)}</span></li>`).join("\n      ")}
-    </ul>
     <p style="font-size:13px;margin:4px 0 0"><a href="${esc(categoryUrl)}" style="color:var(--link,#4f46e5);text-decoration:none">Browse all ${esc(catLabel)} skills &rarr;</a></p>
-` : ""}${auditLinkBlocks(rotating, catLabel, gradeLabel)}
     <p style="font-size:12px;color:var(--subtle,#94a3b8);line-height:1.6;border-top:1px solid var(--border,#e2e8f0);padding-top:16px;margin-top:28px">
       This is AgentSkillsHub's free basic audit: an automated rule-based scan with <a href="${HOW_WE_GRADE_PATH}" style="color:var(--muted,#94a3b8)">${RULE_COUNT} published
       rules</a> built on SlowMist's agent-security taxonomy (credential theft, obfuscated payloads, privilege escalation, covert instructions to the agent, and more),
@@ -280,71 +243,31 @@ async function main() {
   const flaggedCount = graded.filter((s) => FLAGGED_GRADES.has(s.security_grade)).length;
   console.log(
     `  ${graded.length} audit-worthy skills of ${skills.length} total ` +
-      `(>=${POPULAR_STARS_FOR_AUDIT}★ or flagged>=${MIN_STARS_FOR_AUDIT}★; ${flaggedCount} flagged)`,
+      `(>=${POPULAR_STARS_FOR_AUDIT}★ or flagged/retained>=${MIN_STARS_FOR_AUDIT}★; ${flaggedCount} flagged)`,
   );
 
-  // Index audit-eligible skills by category so each audit page can link to its
-  // category's strongest siblings — turns the 7,900 dead-end audit pages into a
-  // connected mesh (internal-link equity flows instead of orphaning). Since 2026-11 only the top
-  // three; the recently-added and random blocks (related-links.mjs) reach the rest.
-  const RELATED_COUNT = AUDIT_LINKS.popular;
-  const byCategory = new Map();
-  for (const s of graded) {
-    const c = s.category || "other";
-    if (!byCategory.has(c)) byCategory.set(c, []);
-    byCategory.get(c).push(s);
-  }
-  for (const arr of byCategory.values()) {
-    arr.sort((a, b) => (b.stars || 0) - (a.stars || 0));
-  }
-
-  // Repo names used by more than one audited repo: their titles keep the owner.
+  // B2: keep the reports and the A–Z directory, stop the title experiment
+  // and the rotating links between withdrawn reports. Exclude rename stubs.
   const sharedNames = sharedRepoNames(graded);
-
-  const day = buildDay();
-  const links = { day, ring: linkRing(graded, day, (s) => s.repo_full_name), recent: recentByCategory(graded) };
-
   const distDir = "dist";
-  const titles = graded.map((s) => titleFor(s, sharedNames, day));
-  let written = 0;
+  const titles = graded.map((s) => auditTitle(s, sharedNames));
   for (const [i, skill] of graded.entries()) {
-    const related = (byCategory.get(skill.category || "other") || [])
-      .filter((s) => s.repo_full_name !== skill.repo_full_name)
-      .slice(0, RELATED_COUNT);
     const dir = join(distDir, "audit", ...skill.repo_full_name.split("/"));
     mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, "index.html"), pageHtml(skill, related, sharedNames, rotatingAudits(skill, links, related), titles[i]));
-    written++;
+    writeFileSync(join(dir, "index.html"), pageHtml(skill, titles[i]));
   }
-  console.log(`  ✓ ${written} audit pages → dist/audit/`);
-  const test = titleTestCounts(graded, titles, sharedNames);
-  console.log(`  title test ${TITLE_TEST.id} (from ${TITLE_TEST.start}): ${test.treated} treated, ${test.control} control, `
-    + `${test.excluded} excluded; ${test.variantLive} pages carry the variant title in this build`);
+  writeFileSync(join(distDir, AUDIT_MANIFEST), JSON.stringify(graded.map((s) => s.repo_full_name)));
+  console.log(`  ✓ ${graded.length} audit pages → dist/audit/ (noindex, follow)`);
   // A title only stays over the limit when the owner/repo alone does not fit.
   const tooLong = titles.filter((t) => displayWidth(t) > TITLE_MAX_WIDTH).length;
   const repeated = titles.length - new Set(titles.map((t) => t.toLowerCase())).size;
   console.log(`  titles: ${tooLong} over ${TITLE_MAX_WIDTH} characters, ${repeated} repeated`);
 
-  // The audit sitemap, back on 2026-11-21 (owner's call).
-  //
-  // It was withdrawn on 2026-08-16: over the 90 days before, 3,194 submitted audit URLs earned
-  // 9 impressions and 0 clicks while /best/ pages brought 71% of the site's clicks, and the set
-  // was a large share of Google's "discovered – currently not indexed". By 2026-11-20 the pages
-  // had found their searches without it: Search Console, 08-18 to 11-18, credited 1,454 audit
-  // URLs with 322 clicks on 14,438 impressions, mostly a repo's own name or "is <repo> safe".
-  // 1,269 of them are pages this script still writes (273 clicks, 12,137 impressions); most of
-  // the other 185 are old names of renamed repos (OpenSEO audit follow-up, 2026-11-21). Look at
-  // the page indexing report again around 2026-12-19; if the set slides back into "discovered –
-  // not indexed", withdraw it again.
-  writeFileSync(join(distDir, "sitemap-audit.xml"), auditSitemap(graded, SITE));
-  console.log(`  ✓ sitemap-audit.xml: ${graded.length} URLs`);
-
   // Old names of renamed repositories (skill-redirects.mjs). Their /skill/ URLs have had redirect
   // pages since 2026-11-01; their /audit/ URLs had none and answered 404. Search Console, 08-18
   // to 11-18: 185 audit URLs that no longer have a page drew 46 clicks and 2,182 impressions, most
   // of them old names (/audit/MCPBlender/blender-mcp/ alone: 430 impressions). An old name gets a
-  // redirect page when its new name has an audit page in this build. Not in the sitemap above,
-  // which lists catalog rows only.
+  // redirect page when its new name has an audit page in this build.
   const auditPage = (name) => join(distDir, "audit", ...name.split("/"), "index.html");
   const redirects = await fetchSkillRedirects();
   const stubs = stubsToWrite(redirects, (name) => existsSync(auditPage(name)))

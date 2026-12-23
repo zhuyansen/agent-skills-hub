@@ -34,10 +34,10 @@ test("every name is linked exactly once across the pages", () => {
   assert.ok(pages.every((p) => p.names.length <= 500));
 });
 
-test("a listing page is indexable, canonical to itself and chained to its neighbours", () => {
+test("a listing page is noindex, follow, canonical to itself and chained to its neighbours", () => {
   const pages = paginate("skills", Array.from({ length: 1001 }, (_, i) => `a${String(i).padStart(4, "0")}/r`));
   const html = listHtml(pages[1], pages);
-  assert.ok(!/noindex/i.test(html));
+  assert.match(html, /<meta name="robots" content="noindex, follow" \/>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/agentskillshub\.top\/browse\/skills\/a\/2\/" \/>/);
   assert.match(html, /<link rel="prev" href="https:\/\/agentskillshub\.top\/browse\/skills\/a\/" \/>/);
   assert.match(html, /<link rel="next" href="https:\/\/agentskillshub\.top\/browse\/skills\/a\/3\/" \/>/);
@@ -50,6 +50,7 @@ test("the hub links the first page of every letter in both sections with its cou
   const skills = paginate("skills", ["a/1", "a/2", "b/1"], 1);
   const audits = paginate("audits", ["z/1"]);
   const html = hubHtml({ skills, audits });
+  assert.match(html, /<meta name="robots" content="noindex, follow" \/>/);
   assert.match(html, new RegExp(`<link rel="canonical" href="https://agentskillshub.top${BROWSE_PATH}" />`));
   assert.ok(html.includes('id="skills"') && html.includes('id="audits"'));
   assert.ok(html.includes('href="/browse/skills/a/"') && html.includes("(2)"));

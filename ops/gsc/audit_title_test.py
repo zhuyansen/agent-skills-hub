@@ -1,6 +1,6 @@
 """Result of the /audit/ title test (ops/geo/experiments.json, id audit-title-grade-date).
 
-From the test's start a stable 10% of audit pages put the grade and the month of the scan in
+Stopped by B2. For historical analysis only. A stable 10% of audit pages put the grade and the month of the scan in
 their title (frontend/scripts/audit-meta.mjs). This reads Search Console and says whether those
 pages gained clicks or CTR against the rest.
 
@@ -18,8 +18,7 @@ Secondary metric (GA4, skipped with --no-ga or without ops/ga/adc.json): page vi
 "Run a live scan" and "Full details & install". Same automation filter as fetch_ga.py.
 
 Usage (from backend/ with its venv, like fetch_gsc.py; reads ops/gsc/token.json):
-  python ../ops/gsc/audit_title_test.py                     # start from the test file, end = 3 days ago
-  python ../ops/gsc/audit_title_test.py --end 2027-01-10    # the six-week read-out
+  python ../ops/gsc/audit_title_test.py --end 2026-12-12    # historical data only
   python ../ops/gsc/audit_title_test.py --start 2026-10-26 --end 2026-11-22 --no-ga   # an A/A check on old data
 
 Writes ops/gsc/out/audit-title-test-<end>.json. Search Console finalises a day about three days
@@ -226,6 +225,8 @@ def main() -> int:
     ap.add_argument("--no-ga", action="store_true")
     args = ap.parse_args()
     start, end = dt.date.fromisoformat(args.start), dt.date.fromisoformat(args.end)
+    if end >= dt.date.fromisoformat(test["stop_decision"]):
+        ap.error(f"Audit title test stopped by B2. Use --end before {test['stop_decision']} for historical reads.")
     if end < start:
         sys.exit(f"--end {end} is before the start {start}: nothing to read yet.")
     sys.path.insert(0, str(HERE))

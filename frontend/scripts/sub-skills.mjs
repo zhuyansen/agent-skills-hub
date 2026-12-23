@@ -5,7 +5,7 @@
  * could not rank for its own name (2026-10-31).
  *
  * A new page starts with no click history, so they go out in batches: a page only when its
- * repository's own page may be indexed (MIN_STARS_TO_INDEX) and its SKILL.md says what it
+ * repository has 500+ stars (independent of B2) and its SKILL.md says what it
  * does, never for a project's own contributor skills (dot folders) or a second copy of the
  * same SKILL.md, at most PER_REPO_PAGE_CAP per repository, SUB_SKILL_PAGE_CAP in all. Raise
  * the caps once Search Console shows the first batch crawled and earning impressions.
