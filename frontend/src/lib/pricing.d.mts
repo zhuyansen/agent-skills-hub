@@ -5,7 +5,6 @@ export interface UsdPricing {
   readonly fastTrack: string;
   readonly fastTrackOriginal: string;
   readonly ciGate: string;
-  readonly sponsorMonthly: string;
 }
 
 export declare const USD_PRICING: UsdPricing;

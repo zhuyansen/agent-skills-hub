@@ -204,16 +204,7 @@ export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
             >
               ⚡ Pro
             </Link>
-            <Link
-              to="/submit/#sponsor"
-              className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-gray-50 dark:hover:bg-white/[0.05] rounded-lg transition-colors font-medium"
-              title={lang === "zh" ? "首页双侧边栏赞助位 · $69/月" : "Advertise on homepage side rails · $69/mo"}
-            >
-              <svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
-              </svg>
-              {lang === "zh" ? "投放广告" : "Advertise"}
-            </Link>
+            {/* No "Advertise" link since 2027-01-02: it sold the homepage sponsor rails, which are gone. */}
             <Link
               to="/submit/"
               className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-sm text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 rounded-lg transition-colors font-semibold"
