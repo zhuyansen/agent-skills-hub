@@ -4968,5 +4968,33 @@
    "rules": 0.08
   },
   "kind": "detector"
+ },
+ {
+  "repo": "Natiq-studio/natiq-darija",
+  "stars": 5,
+  "description": "Open-source Algerian Darija writer, humanizer skill, prompt & lexicon for Claude Code, ChatGPT, Gemini, Codex & Cursor — e-commerce ads, Arabizi, code-switching & TTS.",
+  "scores": {
+   "writing": 0.72,
+   "detector": 0.96,
+   "chinese": 0.01,
+   "code": 0.11,
+   "design": 0.07,
+   "rules": 0.88
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "devmobasa/dotnet-anti-slop",
+  "stars": 5,
+  "description": "Semantic Roslyn analyzers and policy profiles for reliable C#, ASP.NET Core, and EF Core code",
+  "scores": {
+   "writing": 0.03,
+   "detector": 0.15,
+   "chinese": 0.01,
+   "code": 0.28,
+   "design": 0.04,
+   "rules": 0.08
+  },
+  "kind": "code"
  }
 ]

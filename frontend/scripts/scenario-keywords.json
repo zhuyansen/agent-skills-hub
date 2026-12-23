@@ -2772,7 +2772,8 @@
     "EvoLinkAI/Awesome-Nano-Banana-3-use-cases-and-prompts-library",
     "imagine-art/skills",
     "whiteboxlab/whitebox-live2d",
-    "FernandoGomes83/claude-imagegen"
+    "FernandoGomes83/claude-imagegen",
+    "Tears357/neko-workbench"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -3000,7 +3001,8 @@
     "Bndrwe/bob",
     "ShuaixinHuang/sculta-rattle",
     "Lynays/tressform",
-    "fahniazz/shorts-studio-skills"
+    "fahniazz/shorts-studio-skills",
+    "lighfu/unity-agent"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4688,7 +4690,8 @@
     "The-Utopia-Studio/skills",
     "gofastskill/fastskill",
     "robertoatila/jarvis-skill-registry",
-    "Hainrixz/skill-vault"
+    "Hainrixz/skill-vault",
+    "xhyqaq/skill-manager"
    ]
   },
   "related": [
@@ -5656,7 +5659,9 @@
     "yungSNAT/Laconic",
     "TegarTheGreat/SuperMD",
     "Miki000000/deslopfy",
-    "tisankanj/slop-check"
+    "tisankanj/slop-check",
+    "Natiq-studio/natiq-darija",
+    "devmobasa/dotnet-anti-slop"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6235,7 +6240,9 @@
     "freyships/directory-seo-audits",
     "oyusypenko/creo",
     "frankchiu-dev/proof-first-seo",
-    "jackzhang1314/b2b-seo-onpage"
+    "jackzhang1314/b2b-seo-onpage",
+    "Datafor-dev/datafor-mcp",
+    "email-marketing-skills-hub/seo-geo-aeo-optimizer-skills"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6790,7 +6797,10 @@
     "komako-workshop/awesome-tested-design-skills",
     "matheusmongarde/chicote",
     "HelpraDev/helpra-design",
-    "iamshakibali/editorial-taste"
+    "iamshakibali/editorial-taste",
+    "brendanciccone/storysync",
+    "delevski/finesse",
+    "cheesesocrates/dopedesign"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -8051,7 +8061,8 @@
     "brianlee0113/hire-your-mck",
     "Rimagination/easyslides",
     "andyluu98/slidemotion",
-    "LY2260879/routegraph-skill"
+    "LY2260879/routegraph-skill",
+    "FluidForm-ai/fluiddocs-deck-builder"
    ],
    "featured": [
     "openai/skills",
@@ -10583,7 +10594,13 @@
     "ahmadaryanto/tourisment-promotion-template",
     "nikhilbhima/ai-video-editor",
     "authrain-cloud-abdullahformuli/claude-blender-skills",
-    "andyhuo520/puffle-brand-cut"
+    "andyhuo520/puffle-brand-cut",
+    "systoai-design/astra-animation",
+    "krisuuu2/code-animation-skill",
+    "setyamickala/film-sejarah",
+    "atharvamhaske/viral-hook-launch",
+    "nocodehack/film-director",
+    "savepong/code-motion-skill"
    ],
    "sub_skills": [
     {
@@ -10648,7 +10665,8 @@
     "AIPMAndy/Andy-Video-Skill",
     "Fangx-AI/cut-director",
     "dy-hashiqi/VibeDS-skill",
-    "29Sandesh/antigravity-animated-shorts"
+    "29Sandesh/antigravity-animated-shorts",
+    "67lisalinale-netizen/Video-Skills"
    ],
    "tag_matches": [],
    "required_keywords": [

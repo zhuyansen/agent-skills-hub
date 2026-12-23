@@ -5742,5 +5742,37 @@
    "marketing": 0.07
   },
   "kind": "content"
+ },
+ {
+  "repo": "Datafor-dev/datafor-mcp",
+  "stars": 11,
+  "description": "Official datafor.dev MCP server. Clean web data back for AI agents: fixed JSON fields from tested code, in Claude, Cursor and any MCP client.",
+  "scores": {
+   "suite": 0.04,
+   "audit": 0.06,
+   "research": 0.43,
+   "data_mcp": 0.82,
+   "geo": 0.15,
+   "content": 0.08,
+   "links": 0.02,
+   "marketing": 0.36
+  },
+  "kind": "data_mcp"
+ },
+ {
+  "repo": "email-marketing-skills-hub/seo-geo-aeo-optimizer-skills",
+  "stars": 5,
+  "description": "19 Agent Skills for technical SEO, GEO, AEO, AI search readiness, backlinks, internal linking, and content planning. Turn more organic traffic into leads and revenue.",
+  "scores": {
+   "suite": 0.96,
+   "audit": 0.77,
+   "research": 0.13,
+   "data_mcp": 0.05,
+   "geo": 0.62,
+   "content": 0.39,
+   "links": 0.09,
+   "marketing": 0.4
+  },
+  "kind": "suite"
  }
 ]

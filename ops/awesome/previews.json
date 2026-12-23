@@ -1303,6 +1303,14 @@
   "type": "image/gif",
   "bytes": 2319589
  },
+ "FluidForm-ai/fluiddocs-deck-builder": {
+  "repo": "FluidForm-ai/fluiddocs-deck-builder",
+  "url": "https://raw.githubusercontent.com/FluidForm-ai/fluiddocs-deck-builder/HEAD/docs/gifs/pitch-airbnb.gif",
+  "alt": "A one-line brief building an Airbnb-style pitch deck in a coding agent",
+  "score": 4.8,
+  "type": "image/gif",
+  "bytes": 3418738
+ },
  "FreedomIntelligence/BlenderLore": {
   "repo": "FreedomIntelligence/BlenderLore",
   "url": "https://raw.githubusercontent.com/FreedomIntelligence/BlenderLore/HEAD/docs/assets/blenderlore_sample.png",
@@ -3991,6 +3999,14 @@
   "type": "image/png",
   "bytes": 161081
  },
+ "atharvamhaske/viral-hook-launch": {
+  "repo": "atharvamhaske/viral-hook-launch",
+  "url": "https://raw.githubusercontent.com/atharvamhaske/viral-hook-launch/HEAD/examples/meadows.gif",
+  "alt": "Meadows launch video, in pink",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 3144368
+ },
  "aumpny/lemo-opuscar": {
   "repo": "aumpny/lemo-opuscar",
   "url": "https://raw.githubusercontent.com/aumpny/lemo-opuscar/HEAD/docs/my-style-before.jpg",
@@ -4295,6 +4311,14 @@
   "type": "image/webp",
   "bytes": 5942882
  },
+ "brendanciccone/storysync": {
+  "repo": "brendanciccone/storysync",
+  "url": "https://raw.githubusercontent.com/brendanciccone/storysync/HEAD/assets/screenshot.webp",
+  "alt": "Illustration: Claude Code runs /storysync-push, which pushes the Button componen",
+  "score": -2.65,
+  "type": "image/webp",
+  "bytes": 124626
+ },
  "brewed-ops/KapeCut": {
   "repo": "brewed-ops/KapeCut",
   "url": "https://raw.githubusercontent.com/brewed-ops/KapeCut/HEAD/docs/images/kapecut.png",
@@ -4446,6 +4470,14 @@
   "score": 0.5,
   "type": "image/gif",
   "bytes": 352892
+ },
+ "cheesesocrates/dopedesign": {
+  "repo": "cheesesocrates/dopedesign",
+  "url": "https://raw.githubusercontent.com/cheesesocrates/dopedesign/HEAD/media/preview.jpg",
+  "alt": "I one-shotted this website with /dopedesign",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 126076
  },
  "chenchaoge/seo-ai-link": {
   "repo": "chenchaoge/seo-ai-link",
@@ -4919,6 +4951,14 @@
   "type": "image/jpeg",
   "bytes": 125262
  },
+ "delevski/finesse": {
+  "repo": "delevski/finesse",
+  "url": "https://raw.githubusercontent.com/delevski/finesse/HEAD/docs/assets/demo.gif",
+  "alt": "demo",
+  "score": 4.95,
+  "type": "image/gif",
+  "bytes": 3546060
+ },
  "demoolight/academic-image-ppt": {
   "repo": "demoolight/academic-image-ppt",
   "url": "https://raw.githubusercontent.com/demoolight/academic-image-ppt/HEAD/skills/academic-image-ppt/assets/reference-thumbnails/readme-reference-01.png",
@@ -5262,6 +5302,14 @@
   "score": 4.7,
   "type": "image/gif",
   "bytes": 199694
+ },
+ "email-marketing-skills-hub/seo-geo-aeo-optimizer-skills": {
+  "repo": "email-marketing-skills-hub/seo-geo-aeo-optimizer-skills",
+  "url": "https://raw.githubusercontent.com/email-marketing-skills-hub/seo-geo-aeo-optimizer-skills/HEAD/assets/cover.jpg",
+  "alt": "SEO, GEO and AEO Optimizer from Automations.app. 19 agent skills.",
+  "score": -2.5,
+  "type": "image/jpeg",
+  "bytes": 84670
  },
  "embabel/decker": {
   "repo": "embabel/decker",
@@ -7111,6 +7159,14 @@
   "type": "image/png",
   "bytes": 2473441
  },
+ "krisuuu2/code-animation-skill": {
+  "repo": "krisuuu2/code-animation-skill",
+  "url": "https://raw.githubusercontent.com/krisuuu2/code-animation-skill/HEAD/docs/styles.jpg",
+  "alt": "Ten styles, one frame each",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 493347
+ },
  "krisyangdev/motionboard": {
   "repo": "krisyangdev/motionboard",
   "url": "https://raw.githubusercontent.com/krisyangdev/motionboard/HEAD/assets/readme/film.gif",
@@ -7350,6 +7406,14 @@
   "score": 1.6,
   "type": "image/png",
   "bytes": 838367
+ },
+ "lighfu/unity-agent": {
+  "repo": "lighfu/unity-agent",
+  "url": "https://raw.githubusercontent.com/lighfu/unity-agent/HEAD/docs/assets/unityagent-light.png",
+  "alt": "UnityAgent",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 83921
  },
  "likaku/Mck-ppt-design-skill": {
   "repo": "likaku/Mck-ppt-design-skill",
@@ -8134,6 +8198,14 @@
   "score": 2.95,
   "type": "image/gif",
   "bytes": 1553610
+ },
+ "nocodehack/film-director": {
+  "repo": "nocodehack/film-director",
+  "url": "https://raw.githubusercontent.com/nocodehack/film-director/HEAD/docs/img/film.webp",
+  "alt": "Keep the Light On: a small robot lighthouse in a storm, one camera move without ",
+  "score": 2.0,
+  "type": "image/webp",
+  "bytes": 1019010
  },
  "nocodehack/make-short": {
   "repo": "nocodehack/make-short",
@@ -9071,6 +9143,14 @@
   "type": "image/png",
   "bytes": 70863
  },
+ "setyamickala/film-sejarah": {
+  "repo": "setyamickala/film-sejarah",
+  "url": "https://raw.githubusercontent.com/setyamickala/film-sejarah/HEAD/docs/malin-kundang.webp",
+  "alt": "Cuplikan film Malin Kundang (klik untuk film lengkap)",
+  "score": 2.0,
+  "type": "image/webp",
+  "bytes": 1785226
+ },
  "seungdori/web-stylebook-mcp": {
   "repo": "seungdori/web-stylebook-mcp",
   "url": "https://raw.githubusercontent.com/seungdori/web-stylebook-mcp/master/docs/example-throughline-hero.png",
@@ -9518,6 +9598,14 @@
   "score": 2.2,
   "type": "image/gif",
   "bytes": 4795220
+ },
+ "systoai-design/astra-animation": {
+  "repo": "systoai-design/astra-animation",
+  "url": "https://raw.githubusercontent.com/systoai-design/astra-animation/HEAD/docs/media/every-2.5-seconds.jpg",
+  "alt": "The film every 2.5 seconds",
+  "score": 1.9,
+  "type": "image/jpeg",
+  "bytes": 484476
  },
  "taeold/djev-run": {
   "repo": "taeold/djev-run",

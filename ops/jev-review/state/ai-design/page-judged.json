@@ -16265,5 +16265,37 @@
   "days": 31,
   "stars_per_day": 1.6774193548387097,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "brendanciccone/storysync",
+  "name": "storysync",
+  "stars": 83,
+  "description": "Use AI to sync Storybook to Figma.",
+  "topics": [
+   "design-system",
+   "design-tokens",
+   "figma",
+   "mcp",
+   "storybook"
+  ],
+  "created": "2026-03-27",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 11184,
+  "names_model": false,
+  "on_subject": 0.88,
+  "is_software": 0.98,
+  "shows_result": 0.32,
+  "one_command_start": 0.1,
+  "specific_outcome": 0.88,
+  "complete_docs": 0.42,
+  "novel_angle": 0.58,
+  "shareable_output": 0.8,
+  "quality": 0.43,
+  "tier": "低",
+  "hit_prior": 0.5666666666666667,
+  "days": 271,
+  "stars_per_day": 0.3062730627306273,
+  "verdict": "low_quality"
  }
 ]

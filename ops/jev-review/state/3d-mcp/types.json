@@ -4334,5 +4334,21 @@
    "gen3d": 0.04
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "lighfu/unity-agent",
+  "stars": 52,
+  "description": "AI-powered Unity Editor agent for VRChat avatar creation. 400+ tools.",
+  "scores": {
+   "blender": 0.01,
+   "unity": 0.98,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.04
+  },
+  "kind": "unity"
  }
 ]

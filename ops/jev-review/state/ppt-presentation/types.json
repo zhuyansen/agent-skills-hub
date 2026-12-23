@@ -4618,5 +4618,19 @@
    "general": 0.07
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "FluidForm-ai/fluiddocs-deck-builder",
+  "stars": 33,
+  "description": "Type-correct, brand-aware HTML deck builder for Claude Code. Pitch, sales, launch, keynote, all-hands. PDF and PPTX import.",
+  "scores": {
+   "image": 0.02,
+   "pptx": 0.04,
+   "html": 0.97,
+   "business": 0.85,
+   "convert": 0.77,
+   "general": 0.54
+  },
+  "kind": "html"
  }
 ]
