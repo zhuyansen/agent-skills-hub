@@ -20,6 +20,7 @@
 // React page does not load.
 
 import type { Pair, TestedEntry } from "./testedCopy.mjs";
+import type { GlanceFacts } from "./skillGlance.mjs";
 
 /** A /best/ guide the skill is listed on. */
 export interface GuideLink {
@@ -171,6 +172,28 @@ export function prerenderedInstalls(): string[] {
 /** The tests the pre-rendered page's skill was in while the browser is on it, else []. */
 export function prerenderedTested(): TestedEntry[] {
   return onPrerenderedPage() ? tested : [];
+}
+
+const isNumOrNull = (v: unknown) => v === null || typeof v === "number";
+const isStrOrNull = (v: unknown) => v === null || typeof v === "string";
+
+function isGlanceFacts(v: unknown): v is GlanceFacts {
+  return isRecord(v) && isStrOrNull(v.grade) && typeof v.flags === "number" && isStrOrNull(v.scanned)
+    && isNumOrNull(v.quality) && isNumOrNull(v.qualityPct) && isNumOrNull(v.tokens) && isNumOrNull(v.tokensPct)
+    && isStrOrNull(v.tested) && isPair(v.cat);
+}
+
+/** The "At a glance" facts (<meta name="ash:glance">, scripts/skill-glance-html.mjs) while the browser
+ *  is on the pre-rendered page they belong to, else null. Read from the tag on demand: main.tsx
+ *  leaves ash:* tags in place, and the path check keeps an in-app navigation from reusing them. */
+export function prerenderedGlance(): GlanceFacts | null {
+  if (!onPrerenderedPage()) return null;
+  try {
+    const value: unknown = JSON.parse(document.querySelector('meta[name="ash:glance"]')?.getAttribute("content") ?? "null");
+    return isGlanceFacts(value) ? value : null;
+  } catch {
+    return null;
+  }
 }
 
 /** The /best/ guides that list the pre-rendered page's skill while the browser is on it, else []. */

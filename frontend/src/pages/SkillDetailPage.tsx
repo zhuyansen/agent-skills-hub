@@ -15,6 +15,7 @@ import { InstallCommand } from "../components/InstallCommand";
 import { RepoSubSkills } from "../components/SubSkillList";
 import { TestedByUs } from "../components/TestedByUs";
 import { FeaturedInGuides } from "../components/FeaturedInGuides";
+import { SkillGlance } from "../components/SkillGlance";
 import { SkillComparisons } from "../components/SkillComparisons";
 import { skillPageTitle, skillPageDescription, fallbackTitle } from "../lib/skillMeta.mjs";
 import { displayName } from "../lib/repoBrand.mjs";
@@ -408,6 +409,9 @@ export function SkillDetailPage() {
 
         {/* The /best/ guides that list it, as on the static page (scripts/skill-guides.mjs). */}
         <FeaturedInGuides />
+
+        {/* One sentence of our own numbers, as on the static page (src/lib/skillGlance.mjs). */}
+        <SkillGlance />
 
         {/* Grade-first: the audit verdict answers "is this safe to install?"
             before README/stats — the Trust Layer spine of the page. */}
