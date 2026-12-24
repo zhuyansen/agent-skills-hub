@@ -2419,13 +2419,249 @@
     "migration"
    ],
    "min_results": 3,
-   "max_results": 10
+   "max_results": 12,
+   "featured": [
+    "saurabhkumar8112/cyclomatic-complexity-skill",
+    "ciembor/agent-rules-books",
+    "EL4CTEO/shrink-anything",
+    "INDXDev/jevlint",
+    "wbern/agent-instructions",
+    "Zhen-Bo/smell-check",
+    "nathankim0/clean-architecture-skills",
+    "codemod/codemod",
+    "jlevy/repren",
+    "tt-a1i/simplify-codebase",
+    "LeonardNJU/code-humanizer"
+   ],
+   "exclude_repos": [
+    "tw93/Mole",
+    "linshenkx/prompt-optimizer",
+    "camel-ai/owl",
+    "erkamyaman/rust-anything",
+    "microsoft/SkillOpt",
+    "zuharz/ccode-to-codex"
+   ]
   },
   "related": [
    "code-review",
    "cli-tools",
    "vibe-coding"
-  ]
+  ],
+  "method": {
+   "h2": "How we judge AI refactoring tools: behaviour first, then the code",
+   "h2_zh": "我们怎么评 AI 重构工具：先看行为，再看代码",
+   "thesis": "A refactor is worth keeping only if the code still does exactly what it did before. So we judge a refactoring tool in that order. First behaviour: tests the agent never sees, aimed at what careless refactors break (rounding, inclusive limits, exact text, exception types, and the one copy of a check that differs on purpose). Then the code, by measurement only: the longest function, the highest complexity, nesting, duplicate blocks, dead code, magic numbers and class size. No model judges anything. And every tool is compared with Claude Code given the same prompt and no tool, because that is what you already have.",
+   "thesis_zh": "重构只有在代码行为和原来完全一样时才值得留下。所以我们按这个顺序评重构工具。先看行为：用 agent 看不到的测试，专测粗心的重构会弄坏的地方（舍入方式、含边界的阈值、原样输出的文本、异常类型，还有那份故意写得不同的校验）。再量代码，只看测量结果：最长函数、最高圈复杂度、嵌套深度、重复代码块、死代码、魔法数字和类的大小。全程没有模型打分。每个工具都和拿到同一段提示词、不装任何工具的 Claude Code 比，因为那是你手上本来就有的。",
+   "h3_routes": [
+    "Four kinds of refactoring tools we ran",
+    "我们实跑的四类重构工具"
+   ],
+   "columns": [
+    [
+     "Kind",
+     "类型"
+    ],
+    [
+     "How it works",
+     "怎么做"
+    ],
+    [
+     "Where it helped",
+     "强项"
+    ],
+    [
+     "What to watch",
+     "要留意什么"
+    ]
+   ],
+   "routes": [
+    {
+     "name": "Rule and book skills",
+     "name_zh": "规则与书本类 skill",
+     "how": "Rules from refactoring books (Fowler, Clean Code, Kent Beck) that Claude Code follows while it edits: ciembor/agent-rules-books, nathankim0/clean-architecture-skills, wbern/agent-instructions.",
+     "how_zh": "把重构类书籍（Fowler、Clean Code、Kent Beck）的规则交给 Claude Code，边改边照着做：ciembor/agent-rules-books、nathankim0/clean-architecture-skills、wbern/agent-instructions。",
+     "gain": "Bigger structural moves: the only run that shrank the 199-line class (to 168 lines) used Fowler's Refactoring rules.",
+     "gain_zh": "敢做更大的结构调整：唯一把 199 行的类缩小（到 168 行）的运行，用的就是 Fowler《重构》的规则。",
+     "cost": "Slower than no tool: 2.3 to 3.1 minutes against 1.9.",
+     "cost_zh": "比不装工具慢：2.3 到 3.1 分钟，对照组 1.9 分钟。"
+    },
+    {
+     "name": "Measure, then fix",
+     "name_zh": "先量再改",
+     "how": "Measure first (radon complexity, code smells, a model-based lint), then Claude fixes the worst spots: saurabhkumar8112/cyclomatic-complexity-skill, Zhen-Bo/smell-check, INDXDev/jevlint.",
+     "how_zh": "先量（radon 圈复杂度、代码坏味道、基于模型的 lint），再由 Claude 从最差的地方改起：saurabhkumar8112/cyclomatic-complexity-skill、Zhen-Bo/smell-check、INDXDev/jevlint。",
+     "gain": "The lowest complexity in the test: 6, with the complexity skill, in the same 1.9 minutes and $0.56 as no tool.",
+     "gain_zh": "全场最低的复杂度：复杂度 skill 做到 6，耗时和费用与不装工具相同（1.9 分钟，$0.56）。",
+     "cost": "They fix what they measure: two of the three left both dead helpers in place.",
+     "cost_zh": "量什么就修什么：三个里有两个把两个没人调用的函数原样留着。"
+    },
+    {
+     "name": "One-job cleaners",
+     "name_zh": "只做一件事的清理工具",
+     "how": "Do one job: delete dead code, simplify, or strip AI-style slop such as copied helpers: EL4CTEO/shrink-anything, tt-a1i/simplify-codebase, LeonardNJU/code-humanizer.",
+     "how_zh": "只做一件事：删死代码、做简化，或去掉复制粘贴的辅助函数这类 AI 味：EL4CTEO/shrink-anything、tt-a1i/simplify-codebase、LeonardNJU/code-humanizer。",
+     "gain": "Quick and cheap: 1.2 to 1.9 minutes, $0.25 to $0.71.",
+     "gain_zh": "快而便宜：1.2 到 1.9 分钟，$0.25 到 $0.71。",
+     "cost": "They leave the rest: all three kept the 86-line function at 79 to 86 lines.",
+     "cost_zh": "别的不管：三个都把那个 86 行的函数留在 79 到 86 行。"
+    },
+    {
+     "name": "Code transformation CLIs",
+     "name_zh": "代码变换命令行工具",
+     "how": "Write search-and-replace or syntax-tree rules, dry-run them, then apply them across the code: codemod/codemod, jlevy/repren.",
+     "how_zh": "写搜索替换或语法树规则，先试运行，再批量应用到代码上：codemod/codemod、jlevy/repren。",
+     "gain": "Changes you can dry-run and repeat: repren swapped the three copied checks for one shared check.",
+     "gain_zh": "改动能先试运行、能重复：repren 把三份复制的校验换成了一个共用的校验。",
+     "cost": "Machinery and setup: codemod took 5.5 minutes and $1.59 plus a $0.21 setup session, the most of any run.",
+     "cost_zh": "工具重、要安装：codemod 用了 5.5 分钟、$1.59，另有 $0.21 的安装会话，全场最多。"
+    }
+   ],
+   "gap": "We ran 11 of the tools on this page, on one 549-line Python package. The four kinds above are how those 11 grouped, not a survey of every refactoring tool, and the list below also has entries we did not run.",
+   "gap_zh": "我们在一个 549 行的 Python 包上实跑了本页的 11 个工具。上面四类是这 11 个工具的分法，不是所有重构工具的普查；下面的列表里也有没实跑的条目。",
+   "h3_next": [
+    "Pick by the job you want done",
+    "按你要做的事来选"
+   ],
+   "next_stop": [
+    {
+     "who": "A general cleanup of a small codebase",
+     "who_zh": "小代码库的常规清理",
+     "pick": "Claude Code with no tool, then run your own tests",
+     "pick_zh": "不装工具的 Claude Code，改完跑你自己的测试"
+    },
+    {
+     "who": "Complexity is the problem",
+     "who_zh": "问题出在复杂度",
+     "pick": "A skill that measures complexity first, such as cyclomatic-complexity-skill",
+     "pick_zh": "先量复杂度的 skill，比如 cyclomatic-complexity-skill"
+    },
+    {
+     "who": "One class does too much",
+     "who_zh": "一个类管得太多",
+     "pick": "Refactoring-book rules such as agent-rules-books, then check the class yourself",
+     "pick_zh": "照重构书规则来的 skill（比如 agent-rules-books），改完自己再看一遍那个类"
+    },
+    {
+     "who": "Dead code and nothing else",
+     "who_zh": "只删死代码",
+     "pick": "A dead-code remover such as shrink-anything",
+     "pick_zh": "死代码清理工具，比如 shrink-anything"
+    }
+   ],
+   "h3_questions": [
+    "Four questions we ask of every refactoring tool",
+    "每个重构工具我们问四个问题"
+   ],
+   "questions": [
+    {
+     "q": "Behaviour: does it run the tests, or compare old and new output, before it calls a refactor done?",
+     "q_zh": "行为：它说重构完成之前，会不会先跑测试、或者对比新旧输出？"
+    },
+    {
+     "q": "Scope: does it say which problems it fixes and which it leaves alone?",
+     "q_zh": "范围：它会不会说清楚修哪些问题、哪些不管？"
+    },
+    {
+     "q": "Edits: does the tool change the code itself, or advise while the agent edits?",
+     "q_zh": "修改：是工具自己改代码，还是给建议、由 agent 动手？"
+    },
+    {
+     "q": "Cost: how much time and money does it add over Claude Code alone?",
+     "q_zh": "成本：比单用 Claude Code 多花多少时间和钱？"
+    }
+   ],
+   "floor_activity": [
+    "while they refactor code",
+    "重构代码时的行为"
+   ],
+   "h3_findings": [
+    "What our test found",
+    "实测发现了什么"
+   ],
+   "findings": [
+    {
+     "item": "Every run kept the behaviour: the 11 tools and the control all passed 34 of 34 hidden tests and 44 of 44 visible tests, and all 16 public names still imported.",
+     "item_zh": "每次运行都保住了行为：11 个工具和对照组都通过了 34 个隐藏测试和 44 个可见测试，16 个公开名称全部还能导入。"
+    },
+    {
+     "item": "Claude Code with no tool was hard to beat: longest function 86 to 28 lines and highest complexity 39 to 9, in 1.9 minutes for $0.56. Only the complexity skill got complexity lower (6), at the same time and cost.",
+     "item_zh": "不装工具的 Claude Code 很难超过：最长函数从 86 行降到 28 行，最高圈复杂度从 39 降到 9，用了 1.9 分钟、$0.56。只有那个复杂度 skill 把复杂度降得更低（6），耗时和费用相同。"
+    },
+    {
+     "item": "Four narrow tools did their one job and kept the 86-line function long, at 78 to 86 lines: the dead-code remover, the simplifier, the search-and-replace tool and the slop remover.",
+     "item_zh": "四个只做一件事的工具做完了自己那件事，那个 86 行的函数还留着 78 到 86 行：死代码清理、代码简化、搜索替换和去 AI 味的工具。"
+    },
+    {
+     "item": "No run split the 199-line class. The smallest it got was 168 lines, with Fowler's Refactoring rules.",
+     "item_zh": "没有一次运行拆开那个 199 行的类，最小的是 168 行，用的是 Fowler《重构》的规则。"
+    },
+    {
+     "item": "8 of the 11 tools removed both dead functions; the complexity skill and jevlint left both, and codemod left one.",
+     "item_zh": "11 个工具里有 8 个删掉了两个死函数；复杂度 skill 和 jevlint 两个都没删，codemod 留了一个。"
+    },
+    {
+     "item": "Time ranged from 1.2 minutes (simplify-codebase, $0.48) to 5.5 minutes (codemod, $1.59 plus a $0.21 setup session). The cheapest run was the dead-code remover at $0.25.",
+     "item_zh": "耗时从 1.2 分钟（simplify-codebase，$0.48）到 5.5 分钟（codemod，$1.59，另有 $0.21 的安装会话）。最便宜的是死代码清理工具，$0.25。"
+    }
+   ],
+   "did": [
+    {
+     "item": "Ran 11 tools on 2026-12-24, one after another. Claude Code (Claude Opus 5.5) installed each in a throwaway sandbox and refactored the same package with the same prompt; Claude Code with no tool was the control. Results are in the test section above and on each card.",
+     "item_zh": "2026-12-24 依次实跑 11 个工具。Claude Code（Claude Opus 5.5）在用完即删的沙箱里安装每个工具，用同一段提示词重构同一个包；不装工具的 Claude Code 做对照。结果在上面的实测区和每张卡片上。"
+    },
+    {
+     "item": "Built one fixture for every run: a 549-line order ledger in Python with six planted problems, 44 visible tests on the main paths and 34 hidden tests on the behaviours careless refactors break. Before any run, we checked that careless refactors pass the visible tests and fail the hidden ones.",
+     "item_zh": "为所有运行准备同一个题目：一个 549 行的 Python 订单账本，埋了六个问题，44 个可见测试覆盖主要路径，34 个隐藏测试专测粗心重构会弄坏的行为。开跑前先确认过：粗心的重构能过可见测试，过不了隐藏测试。"
+    },
+    {
+     "item": "Ran the tests in a separate container with no network, then measured the code with radon, vulture, pylint's duplicate finder and Python's own parser. No model judged anything.",
+     "item_zh": "测试放在一个断网的独立容器里跑，然后用 radon、vulture、pylint 的重复代码检查和 Python 自带的解析器量代码。全程没有模型打分。"
+    },
+    {
+     "item": "Picked the candidates from our catalog (50 stars or more) by reading each README: is it about refactoring code, or finding what to refactor.",
+     "item_zh": "从我们的目录里挑候选（50 星以上），逐个读 README：它是不是在重构代码，或者找出该重构的地方。"
+    },
+    {
+     "item": "Took six entries off this list that the keyword match had let in but are not refactoring tools: a Mac cleaner, a prompt optimizer, a multi-agent framework, a code-to-Rust rewriter, a skill optimizer and a Claude Code to Codex skill converter.",
+     "item_zh": "从列表里拿掉了 6 个关键词匹配带进来、但不是重构工具的条目：一个 Mac 清理工具、一个提示词优化器、一个多 agent 框架、一个把代码改写成 Rust 的工具、一个 skill 优化器和一个把 Claude Code skill 转成 Codex 的工具。"
+    },
+    {
+     "item": "Security-graded every repo against 44 published rules.",
+     "item_zh": "按 44 条公开规则给每个仓库做安全评级。"
+    }
+   ],
+   "not_done": [
+    {
+     "item": "One run per tool, on one small Python package. A tool built for large codebases, such as a codemod CLI, has little room to show its strengths here.",
+     "item_zh": "每个工具只跑了一次，对象是一个小型 Python 包。为大代码库设计的工具（比如 codemod 这类命令行工具）在这里没有多少发挥空间。"
+    },
+    {
+     "item": "We did not judge readability or naming by eye. The numbers cover size, complexity, duplication, dead code and magic numbers.",
+     "item_zh": "我们没有凭感觉评可读性或命名，数字只覆盖规模、复杂度、重复、死代码和魔法数字。"
+    },
+    {
+     "item": "The hidden tests are now public in our repository, so a later model may have read them. A rerun needs a new fixture.",
+     "item_zh": "隐藏测试现在公开在我们的仓库里，以后的模型可能读过。重跑需要换一套新题目。"
+    },
+    {
+     "item": "A security grade reads what a repository says and contains; it does not watch the tool run.",
+     "item_zh": "安全评级看的是仓库写了什么、包含什么，不是观察工具运行时的行为。"
+    },
+    {
+     "item": "No one pays to be listed or ranked here.",
+     "item_zh": "没有任何条目是付费上榜或付费排名的。"
+    }
+   ],
+   "author": {
+    "name": "Jason Zhu",
+    "about": "/about/",
+    "x": "https://x.com/GoSailGlobal",
+    "github": "https://github.com/zhuyansen",
+    "role": "Builds and maintains Agent Skills Hub; tracking open-source agent skills since 2024; author of the Blue Book of Agent Skills 2026.",
+    "role_zh": "Agent Skills Hub 的作者与维护者；2024 年起追踪开源 agent skill；《Agent Skills 蓝皮书 2026》作者。",
+    "reviewed": "2026-12-24"
+   }
+  }
  },
  {
   "slug": "container-management",
