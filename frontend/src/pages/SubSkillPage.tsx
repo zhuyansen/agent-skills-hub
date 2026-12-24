@@ -119,7 +119,7 @@ function SubSkillBody({ skill, list }: { skill: SubSkill; list: SubSkillListItem
       {others.length > 0 && (
         <section className={CARD}>
           <h2 className={H2}>{s.others(skill.repo_full_name)}</h2>
-          <SubSkillLinks repoFullName={skill.repo_full_name} items={others} />
+          <SubSkillLinks repoFullName={skill.repo_full_name} items={others} namesOnly />
         </section>
       )}
     </>

@@ -594,9 +594,12 @@ async function main() {
   console.log(`sitemap-top.xml: ${hubEntries.length} hub + ${topSkills.length} skill + ${subSkills.length} sub-skill URLs`);
 
   // 7. sitemap.xml (index) — only top-tier to conserve crawl budget
+  // An empty urlset has no place in the index. Every category page is noindex since 2026-12-23, so
+  // sitemap-categories.xml lists nothing; the file itself is still written (see above), so the
+  // submission Search Console holds for it does not turn into a 404.
   const sitemapFiles = [
     "sitemap-static.xml",
-    "sitemap-categories.xml",
+    ...(catsWithSkills.length > 0 ? ["sitemap-categories.xml"] : []),
     "sitemap-top.xml",
   ];
   if (scenarioCount > 0) {

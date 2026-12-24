@@ -22,6 +22,7 @@ import {
   THIN_AUTHOR_MAX_SKILLS, countNoun, authorDescription, authorIndexable, authorTitle,
 } from "../src/lib/authorMeta.mjs";
 import { skillPageRule } from "./skill-page-rule.mjs";
+import { creatorWithdrawn } from "./creator-index.mjs";
 
 const DIST = "dist";
 // Tightened to stop thin author pages from diluting crawl budget. GSC showed
@@ -384,8 +385,10 @@ function writeAuthorHtml(group, baseHtml, { masterMap, orgSet }) {
   }
 
   // One or two Skills and nobody wrote about the Author: live, linked, not indexed
-  // (authorIndexable in authorMeta.mjs). index.html carries no robots tag of its own.
-  const indexable = authorIndexable(group.skills.length, master);
+  // (authorIndexable in authorMeta.mjs). The same for the 126 pages Search Console showed no
+  // demand for in the three months before 2026-12-04 (creator-index.mjs).
+  // index.html carries no robots tag of its own.
+  const indexable = authorIndexable(group.skills.length, master) && !creatorWithdrawn(group.author_name);
   if (!indexable) {
     html = html.replace("</head>", '<meta name="robots" content="noindex, follow" />\n</head>');
   }
@@ -498,7 +501,8 @@ async function main() {
   }
 
   console.log(`✅ Generated ${generated} author pages (+ creator-data JSON) → dist/`);
-  console.log(`  ${noindexed.size} noindex: ${THIN_AUTHOR_MAX_SKILLS} Skills or fewer, no Master bio or Verified Creator badge`);
+  const withdrawn = groups.filter((g) => creatorWithdrawn(g.author_name)).length;
+  console.log(`  ${noindexed.size} noindex: ${THIN_AUTHOR_MAX_SKILLS} Skills or fewer with no Master bio or Verified Creator badge, or one of the ${withdrawn} here that Search Console showed no demand for (creator-no-demand.json)`);
 
   // Write author list for sitemap generator to consume
   const sitemapList = groups.map((g) => ({
