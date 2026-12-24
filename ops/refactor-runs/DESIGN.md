@@ -2,7 +2,7 @@
 
 Why: /best/refactoring/ had 21,072 Google impressions in the 91 days before the December drop, the most of any /best/ page without a test. It is a keyword-matched list (refactor, restructur, clean code, optimize, modernize, migration), and on 12-23 six of its ten entries were not refactoring tools: a Mac cleaner, a prompt optimizer, a multi-agent framework, a code-to-Rust converter, a skill optimizer and an architecture template. Jason, 12-23: 「b先测展示超1000的」. The page is frozen until 2027-01-01 (GIGALinks) and is not in the GitHub companion-repo test, so the result can go on the page on 2027-01-02.
 
-How it ran: 2026-12-24 00:43 to 01:13 UTC, strictly serial, Claude Code on Claude Opus 5.5 (the image's `opus` alias). Jason asked on 12-24 whether the test could use our own Claude CLI instead of the paid API (「b 可以我们t3的claude cli做吗」); the stored subscription token (CLAUDE_CODE_OAUTH_TOKEN, refused with 403 on 11-18) worked again, so every run used it and no API money was spent. The Cost column is Claude Code's own figure at API prices. The earlier plan here priced the runs on FlatRouter at $6–35.
+How it ran: 2026-12-24 05:43 to 06:13 UTC (run.json times are this Mac's New York clock), strictly serial, Claude Code on Claude Opus 5.5 (the image's `opus` alias). Jason asked on 12-24 whether the test could use our own Claude CLI instead of the paid API (「b 可以我们t3的claude cli做吗」); the stored subscription token (CLAUDE_CODE_OAUTH_TOKEN, refused with 403 on 11-18) worked again, so every run used it and no API money was spent. The Cost column is Claude Code's own figure at API prices. The earlier plan here priced the runs on FlatRouter at $6–35.
 
 ## The task
 

@@ -2419,7 +2419,7 @@
     "migration"
    ],
    "min_results": 3,
-   "max_results": 12,
+   "max_results": 11,
    "featured": [
     "saurabhkumar8112/cyclomatic-complexity-skill",
     "ciembor/agent-rules-books",
