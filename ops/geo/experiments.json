@@ -242,6 +242,10 @@
   {
    "date": "2026-12-24",
    "note": "冻结页改动（[frozen-ok]，Jason 12-24 同意：「首页侧栏和横幅现在就撤，不等 1 月 2 日」；同意前说明过代价是 GIGALinks 01-01 最后一次读数前首页被改动），分支 feat/remove-homepage-rails（PR #174，原定 2027-01-02 合并）。① 首页 / 和 /submit/ 两边的赞助侧栏撤掉（HomepageSponsorRails.tsx 删除；一个位子都没卖出过，两边一直是站内卡片）。主栏宽度和位置不变。② 顶部横幅（Launch Promo · Fast-Track $19）整条删掉：非冻结页 12-24 早些时候已经不显示，这次冻结页 /、/zh/、/analyzer/、/how-we-grade/、/agent-skills-directories/ 上也没了（data/sponsors.ts 删除）。Fast-Track 仍在 /submit/#fasttrack。③ 连带撤掉侧栏广告位的售卖入口：/submit/#sponsor 订位卡（SponsorBookingCard.tsx 删除）、页头 Advertise 链接、/submit/ 副标题里的「or book a homepage rail slot」、sponsorMonthly 价格。旧的 /submit/#sponsor 链接落在 /submit/ 顶部。改到的冻结源文件：Home.tsx、HomepageSponsorRails.tsx。SiteHeader.tsx 多页共用、不在冻结名单，但这次它让冻结页的页头少了横幅。冻结页的正文、标题、结构化数据都没动。读 GIGALinks 01-01 数据时注意：上面 5 个冻结页从 12-24 起页头变了，首页另外少了两边侧栏。分支 entity/gigalinks-frozen-fixes 不在这次范围，仍等读数后合并。"
+  },
+  {
+   "date": "2026-12-24",
+   "note": "冻结页改动（[frozen-ok]，Jason 12-24：「产品站首页还写着 BRICKAI，那是另一家公司，先改成美国公司」），分支 fix/home-operator-us-company。首页运营方只写 GoSailGlobal LLC：公司节点去掉 alternateName BRICKAI，两处正文的「BRICKAI / GoSailGlobal LLC」和首页 Markdown 版的「BRICKAI (GoSailGlobal LLC)」改成「GoSailGlobal LLC」。BRICKAI LIMITED 是英国的另一家公司，不是它的别名（12-08 定）。标题、描述、其他正文不变。读 GIGALinks 01-01 数据时注意：首页 12-24 起这一处变了。原本在分支 entity/gigalinks-frozen-fixes 里，这次提前上；那个分支的其余改动仍等读数后合并。"
   }
  ]
 }
