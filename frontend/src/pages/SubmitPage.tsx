@@ -17,7 +17,7 @@ import { useStats } from "../hooks/useStats";
 
 // Reach as dated figures anyone can check (GA export of 2026-12-05, ops/ga/out/, bots excluded). They replaced
 // an undated monthly-developers claim that no export backed. Update the count and the dates together.
-// (The homepage count went with the homepage sponsor rails, removed on 2027-01-02.)
+// (The homepage count went with the homepage sponsor rails, removed on 2026-12-24.)
 const VISITORS_28D = { site: "29,610", en: "Nov 7 – Dec 5, 2026", zh: "2026 年 11 月 7 日至 12 月 5 日" };
 
 /** Wait before leaving for Stripe so the success line paints first. */
@@ -66,7 +66,7 @@ export function SubmitPage() {
   const [workflowOpen, setWorkflowOpen] = useState(false);
 
   // Tick the add-on when arriving via /submit/#fasttrack. (#sponsor, the homepage rail-slot card,
-  // went with the rails on 2027-01-02; old links to it land at the top of the page.)
+  // went with the rails on 2026-12-24; old links to it land at the top of the page.)
   useEffect(() => {
     if (isFastTrackLocation(location.hash, location.search)) setFastTrack(true);
   }, [location.hash, location.search]);

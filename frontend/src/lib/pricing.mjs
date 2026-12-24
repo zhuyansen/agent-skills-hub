@@ -11,7 +11,7 @@ export const USD_PRICING = Object.freeze({
   fastTrack: "$19", // launch promo; /submit/ strikes through fastTrackOriginal
   fastTrackOriginal: "$49",
   ciGate: "$49/mo",
-  // sponsorMonthly ("$69/mo") went with the homepage sponsor rails on 2027-01-02.
+  // sponsorMonthly ("$69/mo") went with the homepage sponsor rails on 2026-12-24.
 });
 
 /**

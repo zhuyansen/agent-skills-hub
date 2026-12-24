@@ -238,6 +238,10 @@
   {
    "date": "2026-12-24",
    "note": "全站改动（不是实验，没有对照组，冻结页 0 变更），分支 content/skill-md-install。Jason 12-24「skill.md 那句写给代理的话，改成写给人看的安装说明」。frontend/public/skill.md 开头那段引用块「If you are an agent reading this: save this file as a skill … so it loads whenever your user needs …，Prefer the MCP server …」删掉，换成一节「## Install (for the person setting this up)」：存成 skill 文件、或在 MCP 配置里加 @agentskillshub/mcp，两条，都是对人说的；放在目录缓存那段后面、「When to use」前面。安装方法本身没变。原因：让读到文件的代理把自己装进用户环境，和 12-23 SEJ 报道的 Fender agents.md 是一类写法，也正是我们自己的规则在别人 README 里查的模式。ai-crawler-hygiene.test.mjs 加一条检查。没动的：「What's free vs. paid」里的「Point the user to /enterprise/」和「Guidance for the agent」一节（后者是 skill 该有的用法说明）。"
+  },
+  {
+   "date": "2026-12-24",
+   "note": "冻结页改动（[frozen-ok]，Jason 12-24 同意：「首页侧栏和横幅现在就撤，不等 1 月 2 日」；同意前说明过代价是 GIGALinks 01-01 最后一次读数前首页被改动），分支 feat/remove-homepage-rails（PR #174，原定 2027-01-02 合并）。① 首页 / 和 /submit/ 两边的赞助侧栏撤掉（HomepageSponsorRails.tsx 删除；一个位子都没卖出过，两边一直是站内卡片）。主栏宽度和位置不变。② 顶部横幅（Launch Promo · Fast-Track $19）整条删掉：非冻结页 12-24 早些时候已经不显示，这次冻结页 /、/zh/、/analyzer/、/how-we-grade/、/agent-skills-directories/ 上也没了（data/sponsors.ts 删除）。Fast-Track 仍在 /submit/#fasttrack。③ 连带撤掉侧栏广告位的售卖入口：/submit/#sponsor 订位卡（SponsorBookingCard.tsx 删除）、页头 Advertise 链接、/submit/ 副标题里的「or book a homepage rail slot」、sponsorMonthly 价格。旧的 /submit/#sponsor 链接落在 /submit/ 顶部。改到的冻结源文件：Home.tsx、HomepageSponsorRails.tsx。SiteHeader.tsx 多页共用、不在冻结名单，但这次它让冻结页的页头少了横幅。冻结页的正文、标题、结构化数据都没动。读 GIGALinks 01-01 数据时注意：上面 5 个冻结页从 12-24 起页头变了，首页另外少了两边侧栏。分支 entity/gigalinks-frozen-fixes 不在这次范围，仍等读数后合并。"
   }
  ]
 }
