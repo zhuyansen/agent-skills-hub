@@ -647,6 +647,14 @@
   "type": "image/jpeg",
   "bytes": 145424
  },
+ "BAKUGOS1/video-studio": {
+  "repo": "BAKUGOS1/video-studio",
+  "url": "https://raw.githubusercontent.com/BAKUGOS1/video-studio/HEAD/assets/demo-phere-promo.gif",
+  "alt": "A 16-second Phere promo made with video-studio",
+  "score": 4.95,
+  "type": "image/gif",
+  "bytes": 2627439
+ },
  "Barty-Bart/motion-graphics": {
   "repo": "Barty-Bart/motion-graphics",
   "url": "https://raw.githubusercontent.com/Barty-Bart/motion-graphics/HEAD/docs/demo-panel.gif",
@@ -2919,6 +2927,14 @@
   "type": "image/jpeg",
   "bytes": 138768
  },
+ "SnowSky1/universal-imagegen-agent": {
+  "repo": "SnowSky1/universal-imagegen-agent",
+  "url": "https://raw.githubusercontent.com/SnowSky1/universal-imagegen-agent/HEAD/docs/request-preview-zh.png",
+  "alt": "切换主题、比例与张数，预览将要执行的命令和文件名",
+  "score": 1.85,
+  "type": "image/png",
+  "bytes": 102136
+ },
  "SoberAming/presentation-director": {
   "repo": "SoberAming/presentation-director",
   "url": "https://raw.githubusercontent.com/SoberAming/presentation-director/HEAD/docs/media/pottery-powerpoint-key-pages.jpg",
@@ -3430,6 +3446,30 @@
   "score": -0.1,
   "type": "image/webp",
   "bytes": 28924
+ },
+ "ZhuYichuan/ComfyCanvas": {
+  "repo": "ZhuYichuan/ComfyCanvas",
+  "url": "https://raw.githubusercontent.com/ZhuYichuan/ComfyCanvas/HEAD/assets/cloud-mirror/lightcc-1.png",
+  "alt": "LightCC 进入应用",
+  "score": -0.4,
+  "type": "image/png",
+  "bytes": 399447
+ },
+ "ZuanCrisp/claude-animation-skills": {
+  "repo": "ZuanCrisp/claude-animation-skills",
+  "url": "https://raw.githubusercontent.com/ZuanCrisp/claude-animation-skills/HEAD/docs/skills.jpg",
+  "alt": "The six skills, one frame each",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 201429
+ },
+ "a1271981054/human-craft-ppt": {
+  "repo": "a1271981054/human-craft-ppt",
+  "url": "https://raw.githubusercontent.com/a1271981054/human-craft-ppt/HEAD/docs/showcase/01_data_dark.jpg",
+  "alt": "01 核心数据大字报：暗黑混凝土展厅电车大片 + 华夫格",
+  "score": -0.05,
+  "type": "image/jpeg",
+  "bytes": 150719
  },
  "aaitor/skill-video-studio": {
   "repo": "aaitor/skill-video-studio",
@@ -5407,6 +5447,14 @@
   "type": "image/webp",
   "bytes": 8552
  },
+ "eticastudio/technical-seo-audit-and-site-monitoring-mcp": {
+  "repo": "eticastudio/technical-seo-audit-and-site-monitoring-mcp",
+  "url": "https://i.ytimg.com/vi/1Nn6IZ6MqzY/maxresdefault.jpg",
+  "alt": "Video: how to run an SEO audit inside ChatGPT with Sitewalk",
+  "score": -0.45,
+  "type": "image/jpeg",
+  "bytes": 83648
+ },
  "eugeniughelbur/clearmode": {
   "repo": "eugeniughelbur/clearmode",
   "url": "https://raw.githubusercontent.com/eugeniughelbur/clearmode/HEAD/media/clearcheck.gif",
@@ -5926,6 +5974,14 @@
   "score": 2.0,
   "type": "image/jpeg",
   "bytes": 485535
+ },
+ "haiderfarooq3/toon-pov": {
+  "repo": "haiderfarooq3/toon-pov",
+  "url": "https://raw.githubusercontent.com/haiderfarooq3/toon-pov/HEAD/docs/demo-frames.jpg",
+  "alt": "Frames from the demo",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 213241
  },
  "hamelsmu/claude-review-loop": {
   "repo": "hamelsmu/claude-review-loop",
@@ -7263,6 +7319,14 @@
   "type": "image/jpeg",
   "bytes": 503213
  },
+ "lauroguedes/stick-figure-film-skill": {
+  "repo": "lauroguedes/stick-figure-film-skill",
+  "url": "https://raw.githubusercontent.com/lauroguedes/stick-figure-film-skill/HEAD/docs/demo.gif",
+  "alt": "A few seconds of PAPER FIGHT: a bullet deflected in slow motion, then the openin",
+  "score": 4.75,
+  "type": "image/gif",
+  "bytes": 4101643
+ },
  "layoza/layoza": {
   "repo": "layoza/layoza",
   "url": "https://raw.githubusercontent.com/layoza/layoza/HEAD/docs/assets/video-preview.webp",
@@ -8127,6 +8191,14 @@
   "type": "image/gif",
   "bytes": 2517202
  },
+ "nexu-io/codex-slides": {
+  "repo": "nexu-io/codex-slides",
+  "url": "https://raw.githubusercontent.com/nexu-io/codex-slides/HEAD/docs/assets/readme/01-home-community.png",
+  "alt": "Codex Slides home with the prompt composer, scenario shortcuts, and Community St",
+  "score": 1.6,
+  "type": "image/png",
+  "bytes": 49215
+ },
  "nexu-io/openmotion": {
   "repo": "nexu-io/openmotion",
   "url": "https://raw.githubusercontent.com/nexu-io/openmotion/HEAD/docs/readme/live-templates/many-possible-futures.gif",
@@ -8182,6 +8254,14 @@
   "score": -0.45,
   "type": "image/png",
   "bytes": 220326
+ },
+ "nitsan-technologies/ns_t3ai": {
+  "repo": "nitsan-technologies/ns_t3ai",
+  "url": "https://raw.githubusercontent.com/nitsan-technologies/ns_t3ai/HEAD/Resources/Public/Images/Readme/readme.jpg",
+  "alt": "AI Assistant for TYPO3",
+  "score": -0.25,
+  "type": "image/jpeg",
+  "bytes": 255592
  },
  "noamdorr/saas-product-demo-video": {
   "repo": "noamdorr/saas-product-demo-video",
@@ -8318,6 +8398,14 @@
   "score": -0.1,
   "type": "image/webp",
   "bytes": 109066
+ },
+ "oil-oil/oil-video": {
+  "repo": "oil-oil/oil-video",
+  "url": "https://raw.githubusercontent.com/oil-oil/oil-video/HEAD/assets/readme/macos-desktop.gif",
+  "alt": "macOS Style preview: clicking Enhance inside a desktop Photos window transforms ",
+  "score": 4.75,
+  "type": "image/gif",
+  "bytes": 522349
  },
  "okimesem1983/blender-ai-mcp-addon": {
   "repo": "okimesem1983/blender-ai-mcp-addon",
@@ -9335,6 +9423,14 @@
   "type": "image/webp",
   "bytes": 24594
  },
+ "smrafiz/claude-supercharger": {
+  "repo": "smrafiz/claude-supercharger",
+  "url": "https://raw.githubusercontent.com/smrafiz/claude-supercharger/HEAD/assets/demo/claude.gif",
+  "alt": "A real Claude Code session: Supercharger asks before an rm -rf that would lose u",
+  "score": 2.75,
+  "type": "image/gif",
+  "bytes": 2072197
+ },
  "smwbev/framewright": {
   "repo": "smwbev/framewright",
   "url": "https://raw.githubusercontent.com/smwbev/framewright/HEAD/examples/lake-dawn/preview.webp",
@@ -9990,6 +10086,14 @@
   "score": 2.5,
   "type": "image/gif",
   "bytes": 2605252
+ },
+ "usemosio/mosio": {
+  "repo": "usemosio/mosio",
+  "url": "https://mosio.me/media/r-glass-product.jpg",
+  "alt": "Glass product recipe",
+  "score": -0.45,
+  "type": "image/jpeg",
+  "bytes": 26123
  },
  "uuoov/ppt-image-share-builder": {
   "repo": "uuoov/ppt-image-share-builder",

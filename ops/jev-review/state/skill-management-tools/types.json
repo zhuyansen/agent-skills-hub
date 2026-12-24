@@ -2994,5 +2994,19 @@
    "general": 0.12
   },
   "kind": "cli"
+ },
+ {
+  "repo": "DevanshSharmaT-T/AI-Skill-Manager",
+  "stars": 5,
+  "description": "Package manager for AI agent skills (SKILL.md). Install, share and publish skills for Claude Code, Cursor, GitHub Copilot, Gemini CLI, Codex and Zed from one CLI. npm i -g athenaeum-cli",
+  "scores": {
+   "cli": 0.97,
+   "sync": 0.7,
+   "app": 0.08,
+   "registry": 0.44,
+   "team": 0.27,
+   "general": 0.09
+  },
+  "kind": "cli"
  }
 ]
