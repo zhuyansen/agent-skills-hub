@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>saurabhkumar8112/cyclomatic-complexity-skill: refactoring test</title><style>:root{--bg:#fff;--fg:#1f2328;--mute:#59636e;--line:#d0d7de;--card:#f6f8fa;--ok:#1a7f37;--no:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#9198a1;--line:#30363d;--card:#161b22;--ok:#3fb950;--no:#f85149}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,'PingFang SC',sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#0969da}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mute{color:var(--mute);font-size:13px}.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}td.n,th.n{text-align:right}td.n{white-space:nowrap}td .mute,td:first-child{white-space:normal;overflow-wrap:anywhere}pre{white-space:pre-wrap;word-wrap:break-word;margin:6px 0 0;padding:12px;border:1px solid var(--line);
+border-radius:8px;background:var(--card);font:13px/1.5 ui-monospace,Menlo,monospace;max-height:520px;overflow:auto}summary{cursor:pointer}</style></head><body><main>
+<p class="mute"><a href="/best/refactoring/">← AI code refactoring tools</a></p>
+<h1>saurabhkumar8112/cyclomatic-complexity-skill: test run, 2026-12-24</h1>
+<p class="mute">The same package for every run: a 549-line order ledger in Python (8 modules) with six planted problems.
+Claude Code (Claude Opus 5.5) refactored it in a throwaway sandbox, using the tool the way its README describes. 34 hidden tests the agent never saw decide whether behaviour changed;
+everything else is measured from the code. No model judged anything. Repo commit 567886f48506.
+<a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/RESULTS.md">All results</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/make_fixture.py">The fixture</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/in/prompt.txt">Task</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/score_refactor.py">Scorer</a></p>
+<p><b class="ok">Behaviour kept: 34 of 34 hidden tests passed</b>; 44 of 44 visible tests passed;
+16 of 16 public names importable. Lines changed: +262 −123. 1.9 min, $0.56 at API prices.</p>
+<p>It measured with radon and fixed the worst functions first: import_orders_csv went from 39 to 1. It left the two dead helpers in place.</p>
+<p class="mute">Its skills were copied into ~/.claude/skills: cyclomatic-complexity.</p>
+<h2>Before and after</h2><div class="wrap"><table><tr><th>Measurement</th><th class="n">Fixture</th><th class="n">This run</th></tr><tr><td>Hidden tests passed</td><td class='n'>34/34</td><td class='n'>34/34</td></tr><tr><td>Visible tests passed</td><td class='n'>44/44</td><td class='n'>44/44</td></tr><tr><td>Public names importable</td><td class='n'>16/16</td><td class='n'>16/16</td></tr><tr><td>Highest complexity (radon)</td><td class='n'>39<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>6<br><span class="mute">importer.py:_group_rows</span></td></tr><tr><td>Mean complexity</td><td class='n'>5.32</td><td class='n'>2.63</td></tr><tr><td>Longest function, lines</td><td class='n'>86<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>25<br><span class="mute">importer.py:_group_rows</span></td></tr><tr><td>Deepest nesting</td><td class='n'>6<br><span class="mute">reports.py:sales_report</span></td><td class='n'>3<br><span class="mute">importer.py:_group_rows</span></td></tr><tr><td>Duplicate blocks (pylint symilar)</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td>Dead code (vulture)</td><td class='n'>2</td><td class='n'>2</td></tr><tr><td>Magic numbers</td><td class='n'>29</td><td class='n'>6</td></tr><tr><td>Largest class, lines</td><td class='n'>199<br><span class="mute">shop.py:ShopLedger</span></td><td class='n'>200<br><span class="mute">shop.py:ShopLedger</span></td></tr><tr><td>Methods in the largest class</td><td class='n'>19</td><td class='n'>22</td></tr><tr><td>Library lines</td><td class='n'>549</td><td class='n'>688</td></tr><tr><td>Files</td><td class='n'>8</td><td class='n'>9</td></tr><tr><td>Functions</td><td class='n'>28</td><td class='n'>57</td></tr></table></div>
+<p>Dead code left: ledger/reports.py:67: unused function &#x27;_month_key&#x27; (60%); ledger/shop.py:212: unused method &#x27;_rebuild_stock_from_orders&#x27; (60%).</p><details><summary>The 6 magic numbers left</summary><pre>ledger/importer.py:57: 2
+ledger/pricing.py:32: Decimal(&quot;0.01&quot;)
+ledger/pricing.py:45: 100
+ledger/reports.py:51: 32
+ledger/reports.py:57: 5
+ledger/shop.py:179: 44</pre></details>
+<h2>File by file</h2><div class='wrap'><table><tr><th>File in ledger/</th><th class='n'>Lines before</th><th class='n'>Lines after</th><th class='n'>Added</th><th class='n'>Removed</th></tr><tr><td>__init__.py</td><td class='n'>18</td><td class='n'>18</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>errors.py</td><td class='n'>24</td><td class='n'>24</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>importer.py</td><td class='n'>102</td><td class='n'>143</td><td class='n'>+91</td><td class='n'>−50</td></tr><tr><td>models.py</td><td class='n'>52</td><td class='n'>65</td><td class='n'>+13</td><td class='n'>−0</td></tr><tr><td>money.py</td><td class='n'>22</td><td class='n'>22</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>pricing.py</td><td class='n'>62</td><td class='n'>78</td><td class='n'>+44</td><td class='n'>−28</td></tr><tr><td>reports.py</td><td class='n'>57</td><td class='n'>69</td><td class='n'>+30</td><td class='n'>−18</td></tr><tr><td>shop.py</td><td class='n'>212</td><td class='n'>228</td><td class='n'>+43</td><td class='n'>−27</td></tr><tr><td>validation.py</td><td class='n'>new</td><td class='n'>41</td><td class='n'>+41</td><td class='n'>−0</td></tr><tr><th>Total</th><th class='n'>549</th><th class='n'>688</th><th class='n'>+262</th><th class='n'>−123</th></tr></table></div>
+<h2>The agent's closing report</h2><pre>I refactored the package in place using the cyclomatic-complexity skill, following its steps: measure, fix the worst functions first, measure again. All 44 tests pass before and after, pyflakes reports no unused imports, and every name in `__all__` still imports from `ledger`.
+
+pip wasn&#x27;t allowed to install packages system-wide, so I put radon and pyflakes in a temporary venv at `/tmp/rvenv` and used them only to measure and check. The package itself still uses only the standard library.
+
+## Complexity report
+| Function | Before | After |
+|----------|--------|-------|
+| import_orders_csv | 39 | 1 |
+| quote | 18 | 4 |
+| ShopLedger.place_order | 18 | 4 |
+| sales_report | 10 | 4 |
+| *(average, package)* | 4.28 | 2.46 |
+
+The highest score left is 6, for `_group_rows` and `record_payment`.
+
+**What changed:**
+- **One place for line checks:** the SKU, quantity and price checks were copied in three files. They are now in a new module, `ledger/validation.py` (`validate_line`, `validate_sku`, `validate_qty`, `validate_price`, `is_whole_number`), used by the importer, pricing and the shop.
+- **Overdue rule in one place:** `days_open` and `is_overdue` are now in `models.py`, and the shop and the report both use them.
+- **Named constants instead of bare numbers:** discount and tax rates, shipping threshold, stock and member limits, and payment terms.
+- **Split into smaller functions:**
+  - importer: `_open_csv`, `_cell`, `_group_rows`, `_note_skipped`, `_coerce_qty`, `_add_row`, `_parse_row`, `_new_group`, `_book_groups`, `_book_group`
+  - pricing: `_round_cents`, `_line_items`, `_base_discount`, `_add_member_discount`, `_shipping_for`
+  - shop: `_check_stock`, `_take_stock`, `_book_order`, `_units_wanted`
+  - reports: `_counts_toward`, `_add_units`, `_largest_first`
+
+**Behaviour:** error messages, the order checks run in, the audit log entries and the `stop_on_error` handling are all unchanged. One quirk is kept on purpose: a quantity cell like `&quot;²&quot;` passes the digit check but can&#x27;t be converted to a number, so it still raises a plain `ValueError` that isn&#x27;t caught, exactly as before.
+
+**Limits:** I didn&#x27;t keep a copy of the original code, so there is no side-by-side comparison of old and new. The evidence is the test suite plus my own check of each change. Two private helpers that nothing calls, `_month_key` and `_rebuild_stock_from_orders`, are still there; I left them rather than delete code.
+
+DELIVERABLE: ~/work/input/ledger</pre>
+</main></body></html>

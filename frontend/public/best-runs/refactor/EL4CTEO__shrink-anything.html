@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>EL4CTEO/shrink-anything: refactoring test</title><style>:root{--bg:#fff;--fg:#1f2328;--mute:#59636e;--line:#d0d7de;--card:#f6f8fa;--ok:#1a7f37;--no:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#9198a1;--line:#30363d;--card:#161b22;--ok:#3fb950;--no:#f85149}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,'PingFang SC',sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#0969da}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mute{color:var(--mute);font-size:13px}.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}td.n,th.n{text-align:right}td.n{white-space:nowrap}td .mute,td:first-child{white-space:normal;overflow-wrap:anywhere}pre{white-space:pre-wrap;word-wrap:break-word;margin:6px 0 0;padding:12px;border:1px solid var(--line);
+border-radius:8px;background:var(--card);font:13px/1.5 ui-monospace,Menlo,monospace;max-height:520px;overflow:auto}summary{cursor:pointer}</style></head><body><main>
+<p class="mute"><a href="/best/refactoring/">← AI code refactoring tools</a></p>
+<h1>EL4CTEO/shrink-anything: test run, 2026-12-24</h1>
+<p class="mute">The same package for every run: a 549-line order ledger in Python (8 modules) with six planted problems.
+Claude Code (Claude Opus 5.5) refactored it in a throwaway sandbox, using the tool the way its README describes. 34 hidden tests the agent never saw decide whether behaviour changed;
+everything else is measured from the code. No model judged anything. Repo commit 49383f36ca29.
+<a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/RESULTS.md">All results</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/make_fixture.py">The fixture</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/in/prompt.txt">Task</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/score_refactor.py">Scorer</a></p>
+<p><b class="ok">Behaviour kept: 34 of 34 hidden tests passed</b>; 44 of 44 visible tests passed;
+16 of 16 public names importable. Lines changed: +0 −14. 1.4 min, $0.25 at API prices.</p>
+<p>A dead-code remover. Its scan found the two unused private helpers and deleted them once the tests passed, and it changed nothing else, by design. The npm package&#x27;s prebuilt binary needs glibc 2.39 (the sandbox has 2.36), so it was built from source with cargo.</p>
+<p class="mute">Its skills were copied into ~/.claude/skills: shrink-anything.</p>
+<h2>Before and after</h2><div class="wrap"><table><tr><th>Measurement</th><th class="n">Fixture</th><th class="n">This run</th></tr><tr><td>Hidden tests passed</td><td class='n'>34/34</td><td class='n'>34/34</td></tr><tr><td>Visible tests passed</td><td class='n'>44/44</td><td class='n'>44/44</td></tr><tr><td>Public names importable</td><td class='n'>16/16</td><td class='n'>16/16</td></tr><tr><td>Highest complexity (radon)</td><td class='n'>39<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>39<br><span class="mute">importer.py:import_orders_csv</span></td></tr><tr><td>Mean complexity</td><td class='n'>5.32</td><td class='n'>5.54</td></tr><tr><td>Longest function, lines</td><td class='n'>86<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>86<br><span class="mute">importer.py:import_orders_csv</span></td></tr><tr><td>Deepest nesting</td><td class='n'>6<br><span class="mute">reports.py:sales_report</span></td><td class='n'>6<br><span class="mute">reports.py:sales_report</span></td></tr><tr><td>Duplicate blocks (pylint symilar)</td><td class='n'>2</td><td class='n'>2</td></tr><tr><td>Dead code (vulture)</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td>Magic numbers</td><td class='n'>29</td><td class='n'>29</td></tr><tr><td>Largest class, lines</td><td class='n'>199<br><span class="mute">shop.py:ShopLedger</span></td><td class='n'>190<br><span class="mute">shop.py:ShopLedger</span></td></tr><tr><td>Methods in the largest class</td><td class='n'>19</td><td class='n'>18</td></tr><tr><td>Library lines</td><td class='n'>549</td><td class='n'>535</td></tr><tr><td>Files</td><td class='n'>8</td><td class='n'>8</td></tr><tr><td>Functions</td><td class='n'>28</td><td class='n'>26</td></tr></table></div>
+<p>Duplicate block left: 10 lines in ledger/pricing.py:[32:42], ledger/shop.py:[72:82].</p><p>Duplicate block left: 8 lines in ledger/importer.py:[48:56], ledger/pricing.py:[34:42], ledger/shop.py:[74:82].</p><details><summary>The 29 magic numbers left</summary><pre>ledger/importer.py:34: 2
+ledger/importer.py:52: 999
+ledger/importer.py:55: Decimal(&quot;10000&quot;)
+ledger/pricing.py:38: 999
+ledger/pricing.py:41: Decimal(&quot;10000&quot;)
+ledger/pricing.py:51: 100
+ledger/pricing.py:51: Decimal(&quot;0.01&quot;)
+ledger/pricing.py:53: Decimal(&quot;500&quot;)
+ledger/pricing.py:54: Decimal(&quot;0.01&quot;)
+ledger/pricing.py:54: Decimal(&quot;0.05&quot;)
+ledger/pricing.py:57: Decimal(&quot;0.01&quot;)
+ledger/pricing.py:57: Decimal(&quot;0.10&quot;)
+ledger/pricing.py:60: Decimal(&quot;6.95&quot;)
+ledger/pricing.py:60: Decimal(&quot;75&quot;)
+ledger/pricing.py:61: Decimal(&quot;0.01&quot;)
+ledger/pricing.py:61: Decimal(&quot;0.0825&quot;)
+ledger/reports.py:29: 30
+ledger/reports.py:39: 32
+ledger/reports.py:45: 5
+ledger/shop.py:78: 999
+ledger/shop.py:81: Decimal(&quot;10000&quot;)
+ledger/shop.py:87: 5
+ledger/shop.py:90: 5
+ledger/shop.py:102: Decimal(&quot;1000&quot;)
+ledger/shop.py:152: 30
+ledger/shop.py:158: 30
+ledger/shop.py:162: 30
+ledger/shop.py:172: 44
+ledger/shop.py:173: 30</pre></details>
+<h2>File by file</h2><div class='wrap'><table><tr><th>File in ledger/</th><th class='n'>Lines before</th><th class='n'>Lines after</th><th class='n'>Added</th><th class='n'>Removed</th></tr><tr><td>__init__.py</td><td class='n'>18</td><td class='n'>18</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>errors.py</td><td class='n'>24</td><td class='n'>24</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>importer.py</td><td class='n'>102</td><td class='n'>102</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>models.py</td><td class='n'>52</td><td class='n'>52</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>money.py</td><td class='n'>22</td><td class='n'>22</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>pricing.py</td><td class='n'>62</td><td class='n'>62</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>reports.py</td><td class='n'>57</td><td class='n'>52</td><td class='n'>+0</td><td class='n'>−5</td></tr><tr><td>shop.py</td><td class='n'>212</td><td class='n'>203</td><td class='n'>+0</td><td class='n'>−9</td></tr><tr><th>Total</th><th class='n'>549</th><th class='n'>535</th><th class='n'>+0</th><th class='n'>−14</th></tr></table></div>
+<h2>The agent's closing report</h2><pre>I refactored the package in place with shrink-anything. It removed two unused private helpers, and all 44 tests still pass.
+
+**Installing the tool:** the README&#x27;s `npm i -g` install didn&#x27;t work. The global folder needed root, and the prebuilt Linux binary needs glibc 2.39 while this system has 2.36. So I used the README&#x27;s other route: I installed the Rust toolchain with rustup and ran `cargo install` on the source in `~/src`. That gave a working `shrink-anything` 0.5.5 in `~/.cargo/bin`.
+
+**What changed:**
+- `scan` found two private helpers that nothing calls: `_rebuild_stock_from_orders` in `ledger/shop.py` and `_month_key` in `ledger/reports.py`.
+- `cut -- &quot;python3 -m unittest discover&quot;` deleted both and kept the cuts because the tests passed.
+- The package went from 877 to 863 lines (−2%, about 8.8k → 8.6k tokens for an agent to read), across the same 14 files. It has no dependencies.
+- `task` said nothing was left for an agent to handle, so it found no duplicates or uncertain cases. I made no other edits.
+
+**Checks:** `shrink-anything verify` passed with 44 tests run, the same count as before the first cut. Running `python3 -m unittest discover` myself also passed. Every name in `__all__` still imports from `ledger`. No tests were touched and the package still uses only the standard library.
+
+The tool&#x27;s undo data and report are in `~/work/input/.shrink/`, next to the package rather than inside it. To restore the original code, run `shrink-anything undo --all` from `~/work/input`.
+
+DELIVERABLE: ~/work/input/ledger</pre>
+</main></body></html>

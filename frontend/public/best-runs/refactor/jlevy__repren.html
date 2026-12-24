@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>jlevy/repren: refactoring test</title><style>:root{--bg:#fff;--fg:#1f2328;--mute:#59636e;--line:#d0d7de;--card:#f6f8fa;--ok:#1a7f37;--no:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#9198a1;--line:#30363d;--card:#161b22;--ok:#3fb950;--no:#f85149}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,'PingFang SC',sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#0969da}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mute{color:var(--mute);font-size:13px}.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}td.n,th.n{text-align:right}td.n{white-space:nowrap}td .mute,td:first-child{white-space:normal;overflow-wrap:anywhere}pre{white-space:pre-wrap;word-wrap:break-word;margin:6px 0 0;padding:12px;border:1px solid var(--line);
+border-radius:8px;background:var(--card);font:13px/1.5 ui-monospace,Menlo,monospace;max-height:520px;overflow:auto}summary{cursor:pointer}</style></head><body><main>
+<p class="mute"><a href="/best/refactoring/">← AI code refactoring tools</a></p>
+<h1>jlevy/repren: test run, 2026-12-24</h1>
+<p class="mute">The same package for every run: a 549-line order ledger in Python (8 modules) with six planted problems.
+Claude Code (Claude Opus 5.5) refactored it in a throwaway sandbox, using the tool the way its README describes. 34 hidden tests the agent never saw decide whether behaviour changed;
+everything else is measured from the code. No model judged anything. Repo commit 885ce5eb74eb.
+<a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/RESULTS.md">All results</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/make_fixture.py">The fixture</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/in/prompt.txt">Task</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/score_refactor.py">Scorer</a></p>
+<p><b class="ok">Behaviour kept: 34 of 34 hidden tests passed</b>; 44 of 44 visible tests passed;
+16 of 16 public names importable. Lines changed: +47 −55. 1.9 min, $0.54 + $0.16 setup at API prices.</p>
+<p>A regex search-and-replace tool, with a dry run before each change. The shared line check was written by hand, and repren replaced the three copies with it. It left the importer function long (78 lines).</p>
+<p class="mute">A separate Claude Code session first installed the tool from its README ($0.16 at API prices).</p>
+<h2>Before and after</h2><div class="wrap"><table><tr><th>Measurement</th><th class="n">Fixture</th><th class="n">This run</th></tr><tr><td>Hidden tests passed</td><td class='n'>34/34</td><td class='n'>34/34</td></tr><tr><td>Visible tests passed</td><td class='n'>44/44</td><td class='n'>44/44</td></tr><tr><td>Public names importable</td><td class='n'>16/16</td><td class='n'>16/16</td></tr><tr><td>Highest complexity (radon)</td><td class='n'>39<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>31<br><span class="mute">importer.py:import_orders_csv</span></td></tr><tr><td>Mean complexity</td><td class='n'>5.32</td><td class='n'>4.78</td></tr><tr><td>Longest function, lines</td><td class='n'>86<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>78<br><span class="mute">importer.py:import_orders_csv</span></td></tr><tr><td>Deepest nesting</td><td class='n'>6<br><span class="mute">reports.py:sales_report</span></td><td class='n'>6<br><span class="mute">reports.py:sales_report</span></td></tr><tr><td>Duplicate blocks (pylint symilar)</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td>Dead code (vulture)</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td>Magic numbers</td><td class='n'>29</td><td class='n'>14</td></tr><tr><td>Largest class, lines</td><td class='n'>199<br><span class="mute">shop.py:ShopLedger</span></td><td class='n'>182<br><span class="mute">shop.py:ShopLedger</span></td></tr><tr><td>Methods in the largest class</td><td class='n'>19</td><td class='n'>18</td></tr><tr><td>Library lines</td><td class='n'>549</td><td class='n'>541</td></tr><tr><td>Files</td><td class='n'>8</td><td class='n'>9</td></tr><tr><td>Functions</td><td class='n'>28</td><td class='n'>27</td></tr></table></div>
+<details><summary>The 14 magic numbers left</summary><pre>ledger/importer.py:33: 2
+ledger/pricing.py:43: 100
+ledger/pricing.py:45: Decimal(&quot;500&quot;)
+ledger/pricing.py:46: Decimal(&quot;0.05&quot;)
+ledger/pricing.py:49: Decimal(&quot;0.10&quot;)
+ledger/pricing.py:52: Decimal(&quot;6.95&quot;)
+ledger/pricing.py:52: Decimal(&quot;75&quot;)
+ledger/pricing.py:53: Decimal(&quot;0.0825&quot;)
+ledger/reports.py:41: 32
+ledger/reports.py:47: 5
+ledger/shop.py:80: 5
+ledger/shop.py:83: 5
+ledger/shop.py:95: Decimal(&quot;1000&quot;)
+ledger/shop.py:165: 44</pre></details>
+<h2>File by file</h2><div class='wrap'><table><tr><th>File in ledger/</th><th class='n'>Lines before</th><th class='n'>Lines after</th><th class='n'>Added</th><th class='n'>Removed</th></tr><tr><td>__init__.py</td><td class='n'>18</td><td class='n'>18</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>errors.py</td><td class='n'>24</td><td class='n'>24</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>importer.py</td><td class='n'>102</td><td class='n'>93</td><td class='n'>+2</td><td class='n'>−11</td></tr><tr><td>models.py</td><td class='n'>52</td><td class='n'>54</td><td class='n'>+2</td><td class='n'>−0</td></tr><tr><td>money.py</td><td class='n'>22</td><td class='n'>22</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>pricing.py</td><td class='n'>62</td><td class='n'>54</td><td class='n'>+7</td><td class='n'>−15</td></tr><tr><td>reports.py</td><td class='n'>57</td><td class='n'>54</td><td class='n'>+3</td><td class='n'>−6</td></tr><tr><td>shop.py</td><td class='n'>212</td><td class='n'>196</td><td class='n'>+7</td><td class='n'>−23</td></tr><tr><td>validation.py</td><td class='n'>new</td><td class='n'>26</td><td class='n'>+26</td><td class='n'>−0</td></tr><tr><th>Total</th><th class='n'>549</th><th class='n'>541</th><th class='n'>+47</th><th class='n'>−55</th></tr></table></div>
+<h2>The agent's closing report</h2><pre>I refactored the package with repren, the tool installed from `~/src`. All 44 tests still pass, every name in `__all__` still imports from `ledger`, and only the standard library is used.
+
+repren is a regex search-and-replace tool. As its README says, I previewed each change with a dry run (`-n`) before applying it, then deleted its `.orig` backup files. I wrote one new file myself and made one small edit by hand; everything else went through repren.
+
+**Changes:**
+1. **Repeated line checks moved into one helper.** The same nine lines checking an order line&#x27;s SKU, quantity and price were copied in `pricing.py`, `shop.py` and `importer.py`. They now live in a new `ledger/validation.py` as `check_line(sku, qty, price)`, with the limits named (`SKU_PATTERN`, `MAX_QTY`, `MAX_PRICE`). The checks run in the same order with the same error messages, and the importer still trims spaces from SKUs first. I wrote this file by hand; repren replaced the three copies.
+2. **Money rounding uses `to_money`.** Four places in `pricing.py` rounded to the cent by hand. They now call `to_money(...)`, which rounds the same way (two places, half up).
+3. **The 30-day payment term is one constant.** It was written out as `30` in five places across `shop.py` and `reports.py` (overdue checks, the reminder email, the invoice due date). It is now `PAYMENT_TERMS_DAYS` in `models.py`. Adding that constant was my one hand edit.
+4. **Unused code removed.** I deleted two private helpers that nothing called (`reports._month_key` and `ShopLedger._rebuild_stock_from_orders`), plus the imports the changes left unused.
+
+Removing the two helpers is the only change outside a pure restructure. Neither is in `__all__`, and the package&#x27;s docstring says anything not listed there may change, but code outside the package that called them would now break.
+
+DELIVERABLE: ~/work/input/ledger</pre>
+</main></body></html>
