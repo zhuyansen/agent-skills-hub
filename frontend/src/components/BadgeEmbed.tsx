@@ -51,6 +51,7 @@ const MIN_STARS_FOR_BADGE = 5;
 export function BadgeEmbed({ skill }: Props) {
   const { lang } = useI18n();
   const isZh = lang === "zh";
+  const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const snippet = buildSnippet(skill.repo_full_name);
 
@@ -61,6 +62,22 @@ export function BadgeEmbed({ skill }: Props) {
           ? `README 徽章将在仓库达到 ${MIN_STARS_FOR_BADGE}★ 后自动可用(每 8 小时刷新)。`
           : `The README badge unlocks automatically once the repo reaches ${MIN_STARS_FOR_BADGE}★ (refreshed every 8h).`}
       </p>
+    );
+  }
+
+  // Behind a click since 12-24 (Jason: 「徽章代码改成点一下才显示」): the snippet read the same on
+  // every /skill/ page and was a median 29% of the main text Google reads there. Until it is
+  // opened it is not in the page at all; the button uses the Contact Creator button's style.
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-expanded={false}
+        className="inline-flex items-center gap-2 px-5 py-2.5 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-medium text-sm cursor-pointer"
+      >
+        {isZh ? "README 徽章" : "README badge"}
+      </button>
     );
   }
 

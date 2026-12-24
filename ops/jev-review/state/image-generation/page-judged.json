@@ -10629,5 +10629,37 @@
   "days": 298,
   "stars_per_day": 1.6342281879194631,
   "verdict": "admit"
+ },
+ {
+  "repo": "Tears357/neko-workbench",
+  "name": "neko-workbench",
+  "stars": 126,
+  "description": "Zero-VRAM ComfyUI desktop workbench with 4 built-in workflows, community preset hall, offline model index, and MCP tools",
+  "topics": [
+   "ai-art",
+   "comfyui",
+   "desktop-app",
+   "electron",
+   "mcp"
+  ],
+  "created": "2026-12-06",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 8591,
+  "names_model": false,
+  "on_subject": 0.71,
+  "is_software": 0.98,
+  "shows_result": 0.04,
+  "one_command_start": 0.1,
+  "specific_outcome": 0.73,
+  "complete_docs": 0.18,
+  "novel_angle": 0.79,
+  "shareable_output": 0.76,
+  "quality": 0.2625,
+  "tier": "低",
+  "hit_prior": 0.53,
+  "days": 17,
+  "stars_per_day": 7.411764705882353,
+  "verdict": "low_quality"
  }
 ]

@@ -6724,5 +6724,43 @@
   "days": 34,
   "stars_per_day": 30.0,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "systoai-design/astra-animation",
+  "name": "astra-animation",
+  "stars": 270,
+  "description": "Free agent skill that teaches any model to make cinematic 3D product films: continuous camera, expressive characters, beat-locked motion, original sound, checked renders. Made Pragma's brand film.",
+  "topics": [
+   "agent-skills",
+   "ai-video",
+   "animation",
+   "antigravity",
+   "claude-code",
+   "codex",
+   "motion-design",
+   "threejs"
+  ],
+  "created": "2026-12-15",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 20690,
+  "names_model": false,
+  "makes_video": 0.98,
+  "agent_driven": 0.96,
+  "code_rendered": 0.72,
+  "reusable_tool": 0.96,
+  "names_opus": 0.05,
+  "shows_result": 0.86,
+  "one_command_start": 0.65,
+  "specific_outcome": 0.67,
+  "complete_docs": 0.6,
+  "novel_angle": 0.84,
+  "shareable_output": 0.81,
+  "quality": 0.6950000000000001,
+  "tier": "中",
+  "hit_prior": 0.8366666666666666,
+  "days": 8,
+  "stars_per_day": 33.75,
+  "verdict": "admit"
  }
 ]

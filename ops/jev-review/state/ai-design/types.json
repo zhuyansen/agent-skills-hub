@@ -3386,5 +3386,47 @@
    "review": 0.66
   },
   "kind": "ui"
+ },
+ {
+  "repo": "brendanciccone/storysync",
+  "stars": 83,
+  "description": "Use AI to sync Storybook to Figma.",
+  "scores": {
+   "ui": 0.15,
+   "system": 0.95,
+   "tool_mcp": 0.97,
+   "to_code": 0.05,
+   "graphics": 0.16,
+   "review": 0.15
+  },
+  "kind": "tool_mcp"
+ },
+ {
+  "repo": "delevski/finesse",
+  "stars": 10,
+  "description": "Design skill pack for coding agents: polished, animated, RTL-aware UI for Next.js + shadcn. Claude Code / Cursor / Codex.",
+  "scores": {
+   "ui": 0.98,
+   "system": 0.95,
+   "tool_mcp": 0.05,
+   "to_code": 0.18,
+   "graphics": 0.17,
+   "review": 0.44
+  },
+  "kind": "ui"
+ },
+ {
+  "repo": "cheesesocrates/dopedesign",
+  "stars": 7,
+  "description": "A design skill for Claude. Type one line and get a whole website.",
+  "scores": {
+   "ui": 0.96,
+   "system": 0.42,
+   "tool_mcp": 0.06,
+   "to_code": 0.12,
+   "graphics": 0.14,
+   "review": 0.43
+  },
+  "kind": "ui"
  }
 ]

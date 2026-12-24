@@ -11595,5 +11595,31 @@
   "days": 34,
   "stars_per_day": 30.0,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "lighfu/unity-agent",
+  "name": "unity-agent",
+  "stars": 52,
+  "description": "AI-powered Unity Editor agent for VRChat avatar creation. 400+ tools.",
+  "topics": [],
+  "created": "2026-04-02",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 4577,
+  "names_model": false,
+  "on_subject": 0.97,
+  "is_software": 0.99,
+  "shows_result": 0.45,
+  "one_command_start": 0.13,
+  "specific_outcome": 0.51,
+  "complete_docs": 0.23,
+  "novel_angle": 0.69,
+  "shareable_output": 0.84,
+  "quality": 0.33,
+  "tier": "低",
+  "hit_prior": 0.66,
+  "days": 265,
+  "stars_per_day": 0.19622641509433963,
+  "verdict": "low_quality"
  }
 ]

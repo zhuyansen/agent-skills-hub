@@ -259,3 +259,45 @@ jobs:
         with:
           path: indexnow-snap
           key: indexnow-snap-${{ github.run_id }}-${{ github.run_attempt }}
+
+  check-live-pages:
+    # Can Google still read and index the pages that matter? (frontend/scripts/check-live-pages.mjs,
+    # added 2026-12-24.) It runs after the deploy and blocks nothing: a page that stopped answering
+    # 200, turned noindex, points its canonical elsewhere or is shut out by robots.txt turns this
+    # job red, which mails whoever triggered the run. Title, text or structured data that changed
+    # since the last run is a warning in the run summary. Until then a mistake like that was only
+    # noticed once Google had dropped the page.
+    runs-on: ubuntu-latest
+    needs: deploy
+    timeout-minutes: 20
+    concurrency:
+      group: check-live-pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: frontend/scripts
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Restore the last run's snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: live-pages-snap
+          key: live-pages-snap-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: live-pages-snap-
+
+      - name: Check the live pages
+        run: |
+          mkdir -p live-pages-snap
+          node frontend/scripts/check-live-pages.mjs live-pages-snap/snapshot.json "$GITHUB_STEP_SUMMARY"
+
+      - name: Save the snapshot for the next run
+        if: always() && hashFiles('live-pages-snap/snapshot.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: live-pages-snap
+          key: live-pages-snap-${{ github.run_id }}-${{ github.run_attempt }}

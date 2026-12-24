@@ -4408,5 +4408,19 @@
    "mcp": 0.17
   },
   "kind": "gpt_image"
+ },
+ {
+  "repo": "Tears357/neko-workbench",
+  "stars": 126,
+  "description": "Zero-VRAM ComfyUI desktop workbench with 4 built-in workflows, community preset hall, offline model index, and MCP tools",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.8,
+   "editing": 0.2,
+   "design": 0.04,
+   "mcp": 0.51
+  },
+  "kind": "open_models"
  }
 ]

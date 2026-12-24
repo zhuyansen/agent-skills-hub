@@ -170,8 +170,6 @@ export const translations = {
     // Audit verdict card (skill detail page)
     "auditCard.title": "安全审计结论",
     "auditCard.method": "基础审计 · 规则扫描",
-    "auditCard.verdict.safe":
-      "已审查，未发现阻断性问题 —— 一般使用没问题。上生产前仍需确认凭证的处理方式。",
     "auditCard.verdict.caution":
       "存在需注意的信号 —— 个人尝试可以；接入品牌或生产环境前，请先核查凭证与维护者。",
     "auditCard.verdict.unsafe":
@@ -565,8 +563,6 @@ export const translations = {
     // Audit verdict card (skill detail page)
     "auditCard.title": "Security audit verdict",
     "auditCard.method": "Basic audit · rule-based scan",
-    "auditCard.verdict.safe":
-      "Reviewed, no blocking issues — reasonable for general use. Still confirm credential handling before production.",
     "auditCard.verdict.caution":
       "Has caution flags — fine for personal trials; review credentials and maintainer before brand or production use.",
     "auditCard.verdict.unsafe":

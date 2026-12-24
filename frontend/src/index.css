@@ -556,18 +556,8 @@ body {
   background: var(--color-gray-950);
 }
 
-/* The announcement strip: 0.75rem of padding, a 1px rule, and the taller of its items, a
-   1rem line of text or the badge (an 11px line at 4/3 plus 0.25rem). 31.67px at 16px. */
-.ssr-bar-top {
-  box-sizing: border-box;
-  height: calc(0.75rem + max(1rem, 44px / 3 + 0.25rem) + 1px);
-  background: var(--color-gray-900);
-  border-bottom: 1px solid var(--color-gray-800);
-}
-.dark .ssr-bar-top {
-  background: #0e1426;
-  border-bottom-color: rgb(255 255 255 / 0.08);
-}
+/* No placeholder for the top banner strip since 12-24: the app shows it only on the pages frozen
+   for the GIGALinks test, and no page with this shell is one of them. */
 /* The header: 1.25rem of padding around a 2rem row, and a 1px rule (53px at 16px). With a
    breadcrumb row, 1.5rem and a second rule more (78px), 1.25rem from 40rem wide up (74px). */
 .ssr-bar-main {
