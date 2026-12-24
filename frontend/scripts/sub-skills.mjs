@@ -234,13 +234,24 @@ function excerptHtml(sub) {
       </section>`;
 }
 
+/** A sibling in the list on a sub-skill page: its name and our grade. Until 12-24 each sibling
+ *  also carried its own description (140 characters), so the list was 49-67% of the page's text
+ *  and the same text sat on every sibling page of the repository. The descriptions stay on the
+ *  repository page, which is the page about the whole set. */
+function siblingHtml(repo, item) {
+  const href = item.page ? subSkillPath(repo, item.slug) : githubFolderUrl(repo, item.path);
+  const external = item.page ? "" : ' rel="noopener" target="_blank"';
+  const grade = GRADE_LABELS[item.grade];
+  return `<li style="font-size:14px;line-height:1.6"><a href="${esc(href)}"${external} style="color:#4f46e5;font-weight:600;text-decoration:none">${esc(item.name)}</a>${grade ? ` <span style="color:#64748b">${grade}</span>` : ""}</li>`;
+}
+
 function siblingsHtml(sub, list) {
   const others = list.filter((x) => x.slug !== sub.slug).slice(0, SIBLINGS_SHOWN);
   if (!others.length) return "";
   return `<section style="margin:20px 0">
         <h2 style="font-size:18px;color:#1e293b;margin-bottom:8px">Other skills in ${esc(sub.repo_full_name)}</h2>
         <ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px">
-          ${others.map((item) => itemHtml(sub.repo_full_name, item)).join("\n          ")}
+          ${others.map((item) => siblingHtml(sub.repo_full_name, item)).join("\n          ")}
         </ul>
       </section>`;
 }
