@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Are Claude Skills? How They Work, and When They Help</title>
+  <meta name="description" content="Claude Skills are folders of instructions and scripts that Claude loads only when needed. How they work, how to install one, and what 17 tested tasks showed." />
+  <meta name="keywords" content="what are Claude Skills, Claude Skills, SKILL.md, Agent Skills, Claude Code skills, Claude Skills GitHub" />
+  <meta property="og:title" content="What Are Claude Skills? How They Work, and When They Help" />
+  <meta property="og:description" content="A Claude Skill is a folder with a SKILL.md file. Claude reads its name and description up front and the rest on demand. On 17 tasks we tested, a skill beat plain Claude Code twice." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://agentskillshub.top/blog/what-are-claude-skills/" />
+  <meta property="og:site_name" content="AgentSkillsHub" />
+  <meta property="og:image" content="https://agentskillshub.top/blog/what-are-claude-skills/cover.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="What are Claude Skills? How they work, and what 17 tested tasks showed" />
+  <meta property="article:published_time" content="2026-12-24" />
+  <meta property="article:author" content="Jason Zhu" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://agentskillshub.top/blog/what-are-claude-skills/cover.png" />
+  <meta name="twitter:title" content="What Are Claude Skills? How They Work, and When They Help" />
+  <meta name="twitter:description" content="A Claude Skill is a folder with a SKILL.md file. Claude reads its name and description up front and the rest on demand. On 17 tasks we tested, a skill beat plain Claude Code twice." />
+  <meta name="twitter:site" content="@agentskillshub" />
+  <meta name="twitter:creator" content="@GoSailGlobal" />
+  <link rel="canonical" href="https://agentskillshub.top/blog/what-are-claude-skills/" />
+  <link rel="alternate" hreflang="en" href="https://agentskillshub.top/blog/what-are-claude-skills/" />
+  <link rel="alternate" hreflang="x-default" href="https://agentskillshub.top/blog/what-are-claude-skills/" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "image": {"@type": "ImageObject", "url": "https://agentskillshub.top/blog/what-are-claude-skills/cover.png", "width": 1536, "height": 1024},
+  "headline": "What Are Claude Skills? How They Work, and When They Help",
+  "author": {"@type": "Person", "@id": "https://jasonzhu.ai/#person", "name": "Jason Zhu", "url": "https://jasonzhu.ai/en"},
+  "publisher": {"@type": "Organization", "@id": "https://agentskillshub.top/#organization", "name": "Agent Skills Hub", "url": "https://agentskillshub.top/"},
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "description": "Claude Skills are folders of instructions and scripts that Claude loads only when needed. How they work, how to install one, and what 17 tested tasks showed.",
+  "mainEntityOfPage": "https://agentskillshub.top/blog/what-are-claude-skills/",
+  "keywords": ["what are Claude Skills", "Claude Skills", "SKILL.md", "Agent Skills", "Claude Code skills"]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://agentskillshub.top/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://agentskillshub.top/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "What Are Claude Skills?", "item": "https://agentskillshub.top/blog/what-are-claude-skills/"}
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/best-pages.css" />
+  <script defer src="/ph.js"></script>
+  <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window, document, "clarity", "script", "wh16g932g8");</script>
+  <style>
+    .reading-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--bp-link); z-index: 100; transition: width 0.05s linear; }
+    .article-body { max-width: 720px; margin: 0 auto; padding: 0 20px 96px; }
+    .article-body > h1 { font-size: 36px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; margin: 32px 0 16px; color: var(--bp-text); }
+    .article-body h2 { font-size: 26px; font-weight: 700; line-height: 1.3; margin: 56px 0 20px; padding: 4px 0 6px 16px; border-left: 4px solid var(--bp-link); border-bottom: none; color: var(--bp-text); letter-spacing: -0.01em; }
+    .article-body h3 { font-size: 19px; font-weight: 600; margin: 32px 0 12px; color: var(--bp-text); }
+    .article-body p { color: var(--bp-text-secondary); line-height: 1.78; margin: 0 0 18px; font-size: 16.5px; }
+    .article-body strong { color: var(--bp-text); font-weight: 600; }
+    .article-body em { color: var(--bp-text); font-style: italic; }
+    .article-body ul, .article-body ol { color: var(--bp-text-secondary); line-height: 1.78; margin: 0 0 18px; padding-left: 24px; font-size: 16.5px; }
+    .article-body li { margin-bottom: 8px; }
+    .article-body code { background: var(--bp-bg-alt); padding: 2px 6px; border-radius: 4px; font-size: 14px; color: var(--bp-link); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .article-body blockquote { border-left: 4px solid var(--bp-link); padding: 18px 24px; margin: 24px 0; background: var(--bp-bg-alt); border-radius: 0 12px 12px 0; }
+    .article-body blockquote p { margin: 0; font-style: italic; font-size: 17px; color: var(--bp-text); line-height: 1.7; }
+    .article-body a { color: var(--bp-link); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+    .article-body a:hover { border-bottom-color: var(--bp-link); text-decoration: none; }
+    .article-meta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 16px 0 40px; font-size: 14px; color: var(--bp-text-muted); }
+    .article-tag { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; background: var(--bp-badge-purple-bg); color: var(--bp-badge-purple-text); }
+    .flag-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+    .flag-table th { text-align: left; padding: 10px 12px; background: var(--bp-bg-alt); color: var(--bp-text); font-weight: 600; border-bottom: 2px solid var(--bp-border); }
+    .flag-table td { padding: 10px 12px; border-bottom: 1px solid var(--bp-border); color: var(--bp-text-secondary); line-height: 1.5; }
+    .flag-table tr:hover td { background: var(--bp-bg-alt); }
+    @media (max-width: 640px) {
+      .article-body { padding: 0 16px 72px; }
+      .article-body > h1 { font-size: 28px; }
+      .article-body h2 { font-size: 22px; padding-left: 12px; }
+      .article-body p, .article-body ul, .article-body ol { font-size: 16px; }
+    }
+    .article-cover { margin: 0 0 36px; border-radius: 14px; overflow: hidden; border: 1px solid var(--bp-border); }
+    .article-cover img { display: block; width: 100%; height: auto; }
+    .article-body pre { background: var(--bp-bg-alt); border: 1px solid var(--bp-border); border-radius: 10px; padding: 14px 16px; margin: 0 0 20px; overflow-x: auto; }
+    .article-body pre code { background: none; padding: 0; border-radius: 0; font-size: 13.5px; line-height: 1.6; color: var(--bp-text); white-space: pre; }
+    .flag-table-wrap { overflow-x: auto; margin: 20px 0; }
+    .flag-table-wrap .flag-table { margin: 0; min-width: 560px; }
+  </style>
+</head>
+<body class="bp-body">
+  <header id="site-header" class="bp-header">
+    <div class="bp-header-inner">
+      <a href="/" style="display:flex;align-items:center;gap:8px;text-decoration:none">
+        <img src="/favicon.svg" alt="" style="width:24px;height:24px" />
+        <span class="bp-brand">AgentSkillsHub</span>
+      </a>
+      <nav class="bp-nav-links">
+        <a href="/" class="bp-nav-link">Explore</a>
+        <a href="/enterprise/" class="bp-nav-link">Enterprise</a>
+        <a href="/book/" class="bp-nav-link">Blue Book</a>
+        <a href="/blog/" class="bp-nav-link bp-nav-link--active">Blog</a>
+      </nav>
+    </div>
+  </header>
+  <script>
+    (function(){
+      var t=localStorage.getItem('theme');
+      if(t!=='light'){ document.documentElement.classList.add('dark'); }
+    })();
+  </script>
+
+  <div class="reading-progress" id="reading-progress"></div>
+
+  <div class="bp-container">
+    <div style="max-width:720px;margin:0 auto;padding:0 20px">
+      <nav class="bp-breadcrumb" style="margin-top:16px">
+        <a href="/">Home</a>
+        <span style="margin:0 6px">&gt;</span>
+        <a href="/blog/">Blog</a>
+        <span style="margin:0 6px">&gt;</span>
+        <span>What Are Claude Skills?</span>
+      </nav>
+    </div>
+
+    <article class="article-body">
+      <h1>What Are Claude Skills? How They Work, and When They Help</h1>
+
+      <div class="article-meta">
+        <span>By <a href="https://x.com/GoSailGlobal">Jason Zhu</a></span>
+        <span>&middot;</span>
+        <span>December 24, 2026</span>
+        <span>&middot;</span>
+        <span>9 min read</span>
+        <span class="article-tag">Guide</span>
+        <span class="article-tag">Test data</span>
+      </div>
+    <figure class="article-cover"><img src="/blog/what-are-claude-skills/cover.png" alt="What are Claude Skills? How they work, and what 17 tested tasks showed" width="1536" height="1024" loading="eager" decoding="async" /></figure>
+      <!-- Article actions: Google favorites + Summarize with AI (same pattern as jasonzhu.ai ArticleActions) -->
+      <div class="ash-actions">
+        <style>
+          .ash-actions { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: -20px 0 40px; }
+          .ash-actions > a, .ash-actions summary { display: inline-flex; align-items: center; box-sizing: border-box; height: 44px; border-radius: 999px; text-decoration: none; }
+          .ash-actions .ash-pref { gap: 10px; padding: 0 16px 0 14px; border: 1px solid var(--bp-border); background: var(--bp-card-bg); color: var(--bp-text); font-size: 12.5px; font-weight: 500; line-height: 1.25; text-align: left; }
+          .ash-actions .ash-pref:hover { border-color: var(--bp-link); }
+          .ash-actions .ash-pref small { display: block; font-size: 12.5px; color: var(--bp-text-muted); white-space: nowrap; }
+          .ash-actions .ash-pref b { display: block; font-weight: 500; white-space: nowrap; }
+          .ash-actions summary { gap: 8px; padding: 0 20px; background: var(--bp-link); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
+          .ash-actions summary::-webkit-details-marker { display: none; }
+          .ash-actions ul { display: none; position: absolute; left: 0; top: 100%; z-index: 20; width: 192px; margin: 8px 0 0; padding: 6px 0; list-style: none; border: 1px solid var(--bp-border); border-radius: 12px; background: var(--bp-card-bg); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+          .ash-actions details[open] ul { display: block; }
+          .ash-actions li { margin: 0; line-height: 1.4; }
+          .ash-actions ul a { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; color: var(--bp-text); font-size: 14px; text-decoration: none; }
+          .ash-actions ul a:hover { background: var(--bp-bg-alt); }
+          @media (min-width: 640px) { .ash-actions details { position: relative; } }
+        </style>
+        <a class="ash-pref" href="https://www.google.com/preferences/favorites?q=agentskillshub.top" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M19.6 10.23c0-.68-.06-1.36-.17-2.05H10v3.87h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.24c1.89-1.74 2.98-4.3 2.98-7.34Z"/><path fill="#34A853" d="M10 20c2.7 0 4.96-.9 6.62-2.43l-3.24-2.5c-.9.6-2.04.95-3.38.95-2.6 0-4.8-1.76-5.6-4.12H1.07v2.58A10 10 0 0 0 10 20Z"/><path fill="#FBBC05" d="M4.4 11.9a6 6 0 0 1 0-3.8V5.52H1.07a10 10 0 0 0 0 8.96L4.4 11.9Z"/><path fill="#EA4335" d="M10 3.98c1.47 0 2.79.5 3.83 1.5l2.87-2.87A10 10 0 0 0 1.07 5.52L4.4 8.1C5.2 5.74 7.4 3.98 10 3.98Z"/></svg>
+          <span><b>Add AgentSkillsHub</b><small>to favorites on Google</small></span>
+        </a>
+        <details>
+          <summary>Summarize with AI<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2zm7 12l.9 2.6L22.5 17l-2.6.9L19 20.5l-.9-2.6-2.6-.9 2.6-.4L19 14z"/></svg></summary>
+          <ul>
+            <li><a href="https://chatgpt.com/?q=Visit%20this%20URL%2C%20summarize%20and%20analyze%20it%2C%20and%20highlight%20the%20key%20insights%3A%20https%3A%2F%2Fagentskillshub.top%2Fblog%2Fwhat-are-claude-skills%2F" target="_blank" rel="noopener noreferrer nofollow"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>ChatGPT</a></li>
+            <li><a href="https://www.google.com/search?udm=50&amp;aep=11&amp;q=Visit%20this%20URL%2C%20summarize%20and%20analyze%20it%2C%20and%20highlight%20the%20key%20insights%3A%20https%3A%2F%2Fagentskillshub.top%2Fblog%2Fwhat-are-claude-skills%2F" target="_blank" rel="noopener noreferrer nofollow"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" style="flex-shrink:0"><path fill="#4285F4" d="M19.6 10.23c0-.68-.06-1.36-.17-2.05H10v3.87h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.24c1.89-1.74 2.98-4.3 2.98-7.34Z"/><path fill="#34A853" d="M10 20c2.7 0 4.96-.9 6.62-2.43l-3.24-2.5c-.9.6-2.04.95-3.38.95-2.6 0-4.8-1.76-5.6-4.12H1.07v2.58A10 10 0 0 0 10 20Z"/><path fill="#FBBC05" d="M4.4 11.9a6 6 0 0 1 0-3.8V5.52H1.07a10 10 0 0 0 0 8.96L4.4 11.9Z"/><path fill="#EA4335" d="M10 3.98c1.47 0 2.79.5 3.83 1.5l2.87-2.87A10 10 0 0 0 1.07 5.52L4.4 8.1C5.2 5.74 7.4 3.98 10 3.98Z"/></svg>Google AI</a></li>
+            <li><a href="https://www.perplexity.ai/search/new?q=Visit%20this%20URL%2C%20summarize%20and%20analyze%20it%2C%20and%20highlight%20the%20key%20insights%3A%20https%3A%2F%2Fagentskillshub.top%2Fblog%2Fwhat-are-claude-skills%2F" target="_blank" rel="noopener noreferrer nofollow"><svg width="16" height="16" viewBox="0 0 24 24" fill="#1FB8CD" aria-hidden="true" style="flex-shrink:0"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z"/></svg>Perplexity</a></li>
+            <li><a href="https://x.com/i/grok?text=Visit%20this%20URL%2C%20summarize%20and%20analyze%20it%2C%20and%20highlight%20the%20key%20insights%3A%20https%3A%2F%2Fagentskillshub.top%2Fblog%2Fwhat-are-claude-skills%2F" target="_blank" rel="noopener noreferrer nofollow"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>Grok</a></li>
+            <li><a href="https://claude.ai/new?q=Visit%20this%20URL%2C%20summarize%20and%20analyze%20it%2C%20and%20highlight%20the%20key%20insights%3A%20https%3A%2F%2Fagentskillshub.top%2Fblog%2Fwhat-are-claude-skills%2F" target="_blank" rel="noopener noreferrer nofollow"><svg width="16" height="16" viewBox="0 0 24 24" fill="#D97757" aria-hidden="true" style="flex-shrink:0"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</a></li>
+          </ul>
+        </details>
+      </div>
+
+      <p><strong>The short answer:</strong> a Claude Skill is a folder with a <code>SKILL.md</code> file in it. The file holds a name, a description of when to use the skill, and instructions. The folder can also hold scripts and reference files. Claude keeps only the names and descriptions in view, about 100 tokens per skill, and reads the rest when a task matches. Skills work in Claude Code, the Claude apps and the Claude API, and the format is an open standard. In our own tests they mattered less than you might expect: on 17 tasks where we also ran Claude Code with no skill installed, a skill scored higher on 2.</p>
+
+      <div class="flag-table-wrap">
+      <table class="flag-table">
+        <thead>
+          <tr><th>Question</th><th>Answer</th><th>Source</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>What is it?</td><td>A folder: <code>SKILL.md</code> (YAML frontmatter plus Markdown instructions), optionally with <code>scripts/</code>, <code>references/</code> and <code>assets/</code></td><td><a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills spec</a></td></tr>
+          <tr><td>What loads when?</td><td>Names and descriptions at the start of every session, the instructions when a task matches, other files only when the instructions call for them</td><td><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Claude docs</a></td></tr>
+          <tr><td>Where does it work?</td><td>Claude Code, the Claude apps, the Claude API and the Agent SDK</td><td><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Claude docs</a></td></tr>
+          <tr><td>Who defined the format?</td><td>Anthropic, which published it as an open standard on December 18, 2025</td><td><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Anthropic</a></td></tr>
+          <tr><td>Does it make Claude better?</td><td>Sometimes. On 15 of 17 tasks no skill beat plain Claude Code, and 51 of the 52 tool runs we metered used more tokens</td><td><a href="#tests">Our tests, below</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>What's inside a Claude Skill</h2>
+
+      <p>Here is a small skill, the kind you might write for your own team:</p>
+
+<pre><code>pdf-tables/
+├── SKILL.md
+├── scripts/
+│   └── extract_tables.py
+└── references/
+    └── scanned-pdfs.md</code></pre>
+
+      <p>And its <code>SKILL.md</code>:</p>
+
+<pre><code>---
+name: pdf-tables
+description: Pulls tables out of PDF files as Markdown tables. Use when the user asks for the tables, rows or figures in a PDF.
+---
+
+# PDF tables
+
+1. Run `python scripts/extract_tables.py FILE.pdf`. It prints one
+   Markdown table for each table it finds.
+2. If a table continues on the next page, join the parts.
+3. If the PDF is a scan with no text layer, read
+   references/scanned-pdfs.md first.</code></pre>
+
+      <p>The rules come from the <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills specification</a>:</p>
+
+      <ul>
+        <li><strong>name</strong>: up to 64 characters of lowercase letters, numbers and hyphens, the same as the folder name. Anthropic's API also refuses names that contain "anthropic" or "claude".</li>
+        <li><strong>description</strong>: up to 1,024 characters. Claude matches your request against this line, so it should say what the skill does and when to use it. If it's vague, Claude won't know when to reach for the skill.</li>
+        <li><strong>The body</strong>: plain Markdown instructions. Keep it under 500 lines and move detail into reference files that Claude opens when it needs them.</li>
+        <li><strong>Other files</strong>: anything the instructions point to. Scripts run through the shell, and only their output enters Claude's context, not their code.</li>
+      </ul>
+
+      <p>Claude Code is looser than the spec. Every frontmatter field is optional there (the name falls back to the folder name), and it cuts each description at 1,536 characters in the list it shows the model. Even Anthropic bends the rules: when we audited <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a> in October, one of its 20 skills had a description longer than the 1,024-character limit.</p>
+
+      <h2>How Claude loads a skill</h2>
+
+      <p>A skill loads in three steps, which Anthropic calls progressive disclosure:</p>
+
+      <div class="flag-table-wrap">
+      <table class="flag-table">
+        <thead>
+          <tr><th>Step</th><th>What Claude reads</th><th>When</th><th>Size</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Name and description</td><td>At the start of every session, for every installed skill</td><td>About 100 tokens per skill</td></tr>
+          <tr><td>2</td><td>The body of <code>SKILL.md</code></td><td>When your request matches the description, or when you type <code>/skill-name</code></td><td>Under 5,000 tokens recommended</td></tr>
+          <tr><td>3</td><td>Scripts, references, assets</td><td>Only when the instructions call for them</td><td>No fixed limit. A script's output counts, its code doesn't</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p>Once loaded, a skill's instructions stay in the conversation for the turns that follow. Compare <code>CLAUDE.md</code>, which loads in full in every session whether the task needs it or not. That difference is why you can keep a dozen skills installed but shouldn't paste a dozen procedures into <code>CLAUDE.md</code>.</p>
+
+      <h3>What "100 tokens each" adds up to</h3>
+
+      <p>In October we audited 39 popular skill collections on GitHub for our <a href="/best/claude-code-skills/">Claude Code skills guide</a>, including how many tokens their names and descriptions take. By our estimate:</p>
+
+      <ul>
+        <li><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a>, Anthropic's own: 20 skills, about 2,400 tokens.</li>
+        <li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a>: 38 skills, about 1,500 tokens.</li>
+        <li><a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener">sickn33/agentic-awesome-skills</a>: 8,323 skill files, 2,675 of them distinct, about 112,000 tokens.</li>
+      </ul>
+
+      <p>Claude Code caps the size of that list (a share of the context window, set by <code>skillListingBudgetFraction</code>), so in a collection that large most skills are never shown to Claude at all. Install the handful you use, not a collection of thousands.</p>
+
+      <h2>Skills, MCP servers, CLAUDE.md, subagents and plugins</h2>
+
+      <p>These overlap, and people mix them up. The short version: a skill teaches Claude how to do something, and an MCP server gives it access to something.</p>
+
+      <div class="flag-table-wrap">
+      <table class="flag-table">
+        <thead>
+          <tr><th></th><th>What it is</th><th>Use it for</th><th>When it loads</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Skill</strong></td><td>A folder of instructions, with optional scripts</td><td>A procedure, a file format, a house style, a checklist</td><td>Description at the start, the rest when needed</td></tr>
+          <tr><td><strong>MCP server</strong></td><td>A program that gives Claude tools over the Model Context Protocol</td><td>Live access to outside systems: GitHub, Figma, a database</td><td>Its tools are listed at the start</td></tr>
+          <tr><td><strong>CLAUDE.md</strong></td><td>A Markdown file of standing instructions in a repo</td><td>Facts and rules for one project</td><td>In full, every session</td></tr>
+          <tr><td><strong>Subagent</strong></td><td>A separate Claude with its own context window (Claude Code)</td><td>Handing off a large side task</td><td>When Claude delegates to it</td></tr>
+          <tr><td><strong>Plugin</strong></td><td>A package that can hold skills, commands, subagents, hooks and MCP servers</td><td>Sharing a set of these as one install</td><td>Each part loads its own way</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p>Anthropic's <a href="https://support.claude.com/en/articles/12512176-what-are-skills" target="_blank" rel="noopener">help center</a> puts the split this way: "MCP connects Claude to external services and data sources. Skills provide procedural knowledge." In Claude Code, custom slash commands have been merged into skills, and files in <code>.claude/commands/</code> keep working.</p>
+
+      <h2 id="tests">Do skills make Claude better? What our tests found</h2>
+
+      <p>We test skills by running them. Each test gives Claude Code the same task in a throwaway sandbox, once per tool, and scores the result with checks written before the runs. Nine of our tests also ran Claude Code with nothing installed. That run is the control: it shows what the model does on its own. Claude Code ran on Claude Opus in every test.</p>
+
+      <div class="flag-table-wrap">
+      <table class="flag-table">
+        <thead>
+          <tr><th>Test</th><th>Date</th><th>Claude Code, no skill</th><th>Tools that scored higher / the same / lower</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="/best/code-review/">Code review</a>: 12 pull requests, 8 with a planted bug</td><td>Oct 10</td><td>Found all 8, no false alarms</td><td>0 / 6 / 7</td></tr>
+          <tr><td><a href="/best/seo-tools/">SEO audit</a> of a test site with 16 planted problems</td><td>Nov 11</td><td>Found all 16</td><td>0 / 2 / 9</td></tr>
+          <tr><td>PDF to Markdown, 47 checks (<a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/pdf-runs/RESULTS.md" target="_blank" rel="noopener">results</a>)</td><td>Dec 1 to 3</td><td>Passed all 47</td><td>0 / 3 / 7</td></tr>
+          <tr><td><a href="/best/image-generation/">Image generation</a>: six pictures with exact text</td><td>Nov 7 and 8</td><td>All six, every line of text right</td><td>0 / 66 / 30, and 31 made no picture</td></tr>
+          <tr><td><a href="/best/3d-mcp/">3D scene</a>, judged on the look</td><td>Nov 8</td><td>Everything asked for, look 5/5, 12.3 minutes</td><td>0 / 12 / 8</td></tr>
+          <tr><td><a href="/best/animation-skills/">Animation</a>, six kinds</td><td>Nov 18</td><td>Everything asked for in 5 of 6</td><td>2 / 8 / 1</td></tr>
+          <tr><td>Meeting summary, one-line request (<a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/summary-runs/RESULTS.md" target="_blank" rel="noopener">results</a>)</td><td>Nov</td><td>5 of 7 checks</td><td>0 / 2 / 4</td></tr>
+          <tr><td>Meeting summary, detailed request</td><td>Nov</td><td>7 of 7</td><td>0 / 3 / 3</td></tr>
+          <tr><td><a href="/best/content-writing/">Quarterly report</a>, one-line request</td><td>Nov</td><td>5 of 8 checks</td><td>5 / 1 / 0</td></tr>
+          <tr><td>Quarterly report, detailed request</td><td>Nov</td><td>8 of 8</td><td>0 / 0 / 6</td></tr>
+          <tr><td>Small web app from a non-coder's request (<a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/vibe-coding-runs/RESULTS.md" target="_blank" rel="noopener">results</a>)</td><td>Oct 26 to 27</td><td>Every check passed</td><td>0 / 13 / 1</td></tr>
+          <tr><td>Larger web app, same person</td><td>Oct 26 to 27</td><td>Every check passed</td><td>0 / 11 / 3</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p>Seventeen tasks in all, counting each animation kind once. A skill beat plain Claude Code on two of them. In the 3D test every tool delivered everything asked for, so its split is the look score.</p>
+
+      <h3>A clear request did more than a skill</h3>
+
+      <p>The quarterly-report test asked twice (in Chinese, like the meeting-summary test). When the request was one line, "write me a quarterly work summary", five of six writing skills beat plain Claude Code: three scored 7 of 8 checks and two scored 6, against the control's 5. When the request spelled out the length, the three sections, the tone and which facts to use, plain Claude Code passed all 8 checks and every skill dropped one. The meeting summaries went the same way. No tool beat the control with either request, and the detailed request took the control from 5 of 7 checks to 7 of 7.</p>
+
+      <h3>Skills cost more</h3>
+
+      <p>Three tests metered every Claude session a run started. In 51 of 52 tool runs, the tool used more than plain Claude Code on the same request: 2.5 times as much at the median, and up to 33 times for a PRD-first workflow building a one-page expense tracker. These tools add steps of their own, such as plans, specs and task lists, and every step costs tokens.</p>
+
+      <h3>Where skills won</h3>
+
+      <p>Both wins came from a detail the model didn't get right on its own. The two sprite-sheet skills drew the character facing the way the brief asked, and plain Claude Code didn't. Skills that bring a ready-made pipeline can also be much faster: a three.js skill built the 3D scene in 2.2 minutes for $0.56, while plain Claude Code spent 12.3 minutes and $0.87 writing a Blender script. Seventeen of the twenty 3D tools finished faster than the control.</p>
+
+      <h3>Some made things worse</h3>
+
+      <p>A skill is somebody's opinion about how to do a job, and the opinion can be wrong for yours. One GEO-focused SEO skill found none of the 16 planted problems. Four PDF converters passed between 22 and 30 of the 47 checks, while plain Claude Code, using the standard tools already in the sandbox, passed all 47.</p>
+
+      <h2>When a skill is worth installing</h2>
+
+      <p><strong>Install one when</strong></p>
+      <ul>
+        <li>you need a format or toolchain the model won't pick on its own: an editable PowerPoint layout, Blender through MCP, your company's report template;</li>
+        <li>you run the same procedure across sessions and are tired of pasting it;</li>
+        <li>your requests tend to be short and you want good defaults filled in.</li>
+      </ul>
+
+      <p><strong>Skip it when</strong></p>
+      <ul>
+        <li>one precise request does the job;</li>
+        <li>the skill only restates advice the model already follows, like "write clean code" or "be concise";</li>
+        <li>you can't read what its scripts do.</li>
+      </ul>
+
+      <h2>How to install a Claude Skill</h2>
+
+      <h3>Claude Code</h3>
+      <p>Copy the skill's folder into <code>~/.claude/skills/</code> to use it in every project, or into <code>.claude/skills/</code> inside a repository to share it with everyone who works there. Claude Code picks it up by itself, and you can type <code>/</code> plus the skill's name to run it. Plugins can bring skills too. If you'd rather not copy folders by hand, we tested <a href="/best/skill-management-tools/">16 skill managers</a>.</p>
+
+      <h3>Claude apps</h3>
+      <p>In claude.ai and the desktop app, skills live under Customize → Skills, where you can switch on Anthropic's skills or upload your own as a zip file. Skills need code execution turned on.</p>
+
+      <h3>Claude API</h3>
+      <p>Skills attach to the code execution container (<code>container.skills</code>). Anthropic's prebuilt skills for PowerPoint, Excel, Word and PDF files are ready to use, and you upload your own through the Skills API (<code>/v1/skills</code>).</p>
+
+      <p>One catch: custom skills don't sync. A skill you add to Claude Code isn't in the Claude apps or the API, and the other way round, so add it everywhere you use it.</p>
+
+      <h2>Is a Claude Skill safe to install?</h2>
+
+      <p>A skill is instructions plus code that runs with your permissions, so treat it like software. Anthropic's <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">own advice</a> is to use skills only from trusted sources, meaning ones you wrote or got from Anthropic, and to read every bundled file first. Claude Code's <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">docs</a> add a warning about repositories: a skill can grant itself broad tool access, so check the <code>allowed-tools</code> line of any skill checked into a repo before you run Claude Code there.</p>
+
+      <p>We grade skills against <a href="/how-we-grade/">a fixed set of published rules</a>, and you can scan any GitHub repository with the free <a href="/analyzer/">analyzer</a>. A grade reads the README and metadata, not what the code does when it runs, so it narrows what you have to read rather than replacing the reading. Our <a href="/blog/check-claude-skill-safety/">five-step pre-install check</a> covers the rest.</p>
+
+      <h2>Claude Skills on GitHub</h2>
+
+      <p>Most skills live in GitHub repositories. These are the most-starred collections from our October audit, with stars as of then:</p>
+
+      <div class="flag-table-wrap">
+      <table class="flag-table">
+        <thead>
+          <tr><th>Repository</th><th>Stars</th><th>Skills</th><th>Meet the spec</th><th>Names and descriptions (est. tokens)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">mattpocock/skills</a></td><td>265,786</td><td>38</td><td>38 of 38</td><td>1,468</td></tr>
+          <tr><td><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a> (Anthropic)</td><td>180,369</td><td>20</td><td>19 of 20</td><td>2,415</td></tr>
+          <tr><td><a href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener">addyosmani/agent-skills</a></td><td>104,575</td><td>25</td><td>25 of 25</td><td>2,316</td></tr>
+          <tr><td><a href="https://github.com/ComposioHQ/awesome-claude-skills" target="_blank" rel="noopener">ComposioHQ/awesome-claude-skills</a></td><td>76,829</td><td>864</td><td>772 of 864</td><td>27,922</td></tr>
+          <tr><td><a href="https://github.com/kepano/obsidian-skills" target="_blank" rel="noopener">kepano/obsidian-skills</a></td><td>49,365</td><td>6</td><td>6 of 6</td><td>388</td></tr>
+          <tr><td><a href="https://github.com/K-Dense-AI/scientific-agent-skills" target="_blank" rel="noopener">K-Dense-AI/scientific-agent-skills</a></td><td>48,309</td><td>177</td><td>177 of 177</td><td>17,732</td></tr>
+          <tr><td><a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener">sickn33/agentic-awesome-skills</a></td><td>47,439</td><td>2,675 distinct (8,323 files)</td><td>8,320 of 8,323</td><td>112,112</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <p>The full list, 785 collections with a security grade, is on our <a href="/best/claude-code-skills/">Claude Code skills page</a>.</p>
+
+      <h2>FAQ</h2>
+
+      <h3>Are Claude Skills free?</h3>
+      <p>The skills themselves are files, and most on GitHub are free and open source. Running one costs whatever your Claude plan or API usage costs. Until a skill is used, it adds about 100 tokens to each session.</p>
+
+      <h3>Do Claude Skills work with other AI agents?</h3>
+      <p>Yes, more of them every month. The format is an open standard at <a href="https://agentskills.io" target="_blank" rel="noopener">agentskills.io</a>, and agents that adopt it read the same folders. In our PDF test, Anthropic's skills passed all 47 checks under both Claude Code and OpenAI's Codex.</p>
+
+      <h3>What's the difference between a skill and a prompt?</h3>
+      <p>A prompt applies once. A skill is saved, found by its description when a task fits, and can carry scripts and files. If you paste the same instructions every week, make them a skill.</p>
+
+      <h3>Can Claude write a skill for me?</h3>
+      <p>Yes. Anthropic's skills repository includes skill-creator, a skill that walks Claude through building a new one from a description of the procedure.</p>
+
+      <h3>How many skills should I install?</h3>
+      <p>The ones you use. Each costs about 100 tokens a session, and Claude Code stops listing skills once their descriptions fill its budget, so a giant collection hides most of what it installs.</p>
+
+      <p style="margin-top:32px;padding-top:16px;border-top:1px solid var(--bp-border);font-size:14px;color:var(--bp-text-muted)">
+        <strong>Sources</strong>: <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Claude Code docs: Skills</a> &middot; <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">Claude docs: Agent Skills overview</a> &middot; <a href="https://support.claude.com/en/articles/12512176-what-are-skills" target="_blank" rel="noopener">Claude help center: What are Skills?</a> &middot; <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills specification</a> &middot; <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener">Anthropic: Equipping agents for the real world with Agent Skills</a>
+        <br />
+        <strong>Our test data</strong>: every test above has its brief, scripts and results in <a href="https://github.com/zhuyansen/agent-skills-hub/tree/main/ops" target="_blank" rel="noopener">the repository</a>, including the <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/collections-audit/RESULTS.md" target="_blank" rel="noopener">collections audit</a>.
+        <br />
+        <strong>Tested picks by task</strong>: <a href="/best/code-review/">Code review</a> &middot; <a href="/best/seo-tools/">SEO tools</a> &middot; <a href="/best/image-generation/">Image generation</a> &middot; <a href="/best/3d-mcp/">3D</a> &middot; <a href="/best/animation-skills/">Animation</a> &middot; <a href="/best/content-writing/">Writing</a> &middot; <a href="/best/claude-code-skills/">Claude Code skills</a>
+      </p>
+    </article>
+
+    <div class="bp-newsletter" style="margin-top:40px">
+      <h3>Get Weekly AI Skill Picks</h3>
+      <p>Top 20 fastest-growing, security-graded AI agent skills every Monday. Free.</p>
+      <form id="nl-form" onsubmit="return (function(e){e.preventDefault();var em=document.getElementById('nl-email').value;if(!em)return false;var btn=document.getElementById('nl-btn');btn.textContent='Subscribing...';btn.disabled=true;fetch('https://vknzzecmzsfmohglpfgm.supabase.co/rest/v1/rpc/subscribe',{method:'POST',headers:{'Content-Type':'application/json','apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZrbnp6ZWNtenNmbW9oZ2xwZmdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI4MDQ3MzIsImV4cCI6MjA4ODM4MDczMn0.zFAGZH-lDcL-GwyMkR-9sSV8pJToVzomsJ_fuXZIoDo','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZrbnp6ZWNtenNmbW9oZ2xwZmdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI4MDQ3MzIsImV4cCI6MjA4ODM4MDczMn0.zFAGZH-lDcL-GwyMkR-9sSV8pJToVzomsJ_fuXZIoDo'},body:JSON.stringify({p_email:em})}).then(function(r){if(r.ok){btn.textContent='Subscribed!';btn.style.background='#059669'}else{btn.textContent='Try again';btn.disabled=false}}).catch(function(){btn.textContent='Try again';btn.disabled=false});return false})(event)" class="bp-newsletter-form" style="max-width:400px;margin:0 auto">
+        <input id="nl-email" type="email" placeholder="your@email.com" required class="bp-newsletter-input" style="flex:1" />
+        <button id="nl-btn" type="submit" class="bp-newsletter-btn cta-btn">Subscribe</button>
+      </form>
+      <p style="margin:8px 0 0;font-size:11px;color:var(--bp-text-muted)">No spam, unsubscribe anytime.</p>
+    </div>
+
+    <footer style="margin-top:48px;padding:24px 0;border-top:1px solid var(--bp-border);text-align:center;font-size:13px;color:var(--bp-text-muted)">
+      <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:8px">
+        <a href="/about/" style="color:var(--bp-text-secondary);text-decoration:none">About</a>
+        <a href="/ai-info/" style="color:var(--bp-text-secondary);text-decoration:none">AI Info</a>
+        <a href="/blog/" style="color:var(--bp-text-secondary);text-decoration:none">Blog</a>
+        <a href="/privacy/" style="color:var(--bp-text-secondary);text-decoration:none">Privacy</a>
+        <a href="/terms/" style="color:var(--bp-text-secondary);text-decoration:none">Terms</a>
+        <a href="https://github.com/ZhuYansen/agent-skills-hub" style="color:var(--bp-text-secondary);text-decoration:none">GitHub</a>
+      </div>
+      <p style="margin:0">&copy; 2026 AgentSkillsHub, operated by GoSailGlobal LLC. Open-source project.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var bar = document.getElementById("reading-progress");
+      if (!bar) return;
+      function update() {
+        var h = document.documentElement;
+        var scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
+        bar.style.width = (Math.min(1, Math.max(0, scrolled)) * 100).toFixed(1) + "%";
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    })();
+  </script>
+</body>
+</html>
