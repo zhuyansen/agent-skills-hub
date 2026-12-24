@@ -183,7 +183,7 @@ export function formatSkillSummary(item) {
   };
 }
 
-async function executeTool(name, args, origin) {
+async function executeTool(name, args, origin, onSearch) {
   switch (name) {
     case "search_skills": {
       const query = typeof args.query === "string" ? args.query.trim().toLowerCase() : "";
@@ -202,6 +202,7 @@ async function executeTool(name, args, origin) {
         if (score > 0) scored.push({ score, item });
       }
       scored.sort((a, b) => b.score - a.score);
+      if (onSearch) onSearch(query, scored.length);
       return {
         ok: true,
         data: {
@@ -266,7 +267,7 @@ async function executeTool(name, args, origin) {
   }
 }
 
-async function handleJsonRpc(msg, origin) {
+async function handleJsonRpc(msg, origin, onSearch) {
   const id = msg?.id ?? null;
   const method = typeof msg?.method === "string" ? msg.method : "";
   const params = msg?.params && typeof msg.params === "object" ? msg.params : {};
@@ -309,7 +310,7 @@ async function handleJsonRpc(msg, origin) {
         };
       }
       try {
-        const outcome = await executeTool(toolName, toolArgs, origin);
+        const outcome = await executeTool(toolName, toolArgs, origin, onSearch);
         if (!outcome.ok) {
           return {
             jsonrpc: "2.0",
@@ -359,7 +360,8 @@ function jsonResp(payload, status = 200) {
   });
 }
 
-export async function handleMcpRequest(request, url) {
+/** onSearch(term, matches) is told about each search_skills call; see searchLogPoint in worker.js. */
+export async function handleMcpRequest(request, url, onSearch) {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
   }
@@ -402,14 +404,14 @@ export async function handleMcpRequest(request, url) {
   }
 
   if (Array.isArray(body)) {
-    const results = (await Promise.all(body.map((item) => handleJsonRpc(item, url.origin)))).filter(
+    const results = (await Promise.all(body.map((item) => handleJsonRpc(item, url.origin, onSearch)))).filter(
       (r) => r !== null
     );
     if (results.length === 0) return new Response(null, { status: 202, headers: CORS_HEADERS });
     return jsonResp(results, 200);
   }
 
-  const result = await handleJsonRpc(body, url.origin);
+  const result = await handleJsonRpc(body, url.origin, onSearch);
   if (result === null) return new Response(null, { status: 202, headers: CORS_HEADERS });
   return jsonResp(result, 200);
 }

@@ -83,7 +83,8 @@ function markdownResponse(body, status, isHead) {
   return new Response(isHead ? null : body, { status, headers });
 }
 
-export async function handleSearchRequest(request, url) {
+/** onSearch(term, matches) is told about each answered search; see searchLogPoint in worker.js. */
+export async function handleSearchRequest(request, url, onSearch) {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: BASE_HEADERS });
   }
@@ -115,6 +116,7 @@ export async function handleSearchRequest(request, url) {
     if (score > 0) scored.push({ score, item });
   }
   scored.sort((a, b) => b.score - a.score);
+  if (onSearch) onSearch(parsed.query, scored.length);
   const body = renderMarkdownResults(parsed.query, scored.length, scored.slice(0, parsed.limit));
   return markdownResponse(body, 200, request.method === "HEAD");
 }
