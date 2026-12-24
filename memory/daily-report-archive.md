@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-24
+1. binkljinokef/rea — 🆕 逆向工程应用行为与二进制文件，支持 Claude 代码集成与 MCP 协议。（394★ 72.8/day）
+2. bharinosha/t3code — 🆕 远程控制手机或电脑上的 Claude Code 会话，实现快速扫描连接与协同。（393★ 72.6/day）
+3. vunokfertoas/artex — 🆕 部署自主渗透测试系统，通过 Docker 一键生成评估报告与安全发现。（393★ 72.6/day）
+4. zeeekh35k/skills — 🆕 复用 .agents 目录规范下的现成工程技能，直接调用代码与调试功能。（392★ 72.5/day）
+5. khang99kl/orca — 🆕 管理 Claude Code 等智能体集群，支持代理会话与多终端并行操作。（392★ 72.4/day）
+6. paullarionov/claude-certified-architect — 练习 Claude 认证考试题库，提供详尽解析与多语言学习指南。（5637★ 19.8/day）
+7. serafimcloud/21st — 可视化对比智能体输出效果，提供真实界面渲染与 Canvas 画布比对功能。（5700★ 7.0/day）
+8. DevnorsAI/devnors-data-python — 调用法律与企业信息 API，为 AI Agent 和 RAG 提供结构化数据支持。（1049★ 6.9/day）
+9. nexu-io/codex-slides — 使用 Codex 自动生成演示幻灯片，通过并行渲染在几分钟内完成制作。（1022★ 6.1/day）
+10. EvoLinkAI/Awesome-Nano-Banana-3-use-cases-and-prompts-library — 汇集上千个 Nano Banana 3 应用案例与提示词，涵盖 3D 与游戏设计。（497★ 1.7/day）
+🎯 今日趋势：**MCP 协议与智能体工作流集成**成为开发热点，从代码库逆向到幻灯片生成，AI 工具正全面覆盖生产力场景。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 176 个日期段，比对 1,736 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 29 条、去重后 19 条，过了硬规则的不足 20 个，放宽到 72h（去重后共 138 条）。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 20 个。**代码硬规则剔除**：miqdadbadjuber/luna：名字或描述像破解 / 激活 / 外挂类诱饵；117 个 security_grade 为 unknown。**模型排除项**：①jidouqie/goldcage（369★ 33.9/day）：涉及绕过平台风控的隔离桌面工具，存在不合规风险。；②fzn0x/mixmusic（540★ 8.1/day）：属于通用媒体播放器，非 AI 智能体或开发工具。；③ZhFahim/anchor（1917★ 4.9/day）：通用笔记应用，与 AI 智能体生态无直接关联。；④Snailclimb/guide-rpc-framework（4450★ 1.8/day）：通用 Java RPC 框架教程，非 AI 工具或智能体插件。。**轻红旗**（保留）：binkljinokef/rea：近期新建项目，虽热度高但需留意社区积累。；bharinosha/t3code：近期新建项目，虽热度高但需留意社区积累。；vunokfertoas/artex：近期新建项目，虽热度高但需留意社区积累。；zeeekh35k/skills：近期新建项目，虽热度高但需留意社区积累。；khang99kl/orca：近期新建项目，虽热度高但需留意社区积累。。🆕 判定＝created_at 距今 14 天内：rea（5.4 天）、t3code（5.4 天）、artex（5.4 天）、skills（5.4 天）、orca（5.4 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-23
 1. aels/redcat — 开展 AI 智能体红队安全测试，提供确定性路由、证据门控与安全技能库（361★ 16.5/day）
 2. darkzOGx/youtube-automation-agent — 自动生成解说视频与短视频，将文章或仓库一键转为带字幕和封面的成片（5761★ 11.6/day）
