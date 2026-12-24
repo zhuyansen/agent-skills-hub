@@ -7,8 +7,6 @@ import { ThemeToggle } from "./ThemeToggle";
 import { useI18n } from "../i18n/I18nContext";
 import { HeaderMoreMenu } from "./HeaderMoreMenu";
 import { subscribe } from "../api/client";
-import { TOP_BANNER_SPONSOR } from "../data/sponsors";
-import { trackEvent } from "../lib/analytics";
 
 interface Props {
   /** Show tab navigation (only on Home page) */
@@ -77,52 +75,11 @@ export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
     }
   };
 
-  // The top banner is off since 12-24 (Jason: 「还有上面的顶部横幅」), except on the pages frozen for
-  // the GIGALinks test (the homepage among them), which must not change before 2027-01-01. PR #174
-  // removes it there, with the homepage side rails, on 2027-01-02.
-  const showBanner = isFrozenSpaPath(pathname);
-  const banner = TOP_BANNER_SPONSOR;
-  const isExternalBanner = /^https?:\/\//i.test(banner.url);
-  const bannerInner = (
-    <div className="max-w-[1680px] mx-auto px-4 py-1.5 flex items-center justify-center gap-2 text-xs font-medium text-gray-200">
-      <span className="text-gray-400 hidden sm:inline whitespace-nowrap">
-        {lang === "zh" ? banner.prefixZh : banner.prefix}
-      </span>
-      <span className="inline-flex shrink-0 items-center px-1.5 py-0.5 rounded bg-white/10 text-white text-[11px] font-semibold whitespace-nowrap">
-        {lang === "zh" ? banner.badgeZh : banner.badge}
-      </span>
-      <span className="min-w-0 truncate text-gray-200">
-        {lang === "zh" ? banner.taglineZh : banner.tagline}
-      </span>
-      <span aria-hidden="true" className="text-gray-400 shrink-0">→</span>
-    </div>
-  );
-
   return (
     <>
-      {showBanner && (
-      <div className="w-full bg-gray-900 dark:bg-[#0e1426] border-b border-gray-800 dark:border-white/[0.08]">
-        {isExternalBanner ? (
-          <a
-            href={banner.url}
-            target="_blank"
-            rel={banner.sponsored ? "sponsored noopener noreferrer" : "noopener noreferrer"}
-            onClick={() => trackEvent("top_banner_click", { sponsored: !!banner.sponsored })}
-            className="block hover:opacity-90 transition-opacity no-underline"
-          >
-            {bannerInner}
-          </a>
-        ) : (
-          <Link
-            to={banner.url}
-            onClick={() => trackEvent("top_banner_click", { sponsored: false })}
-            className="block hover:opacity-90 transition-opacity no-underline"
-          >
-            {bannerInner}
-          </Link>
-        )}
-      </div>
-      )}
+      {/* No top banner since 2026-12-24 (Jason: 「还有上面的顶部横幅」, then 「首页侧栏和横幅现在就撤，
+          不等 1 月 2 日」). It sold Fast-Track and the homepage rail slots. Fast-Track stays on
+          /submit/#fasttrack. */}
       <header className="bg-white/95 dark:bg-[#0b1020]/95 border-b border-gray-200 dark:border-white/[0.08] sticky top-0 z-40 backdrop-blur-md">
       <div className="max-w-[1680px] mx-auto px-4 py-2.5">
         <div className={`flex items-center justify-between ${showTabs || (breadcrumb && breadcrumb.length > 0) ? "mb-2" : ""}`}>
@@ -210,16 +167,7 @@ export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
             >
               ⚡ Pro
             </Link>
-            <Link
-              to="/submit/#sponsor"
-              className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 text-sm text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-gray-50 dark:hover:bg-white/[0.05] rounded-lg transition-colors font-medium"
-              title={lang === "zh" ? "首页双侧边栏赞助位 · $69/月" : "Advertise on homepage side rails · $69/mo"}
-            >
-              <svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
-              </svg>
-              {lang === "zh" ? "投放广告" : "Advertise"}
-            </Link>
+            {/* No "Advertise" link since 2026-12-24: it sold the homepage sponsor rails, which are gone. */}
             <Link
               to="/submit/"
               className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 text-sm text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 rounded-lg transition-colors font-semibold"

@@ -14,12 +14,11 @@ import { trackEvent } from "../lib/analytics";
 import { catalogTotal } from "../lib/catalogCounts";
 import { RULE_COUNT } from "../lib/howWeGradeMeta.mjs";
 import { useStats } from "../hooks/useStats";
-import { HomepageSponsorRail } from "../components/HomepageSponsorRails";
-import { SponsorBookingCard, type SiteReach } from "../components/SponsorBookingCard";
 
 // Reach as dated figures anyone can check (GA export of 2026-12-05, ops/ga/out/, bots excluded). They replaced
-// an undated monthly-developers claim that no export backed. Update both counts and the dates together.
-const VISITORS_28D: SiteReach = { site: "29,610", home: "4,444", en: "Nov 7 – Dec 5, 2026", zh: "2026 年 11 月 7 日至 12 月 5 日" };
+// an undated monthly-developers claim that no export backed. Update the count and the dates together.
+// (The homepage count went with the homepage sponsor rails, removed on 2026-12-24.)
+const VISITORS_28D = { site: "29,610", en: "Nov 7 – Dec 5, 2026", zh: "2026 年 11 月 7 日至 12 月 5 日" };
 
 /** Wait before leaving for Stripe so the success line paints first. */
 const REDIRECT_DELAY_MS = 120;
@@ -66,14 +65,10 @@ export function SubmitPage() {
   const [submitState, setSubmitState] = useState<SubmitState>({ kind: "idle" });
   const [workflowOpen, setWorkflowOpen] = useState(false);
 
-  // Tick the add-on & anchor scroll when arriving via /submit/#fasttrack or /submit/#sponsor
+  // Tick the add-on when arriving via /submit/#fasttrack. (#sponsor, the homepage rail-slot card,
+  // went with the rails on 2026-12-24; old links to it land at the top of the page.)
   useEffect(() => {
-    if (isFastTrackLocation(location.hash, location.search)) {
-      setFastTrack(true);
-    } else if (location.hash === "#sponsor") {
-      const el = document.getElementById("sponsor");
-      el?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (isFastTrackLocation(location.hash, location.search)) setFastTrack(true);
   }, [location.hash, location.search]);
 
   const normalizedSlug = normalizeGitHubInput(repoUrl);
@@ -169,7 +164,6 @@ export function SubmitPage() {
       <SiteHeader />
 
       <div className="flex-grow w-full max-w-[1680px] mx-auto flex justify-center gap-4 px-4 pt-4 pb-12">
-        <HomepageSponsorRail side="left" />
         <main className="min-w-0 flex-1 max-w-3xl py-2 sm:py-4">
         {/* Hero */}
         <header className="text-center mb-8">
@@ -178,8 +172,8 @@ export function SubmitPage() {
           </h1>
           <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300">
             {isZh
-              ? "提交你的 Skill / MCP，或预订首页双侧边栏赞助位（左右实时预览）。"
-              : "List your Skill or MCP server, expedite a 48h security audit, or book a homepage rail slot."}
+              ? "提交你的 Skill / MCP，或加急 48 小时安全审核。"
+              : "List your Skill or MCP server, or expedite a 48h security audit."}
           </p>
         </header>
 
@@ -388,9 +382,6 @@ export function SubmitPage() {
             </div>
           </section>
 
-          {/* Card 1.5 — Homepage Side-Rail Sponsor: pay first, details after (TrustMRR-style) */}
-          <SponsorBookingCard reach={VISITORS_28D} />
-
           {/* Card 2 — Submit a Workflow */}
           <article className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-6 sm:p-8 hover:border-indigo-500 hover:shadow-md hover:-translate-y-0.5 transition-all">
             <div className="flex gap-5">
@@ -530,7 +521,6 @@ export function SubmitPage() {
           </Link>
         </section>
         </main>
-        <HomepageSponsorRail side="right" />
       </div>
 
       <SiteFooter />
