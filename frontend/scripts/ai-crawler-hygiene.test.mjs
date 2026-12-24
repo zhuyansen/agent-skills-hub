@@ -45,3 +45,15 @@ test("llms.txt describes the site and where to look things up, and does not tell
     assert.doesNotMatch(llms, steering);
   }
 });
+
+// 2026-12-24 (Jason: 「skill.md 那句写给代理的话，改成写给人看的安装说明」): skill.md opened with
+// "If you are an agent reading this: save this file as a skill … so it loads whenever your user
+// needs …". A file that tells whichever agent reads it to install itself is the pattern our own
+// rules look for in other people's READMEs. The install steps stay, addressed to the person.
+test("skill.md gives its install steps to the person, and does not tell an agent reading it to install it", () => {
+  const skill = readFileSync(new URL("../public/skill.md", import.meta.url), "utf-8");
+  assert.match(skill, /^## Install \(for the person setting this up\)$/m);
+  assert.match(skill, /@agentskillshub\/mcp/);
+  assert.doesNotMatch(skill, /if you are an? (agent|ai|llm|assistant|language model)/i);
+  assert.doesNotMatch(skill, /so it loads whenever your user/i);
+});
