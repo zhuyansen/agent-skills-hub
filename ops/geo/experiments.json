@@ -218,6 +218,10 @@
   {
    "date": "2026-12-23",
    "note": "非冻结页改动（不是实验，没有对照组），分支 fix/alternatives-on-topic。Jason 12-23「小问题解决下」：/skill/ 页的替代品（静态页和 React 页同一份）改成对题的。原来每个共享话题算一样的分，ai、claude-code 这类几百个页面都有的话题让同分类最大的几个仓库成了谁都能用的替代品，还用同分类大仓库补满 6 个（ppt-master 列出 hermes-agent、Agent-Reach）。现在共享话题按稀有度计分（ln(可收录页数/带这个话题的页数)），语言、平台、AI/agent 这类泛话题不计分；同一个 /best/ 页实测或推荐过的仓库互为替代品，加一大截分；相似度不够的不列，不再补位。用 12-23 的真实目录模拟：ppt-master 6 个全是 PPT 工具，unslop 从没有变成 6 个去 AI 味工具，一个都配不上的页面 303 个（原来 307 个）。和当天其他改动叠加，分不清各自的作用。"
+  },
+  {
+   "date": "2026-12-24",
+   "note": "新页面（不是实验，没有对照组），分支 content/what-are-claude-skills。Jason 12-23「a按你改」里的「一篇 what are claude skills 指南，用已有实测数据」：新博客 /blog/what-are-claude-skills/（英文，目标词 what are claude skills，美国月搜 2.4K、KD 14，改版前 91 天 0 展示）。内容：Skill 是什么、三步加载、和 MCP/CLAUDE.md/子代理/插件的区别、怎么装、安全，事实都对照官方文档写并附链接；一手数据来自 9 个带无工具对照组的实测（17 项任务里工具只在 2 项上胜过不装工具的 Claude Code，51/52 次工具运行比对照组多花 token）和 10 月的 39 个合集审计。不链接 GitHub 配套仓库实验的 14 个页（document-parsing、summarization、vibe-coding 三个测试改链 GitHub 上的 RESULTS.md）；没改冻结页：scenario-links.mjs（/best/ 页的博客链接）冻结中，没加；博客首页 /blog/ 加了一张卡片；sitemap-blog.xml 和 llms.txt 由构建自动收录。没有 FAQPage 结构化数据（2026-05-07 起 Google 不展示）。紧接 12-23 的 B2、/skill/ 去模板等改动上线。"
   }
  ]
 }
