@@ -77,6 +77,10 @@ export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
     }
   };
 
+  // The top banner is off since 12-24 (Jason: 「还有上面的顶部横幅」), except on the pages frozen for
+  // the GIGALinks test (the homepage among them), which must not change before 2027-01-01. PR #174
+  // removes it there, with the homepage side rails, on 2027-01-02.
+  const showBanner = isFrozenSpaPath(pathname);
   const banner = TOP_BANNER_SPONSOR;
   const isExternalBanner = /^https?:\/\//i.test(banner.url);
   const bannerInner = (
@@ -96,6 +100,7 @@ export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
 
   return (
     <>
+      {showBanner && (
       <div className="w-full bg-gray-900 dark:bg-[#0e1426] border-b border-gray-800 dark:border-white/[0.08]">
         {isExternalBanner ? (
           <a
@@ -117,6 +122,7 @@ export function SiteHeader({ showTabs, tab, onTabChange, breadcrumb }: Props) {
           </Link>
         )}
       </div>
+      )}
       <header className="bg-white/95 dark:bg-[#0b1020]/95 border-b border-gray-200 dark:border-white/[0.08] sticky top-0 z-40 backdrop-blur-md">
       <div className="max-w-[1680px] mx-auto px-4 py-2.5">
         <div className={`flex items-center justify-between ${showTabs || (breadcrumb && breadcrumb.length > 0) ? "mb-2" : ""}`}>
