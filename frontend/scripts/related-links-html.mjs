@@ -14,10 +14,11 @@ function skillItem(s) {
           <li style="margin:4px 0"><a href="/skill/${esc(s.repo_full_name)}/" style="${LINK}">${esc(displayName(s.repo_full_name, s.repo_name))}</a> <span style="${MUTED}">⭐ ${starsK(s.stars)}</span></li>`;
 }
 
-function section(title, intro, items) {
+// Heading and list only: until 12-24 each block opened with a sentence that read the same on
+// every page ("The newest pages in this category on Agent Skills Hub:").
+function section(title, items) {
   return `<section style="margin-top:20px">
         <h2 style="font-size:18px;color:var(--fg,#1e293b);margin-bottom:8px">${title}</h2>
-        <p style="color:var(--muted,#64748b);font-size:14px;margin-bottom:8px">${intro}</p>
         <ul style="list-style:none;padding:0">${items.map(skillItem).join("")}
         </ul>
       </section>`;
@@ -26,8 +27,8 @@ function section(title, intro, items) {
 /** The two blocks on a /skill/ page, in the page's language (`c` is skillCopy(lang)). */
 export function skillLinkBlocks({ recent, random }, c, catText) {
   return [
-    recent.length ? section(c.recentTitle(catText), c.recentIntro, recent) : "",
-    random.length ? section(c.randomTitle, c.randomIntro, random) : "",
+    recent.length ? section(c.recentTitle(catText), recent) : "",
+    random.length ? section(c.randomTitle, random) : "",
   ].filter(Boolean).join("\n      ");
 }
 
