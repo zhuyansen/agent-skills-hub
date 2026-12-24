@@ -10,6 +10,7 @@ import { skillPageLang, skillCopy, flagName, findingText } from "./skill-page-co
 import { installSectionHtml } from "./skill-install.mjs";
 import { trustBlock } from "./shared-utils.mjs";
 import { parentSectionHtml } from "./sub-skills.mjs";
+import { skillLinkBlocks } from "./related-links-html.mjs";
 
 test("a description written in Chinese makes a Chinese page", () => {
   assert.equal(skillPageLang("艺术动画skill：35种艺术风格、9种解说语法，用代码让画动起来。"), "zh");
@@ -30,20 +31,30 @@ test("flag names come in both languages, unknown flags fall back to their key", 
   assert.equal(flagName("some_new_rule", "zh"), "some new rule");
 });
 
-test("the finding names four flags and counts the rest", () => {
+test("the finding names four flags and counts the rest, and says nothing when none matched", () => {
   const names = ["a", "b", "c", "d", "e", "f"];
-  assert.equal(findingText(skillCopy("en"), names, 42), "Flagged: a, b, c, d and 2 more.");
-  assert.equal(findingText(skillCopy("zh"), names, 42), "命中：a、b、c、d，另有 2 项。");
-  assert.equal(findingText(skillCopy("en"), [], 42),
-    "None of the 42 rules matched — no credential harvesting, no data exfiltration, no curl-pipe-shell installer.");
-  assert.match(findingText(skillCopy("zh"), [], 42), /^42 条规则都没有命中/);
+  assert.equal(findingText(skillCopy("en"), names), "Flagged: a, b, c, d and 2 more.");
+  assert.equal(findingText(skillCopy("zh"), names), "命中：a、b、c、d，另有 2 项。");
+  // The glance line already says "SAFE on our 44-rule README scan" (12-24).
+  assert.equal(findingText(skillCopy("en"), []), "");
+  assert.equal(findingText(skillCopy("zh"), []), "");
+});
+
+test("the recent and random blocks are a heading and a list, with no stock opening sentence", () => {
+  const s = { repo_full_name: "o/r", repo_name: "r", stars: 1200 };
+  const en = skillLinkBlocks({ recent: [s], random: [s] }, skillCopy("en"), "MCP Server");
+  assert.match(en, />Recently added MCP Server tools<\/h2>/);
+  assert.match(en, />More from the catalog<\/h2>/);
+  assert.match(en, /href="\/skill\/o\/r\/"/);
+  assert.doesNotMatch(en, /<p /);
+  assert.doesNotMatch(skillLinkBlocks({ recent: [s], random: [] }, skillCopy("zh"), "MCP 服务器"), /<p /);
 });
 
 test("Chinese category names get a space only next to a Latin word", () => {
   const zh = skillCopy("zh");
   assert.equal(zh.moreCat("Claude Skill"), "更多 Claude Skill");
   assert.equal(zh.moreCat("教育"), "更多教育");
-  assert.match(zh.altIntro("x", "MCP 服务器", 3), /收录的 MCP 服务器里/);
+  assert.equal(zh.recentTitle("MCP 服务器"), "最近收录的 MCP 服务器");
 });
 
 test("the install section keeps its English text and has a Chinese one", () => {

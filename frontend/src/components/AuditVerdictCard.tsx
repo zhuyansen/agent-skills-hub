@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useI18n } from "../i18n/I18nContext";
+import { flagName } from "../lib/flagNames.mjs";
 import { gradeState } from "../lib/gradeState";
 import type { SkillDetail } from "../types/skill";
 
@@ -59,8 +60,10 @@ const UNGRADED_COPY = {
   },
 } as const;
 
+// No sentence under a SAFE badge since 12-24: the badge and the "At a glance" line already say it,
+// and the one sentence it had ("Reviewed, no blocking issues…") read the same on every safe page.
 const VERDICT_KEY = {
-  safe: "auditCard.verdict.safe",
+  safe: null,
   caution: "auditCard.verdict.caution",
   unsafe: "auditCard.verdict.unsafe",
   reject: "auditCard.verdict.reject",
@@ -88,6 +91,8 @@ export function AuditVerdictCard({ skill }: { skill: SkillDetail }) {
       : "unknown";
   const s = GRADE_STYLE[grade];
   const flags = parseFlags(skill.security_flags);
+  const verdictKey = VERDICT_KEY[grade];
+  const verdict = ungraded ? (lang === "zh" ? ungraded.zh : ungraded.en) : verdictKey ? t(verdictKey) : null;
 
   return (
     <section
@@ -109,9 +114,9 @@ export function AuditVerdictCard({ skill }: { skill: SkillDetail }) {
         </span>
       </div>
 
-      <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-        {ungraded ? (lang === "zh" ? ungraded.zh : ungraded.en) : t(VERDICT_KEY[grade])}
-      </p>
+      {verdict && (
+        <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{verdict}</p>
+      )}
 
       {flags.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-1.5">
@@ -120,7 +125,7 @@ export function AuditVerdictCard({ skill }: { skill: SkillDetail }) {
               key={f}
               className="px-2 py-0.5 rounded text-xs font-mono bg-white/70 dark:bg-black/30 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400"
             >
-              🚩 {f}
+              🚩 {flagName(f, lang)}
             </li>
           ))}
         </ul>

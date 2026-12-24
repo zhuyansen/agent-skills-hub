@@ -98,31 +98,6 @@ function topicChip(topic) {
     : `<span style="${CHIP_STYLE}">${esc(topic)}</span>`;
 }
 
-async function fetchAllCompositions() {
-  const comps = new Map();
-  let offset = 0;
-  const limit = 1000;
-
-  while (true) {
-    const url = `${SUPABASE_URL}/rest/v1/skill_compositions?select=skill_id,compatible_skill_id,compatibility_score,reason&order=skill_id.asc,compatibility_score.desc&offset=${offset}&limit=${limit}`;
-    const res = await fetch(url, {
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-      },
-    });
-    const data = await res.json();
-    if (!Array.isArray(data) || !data.length) break;
-    for (const row of data) {
-      if (!comps.has(row.skill_id)) comps.set(row.skill_id, []);
-      comps.get(row.skill_id).push(row);
-    }
-    offset += limit;
-    if (data.length < limit) break;
-  }
-  return comps;
-}
-
 /* ── Alternatives: topic-overlap + size-similar ── */
 
 /**
@@ -180,7 +155,7 @@ function rotatingLinks(skill, links, shown) {
   return { recent, random };
 }
 
-function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryIndex, languageIndex, altsContext, links, glanceStats) {
+function buildSkillHtml(skill, assetTags, indexedById, categoryIndex, languageIndex, altsContext, links, glanceStats) {
   const {
     repo_full_name, repo_url, repo_name, author_name, author_avatar_url,
     stars, forks, description, category, language, score, license,
@@ -222,8 +197,9 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
   // The verdict, above the fold. This is the review information §20.0 rewards:
   // what was scanned, what was found, what was not. A SAFE grade with an empty
   // flag list is itself a finding — "we looked for these RULE_COUNT rules and
-  // found none" — and stating it is the whole reason to prefer this page over
-  // the repo's own README, which cannot make that claim about itself.
+  // found none". The glance line states it ("SAFE on our 44-rule README scan");
+  // since 12-24 the verdict names flags only, instead of a second sentence that
+  // read the same on every safe page.
   const GRADE_STYLE = {
     safe: ["#065f46", "#ecfdf5", "#a7f3d0"],
     caution: ["#92400e", "#fffbeb", "#fde68a"],
@@ -309,12 +285,11 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
   const verdictBlock = (() => {
     if (isGone || !gradeLabel) return "";
     const [fg, bg, br] = GRADE_STYLE[security_grade] || GRADE_STYLE.caution;
-    const finding = findingText(c, flagNames, RULE_COUNT);
+    const finding = findingText(c, flagNames);
     const q = typeof quality_score === "number" ? Math.round(quality_score) : null;
-    const rules = `<a href="${HOW_WE_GRADE_PATH}" style="color:${fg}">${c.rulesLink(RULE_COUNT)}</a>`;
     return `<section style="margin:0 0 16px;padding:14px 16px;border:1px solid ${br};background:${bg};border-radius:10px">
-        <h2 style="font-size:16px;color:${fg};margin:0 0 6px">${c.verdictTitle(security_grade, gradeLabel, q)}</h2>
-        <p style="margin:0;line-height:1.6;color:${fg};font-size:14px">${finding}${c.scanned(rules)}</p>
+        <h2 style="font-size:16px;color:${fg};margin:0${finding ? " 0 6px" : ""}">${c.verdictTitle(security_grade, gradeLabel, q)}</h2>${finding ? `
+        <p style="margin:0;line-height:1.6;color:${fg};font-size:14px">${finding}</p>` : ""}
       </section>`;
   })();
   const qualityPart = typeof quality_score === "number"
@@ -366,13 +341,6 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
   const platformsList = parseJsonArray(platforms);
   const keywords = [repo_name, author_name, catLabel, ...topicsList.slice(0, 5), "Agent Skills", "GitHub"].join(", ");
 
-  // Compatible skills internal links (only to indexed pages)
-  const compLinks = compositions.slice(0, 8).map((c) => {
-    const target = indexedById.get(c.compatible_skill_id);
-    if (!target) return null;
-    return { name: target.repo_name, slug: target.repo_full_name, score: c.compatibility_score, reason: c.reason };
-  }).filter(Boolean).slice(0, 5);
-
   // Same-category links (the most-starred few, excluding self, only indexed pages)
   const sameCatSkills = (categoryIndex.get(category) || [])
     .filter((s) => s.repo_full_name !== repo_full_name)
@@ -389,7 +357,7 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
   const alternatives = findAlternatives(skill, altsContext, 6);
 
   // Recently added + random: whatever the blocks above do not already link
-  const shown = new Set([...compLinks.map((x) => x.slug), ...alternatives, ...sameCatSkills, ...sameLangSkills]
+  const shown = new Set([...alternatives, ...sameCatSkills, ...sameLangSkills]
     .map((x) => (typeof x === "string" ? x : x.repo_full_name)));
   const rotating = rotatingLinks(skill, links, shown);
 
@@ -450,23 +418,14 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
     ? `<div style="margin:12px 0;display:flex;flex-wrap:wrap;gap:6px">${topicsList.slice(0, 10).map(topicChip).join("")}</div>`
     : "";
 
-  // Compatible skills HTML
-  const compsHtml = compLinks.length > 0
-    ? `<section style="margin-top:20px">
-        <h2 style="font-size:18px;color:#1e293b;margin-bottom:8px">${c.compatTitle}</h2>
-        <p style="color:#64748b;font-size:14px;margin-bottom:8px">${c.compatIntro(repo_name)}</p>
-        <ul style="list-style:none;padding:0">${compLinks.map((c) => `
-          <li style="margin:6px 0"><a href="/skill/${esc(c.slug)}/" style="color:#4f46e5;text-decoration:none;font-weight:500">${esc(c.name)}</a> <span style="color:#94a3b8;font-size:13px">— ${esc(c.reason)} (${Math.round(c.score * 100)}%)</span></li>`).join("")}
-        </ul>
-      </section>`
-    : "";
+  // No "Compatible Skills" block since 12-24: it printed the matcher's own score string
+  // (skill_compositions.reason) on about a fifth of pages; the React page dropped it on 12-23.
 
   // Alternatives HTML — explicitly targets "{repo_name} alternative" queries
   // (exact-phrase match matters for SERP snippets — per aaron-he-zhu audit).
   const alternativesHtml = alternatives.length > 0
     ? `<section style="margin-top:20px">
         <h2 style="font-size:18px;color:#1e293b;margin-bottom:8px">${c.altTitle(repo_name, alternatives.length)}</h2>
-        <p style="color:#64748b;font-size:14px;margin-bottom:12px">${c.altIntro(repo_name, catText, alternatives.length)}</p>
         <ul style="list-style:none;padding:0">${alternatives.map((a) => {
           // Our numbers, not the other repository's own description (12-23: a /skill/ page
           // was 14-15% other repositories' descriptions).
@@ -486,7 +445,6 @@ function buildSkillHtml(skill, assetTags, compositions, indexedById, categoryInd
   const sameCatHtml = sameCatSkills.length > 0
     ? `<section style="margin-top:20px">
         <h2 style="font-size:18px;color:#1e293b;margin-bottom:8px">${c.moreCat(catText)}</h2>
-        <p style="color:#64748b;font-size:14px;margin-bottom:8px">${c.exploreCat(catText)}</p>
         <ul style="list-style:none;padding:0">${sameCatSkills.map((s) => `
           <li style="margin:4px 0"><a href="/skill/${esc(s.repo_full_name)}/" style="color:#4f46e5;text-decoration:none">${esc(displayName(s.repo_full_name, s.repo_name))}</a> <span style="color:#94a3b8;font-size:13px">⭐ ${starsK(s.stars)}</span></li>`).join("")}
         </ul>
@@ -625,9 +583,6 @@ ${breadcrumbLd}
       </section>`;
       })()}
 
-      <!-- Compatible Skills -->
-      ${compsHtml}
-
       <!-- Alternatives (directly targets "X alternative" queries) -->
       ${alternativesHtml}
 
@@ -641,8 +596,9 @@ ${breadcrumbLd}
       ${skillLinkBlocks(rotating, c, catText)}
 
       <!-- Who made the numbers. The full method lives on /how-we-grade/; until 12-23 every
-           /skill/ page repeated it (trustBlock, ~780 characters of the same text). -->
-      <p style="margin:24px 0 0;font-size:13px;color:#64748b">${c.attribution} <a href="${HOW_WE_GRADE_PATH}" style="color:#4f46e5">${c.howWeGrade}</a> · <a href="/about/" style="color:#4f46e5">${c.whoRuns}</a></p>
+           /skill/ page repeated it (trustBlock, ~780 characters of the same text), and until
+           12-24 a one-sentence attribution that also read the same everywhere. -->
+      <p style="margin:24px 0 0;font-size:13px;color:#64748b"><a href="${HOW_WE_GRADE_PATH}" style="color:#4f46e5">${c.howWeGrade}</a> · <a href="/about/" style="color:#4f46e5">${c.whoRuns}</a></p>
 
       <!-- Links -->
       <div style="margin:24px 0;display:flex;gap:16px;flex-wrap:wrap">
@@ -879,10 +835,6 @@ async function main() {
     s.install_commands = installsById.get(s.id) || [];
   }
 
-  console.log("Fetching compositions...");
-  const compositions = await fetchAllCompositions();
-  console.log(`Fetched compositions for ${compositions.size} skills`);
-
   // Repos a scenario page lists under the star floor need a page to link to.
   const scenarioDefs = JSON.parse(
     readFileSync(join(dirname(fileURLToPath(import.meta.url)), "scenario-keywords.json"), "utf-8"),
@@ -969,10 +921,9 @@ async function main() {
     const dir = join(distDir, "skill", owner, repo);
     mkdirSync(dir, { recursive: true });
 
-    const skillComps = compositions.get(skill.id) || [];
     writeFileSync(
       join(dir, "index.html"),
-      buildSkillHtml(skill, assetTags, skillComps, indexedById, categoryIndex, languageIndex, altsContext, links, glanceStats),
+      buildSkillHtml(skill, assetTags, indexedById, categoryIndex, languageIndex, altsContext, links, glanceStats),
     );
     ok++;
 
