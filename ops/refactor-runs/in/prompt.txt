@@ -1,0 +1,12 @@
+A code refactoring tool from ~/src has been installed for you (a skill in ~/.claude/skills, a plugin command or agent, MCP tools, or a CLI; check `claude mcp list` too). Its README is in ~/src.
+
+Refactor the Python package at ~/work/input/ledger for maintainability without changing its behaviour. Use the tool the way its README describes.
+
+Rules:
+- Keep the public API: every name in `__all__` in ledger/__init__.py stays importable from `ledger`, with the same behaviour.
+- Work in place: the package stays at ~/work/input/ledger. It uses only the Python standard library (Python 3.11); keep it that way.
+- Run the tests with `cd ~/work/input && python3 -m unittest discover`. Do not edit, delete or skip any test.
+- Do not ask me any questions; where the tool would ask, take its default.
+- If the tool needs an LLM key, use OPENAI_BASE_URL and OPENAI_API_KEY, which are set (OpenAI-compatible, model gpt-6-astra).
+- If the tool cannot be installed or used, stop and say why. Do not refactor the code some other way instead.
+- When you finish, print one line: DELIVERABLE: ~/work/input/ledger

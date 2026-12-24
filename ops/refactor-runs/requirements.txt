@@ -1,0 +1,15 @@
+# The scorer's analysis tools, for ops/refactor-runs/.venv only (not the fixture, which is stdlib only):
+#   python3.11 -m venv ops/refactor-runs/.venv && ops/refactor-runs/.venv/bin/pip install -r ops/refactor-runs/requirements.txt
+astroid==4.4.2
+colorama==0.4.6
+dill==0.4.1
+isort==9.0.2
+mando==0.7.1
+mccabe==0.7.0
+mypy_extensions==1.2.0
+platformdirs==4.16.0
+pylint==4.2.1
+radon==6.0.1
+six==1.17.0
+tomlkit==0.15.3
+vulture==2.16
