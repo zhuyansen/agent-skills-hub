@@ -33,3 +33,8 @@ Disallow: /*?sort=
 Disallow: /*?repo=
 
 Sitemap: https://agentskillshub.top/sitemap.xml
+
+# Temporary since 2026-12-24: the 8,107 URLs taken out of the index on 2026-12-23 (noindex, redirected
+# to /skill/, or gone), each dated that day so Google comes back sooner and sees the change. Kept out
+# of sitemap.xml on purpose. Remove this line and the file once most have been recrawled (late Jan 2027).
+Sitemap: https://agentskillshub.top/sitemap-withdrawn.xml

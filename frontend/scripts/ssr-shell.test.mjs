@@ -59,6 +59,7 @@ test("each page type sits in the column of the app's page", () => {
 
 test("the header placeholder is taller where the app's header has a breadcrumb row", () => {
   assert.match(shellOpen("skill"), /class="ssr-bar ssr-bar--crumb"/);
+  assert.doesNotMatch(shellOpen("skill"), /ssr-bar-top/);
   assert.match(shellOpen("category"), /class="ssr-bar"/);
   assert.match(read("../src/pages/SkillDetailPage.tsx"), /<SiteHeader breadcrumb=/);
   assert.match(read("../src/pages/CategoryPage.tsx"), /<SiteHeader \/>/);
@@ -115,8 +116,6 @@ test("the placeholder's heights are the header's, from the classes the header ha
   const header = read("../src/components/SiteHeader.tsx");
   const css = read("../src/index.css");
   for (const classes of [
-    "max-w-[1680px] mx-auto px-4 py-1.5 flex items-center justify-center gap-2 text-xs", // the strip
-    "px-1.5 py-0.5 rounded bg-white/10 text-white text-[11px]",                           // its badge
     "max-w-[1680px] mx-auto px-4 py-2.5",                                                 // the header
     "w-8 h-8 items-center justify-center",                                                // its tallest items
     '? "mb-2" : ""',                                                                      // gap above the breadcrumb row
@@ -126,8 +125,8 @@ test("the placeholder's heights are the header's, from the classes the header ha
   ]) {
     assert.ok(header.includes(classes), `SiteHeader.tsx no longer has "${classes}"`);
   }
-  // Strip: padding, the taller of a text-xs line (1rem) and the badge (11px at 4/3 plus its padding), a rule.
-  assert.ok(css.includes(`height: calc(${REM["py-1.5"]}rem + max(1rem, 44px / 3 + ${REM["py-0.5"]}rem) + 1px);`));
+  // No strip for the top banner: since 12-24 the app shows it only on the frozen pages (lib/frozenPages.ts).
+  assert.ok(!css.includes(".ssr-bar-top"), "index.css still sizes a banner strip the shell no longer has");
   // Header: padding, the row, a rule.
   const plain = REM["py-2.5"] + REM["h-8"];
   assert.ok(css.includes(`.ssr-bar-main {\n  box-sizing: border-box;\n  height: calc(${plain}rem + 1px);`));

@@ -48,10 +48,12 @@ function kindOf(kind) {
   return found;
 }
 
-/** The empty bar that keeps the header's height until the app draws the real one. */
+/** The empty bar that keeps the header's height until the app draws the real one. No strip for the
+ *  top banner above it since 12-24: the app shows that banner only on the pages frozen for the
+ *  GIGALinks test (lib/frozenPages.ts), and /skill/ and /category/ are not among them. */
 function barHtml(crumb) {
   const cls = crumb ? "ssr-bar ssr-bar--crumb" : "ssr-bar";
-  return `<div class="${cls}" aria-hidden="true"><div class="ssr-bar-top"></div><div class="ssr-bar-main"><span class="ssr-bar-brand"></span></div></div>`;
+  return `<div class="${cls}" aria-hidden="true"><div class="ssr-bar-main"><span class="ssr-bar-brand"></span></div></div>`;
 }
 
 /**

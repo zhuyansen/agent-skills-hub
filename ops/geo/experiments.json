@@ -226,6 +226,10 @@
   {
    "date": "2026-12-24",
    "note": "非冻结页改动（不是实验，没有对照组），分支 content/skill-page-round2。Jason 12-23「保留的 /skill/ 页改成以我们的数据为主，做好就上」的第二轮（12-24「改」）。起因：12-24 用 12-23 第 3 步同一个脚本复测同一批 40 个页，静态页自有内容 21%→32%（当初定的标准是过半），React 渲染版约 16%；另有 9/40 个静态页还留着旧的 Compatible Skills 组合推荐，带匹配器原始打分串（semantic(0.23)+complementary…，React 版 12-23 已删）。本次静态 /skill/ 页删掉：组合推荐块（构建不再拉 skill_compositions）；安全页上「None of the 44 rules matched…」和慢雾方法说明（「一眼看清」那句已写明 SAFE 和 44 条规则的 README 扫描）；替代品、More X Tools、Recently added、More from the catalog 下每页相同的开场白；页底「数据来自我们自己的扫描」那句（保留 How we grade、Who runs this 两个链接）。被标记的仓库照旧写明命中了哪条规则。React 版安全结论卡：SAFE 下不再显示「Reviewed, no blocking issues…」；命中的规则显示成人话（runtime_install_exec → installs at runtime），规则名表移到 src/lib/flagNames.mjs 两边共用。徽章代码块没动。和 12-23 的 B2、/skill/ 去模板等改动叠加，分不清各自的作用。"
+  },
+  {
+   "date": "2026-12-24",
+   "note": "非冻结页改动（不是实验，没有对照组），分支 content/badge-banner-withdrawn。Jason 12-24 三项：（1）「徽章代码改成点一下才显示」：/skill/ React 页的 README 徽章代码块（徽章 + npx @agentskillshub/cli install）改成一个「README badge」按钮，点开前不在页面里；12-24 复测时它占 Google 渲染版正文的中位数 29%。（2）「加临时站点地图，让 Google 早点看到被砍和跳转的页」：新增 public/sitemap-withdrawn.xml，列 12-23 撤下的 8,107 个网址（B2 的 /skill/ noindex 2,737、/audit/ 跳转 5,302、/browse/ 57、/category/ 8 等；逐个核过：2,774 noindex、5,303 跳转、30 个 404，没有可收录的），lastmod 都写 2026-12-23；只由 robots.txt 的 Sitemap 行指向，不进 sitemap.xml（部署后检查和 IndexNow 都读 sitemap.xml）。12-24 抽查时被砍和跳转的 48 个页 Google 一个都没回访过。大部分被重抓后撤掉（1 月下旬查）。（3）「还有上面的顶部横幅」：顶部横幅（Launch Promo · Fast-Track $19 · $69/月侧栏位）除冻结页（/、/zh/、/analyzer/、/how-we-grade/、/agent-skills-directories/，lib/frozenPages.ts）外全部不显示，静态 /skill/、/category/ 页壳里给横幅占位的那条也去掉；冻结页上的横幅和首页两边侧栏一起由 PR #174 在 2027-01-02 撤掉。和 12-23/12-24 的其他改动叠加，分不清各自的作用。"
   }
  ]
 }
