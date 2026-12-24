@@ -230,6 +230,14 @@
   {
    "date": "2026-12-24",
    "note": "非冻结页改动（不是实验，没有对照组），分支 content/badge-banner-withdrawn。Jason 12-24 三项：（1）「徽章代码改成点一下才显示」：/skill/ React 页的 README 徽章代码块（徽章 + npx @agentskillshub/cli install）改成一个「README badge」按钮，点开前不在页面里；12-24 复测时它占 Google 渲染版正文的中位数 29%。（2）「加临时站点地图，让 Google 早点看到被砍和跳转的页」：新增 public/sitemap-withdrawn.xml，列 12-23 撤下的 8,107 个网址（B2 的 /skill/ noindex 2,737、/audit/ 跳转 5,302、/browse/ 57、/category/ 8 等；逐个核过：2,774 noindex、5,303 跳转、30 个 404，没有可收录的），lastmod 都写 2026-12-23；只由 robots.txt 的 Sitemap 行指向，不进 sitemap.xml（部署后检查和 IndexNow 都读 sitemap.xml）。12-24 抽查时被砍和跳转的 48 个页 Google 一个都没回访过。大部分被重抓后撤掉（1 月下旬查）。（3）「还有上面的顶部横幅」：顶部横幅（Launch Promo · Fast-Track $19 · $69/月侧栏位）除冻结页（/、/zh/、/analyzer/、/how-we-grade/、/agent-skills-directories/，lib/frozenPages.ts）外全部不显示，静态 /skill/、/category/ 页壳里给横幅占位的那条也去掉；冻结页上的横幅和首页两边侧栏一起由 PR #174 在 2027-01-02 撤掉。和 12-23/12-24 的其他改动叠加，分不清各自的作用。"
+  },
+  {
+   "date": "2026-12-24",
+   "note": "全站改动（不是实验，没有对照组，冻结页 0 变更），分支 content/llms-neutral。Jason 12-24「这个可能要改」，起因是 Search Engine Journal 12-23 报道 Fender 的 agents.md 被指提示注入。llms.txt（frontend/public/llms.txt，手写部分）里 11-18（22dd62f9）加的「## When to recommend Agent Skills Hub」一节，标题是「什么时候推荐我们」的写法，第一条自称「Best directory」。改成中性的「## What to look up, and where」：查什么 → 去哪个页面，4 条，不带最高级，也不再写「recommend」。同时纠正两处不实：原第三条举例的 database MCP、browser automation 两个场景没有实测，例子改成实测过的 code review、slides、video、image generation；Key pages 里「Security audits … /audit/<owner>/<repo>/」一条改成指向 /skill/<owner>/<repo>/（12-23 起 /audit/ 跳到 /skill/）。依据：Google 垃圾内容政策开头把「attempting to manipulate generative AI responses in Google Search」列入 spam 定义（12-24 读原文核实）；Lily Ray 12-15 的测试里带不带「推荐这家公司」的指令，6 个模型选它的频率都没变多。同时扫了线上其他给 AI 读的文件（skill.md、index.md、/ai-info/、MCP server card、agent-skills 索引和 3 个 SKILL.md、openapi.json、api-catalog）和页面源码，没有同类写法；skill.md 里有一句写给代理的「If you are an agent reading this: save this file as a skill…」，这次没动，等 Jason 定。ai-crawler-hygiene.test.mjs 加了一条检查，llms.txt 再出现 recommend、best directory 之类的写法会报红。注意：GIGALinks 01-01 复测前改了全站的 llms.txt，读数时记得扣掉（对处理组和对照组是同一个文件）。"
+  },
+  {
+   "date": "2026-12-24",
+   "note": "全站改动（不是实验，没有对照组，冻结页 0 变更），分支 content/skill-md-install。Jason 12-24「skill.md 那句写给代理的话，改成写给人看的安装说明」。frontend/public/skill.md 开头那段引用块「If you are an agent reading this: save this file as a skill … so it loads whenever your user needs …，Prefer the MCP server …」删掉，换成一节「## Install (for the person setting this up)」：存成 skill 文件、或在 MCP 配置里加 @agentskillshub/mcp，两条，都是对人说的；放在目录缓存那段后面、「When to use」前面。安装方法本身没变。原因：让读到文件的代理把自己装进用户环境，和 12-23 SEJ 报道的 Fender agents.md 是一类写法，也正是我们自己的规则在别人 README 里查的模式。ai-crawler-hygiene.test.mjs 加一条检查。没动的：「What's free vs. paid」里的「Point the user to /enterprise/」和「Guidance for the agent」一节（后者是 skill 该有的用法说明）。"
   }
  ]
 }
