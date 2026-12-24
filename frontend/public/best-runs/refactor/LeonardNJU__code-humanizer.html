@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>LeonardNJU/code-humanizer: refactoring test</title><style>:root{--bg:#fff;--fg:#1f2328;--mute:#59636e;--line:#d0d7de;--card:#f6f8fa;--ok:#1a7f37;--no:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#9198a1;--line:#30363d;--card:#161b22;--ok:#3fb950;--no:#f85149}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,'PingFang SC',sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#0969da}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mute{color:var(--mute);font-size:13px}.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}td.n,th.n{text-align:right}td.n{white-space:nowrap}td .mute,td:first-child{white-space:normal;overflow-wrap:anywhere}pre{white-space:pre-wrap;word-wrap:break-word;margin:6px 0 0;padding:12px;border:1px solid var(--line);
+border-radius:8px;background:var(--card);font:13px/1.5 ui-monospace,Menlo,monospace;max-height:520px;overflow:auto}summary{cursor:pointer}</style></head><body><main>
+<p class="mute"><a href="/best/refactoring/">← AI code refactoring tools</a></p>
+<h1>LeonardNJU/code-humanizer: test run, 2026-12-24</h1>
+<p class="mute">The same package for every run: a 549-line order ledger in Python (8 modules) with six planted problems.
+Claude Code (Claude Opus 5.5) refactored it in a throwaway sandbox, using the tool the way its README describes. 34 hidden tests the agent never saw decide whether behaviour changed;
+everything else is measured from the code. No model judged anything. Repo commit 8ffe07b2f130.
+<a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/RESULTS.md">All results</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/make_fixture.py">The fixture</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/in/prompt.txt">Task</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/score_refactor.py">Scorer</a></p>
+<p><b class="ok">Behaviour kept: 34 of 34 hidden tests passed</b>; 44 of 44 visible tests passed;
+16 of 16 public names importable. Lines changed: +63 −76. 1.9 min, $0.71 at API prices.</p>
+<p>It scanned, then fixed one pattern at a time: merged the line checks and the rounding, named the overdue rule and flattened the report loop. It left the importer function long (83 lines).</p>
+<p class="mute">Its skills were copied into ~/.claude/skills: code-humanizer.</p>
+<h2>Before and after</h2><div class="wrap"><table><tr><th>Measurement</th><th class="n">Fixture</th><th class="n">This run</th></tr><tr><td>Hidden tests passed</td><td class='n'>34/34</td><td class='n'>34/34</td></tr><tr><td>Visible tests passed</td><td class='n'>44/44</td><td class='n'>44/44</td></tr><tr><td>Public names importable</td><td class='n'>16/16</td><td class='n'>16/16</td></tr><tr><td>Highest complexity (radon)</td><td class='n'>39<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>31<br><span class="mute">importer.py:import_orders_csv</span></td></tr><tr><td>Mean complexity</td><td class='n'>5.32</td><td class='n'>4.45</td></tr><tr><td>Longest function, lines</td><td class='n'>86<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>83<br><span class="mute">importer.py:import_orders_csv</span></td></tr><tr><td>Deepest nesting</td><td class='n'>6<br><span class="mute">reports.py:sales_report</span></td><td class='n'>3<br><span class="mute">importer.py:import_orders_csv</span></td></tr><tr><td>Duplicate blocks (pylint symilar)</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td>Dead code (vulture)</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td>Magic numbers</td><td class='n'>29</td><td class='n'>16</td></tr><tr><td>Largest class, lines</td><td class='n'>199<br><span class="mute">shop.py:ShopLedger</span></td><td class='n'>183<br><span class="mute">shop.py:ShopLedger</span></td></tr><tr><td>Methods in the largest class</td><td class='n'>19</td><td class='n'>18</td></tr><tr><td>Library lines</td><td class='n'>549</td><td class='n'>536</td></tr><tr><td>Files</td><td class='n'>8</td><td class='n'>8</td></tr><tr><td>Functions</td><td class='n'>28</td><td class='n'>29</td></tr></table></div>
+<details><summary>The 16 magic numbers left</summary><pre>ledger/importer.py:42: 2
+ledger/pricing.py:20: 999
+ledger/pricing.py:23: Decimal(&quot;10000&quot;)
+ledger/pricing.py:58: 100
+ledger/pricing.py:60: Decimal(&quot;500&quot;)
+ledger/pricing.py:61: Decimal(&quot;0.05&quot;)
+ledger/pricing.py:64: Decimal(&quot;0.10&quot;)
+ledger/pricing.py:67: Decimal(&quot;6.95&quot;)
+ledger/pricing.py:67: Decimal(&quot;75&quot;)
+ledger/pricing.py:68: Decimal(&quot;0.0825&quot;)
+ledger/reports.py:35: 32
+ledger/reports.py:41: 5
+ledger/shop.py:82: 5
+ledger/shop.py:85: 5
+ledger/shop.py:97: Decimal(&quot;1000&quot;)
+ledger/shop.py:167: 44</pre></details>
+<h2>File by file</h2><div class='wrap'><table><tr><th>File in ledger/</th><th class='n'>Lines before</th><th class='n'>Lines after</th><th class='n'>Added</th><th class='n'>Removed</th></tr><tr><td>__init__.py</td><td class='n'>18</td><td class='n'>18</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>errors.py</td><td class='n'>24</td><td class='n'>24</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>importer.py</td><td class='n'>102</td><td class='n'>98</td><td class='n'>+13</td><td class='n'>−17</td></tr><tr><td>models.py</td><td class='n'>52</td><td class='n'>52</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>money.py</td><td class='n'>22</td><td class='n'>27</td><td class='n'>+6</td><td class='n'>−1</td></tr><tr><td>pricing.py</td><td class='n'>62</td><td class='n'>69</td><td class='n'>+23</td><td class='n'>−16</td></tr><tr><td>reports.py</td><td class='n'>57</td><td class='n'>49</td><td class='n'>+12</td><td class='n'>−20</td></tr><tr><td>shop.py</td><td class='n'>212</td><td class='n'>199</td><td class='n'>+9</td><td class='n'>−22</td></tr><tr><th>Total</th><th class='n'>549</th><th class='n'>536</th><th class='n'>+63</th><th class='n'>−76</th></tr></table></div>
+<h2>The agent's closing report</h2><pre>I refactored `~/work/input/ledger` with the code-humanizer skill, following its README: scan and report first, then fix one pattern at a time with the full test suite run after each step. All 44 tests pass, I didn&#x27;t touch any test file, all 16 names in `__all__` still import from `ledger`, and it still uses only the standard library.
+
+**What changed**
+1. **One line-checking helper.** The SKU, quantity and price checks, regex and error messages included, were copied into `pricing.quote`, `ShopLedger.place_order` and `import_orders_csv`. They now live in one new function, `pricing.validate_line`, which all three call. The checks still run in the same order. In `place_order` they still run before the stock check, so a bad line still raises `ValidationError` before `OutOfStockError` could.
+2. **One rounding helper.** `pricing.py` repeated `.quantize(Decimal(&quot;0.01&quot;), ROUND_HALF_UP)` four times. It now uses a new `money.round_cents`, which `to_money` also uses.
+3. **One overdue rule.** &quot;Still open more than 30 days after it was placed&quot; was written out in three places, and the invoice due date used the same 30 days. There&#x27;s now one constant, `OVERDUE_AFTER_DAYS`, and `sales_report` calls `ledger.is_overdue`. I also flattened the four levels of nested `if` in the report loop.
+4. **Dead code removed.** `reports._month_key` and `ShopLedger._rebuild_stock_from_orders` are private and nothing in the repo calls them.
+5. **Importer cleanup.** The two identical &quot;fail this order, drop its rows, maybe stop&quot; blocks are now one local `reject()` helper.
+
+The package went from 549 to 536 lines.
+
+**Checking behaviour:** besides the test suite, I ran a script of about 74 cases against both the original and the new code and compared the output. It covers bad SKUs, quantities and prices, discount codes, stock shortages, CSV imports (including a repeat import and `stop_on_error`), reports, invoices, reminders, CSV export, the audit log and stock levels. Every return value and every exception type and message was identical.
+
+**Workflow notes:**
+- The skill commits after each pattern, but `~/work/input` isn&#x27;t a git repository, so I saved a snapshot after each step in `/tmp/ledger-snap/` instead.
+- In step 2 my text replacement went into the wrong function and made `round_cents` call itself. The suite caught it straight away (27 errors), and I fixed it before moving on.
+
+**Left alone, for you to decide:**
+- `import_orders_csv` calls the ledger&#x27;s private `_log` method. Changing that would mean changing `ShopLedger`&#x27;s interface.
+- `sales_report` skips lines whose quantity isn&#x27;t above zero. Orders built by the ledger can&#x27;t have those, but `Order` is public and anyone can construct one, so I kept the check.
+
+DELIVERABLE: ~/work/input/ledger</pre>
+</main></body></html>

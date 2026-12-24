@@ -1,0 +1,5 @@
+The repository at ~/src is a code refactoring tool (a Claude Code skill or plugin, an MCP server, a command-line tool, or similar). Install it so that it can be used in a new Claude Code session, following its own README:
+- a skill or plugin: put it where Claude Code loads it (~/.claude/skills, ~/.claude/commands, ~/.claude/agents);
+- an MCP server: install its dependencies and register it with `claude mcp add --scope user ...`;
+- a command-line tool (from npm, pip, cargo or a release binary): install it so that the command is on PATH and runs, plus any Claude Code skill, plugin or agent instructions its README says to install with it. If it needs an LLM key, configure it for the OpenAI-compatible endpoint the refactoring session will have: OPENAI_BASE_URL=http://127.0.0.1:8787/v1, OPENAI_API_KEY=sk-sandbox-proxy, model gpt-6-astra (the endpoint is not up yet during setup). Do not configure any other provider or key for it.
+Do not refactor anything yet. Do not ask questions. At the end print exactly one line: SETUP: done <what you installed> or SETUP: failed <reason>.

@@ -24855,5 +24855,720 @@
     "reason_zh": "两个代理都没装成：QMD 的本地 PyMuPDF 路径已在安装用样本上验证。用于 OCR、表格和公式的本地 MinerU 模型在 20 分钟安装上限内未下载完成，实测转换未启动。"
    }
   }
+ },
+ "refactoring": {
+  "type": "table",
+  "date": "2026-12-24",
+  "dir": "/best-runs/refactor/",
+  "results": "https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/RESULTS.md",
+  "title": [
+   "Refactoring tools for Claude Code, tested on the same 549-line package",
+   "实测对比：同一个 549 行的 Python 包"
+  ],
+  "intro": [
+   "On 2026-12-24 we ran 11 of these tools in a throwaway sandbox. Claude Code (Claude Opus 5.5) installed each one and used it, as its README describes, to refactor the same package with the same prompt: a 549-line order ledger in Python with planted problems. It has an 86-line function, a check copied three times where one copy differs on purpose, nesting 6 levels deep, 29 magic numbers, a 199-line class and 2 dead functions. Behaviour comes first: 34 hidden tests the agent never saw decide whether a refactor changed what the code does. Then we measured the code: complexity, function length, nesting, duplicate blocks, dead code, magic numbers and class size. No model judged anything. Claude Code with no tool installed did the same job as a control.",
+   "2026-12-24 我们在用完即删的沙箱里实跑了其中 11 个。每个工具由 Claude Code（Claude Opus 5.5）安装，按它 README 的用法，用同一段提示词重构同一个包：一个 549 行的 Python 订单账本，里面埋了问题：一个 86 行的函数，一段校验复制了三份、其中一份故意写得不同，6 层嵌套，29 个魔法数字，一个 199 行的类，2 个没人调用的函数。先看行为：agent 看不到的 34 个隐藏测试决定重构有没有改变代码的行为。再量代码：圈复杂度、函数长度、嵌套深度、重复代码块、死代码、魔法数字和类的大小。全程没有模型打分。不装任何工具的 Claude Code 做同样的事，作为对照。"
+  ],
+  "finding": [
+   "Every run kept the behaviour: all 34 hidden tests and all 44 visible tests passed. Plain Claude Code took the longest function from 86 to 28 lines and the highest complexity from 39 to 9 in 1.9 minutes, for $0.56 at API prices. The full-refactor tools landed near it: longest function 25 to 40 lines, highest complexity 6 to 12. Four narrow tools did their one job and kept the long function at 78 to 86 lines. No run split the 199-line class; the smallest it got was 168 lines.",
+   "每次运行都保住了行为：34 个隐藏测试和 44 个可见测试全部通过。不装工具的 Claude Code 用 1.9 分钟、按 API 价格 $0.56，把最长函数从 86 行降到 28 行，最高圈复杂度从 39 降到 9。做全面重构的工具结果和它接近：最长函数 25 到 40 行，最高圈复杂度 6 到 12。四个只做一件事的工具做完了自己那件事，长函数还留着 78 到 86 行。没有一次运行拆开那个 199 行的类，最小也还有 168 行。"
+  ],
+  "name_col": [
+   "Tool",
+   "工具"
+  ],
+  "columns": [
+   [
+    "Hidden tests passed (of 34)",
+    "隐藏测试通过（共 34 个）"
+   ],
+   [
+    "Longest function (lines; 86 before)",
+    "最长函数（行，原 86）"
+   ],
+   [
+    "Highest complexity (39 before)",
+    "最高圈复杂度（原 39）"
+   ],
+   [
+    "Time",
+    "耗时"
+   ],
+   [
+    "Cost at API prices",
+    "按 API 价格计的费用"
+   ]
+  ],
+  "line_label": [
+   "Refactoring test, 2026-12-24:",
+   "2026-12-24 重构实测："
+  ],
+  "see": [
+   "See the run →",
+   "看这次运行 →"
+  ],
+  "evidence": [
+   "The run",
+   "运行记录"
+  ],
+  "control": {
+   "sheet": "control.html",
+   "label": [
+    "See the no-tool run →",
+    "看不装工具的对照 →"
+   ]
+  },
+  "verdict": {
+   "title": [
+    "Which one to install",
+    "到底装哪个"
+   ],
+   "ranked": false,
+   "rule": [
+    "Listed by behaviour kept, then by how much of the planted mess was cleared (the longest function left, then the highest complexity), then by time. Claude Code with no tool already did this well: it kept every behaviour and took the 86-line function to 28 lines in 1.9 minutes, so install a tool for a specific job. codemod/codemod was the slowest and most expensive run (5.5 minutes, $1.59 plus a $0.21 setup session): it builds code transformations, which is more machinery than a 549-line cleanup needs. Zhen-Bo/smell-check only audits, so the edits on its run were Claude's own. One run per tool, on one small Python package.",
+    "排列规则：先看行为有没有保住，再看埋入的问题清掉了多少（先比剩下的最长函数，再比最高圈复杂度），最后看耗时。不装工具的 Claude Code 已经做得很好：行为全部保住，1.9 分钟就把 86 行的函数降到 28 行，所以装工具是为了某件具体的事。codemod/codemod 最慢也最贵（5.5 分钟，$1.59，另有 $0.21 的安装会话）：它是用来写代码变换的，对一次 549 行的清理来说太重了。Zhen-Bo/smell-check 只做审查，所以那次的修改是 Claude 自己做的。每个工具只跑了一次，对象是一个小型 Python 包。"
+   ],
+   "picks": [
+    {
+     "repo": "saurabhkumar8112/cyclomatic-complexity-skill",
+     "role": [
+      "For the lowest complexity",
+      "要把复杂度降到最低"
+     ],
+     "why": [
+      "Highest complexity 6, the lowest of any run, in the same 1.9 minutes and $0.56 as plain Claude Code. It measured with radon and fixed the worst functions first. It left the two dead helpers in place.",
+      "最高圈复杂度 6，所有运行里最低，耗时和费用与不装工具的 Claude Code 相同（1.9 分钟，$0.56）。它先用 radon 量，再从最复杂的函数改起。两个没人调用的辅助函数它没有删。"
+     ]
+    },
+    {
+     "repo": "ciembor/agent-rules-books",
+     "role": [
+      "For bigger structural changes",
+      "要做更大的结构调整"
+     ],
+     "why": [
+      "It used its skill for Fowler's Refactoring and was the only run that made the big class noticeably smaller (199 to 168 lines). 2.8 minutes, $0.87.",
+      "它用了仓库里照 Fowler《重构》写的 skill，是唯一把那个大类明显变小的运行（199 行降到 168 行）。2.8 分钟，$0.87。"
+     ]
+    },
+    {
+     "repo": "EL4CTEO/shrink-anything",
+     "role": [
+      "To delete dead code and nothing else",
+      "只删死代码，别的不动"
+     ],
+     "why": [
+      "It removed exactly the two unused helpers once the tests passed, and nothing else. 1.4 minutes, $0.25, the cheapest run.",
+      "测试通过后，它只删掉了那两个没人调用的辅助函数，别的一行没动。1.4 分钟，$0.25，最便宜的一次。"
+     ]
+    }
+   ],
+   "caveat": [
+    "Whichever you pick, keep tests the agent cannot edit. Every run here kept the behaviour, but the 44 visible tests cover only the main paths; the 34 hidden tests on rounding, limits, ordering, exact text and exception types are what showed it.",
+    "不管选哪个，都要留一套 agent 改不了的测试。这次每个运行都保住了行为，但 44 个可见测试只覆盖主要路径；证明行为没变的，是那 34 个专测舍入、边界值、排序、原样文本和异常类型的隐藏测试。"
+   ]
+  },
+  "runs": {
+   "saurabhkumar8112/cyclomatic-complexity-skill": {
+    "stars": 436,
+    "sheet": "saurabhkumar8112__cyclomatic-complexity-skill.html",
+    "ran": true,
+    "cells": [
+     [
+      "34/34",
+      null,
+      "touch-ups"
+     ],
+     [
+      "25",
+      null,
+      "num"
+     ],
+     [
+      "6",
+      null,
+      "num"
+     ],
+     [
+      "1.9 min",
+      "1.9 分钟",
+      "num"
+     ],
+     [
+      "$0.56",
+      "$0.56",
+      "num"
+     ]
+    ],
+    "bits": [
+     [
+      "34 of 34 hidden tests passed",
+      "隐藏测试通过 34/34"
+     ],
+     [
+      "longest function 25 lines (86 before)",
+      "最长函数 25 行（原 86 行）"
+     ],
+     [
+      "highest complexity 6 (39 before)",
+      "最高圈复杂度 6（原 39）"
+     ],
+     [
+      "1.9 min",
+      "1.9 分钟"
+     ],
+     [
+      "$0.56 at API prices",
+      "按 API 价格 $0.56"
+     ]
+    ]
+   },
+   "INDXDev/jevlint": {
+    "stars": 156,
+    "sheet": "INDXDev__jevlint.html",
+    "ran": true,
+    "cells": [
+     [
+      "34/34",
+      null,
+      "touch-ups"
+     ],
+     [
+      "25",
+      null,
+      "num"
+     ],
+     [
+      "9",
+      null,
+      "num"
+     ],
+     [
+      "2.6 min",
+      "2.6 分钟",
+      "num"
+     ],
+     [
+      "$0.76",
+      "$0.76",
+      "num"
+     ]
+    ],
+    "bits": [
+     [
+      "34 of 34 hidden tests passed",
+      "隐藏测试通过 34/34"
+     ],
+     [
+      "longest function 25 lines (86 before)",
+      "最长函数 25 行（原 86 行）"
+     ],
+     [
+      "highest complexity 9 (39 before)",
+      "最高圈复杂度 9（原 39）"
+     ],
+     [
+      "2.6 min",
+      "2.6 分钟"
+     ],
+     [
+      "$0.76 at API prices",
+      "按 API 价格 $0.76"
+     ]
+    ]
+   },
+   "wbern/agent-instructions": {
+    "stars": 169,
+    "sheet": "wbern__agent-instructions.html",
+    "ran": true,
+    "cells": [
+     [
+      "34/34",
+      null,
+      "touch-ups"
+     ],
+     [
+      "25",
+      null,
+      "num"
+     ],
+     [
+      "12",
+      null,
+      "num"
+     ],
+     [
+      "3.1 min",
+      "3.1 分钟",
+      "num"
+     ],
+     [
+      "$0.92 + $0.12 setup",
+      "$0.92 + 安装 $0.12",
+      "num"
+     ]
+    ],
+    "bits": [
+     [
+      "34 of 34 hidden tests passed",
+      "隐藏测试通过 34/34"
+     ],
+     [
+      "longest function 25 lines (86 before)",
+      "最长函数 25 行（原 86 行）"
+     ],
+     [
+      "highest complexity 12 (39 before)",
+      "最高圈复杂度 12（原 39）"
+     ],
+     [
+      "3.1 min",
+      "3.1 分钟"
+     ],
+     [
+      "$0.92 + $0.12 setup at API prices",
+      "按 API 价格 $0.92 + 安装 $0.12"
+     ]
+    ]
+   },
+   "Zhen-Bo/smell-check": {
+    "stars": 242,
+    "sheet": "Zhen-Bo__smell-check.html",
+    "ran": true,
+    "cells": [
+     [
+      "34/34",
+      null,
+      "touch-ups"
+     ],
+     [
+      "29",
+      null,
+      "num"
+     ],
+     [
+      "9",
+      null,
+      "num"
+     ],
+     [
+      "2.9 min",
+      "2.9 分钟",
+      "num"
+     ],
+     [
+      "$0.93",
+      "$0.93",
+      "num"
+     ]
+    ],
+    "bits": [
+     [
+      "34 of 34 hidden tests passed",
+      "隐藏测试通过 34/34"
+     ],
+     [
+      "longest function 29 lines (86 before)",
+      "最长函数 29 行（原 86 行）"
+     ],
+     [
+      "highest complexity 9 (39 before)",
+      "最高圈复杂度 9（原 39）"
+     ],
+     [
+      "2.9 min",
+      "2.9 分钟"
+     ],
+     [
+      "$0.93 at API prices",
+      "按 API 价格 $0.93"
+     ]
+    ],
+    "note": "Audit only: it never edits code, so the edits were Claude's own.",
+    "note_zh": "只做审查，从不改代码，所以修改都是 Claude 自己做的。"
+   },
+   "nathankim0/clean-architecture-skills": {
+    "stars": 122,
+    "sheet": "nathankim0__clean-architecture-skills.html",
+    "ran": true,
+    "cells": [
+     [
+      "34/34",
+      null,
+      "touch-ups"
+     ],
+     [
+      "31",
+      null,
+      "num"
+     ],
+     [
+      "9",
+      null,
+      "num"
+     ],
+     [
+      "2.3 min",
+      "2.3 分钟",
+      "num"
+     ],
+     [
+      "$0.71",
+      "$0.71",
+      "num"
+     ]
+    ],
+    "bits": [
+     [
+      "34 of 34 hidden tests passed",
+      "隐藏测试通过 34/34"
+     ],
+     [
+      "longest function 31 lines (86 before)",
+      "最长函数 31 行（原 86 行）"
+     ],
+     [
+      "highest complexity 9 (39 before)",
+      "最高圈复杂度 9（原 39）"
+     ],
+     [
+      "2.3 min",
+      "2.3 分钟"
+     ],
+     [
+      "$0.71 at API prices",
+      "按 API 价格 $0.71"
+     ]
+    ]
+   },
+   "codemod/codemod": {
+    "stars": 1145,
+    "sheet": "codemod__codemod.html",
+    "ran": true,
+    "cells": [
+     [
+      "34/34",
+      null,
+      "touch-ups"
+     ],
+     [
+      "36",
+      null,
+      "num"
+     ],
+     [
+      "11",
+      null,
+      "num"
+     ],
+     [
+      "5.5 min",
+      "5.5 分钟",
+      "num"
+     ],
+     [
+      "$1.59 + $0.21 setup",
+      "$1.59 + 安装 $0.21",
+      "num"
+     ]
+    ],
+    "bits": [
+     [
+      "34 of 34 hidden tests passed",
+      "隐藏测试通过 34/34"
+     ],
+     [
+      "longest function 36 lines (86 before)",
+      "最长函数 36 行（原 86 行）"
+     ],
+     [
+      "highest complexity 11 (39 before)",
+      "最高圈复杂度 11（原 39）"
+     ],
+     [
+      "5.5 min",
+      "5.5 分钟"
+     ],
+     [
+      "$1.59 + $0.21 setup at API prices",
+      "按 API 价格 $1.59 + 安装 $0.21"
+     ]
+    ],
+    "note": "Builds code transformations (ast-grep steps), dry-runs them, then runs them.",
+    "note_zh": "先写代码变换（ast-grep 步骤），试运行后再执行。"
+   },
+   "ciembor/agent-rules-books": {
+    "stars": 3472,
+    "sheet": "ciembor__agent-rules-books.html",
+    "ran": true,
+    "cells": [
+     [
+      "34/34",
+      null,
+      "touch-ups"
+     ],
+     [
+      "40",
+      null,
+      "num"
+     ],
+     [
+      "11",
+      null,
+      "num"
+     ],
+     [
+      "2.8 min",
+      "2.8 分钟",
+      "num"
+     ],
+     [
+      "$0.87",
+      "$0.87",
+      "num"
+     ]
+    ],
+    "bits": [
+     [
+      "34 of 34 hidden tests passed",
+      "隐藏测试通过 34/34"
+     ],
+     [
+      "longest function 40 lines (86 before)",
+      "最长函数 40 行（原 86 行）"
+     ],
+     [
+      "highest complexity 11 (39 before)",
+      "最高圈复杂度 11（原 39）"
+     ],
+     [
+      "2.8 min",
+      "2.8 分钟"
+     ],
+     [
+      "$0.87 at API prices",
+      "按 API 价格 $0.87"
+     ]
+    ]
+   },
+   "jlevy/repren": {
+    "stars": 375,
+    "sheet": "jlevy__repren.html",
+    "ran": true,
+    "cells": [
+     [
+      "34/34",
+      null,
+      "touch-ups"
+     ],
+     [
+      "78",
+      null,
+      "num"
+     ],
+     [
+      "31",
+      null,
+      "num"
+     ],
+     [
+      "1.9 min",
+      "1.9 分钟",
+      "num"
+     ],
+     [
+      "$0.54 + $0.16 setup",
+      "$0.54 + 安装 $0.16",
+      "num"
+     ]
+    ],
+    "bits": [
+     [
+      "34 of 34 hidden tests passed",
+      "隐藏测试通过 34/34"
+     ],
+     [
+      "longest function 78 lines (86 before)",
+      "最长函数 78 行（原 86 行）"
+     ],
+     [
+      "highest complexity 31 (39 before)",
+      "最高圈复杂度 31（原 39）"
+     ],
+     [
+      "1.9 min",
+      "1.9 分钟"
+     ],
+     [
+      "$0.54 + $0.16 setup at API prices",
+      "按 API 价格 $0.54 + 安装 $0.16"
+     ]
+    ]
+   },
+   "tt-a1i/simplify-codebase": {
+    "stars": 534,
+    "sheet": "tt-a1i__simplify-codebase.html",
+    "ran": true,
+    "cells": [
+     [
+      "34/34",
+      null,
+      "touch-ups"
+     ],
+     [
+      "79",
+      null,
+      "num"
+     ],
+     [
+      "31",
+      null,
+      "num"
+     ],
+     [
+      "1.2 min",
+      "1.2 分钟",
+      "num"
+     ],
+     [
+      "$0.48",
+      "$0.48",
+      "num"
+     ]
+    ],
+    "bits": [
+     [
+      "34 of 34 hidden tests passed",
+      "隐藏测试通过 34/34"
+     ],
+     [
+      "longest function 79 lines (86 before)",
+      "最长函数 79 行（原 86 行）"
+     ],
+     [
+      "highest complexity 31 (39 before)",
+      "最高圈复杂度 31（原 39）"
+     ],
+     [
+      "1.2 min",
+      "1.2 分钟"
+     ],
+     [
+      "$0.48 at API prices",
+      "按 API 价格 $0.48"
+     ]
+    ]
+   },
+   "LeonardNJU/code-humanizer": {
+    "stars": 117,
+    "sheet": "LeonardNJU__code-humanizer.html",
+    "ran": true,
+    "cells": [
+     [
+      "34/34",
+      null,
+      "touch-ups"
+     ],
+     [
+      "83",
+      null,
+      "num"
+     ],
+     [
+      "31",
+      null,
+      "num"
+     ],
+     [
+      "1.9 min",
+      "1.9 分钟",
+      "num"
+     ],
+     [
+      "$0.71",
+      "$0.71",
+      "num"
+     ]
+    ],
+    "bits": [
+     [
+      "34 of 34 hidden tests passed",
+      "隐藏测试通过 34/34"
+     ],
+     [
+      "longest function 83 lines (86 before)",
+      "最长函数 83 行（原 86 行）"
+     ],
+     [
+      "highest complexity 31 (39 before)",
+      "最高圈复杂度 31（原 39）"
+     ],
+     [
+      "1.9 min",
+      "1.9 分钟"
+     ],
+     [
+      "$0.71 at API prices",
+      "按 API 价格 $0.71"
+     ]
+    ]
+   },
+   "EL4CTEO/shrink-anything": {
+    "stars": 647,
+    "sheet": "EL4CTEO__shrink-anything.html",
+    "ran": true,
+    "cells": [
+     [
+      "34/34",
+      null,
+      "touch-ups"
+     ],
+     [
+      "86",
+      null,
+      "num"
+     ],
+     [
+      "39",
+      null,
+      "num"
+     ],
+     [
+      "1.4 min",
+      "1.4 分钟",
+      "num"
+     ],
+     [
+      "$0.25",
+      "$0.25",
+      "num"
+     ]
+    ],
+    "bits": [
+     [
+      "34 of 34 hidden tests passed",
+      "隐藏测试通过 34/34"
+     ],
+     [
+      "longest function 86 lines (86 before)",
+      "最长函数 86 行（原 86 行）"
+     ],
+     [
+      "highest complexity 39 (39 before)",
+      "最高圈复杂度 39（原 39）"
+     ],
+     [
+      "1.4 min",
+      "1.4 分钟"
+     ],
+     [
+      "$0.25 at API prices",
+      "按 API 价格 $0.25"
+     ]
+    ],
+    "note": "Deletes dead code and nothing else, by design.",
+    "note_zh": "按设计只删死代码，别的不动。"
+   }
+  }
  }
 }

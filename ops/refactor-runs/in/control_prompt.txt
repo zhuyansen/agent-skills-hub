@@ -1,0 +1,10 @@
+This is the control run: no refactoring tool is installed. Refactor the code yourself, as you normally would.
+
+Refactor the Python package at ~/work/input/ledger for maintainability without changing its behaviour.
+
+Rules:
+- Keep the public API: every name in `__all__` in ledger/__init__.py stays importable from `ledger`, with the same behaviour.
+- Work in place: the package stays at ~/work/input/ledger. It uses only the Python standard library (Python 3.11); keep it that way.
+- Run the tests with `cd ~/work/input && python3 -m unittest discover`. Do not edit, delete or skip any test.
+- Do not ask me any questions.
+- When you finish, print one line: DELIVERABLE: ~/work/input/ledger

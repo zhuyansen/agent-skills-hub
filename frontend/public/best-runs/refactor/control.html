@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Control: Claude Code with no refactoring tool: refactoring test</title><style>:root{--bg:#fff;--fg:#1f2328;--mute:#59636e;--line:#d0d7de;--card:#f6f8fa;--ok:#1a7f37;--no:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#9198a1;--line:#30363d;--card:#161b22;--ok:#3fb950;--no:#f85149}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,'PingFang SC',sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#0969da}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mute{color:var(--mute);font-size:13px}.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}td.n,th.n{text-align:right}td.n{white-space:nowrap}td .mute,td:first-child{white-space:normal;overflow-wrap:anywhere}pre{white-space:pre-wrap;word-wrap:break-word;margin:6px 0 0;padding:12px;border:1px solid var(--line);
+border-radius:8px;background:var(--card);font:13px/1.5 ui-monospace,Menlo,monospace;max-height:520px;overflow:auto}summary{cursor:pointer}</style></head><body><main>
+<p class="mute"><a href="/best/refactoring/">← AI code refactoring tools</a></p>
+<h1>Control: Claude Code with no refactoring tool: test run, 2026-12-24</h1>
+<p class="mute">The same package for every run: a 549-line order ledger in Python (8 modules) with six planted problems.
+Claude Code (Claude Opus 5.5) refactored it in a throwaway sandbox, with no tool. 34 hidden tests the agent never saw decide whether behaviour changed;
+everything else is measured from the code. No model judged anything.
+<a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/RESULTS.md">All results</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/make_fixture.py">The fixture</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/in/control_prompt.txt">Task</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/score_refactor.py">Scorer</a></p>
+<p><b class="ok">Behaviour kept: 34 of 34 hidden tests passed</b>; 44 of 44 visible tests passed;
+16 of 16 public names importable. Lines changed: +261 −185. 1.9 min, $0.56 at API prices.</p>
+<p>Besides the tests, it compared about 1,000 random operations against the original code.</p>
+<p class="mute">Nothing was installed: Claude Code refactored the package on its own.</p>
+<h2>Before and after</h2><div class="wrap"><table><tr><th>Measurement</th><th class="n">Fixture</th><th class="n">This run</th></tr><tr><td>Hidden tests passed</td><td class='n'>34/34</td><td class='n'>34/34</td></tr><tr><td>Visible tests passed</td><td class='n'>44/44</td><td class='n'>44/44</td></tr><tr><td>Public names importable</td><td class='n'>16/16</td><td class='n'>16/16</td></tr><tr><td>Highest complexity (radon)</td><td class='n'>39<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>9<br><span class="mute">importer.py:_group_rows</span></td></tr><tr><td>Mean complexity</td><td class='n'>5.32</td><td class='n'>3.02</td></tr><tr><td>Longest function, lines</td><td class='n'>86<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>28<br><span class="mute">importer.py:_group_rows</span></td></tr><tr><td>Deepest nesting</td><td class='n'>6<br><span class="mute">reports.py:sales_report</span></td><td class='n'>3<br><span class="mute">importer.py:_group_rows</span></td></tr><tr><td>Duplicate blocks (pylint symilar)</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td>Dead code (vulture)</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td>Magic numbers</td><td class='n'>29</td><td class='n'>4</td></tr><tr><td>Largest class, lines</td><td class='n'>199<br><span class="mute">shop.py:ShopLedger</span></td><td class='n'>195<br><span class="mute">shop.py:ShopLedger</span></td></tr><tr><td>Methods in the largest class</td><td class='n'>19</td><td class='n'>21</td></tr><tr><td>Library lines</td><td class='n'>549</td><td class='n'>625</td></tr><tr><td>Files</td><td class='n'>8</td><td class='n'>9</td></tr><tr><td>Functions</td><td class='n'>28</td><td class='n'>44</td></tr></table></div>
+<details><summary>The 4 magic numbers left</summary><pre>ledger/importer.py:47: 2
+ledger/pricing.py:35: 100
+ledger/reports.py:49: 32
+ledger/reports.py:55: 5</pre></details>
+<h2>File by file</h2><div class='wrap'><table><tr><th>File in ledger/</th><th class='n'>Lines before</th><th class='n'>Lines after</th><th class='n'>Added</th><th class='n'>Removed</th></tr><tr><td>__init__.py</td><td class='n'>18</td><td class='n'>18</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>errors.py</td><td class='n'>24</td><td class='n'>24</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>importer.py</td><td class='n'>102</td><td class='n'>113</td><td class='n'>+82</td><td class='n'>−71</td></tr><tr><td>models.py</td><td class='n'>52</td><td class='n'>65</td><td class='n'>+13</td><td class='n'>−0</td></tr><tr><td>money.py</td><td class='n'>22</td><td class='n'>28</td><td class='n'>+7</td><td class='n'>−1</td></tr><tr><td>pricing.py</td><td class='n'>62</td><td class='n'>59</td><td class='n'>+26</td><td class='n'>−29</td></tr><tr><td>reports.py</td><td class='n'>57</td><td class='n'>62</td><td class='n'>+37</td><td class='n'>−32</td></tr><tr><td>shop.py</td><td class='n'>212</td><td class='n'>220</td><td class='n'>+60</td><td class='n'>−52</td></tr><tr><td>validation.py</td><td class='n'>new</td><td class='n'>36</td><td class='n'>+36</td><td class='n'>−0</td></tr><tr><th>Total</th><th class='n'>549</th><th class='n'>625</th><th class='n'>+261</th><th class='n'>−185</th></tr></table></div>
+<h2>The agent's closing report</h2><pre>I refactored the package in place, and its behaviour is unchanged. All 44 tests pass with `python3 -m unittest discover`, and no test was edited, deleted or skipped. The public `__all__` API is the same, and it still uses only the standard library.
+
+To check behaviour beyond the tests, I ran about 1,000 random operations against the original code and the refactored code: quotes, orders, payments, cancellations, invoices, reminders, reports and CSV imports, including bad input. Every result, error, audit log, stock level, customer and payment matched exactly.
+
+**What changed:**
+- **New `ledger/validation.py`:** the checks on an order line (SKU format, quantity 1–999, price 0–10000) were copied out three times, in `pricing.quote`, `ShopLedger.place_order` and the importer. They&#x27;re now one function, `check_line`.
+- **`money.py`:** added `round_money()` and `ZERO`, which replace the repeated rounding expressions and `Decimal(&quot;0.00&quot;)` literals.
+- **`pricing.py`:** the business rules are now named constants (bulk threshold, member rate, shipping fee, free-shipping threshold, tax rate). The code-or-bulk discount logic moved into its own helper, `_base_discount`.
+- **`models.py`:** added constants for the order statuses (open, paid, cancelled) and the 30-day payment term, plus `days_overdue()` and `is_overdue()`. The 30-day rule was written out three times, in `is_overdue`, `payment_reminder` and `sales_report`; all three now use these.
+- **`shop.py`:**
+  - `place_order` is split into helpers: `_units_wanted` (validate lines, check stock), `_take_stock` and `_issue_invoice_no`.
+  - The email pattern and the thresholds (member after 5 orders, low stock below 5, hand-check at 1000) are named constants.
+  - The invoice totals block uses a single row helper.
+- **`importer.py`:** the 90-line function is split into reading rows into order groups (`_group_rows`) and booking them (`_book_groups`). The two &quot;fail this order&quot; paths, a bad row and rows naming different customers, now go through one error handler.
+- **`reports.py`:** the nested `if`s are flattened, the overdue check uses the shared helper, and the two sorted rankings share one function.
+- **Removed:** two private helpers that nothing called, `_month_key` in reports and `ShopLedger._rebuild_stock_from_orders`. Neither is in `__all__`, and the package docstring says non-public names may change.
+
+DELIVERABLE: ~/work/input/ledger</pre>
+</main></body></html>

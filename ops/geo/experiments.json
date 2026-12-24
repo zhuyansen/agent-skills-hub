@@ -222,6 +222,10 @@
   {
    "date": "2026-12-24",
    "note": "新页面（不是实验，没有对照组），分支 content/what-are-claude-skills。Jason 12-23「a按你改」里的「一篇 what are claude skills 指南，用已有实测数据」：新博客 /blog/what-are-claude-skills/（英文，目标词 what are claude skills，美国月搜 2.4K、KD 14，改版前 91 天 0 展示）。内容：Skill 是什么、三步加载、和 MCP/CLAUDE.md/子代理/插件的区别、怎么装、安全，事实都对照官方文档写并附链接；一手数据来自 9 个带无工具对照组的实测（17 项任务里工具只在 2 项上胜过不装工具的 Claude Code，51/52 次工具运行比对照组多花 token）和 10 月的 39 个合集审计。不链接 GitHub 配套仓库实验的 14 个页（document-parsing、summarization、vibe-coding 三个测试改链 GitHub 上的 RESULTS.md）；没改冻结页：scenario-links.mjs（/best/ 页的博客链接）冻结中，没加；博客首页 /blog/ 加了一张卡片；sitemap-blog.xml 和 llms.txt 由构建自动收录。没有 FAQPage 结构化数据（2026-05-07 起 Google 不展示）。紧接 12-23 的 B2、/skill/ 去模板等改动上线。"
+  },
+  {
+   "date": "2027-01-02",
+   "note": "冻结页改动（不是实验，没有对照组），分支 test/refactoring-run，草稿 PR，等冻结结束后 2027-01-02 或以后合并，不用 [frozen-ok]。/best/refactoring/ 和 /best/refactoring/zh/ 第一次放上我们的实测（Jason 12-23「b先测展示超1000的」：这页改版前 91 天 21,072 次 Google 展示，是还没有实测的 /best/ 页里最多的）。① 加实测区：11 个重构工具和不装工具的 Claude Code 对照，12-24 在同一个 549 行的 Python 订单账本上跑（Claude Code + Claude Opus 5.5），表格 5 列（隐藏测试通过数、最长函数、最高圈复杂度、耗时、按 API 价格的费用），11 个全部 34/34 通过；「到底装哪个」三个推荐，按要做的事分、不排名次（cyclomatic-complexity-skill 降复杂度、agent-rules-books 做结构调整、shrink-anything 只删死代码），排列规则里写明不装工具的 Claude Code 已经做得很好。每个运行一页 noindex 证据页（frontend/public/best-runs/refactor/，对照是 control.html），由 ops/refactor-runs/evidence.py 生成，数字都来自 results.json。② scenario-keywords.json 加 method 段（怎么评、做了什么、没做什么），替掉原来的模板长文段；title 变成「Best AI Code Refactoring Skills for Claude (2026): 11 Tested」，meta description 和首屏推荐句改成按实测的第一个推荐写。③ 列表：用 exclude_repos 去掉 6 个不是重构工具的条目：tw93/Mole（Mac 清理工具）、linshenkx/prompt-optimizer（提示词优化器）、camel-ai/owl（多 agent 框架）、erkamyaman/rust-anything（把代码改写成 Rust）、microsoft/SkillOpt（skill 优化器）、zuharz/ccode-to-codex（把 Claude Code skill 迁到 Codex）；11 个实测工具用 featured 排在最前（三个推荐在前，其余按实测表的顺序），max_results 10 → 12，第 12 个是关键词匹配剩下的 RinDig/icm-architect（原列表第 10 个；上限再放宽会进来 seomachine、gepa 这类也不是重构工具的条目）。等冻结：所有 /best/ 页到 2027-01-01 都冻结（GIGALinks，本页没投稿，算总对照池），ops/geo/questions.json 的 best-refactoring 题指向这页，01-01 复测读的是改版前的页面，所以 01-02 以后才合并。"
   }
  ]
 }

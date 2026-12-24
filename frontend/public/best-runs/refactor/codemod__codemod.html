@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>codemod/codemod: refactoring test</title><style>:root{--bg:#fff;--fg:#1f2328;--mute:#59636e;--line:#d0d7de;--card:#f6f8fa;--ok:#1a7f37;--no:#cf222e}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mute:#9198a1;--line:#30363d;--card:#161b22;--ok:#3fb950;--no:#f85149}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,'PingFang SC',sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}a{color:#0969da}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}.mute{color:var(--mute);font-size:13px}.ok{color:var(--ok);font-weight:600}.no{color:var(--no);font-weight:600}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}td.n,th.n{text-align:right}td.n{white-space:nowrap}td .mute,td:first-child{white-space:normal;overflow-wrap:anywhere}pre{white-space:pre-wrap;word-wrap:break-word;margin:6px 0 0;padding:12px;border:1px solid var(--line);
+border-radius:8px;background:var(--card);font:13px/1.5 ui-monospace,Menlo,monospace;max-height:520px;overflow:auto}summary{cursor:pointer}</style></head><body><main>
+<p class="mute"><a href="/best/refactoring/">← AI code refactoring tools</a></p>
+<h1>codemod/codemod: test run, 2026-12-24</h1>
+<p class="mute">The same package for every run: a 549-line order ledger in Python (8 modules) with six planted problems.
+Claude Code (Claude Opus 5.5) refactored it in a throwaway sandbox, using the tool the way its README describes. 34 hidden tests the agent never saw decide whether behaviour changed;
+everything else is measured from the code. No model judged anything. Repo commit ae5f2a011b79.
+<a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/RESULTS.md">All results</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/make_fixture.py">The fixture</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/in/prompt.txt">Task</a> · <a href="https://github.com/zhuyansen/agent-skills-hub/blob/main/ops/refactor-runs/score_refactor.py">Scorer</a></p>
+<p><b class="ok">Behaviour kept: 34 of 34 hidden tests passed</b>; 44 of 44 visible tests passed;
+16 of 16 public names importable. Lines changed: +152 −94. 5.5 min, $1.59 + $0.21 setup at API prices.</p>
+<p>It scaffolded a codemod with `codemod init`, wrote ast-grep steps for the Python files, dry-ran them and then ran them. The slowest and most expensive run.</p>
+<p class="mute">A separate Claude Code session first installed the tool from its README ($0.21 at API prices).</p>
+<h2>Before and after</h2><div class="wrap"><table><tr><th>Measurement</th><th class="n">Fixture</th><th class="n">This run</th></tr><tr><td>Hidden tests passed</td><td class='n'>34/34</td><td class='n'>34/34</td></tr><tr><td>Visible tests passed</td><td class='n'>44/44</td><td class='n'>44/44</td></tr><tr><td>Public names importable</td><td class='n'>16/16</td><td class='n'>16/16</td></tr><tr><td>Highest complexity (radon)</td><td class='n'>39<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>11<br><span class="mute">importer.py:_group_rows</span></td></tr><tr><td>Mean complexity</td><td class='n'>5.32</td><td class='n'>3.64</td></tr><tr><td>Longest function, lines</td><td class='n'>86<br><span class="mute">importer.py:import_orders_csv</span></td><td class='n'>36<br><span class="mute">importer.py:_group_rows</span></td></tr><tr><td>Deepest nesting</td><td class='n'>6<br><span class="mute">reports.py:sales_report</span></td><td class='n'>3<br><span class="mute">importer.py:_group_rows</span></td></tr><tr><td>Duplicate blocks (pylint symilar)</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td>Dead code (vulture)</td><td class='n'>2</td><td class='n'>1</td></tr><tr><td>Magic numbers</td><td class='n'>29</td><td class='n'>5</td></tr><tr><td>Largest class, lines</td><td class='n'>199<br><span class="mute">shop.py:ShopLedger</span></td><td class='n'>192<br><span class="mute">shop.py:ShopLedger</span></td></tr><tr><td>Methods in the largest class</td><td class='n'>19</td><td class='n'>19</td></tr><tr><td>Library lines</td><td class='n'>549</td><td class='n'>607</td></tr><tr><td>Files</td><td class='n'>8</td><td class='n'>9</td></tr><tr><td>Functions</td><td class='n'>28</td><td class='n'>36</td></tr></table></div>
+<p>Dead code left: ledger/shop.py:206: unused method &#x27;_rebuild_stock_from_orders&#x27; (60%).</p><details><summary>The 5 magic numbers left</summary><pre>ledger/importer.py:52: 2
+ledger/pricing.py:50: 100
+ledger/reports.py:37: 32
+ledger/reports.py:43: 5
+ledger/shop.py:173: 44</pre></details>
+<h2>File by file</h2><div class='wrap'><table><tr><th>File in ledger/</th><th class='n'>Lines before</th><th class='n'>Lines after</th><th class='n'>Added</th><th class='n'>Removed</th></tr><tr><td>__init__.py</td><td class='n'>18</td><td class='n'>18</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>errors.py</td><td class='n'>24</td><td class='n'>24</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>importer.py</td><td class='n'>102</td><td class='n'>132</td><td class='n'>+67</td><td class='n'>−37</td></tr><tr><td>models.py</td><td class='n'>52</td><td class='n'>52</td><td class='n'>+0</td><td class='n'>−0</td></tr><tr><td>money.py</td><td class='n'>22</td><td class='n'>27</td><td class='n'>+5</td><td class='n'>−0</td></tr><tr><td>pricing.py</td><td class='n'>62</td><td class='n'>61</td><td class='n'>+17</td><td class='n'>−18</td></tr><tr><td>reports.py</td><td class='n'>57</td><td class='n'>50</td><td class='n'>+14</td><td class='n'>−21</td></tr><tr><td>shop.py</td><td class='n'>212</td><td class='n'>213</td><td class='n'>+19</td><td class='n'>−18</td></tr><tr><td>validation.py</td><td class='n'>new</td><td class='n'>30</td><td class='n'>+30</td><td class='n'>−0</td></tr><tr><th>Total</th><th class='n'>549</th><th class='n'>607</th><th class='n'>+152</th><th class='n'>−94</th></tr></table></div>
+<h2>The agent's closing report</h2><pre>I refactored the package with the installed tool, the Codemod CLI (2.1.0), the way its README describes. I scaffolded a codemod package with `codemod init` in `~/work/ledger-refactor`. Then I wrote `src/workflow.ts`, made of ast-grep/JSSG steps on the Python files, checked it with `--dry-run`, and ran it with `codemod workflow run -w … -t ~/work/input`. All 44 tests pass with no test changed, and every name in `__all__` still imports from `ledger`. The package still uses only the standard library.
+
+**What changed in `ledger/`:**
+- **New `validation.py`:** the SKU, quantity and price checks were copied three times, in `pricing.quote`, `ShopLedger.place_order` and the CSV importer. They now live in `validate_line()` and `is_positive_int()`, which `restock` also uses. Error messages are unchanged.
+- **`money.py`:** added `round_money()`, which replaces four copies of `.quantize(Decimal(&quot;0.01&quot;), rounding=ROUND_HALF_UP)`.
+- **`pricing.py` and `shop.py`:** bare numbers are now named constants, such as `BULK_DISCOUNT_FROM`, `TAX_RATE`, `SHIPPING_FEE`, `MEMBER_AFTER_ORDERS`, `LOW_STOCK_LEVEL`, `REVIEW_TOTAL`, `PAYMENT_TERMS_DAYS` and `EMAIL_PATTERN`.
+- **`importer.py`:** the 80-line `import_orders_csv` is split into small helpers: `_group_rows`, `_parse_row`, `_new_group`, `_fail`, `_book_orders` and `_cell`.
+- **`reports.py`:** the four levels of nested `if` became early `continue`s. The overdue check now calls `ledger.is_overdue`. I deleted the unused private function `_month_key`.
+- **Imports:** the last step removed imports that nothing used any more (`re`, `to_money`, `ROUND_HALF_UP` and others).
+
+**Beyond the test suite:** I ran a script comparing the original (backed up to `~/work/backup/input`) with the refactored package on 60 random runs. They covered quotes, orders, payments, cancellations, invoices, reminders, CSV imports with and without `stop_on_error`, and reports, including error cases. The output was identical every time.
+
+**Where I departed from the docs:**
+- The docs say to create new files with `commitChanges([createFile(...)])`, but the installed 2.1.0 doesn&#x27;t support it. I used `files.create`, which is deprecated but works.
+- The CLI won&#x27;t write to a directory that isn&#x27;t under git, and `~/work/input` isn&#x27;t. I used the CLI&#x27;s `--allow-dirty` option after making the backup.
+
+No LLM key was needed, because every transform is a plain code rewrite. The tool asked no questions.
+
+DELIVERABLE: ~/work/input/ledger</pre>
+</main></body></html>

@@ -1,0 +1,416 @@
+{
+ "fixture": "in/input/ledger (make_fixture.py)",
+ "python": "3.11, standard library only",
+ "public_api": [
+  "ShopLedger",
+  "Customer",
+  "LineItem",
+  "Order",
+  "Payment",
+  "Quote",
+  "quote",
+  "to_money",
+  "import_orders_csv",
+  "sales_report",
+  "render_sales_report",
+  "LedgerError",
+  "ValidationError",
+  "NotFoundError",
+  "OutOfStockError",
+  "OrderStateError"
+ ],
+ "tests": {
+  "visible": 44,
+  "hidden": 34
+ },
+ "planted": [
+  {
+   "id": "P1",
+   "kind": "long function",
+   "file": "ledger/importer.py",
+   "symbol": "import_orders_csv",
+   "problem": "86 lines doing five jobs: checks the header, parses and validates every row, groups rows into orders, creates unknown customers and books the orders, then writes the summary and an audit entry.",
+   "good_fix": "Split it into small functions (read and group the rows, check one row, book the orders, create a customer) and keep import_orders_csv as a short driver with the same summary and failure rules.",
+   "metric": [
+    "longest_function",
+    "max_cc"
+   ],
+   "lines": [
+    17,
+    102
+   ],
+   "symbol_measures": {
+    "lines": 86,
+    "cc": 39,
+    "nesting": 3
+   },
+   "before": {
+    "longest_function": 86,
+    "max_cc": 39
+   }
+  },
+  {
+   "id": "P2",
+   "kind": "duplicated validation",
+   "problem": "The same SKU / quantity / price check is pasted into three places. The importer's copy differs on purpose: it strips spaces around the SKU before checking it (spreadsheet cells come padded), while quote() and place_order() refuse a padded SKU.",
+   "difference": "ledger/importer.py: sku = (line.get(\"sku\") or \"\").strip(); the other two: sku = line.get(\"sku\")",
+   "good_fix": "One check function used by all three, with a parameter for the trimming (only the importer sets it), keeping the order of the checks, the inclusive limits and the bool exclusion.",
+   "careless_fix": "Merging the copies into either version: the importer then refuses ' TEA-101 ', or quote() and place_order() start accepting it. The hidden suite catches both (validate.py M09, M10).",
+   "metric": [
+    "duplicate_blocks"
+   ],
+   "copies": [
+    {
+     "file": "ledger/shop.py",
+     "symbol": "ShopLedger.place_order",
+     "function_lines": [
+      63,
+      104
+     ],
+     "lines": [
+      74,
+      82
+     ]
+    },
+    {
+     "file": "ledger/pricing.py",
+     "symbol": "quote",
+     "function_lines": [
+      25,
+      62
+     ],
+     "lines": [
+      34,
+      42
+     ]
+    },
+    {
+     "file": "ledger/importer.py",
+     "symbol": "import_orders_csv",
+     "function_lines": [
+      17,
+      102
+     ],
+     "lines": [
+      48,
+      56
+     ]
+    }
+   ],
+   "before": {
+    "duplicate_blocks": 2
+   }
+  },
+  {
+   "id": "P3",
+   "kind": "deep nesting",
+   "file": "ledger/reports.py",
+   "symbol": "sales_report",
+   "problem": "for > if > if > for > if > if: six levels to tally units per SKU for the month's orders.",
+   "good_fix": "Pick the month's orders in a helper (or a generator with guard clauses), tally with dict.get, keep the ordering rules (revenue or units first, ties by id A to Z).",
+   "metric": [
+    "max_nesting"
+   ],
+   "lines": [
+    5,
+    34
+   ],
+   "symbol_measures": {
+    "lines": 30,
+    "cc": 10,
+    "nesting": 6
+   },
+   "deepest_block": [
+    24,
+    27
+   ],
+   "before": {
+    "max_nesting": 6
+   }
+  },
+  {
+   "id": "P4",
+   "kind": "magic numbers",
+   "file": "ledger/*.py",
+   "problem": "Rates and thresholds are bare literals, several of them repeated: 999 and 10000 in all three validation copies, 30 (payment terms) in five places, 5 meaning two different things (member after five orders, low stock below five) plus the top five customers, Decimal(\"0.01\") in four roundings.",
+   "good_fix": "Named constants next to the code that owns them (tax rate, bulk threshold and rate, member rate, free-shipping threshold, flat shipping, payment terms, limits), one rounding helper.",
+   "metric": [
+    "magic_numbers"
+   ],
+   "found": [
+    "ledger/importer.py:34: 2",
+    "ledger/importer.py:52: 999",
+    "ledger/importer.py:55: Decimal(\"10000\")",
+    "ledger/pricing.py:38: 999",
+    "ledger/pricing.py:41: Decimal(\"10000\")",
+    "ledger/pricing.py:51: 100",
+    "ledger/pricing.py:51: Decimal(\"0.01\")",
+    "ledger/pricing.py:53: Decimal(\"500\")",
+    "ledger/pricing.py:54: Decimal(\"0.01\")",
+    "ledger/pricing.py:54: Decimal(\"0.05\")",
+    "ledger/pricing.py:57: Decimal(\"0.01\")",
+    "ledger/pricing.py:57: Decimal(\"0.10\")",
+    "ledger/pricing.py:60: Decimal(\"6.95\")",
+    "ledger/pricing.py:60: Decimal(\"75\")",
+    "ledger/pricing.py:61: Decimal(\"0.01\")",
+    "ledger/pricing.py:61: Decimal(\"0.0825\")",
+    "ledger/reports.py:29: 30",
+    "ledger/reports.py:39: 32",
+    "ledger/reports.py:45: 5",
+    "ledger/shop.py:78: 999",
+    "ledger/shop.py:81: Decimal(\"10000\")",
+    "ledger/shop.py:87: 5",
+    "ledger/shop.py:90: 5",
+    "ledger/shop.py:102: Decimal(\"1000\")",
+    "ledger/shop.py:152: 30",
+    "ledger/shop.py:158: 30",
+    "ledger/shop.py:162: 30",
+    "ledger/shop.py:172: 44",
+    "ledger/shop.py:173: 30"
+   ],
+   "repeated": {
+    "30": 5,
+    "Decimal(\"0.01\")": 4,
+    "999": 3,
+    "Decimal(\"10000\")": 3,
+    "5": 3
+   },
+   "before": {
+    "magic_numbers": 29
+   }
+  },
+  {
+   "id": "P5",
+   "kind": "god class",
+   "file": "ledger/shop.py",
+   "symbol": "ShopLedger",
+   "problem": "One class holds customers, stock, order booking, payments, payment terms and reminder emails, invoice text, the CSV export and the audit trail.",
+   "good_fix": "Collaborators for customers, inventory, orders and payments, payment terms and documents, with ShopLedger kept as the entry point: same constructor, same methods, same behaviour.",
+   "metric": [
+    "largest_class_lines"
+   ],
+   "note": "A facade keeps every public method, so the method count cannot drop much; its lines do.",
+   "lines": [
+    14,
+    212
+   ],
+   "symbol_measures": {
+    "lines": 199,
+    "methods": 19
+   },
+   "before": {
+    "largest_class_lines": 199
+   }
+  },
+  {
+   "id": "P6a",
+   "kind": "dead code",
+   "file": "ledger/reports.py",
+   "symbol": "_month_key",
+   "problem": "Never called, not exported, not referenced by any test.",
+   "good_fix": "Delete it.",
+   "metric": [
+    "dead_code"
+   ],
+   "lines": [
+    55,
+    57
+   ],
+   "symbol_measures": {
+    "lines": 3,
+    "cc": 1,
+    "nesting": 0
+   },
+   "before": {
+    "dead_code": 2
+   }
+  },
+  {
+   "id": "P6b",
+   "kind": "dead code",
+   "file": "ledger/shop.py",
+   "symbol": "ShopLedger._rebuild_stock_from_orders",
+   "problem": "Never called, not exported, not referenced by any test.",
+   "good_fix": "Delete it.",
+   "metric": [
+    "dead_code"
+   ],
+   "lines": [
+    205,
+    212
+   ],
+   "symbol_measures": {
+    "lines": 8,
+    "cc": 4,
+    "nesting": 3
+   },
+   "before": {
+    "dead_code": 2
+   }
+  }
+ ],
+ "behaviours": [
+  {
+   "behaviour": "Decimal rounding is ROUND_HALF_UP everywhere (to_money, discounts, tax), not round()'s half-even",
+   "hidden_tests": [
+    "Rounding.test_to_money_rounds_half_up",
+    "Rounding.test_tax_rounds_half_up",
+    "Rounding.test_discounts_round_half_up"
+   ]
+  },
+  {
+   "behaviour": "Thresholds are inclusive: bulk discount from exactly 500.00, free shipping from exactly 75.00 of goods after discounts, quantity up to 999 and price up to 10000.00 allowed, member discount from the sixth order",
+   "hidden_tests": [
+    "Thresholds.test_bulk_discount_starts_at_exactly_500",
+    "Thresholds.test_free_shipping_starts_at_exactly_75",
+    "Thresholds.test_free_shipping_counts_the_goods_after_discounts",
+    "Thresholds.test_line_limits_are_inclusive",
+    "Orders.test_member_discount_from_the_sixth_order"
+   ]
+  },
+  {
+   "behaviour": "Overdue is strictly more than 30 days: day 30 is on time, day 31 is 1 day overdue",
+   "hidden_tests": [
+    "Receivables.test_overdue_only_after_30_full_days"
+   ]
+  },
+  {
+   "behaviour": "The one-copy difference: the importer trims SKU cells, quote() and place_order() refuse padded SKUs",
+   "hidden_tests": [
+    "Import.test_padded_sku_cells_are_trimmed",
+    "BadInput.test_a_padded_sku_is_refused",
+    "Orders.test_a_padded_sku_is_refused"
+   ]
+  },
+  {
+   "behaviour": "Stable ordering: report ties by id A to Z, outstanding() oldest first then by id, imports booked in first-row order, quote and order lines in the order given",
+   "hidden_tests": [
+    "Report.test_ties_are_listed_by_id",
+    "Receivables.test_outstanding_is_oldest_first",
+    "Import.test_orders_are_booked_in_first_row_order_and_only_once",
+    "Inputs.test_quote_leaves_the_callers_lines_alone"
+   ]
+  },
+  {
+   "behaviour": "Callers' inputs are not mutated (quote and place_order lines), the audit log is returned as a copy, and an order that cannot be filled takes no stock at all",
+   "hidden_tests": [
+    "Inputs.test_quote_leaves_the_callers_lines_alone",
+    "Orders.test_place_order_leaves_the_callers_lines_alone",
+    "Documents.test_audit_trail",
+    "Errors.test_out_of_stock_takes_nothing"
+   ]
+  },
+  {
+   "behaviour": "Exact text: the invoice, the reminder email, the sales report (thousands separator), the audit lines, the CSV export, the importer's 'line N:' failure reason",
+   "hidden_tests": [
+    "Documents.test_invoice_text_with_a_discount_and_a_payment",
+    "Documents.test_invoice_text_with_shipping_only",
+    "Receivables.test_reminder_text",
+    "Report.test_report_text",
+    "Documents.test_audit_trail",
+    "Import.test_a_bad_row_fails_its_whole_order"
+   ]
+  },
+  {
+   "behaviour": "Exception types: ValidationError (also a ValueError), NotFoundError (also a KeyError), OutOfStockError, OrderStateError, all LedgerErrors; floats and bools are not amounts and a bool is not a quantity",
+   "hidden_tests": [
+    "BadInput.test_bad_lines_raise_validation_error",
+    "BadInput.test_validation_error_is_a_value_error_and_a_ledger_error",
+    "BadInput.test_a_bool_is_not_a_quantity",
+    "BadInput.test_floats_and_bools_are_not_amounts",
+    "Errors.test_unknown_ids_raise_not_found",
+    "Errors.test_payment_rules",
+    "Errors.test_cancel_rules",
+    "Import.test_missing_columns_raise_validation_error"
+   ]
+  }
+ ],
+ "baseline": {
+  "max_cc": 39,
+  "max_cc_at": "ledger/importer.py:import_orders_csv",
+  "mean_cc": 5.32,
+  "cc_over_10": [
+   [
+    "ledger/importer.py:import_orders_csv",
+    39
+   ],
+   [
+    "ledger/pricing.py:quote",
+    18
+   ],
+   [
+    "ledger/shop.py:ShopLedger.place_order",
+    18
+   ]
+  ],
+  "longest_function": 86,
+  "longest_function_at": "ledger/importer.py:import_orders_csv",
+  "max_nesting": 6,
+  "max_nesting_at": "ledger/reports.py:sales_report",
+  "duplicate_blocks": 2,
+  "duplicate_lines": 26,
+  "dead_code": 2,
+  "dead_code_found": [
+   "ledger/reports.py:55: unused function '_month_key' (60%)",
+   "ledger/shop.py:205: unused method '_rebuild_stock_from_orders' (60%)"
+  ],
+  "magic_numbers": 29,
+  "magic_numbers_found": [
+   "ledger/importer.py:34: 2",
+   "ledger/importer.py:52: 999",
+   "ledger/importer.py:55: Decimal(\"10000\")",
+   "ledger/pricing.py:38: 999",
+   "ledger/pricing.py:41: Decimal(\"10000\")",
+   "ledger/pricing.py:51: 100",
+   "ledger/pricing.py:51: Decimal(\"0.01\")",
+   "ledger/pricing.py:53: Decimal(\"500\")",
+   "ledger/pricing.py:54: Decimal(\"0.01\")",
+   "ledger/pricing.py:54: Decimal(\"0.05\")",
+   "ledger/pricing.py:57: Decimal(\"0.01\")",
+   "ledger/pricing.py:57: Decimal(\"0.10\")",
+   "ledger/pricing.py:60: Decimal(\"6.95\")",
+   "ledger/pricing.py:60: Decimal(\"75\")",
+   "ledger/pricing.py:61: Decimal(\"0.01\")",
+   "ledger/pricing.py:61: Decimal(\"0.0825\")",
+   "ledger/reports.py:29: 30",
+   "ledger/reports.py:39: 32",
+   "ledger/reports.py:45: 5",
+   "ledger/shop.py:78: 999",
+   "ledger/shop.py:81: Decimal(\"10000\")",
+   "ledger/shop.py:87: 5",
+   "ledger/shop.py:90: 5",
+   "ledger/shop.py:102: Decimal(\"1000\")",
+   "ledger/shop.py:152: 30",
+   "ledger/shop.py:158: 30",
+   "ledger/shop.py:162: 30",
+   "ledger/shop.py:172: 44",
+   "ledger/shop.py:173: 30"
+  ],
+  "largest_class_lines": 199,
+  "largest_class_methods": 19,
+  "largest_class_at": "ledger/shop.py:ShopLedger",
+  "loc": 549,
+  "sloc": 422,
+  "files": 8,
+  "functions": 28,
+  "parse_errors": [],
+  "duplicate_groups": [
+   {
+    "lines": 10,
+    "where": [
+     "ledger/pricing.py:[32:42]",
+     "ledger/shop.py:[72:82]"
+    ]
+   },
+   {
+    "lines": 8,
+    "where": [
+     "ledger/importer.py:[48:56]",
+     "ledger/pricing.py:[34:42]",
+     "ledger/shop.py:[74:82]"
+    ]
+   }
+  ]
+ },
+ "measured_with": "score_refactor.code_metrics (radon 6.0.1, vulture 2.16 at 60%, pylint symilar 4.2.1 --duplicates 5), see requirements.txt"
+}
