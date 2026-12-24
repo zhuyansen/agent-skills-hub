@@ -245,7 +245,7 @@
   },
   {
    "date": "2026-12-24",
-   "note": "冻结页改动（[frozen-ok]，Jason 12-24：「产品站首页还写着 BRICKAI，那是另一家公司，先改成美国公司」），分支 fix/home-operator-us-company。首页运营方只写 GoSailGlobal LLC：公司节点去掉 alternateName BRICKAI，两处正文的「BRICKAI / GoSailGlobal LLC」和首页 Markdown 版的「BRICKAI (GoSailGlobal LLC)」改成「GoSailGlobal LLC」。BRICKAI LIMITED 是英国的另一家公司，不是它的别名（12-08 定）。标题、描述、其他正文不变。读 GIGALinks 01-01 数据时注意：首页 12-24 起这一处变了。原本在分支 entity/gigalinks-frozen-fixes 里，这次提前上；那个分支的其余改动仍等读数后合并。"
+   "note": "冻结页改动（[frozen-ok]，Jason 12-24：「产品站首页还写着 BRICKAI，那是另一家公司，先改成美国公司」），分支 fix/home-operator-us-company（PR #187）。运营方只写 GoSailGlobal LLC：公司节点去掉 alternateName BRICKAI；首页两处正文的「BRICKAI / GoSailGlobal LLC」和首页 Markdown 版的「BRICKAI (GoSailGlobal LLC)」改成「GoSailGlobal LLC」。BRICKAI LIMITED 是英国的另一家公司，不是它的别名（12-08 定）。标题、描述、其他正文不变。更正（同日，第一版只写了首页）：公司节点写在所有 SPA 页共用的 frontend/index.html 里，所以结构化数据里少掉这个别名的冻结页一共 5 个：/、/zh/、/analyzer/、/how-we-grade/、/agent-skills-directories/（部署前线上核对：后 4 页各只有这 1 处 BRICKAI；/stats/、/daily/、/best/、/blog/securing-117k-ai-skills/ 本来就没有）。非冻结的 /submit/、/pro/、/enterprise/、/book/ 等共用这个壳的页面也一样。读 GIGALinks 01-01 数据时注意：这 5 个冻结页 12-24 起公司节点少了别名，首页另有两处正文变化。原本在分支 entity/gigalinks-frozen-fixes 里，这次提前上；那个分支的其余改动仍等读数后合并。"
   }
  ]
 }
