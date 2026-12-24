@@ -545,6 +545,9 @@ def write_results(baseline: dict) -> None:
     for name in names:
         label = "Control: Claude Code, no tool" if name == "control" else scored[name].get("repo") or name
         lines.append("| " + " | ".join(cell.replace("|", "\\|") for cell in row(label, stars.get(name), scored[name])) + " |")
+    notes_file = HERE / "notes.json"   # one line per run, written by hand after reading its transcript
+    if notes_file.exists():
+        lines += ["", "Notes:", ""] + [f"- {repo}: {text}" for repo, text in json.loads(notes_file.read_text()).items()]
     (HERE / "RESULTS.md").write_text("\n".join(lines) + "\n")
     (HERE / "results.json").write_text(json.dumps({"scored": time.strftime("%Y-%m-%d %H:%M"), "baseline": baseline,
                                                    "runs": {n: scored[n] for n in names}}, indent=1, ensure_ascii=False))

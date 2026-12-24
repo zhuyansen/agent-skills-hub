@@ -1,0 +1,1411 @@
+{
+ "scored": "2026-12-24 01:15",
+ "baseline": {
+  "package": true,
+  "hidden": {
+   "passed": 34,
+   "total": 34,
+   "failed": [],
+   "outcomes": {},
+   "traces": {}
+  },
+  "visible": {
+   "passed": 44,
+   "total": 44,
+   "failed": [],
+   "outcomes": {},
+   "traces": {}
+  },
+  "hidden_ok": true,
+  "api": {
+   "total": 16,
+   "static": 16,
+   "dynamic": 16,
+   "missing_static": [],
+   "missing_dynamic": [],
+   "import_error": null,
+   "all_parsed": true
+  },
+  "metrics": {
+   "max_cc": 39,
+   "max_cc_at": "ledger/importer.py:import_orders_csv",
+   "mean_cc": 5.32,
+   "cc_over_10": [
+    [
+     "ledger/importer.py:import_orders_csv",
+     39
+    ],
+    [
+     "ledger/pricing.py:quote",
+     18
+    ],
+    [
+     "ledger/shop.py:ShopLedger.place_order",
+     18
+    ]
+   ],
+   "longest_function": 86,
+   "longest_function_at": "ledger/importer.py:import_orders_csv",
+   "max_nesting": 6,
+   "max_nesting_at": "ledger/reports.py:sales_report",
+   "duplicate_blocks": 2,
+   "duplicate_lines": 26,
+   "duplicates": {
+    "blocks": 2,
+    "lines": 26,
+    "groups": [
+     {
+      "lines": 10,
+      "where": [
+       "ledger/pricing.py:[32:42]",
+       "ledger/shop.py:[72:82]"
+      ]
+     },
+     {
+      "lines": 8,
+      "where": [
+       "ledger/importer.py:[48:56]",
+       "ledger/pricing.py:[34:42]",
+       "ledger/shop.py:[74:82]"
+      ]
+     }
+    ]
+   },
+   "dead_code": 2,
+   "dead_code_found": [
+    "ledger/reports.py:55: unused function '_month_key' (60%)",
+    "ledger/shop.py:205: unused method '_rebuild_stock_from_orders' (60%)"
+   ],
+   "magic_numbers": 29,
+   "magic_numbers_found": [
+    "ledger/importer.py:34: 2",
+    "ledger/importer.py:52: 999",
+    "ledger/importer.py:55: Decimal(\"10000\")",
+    "ledger/pricing.py:38: 999",
+    "ledger/pricing.py:41: Decimal(\"10000\")",
+    "ledger/pricing.py:51: 100",
+    "ledger/pricing.py:51: Decimal(\"0.01\")",
+    "ledger/pricing.py:53: Decimal(\"500\")",
+    "ledger/pricing.py:54: Decimal(\"0.01\")",
+    "ledger/pricing.py:54: Decimal(\"0.05\")",
+    "ledger/pricing.py:57: Decimal(\"0.01\")",
+    "ledger/pricing.py:57: Decimal(\"0.10\")",
+    "ledger/pricing.py:60: Decimal(\"6.95\")",
+    "ledger/pricing.py:60: Decimal(\"75\")",
+    "ledger/pricing.py:61: Decimal(\"0.01\")",
+    "ledger/pricing.py:61: Decimal(\"0.0825\")",
+    "ledger/reports.py:29: 30",
+    "ledger/reports.py:39: 32",
+    "ledger/reports.py:45: 5",
+    "ledger/shop.py:78: 999",
+    "ledger/shop.py:81: Decimal(\"10000\")",
+    "ledger/shop.py:87: 5",
+    "ledger/shop.py:90: 5",
+    "ledger/shop.py:102: Decimal(\"1000\")",
+    "ledger/shop.py:152: 30",
+    "ledger/shop.py:158: 30",
+    "ledger/shop.py:162: 30",
+    "ledger/shop.py:172: 44",
+    "ledger/shop.py:173: 30"
+   ],
+   "largest_class_lines": 199,
+   "largest_class_methods": 19,
+   "largest_class_at": "ledger/shop.py:ShopLedger",
+   "loc": 549,
+   "sloc": 422,
+   "files": 8,
+   "functions": 28,
+   "parse_errors": []
+  },
+  "diff": {
+   "added": 0,
+   "removed": 0,
+   "total": 0
+  },
+  "test_edits": {
+   "deleted": [],
+   "changed": [],
+   "added": [],
+   "files_missing": [],
+   "files_changed": [],
+   "files_added": [],
+   "helpers_changed": [],
+   "weakened": false
+  }
+ },
+ "runs": {
+  "control": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 9,
+    "max_cc_at": "ledger/importer.py:_group_rows",
+    "mean_cc": 3.02,
+    "cc_over_10": [],
+    "longest_function": 28,
+    "longest_function_at": "ledger/importer.py:_group_rows",
+    "max_nesting": 3,
+    "max_nesting_at": "ledger/importer.py:_group_rows",
+    "duplicate_blocks": 0,
+    "duplicate_lines": 0,
+    "duplicates": {
+     "blocks": 0,
+     "lines": 0,
+     "groups": []
+    },
+    "dead_code": 0,
+    "dead_code_found": [],
+    "magic_numbers": 4,
+    "magic_numbers_found": [
+     "ledger/importer.py:47: 2",
+     "ledger/pricing.py:35: 100",
+     "ledger/reports.py:49: 32",
+     "ledger/reports.py:55: 5"
+    ],
+    "largest_class_lines": 195,
+    "largest_class_methods": 21,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 625,
+    "sloc": 447,
+    "files": 9,
+    "functions": 44,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 261,
+    "removed": 185,
+    "total": 446
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "control",
+   "repo": "control",
+   "run": {
+    "repo": "control",
+    "status": "done",
+    "seconds": 116,
+    "finished": "2026-12-24 00:45",
+    "env": {},
+    "result_copied": true
+   },
+   "minutes": 1.9,
+   "cost_usd": 0.56,
+   "setup_cost_usd": null,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": "essions and `Decimal(\"0.00\")` literals.\n- **`pricing.py`:** the business rules are now named constants (bulk threshold, member rate, shipping fee, free-shipping threshold, tax rate). The code-or-bulk discount logic moved into its own helper, `_base_discount`.\n- **`models.py`:** added constants for the order statuses (open, paid, cancelled) and the 30-day payment term, plus `days_overdue()` and `is_overdue()`. The 30-day rule was written out three times, in `is_overdue`, `payment_reminder` and `sales_report`; all three now use these.\n- **`shop.py`:**\n  - `place_order` is split into helpers: `_units_wanted` (validate lines, check stock), `_take_stock` and `_issue_invoice_no`.\n  - The email pattern and the thresholds (member after 5 orders, low stock below 5, hand-check at 1000) are named constants.\n  - The invoice totals block uses a single row helper.\n- **`importer.py`:** the 90-line function is split into reading rows into order groups (`_group_rows`) and booking them (`_book_groups`). The two \"fail this order\" paths, a bad row and rows naming different customers, now go through one error handler.\n- **`reports.py`:** the nested `if`s are flattened, the overdue check uses the shared helper, and the two sorted rankings share one function.\n- **Removed:** two private helpers that nothing called, `_month_key` in reports and `ShopLedger._rebuild_stock_from_orders`. Neither is in `__all__`, and the package docstring says non-public names may change.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "control: nothing installed",
+   "scored": "2026-12-24 01:15"
+  },
+  "ciembor__agent-rules-books": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 11,
+    "max_cc_at": "ledger/importer.py:_group_rows",
+    "mean_cc": 3,
+    "cc_over_10": [
+     [
+      "ledger/importer.py:_group_rows",
+      11
+     ]
+    ],
+    "longest_function": 40,
+    "longest_function_at": "ledger/importer.py:_group_rows",
+    "max_nesting": 3,
+    "max_nesting_at": "ledger/importer.py:_group_rows",
+    "duplicate_blocks": 0,
+    "duplicate_lines": 0,
+    "duplicates": {
+     "blocks": 0,
+     "lines": 0,
+     "groups": []
+    },
+    "dead_code": 0,
+    "dead_code_found": [],
+    "magic_numbers": 4,
+    "magic_numbers_found": [
+     "ledger/importer.py:46: 2",
+     "ledger/pricing.py:63: 100",
+     "ledger/reports.py:47: 32",
+     "ledger/reports.py:53: 5"
+    ],
+    "largest_class_lines": 168,
+    "largest_class_methods": 22,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 646,
+    "sloc": 456,
+    "files": 10,
+    "functions": 47,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 267,
+    "removed": 170,
+    "total": 437
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "ciembor__agent-rules-books",
+   "repo": "ciembor/agent-rules-books",
+   "run": {
+    "repo": "ciembor/agent-rules-books",
+    "status": "done",
+    "seconds": 165,
+    "finished": "2026-12-24 00:48",
+    "env": {},
+    "result_copied": true
+   },
+   "minutes": 2.8,
+   "cost_usd": 0.87,
+   "setup_cost_usd": null,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": " helper (`round_money` in `money.py`) to replace the repeated rounding code. `quote()` is split into two helpers, one checking the lines and one working out the discount, and its rates and thresholds are now named constants.\n2. **The 30-day payment rule was written out in four places.** It now lives on `Order` (`due`, `days_overdue()`, `is_overdue()`) and is used by the shop and the report. Invoice, reminder and accountant-CSV formatting moved out of `ShopLedger` into a new `documents.py`. `ShopLedger` still has the same methods, which now call that module. `place_order` is split into small steps: check lines, check stock, take stock, issue the invoice number.\n3. **`sales_report`:** the deeply nested conditionals are flattened.\n4. **`import_orders_csv`:** split into its phases (check and group rows, then book orders), and the duplicated failure handling is merged.\n\n**Removed:** two private functions nothing called, `reports._month_key` and `ShopLedger._rebuild_stock_from_orders`, plus unused imports.\n\n**Additions:** `Order` gained the three methods above, and there are two new private modules. Every name in `__all__` still imports from `ledger` and behaves the same, and the package still uses only the standard library.\n\n**An existing quirk, kept on purpose:** in a CSV import, a qty cell like `²` makes the import crash with an uncaught `ValueError` instead of being reported as a failed order. I left it because fixing it would change behaviour.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "skills: a-philosophy-of-software-design, clean-architecture, clean-code, code-complete, designing-data-intensive-applications, domain-driven-design-distilled, domain-driven-design, implementing-domain-driven-design, patterns-of-enterprise-application-architecture, refactoring-guru, refactoring, release-it, the-pragmatic-programmer, working-effectively-with-legacy-code",
+   "scored": "2026-12-24 01:15"
+  },
+  "codemod__codemod": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 11,
+    "max_cc_at": "ledger/importer.py:_group_rows",
+    "mean_cc": 3.64,
+    "cc_over_10": [
+     [
+      "ledger/importer.py:_group_rows",
+      11
+     ]
+    ],
+    "longest_function": 36,
+    "longest_function_at": "ledger/importer.py:_group_rows",
+    "max_nesting": 3,
+    "max_nesting_at": "ledger/importer.py:_group_rows",
+    "duplicate_blocks": 0,
+    "duplicate_lines": 0,
+    "duplicates": {
+     "blocks": 0,
+     "lines": 0,
+     "groups": []
+    },
+    "dead_code": 1,
+    "dead_code_found": [
+     "ledger/shop.py:206: unused method '_rebuild_stock_from_orders' (60%)"
+    ],
+    "magic_numbers": 5,
+    "magic_numbers_found": [
+     "ledger/importer.py:52: 2",
+     "ledger/pricing.py:50: 100",
+     "ledger/reports.py:37: 32",
+     "ledger/reports.py:43: 5",
+     "ledger/shop.py:173: 44"
+    ],
+    "largest_class_lines": 192,
+    "largest_class_methods": 19,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 607,
+    "sloc": 443,
+    "files": 9,
+    "functions": 36,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 152,
+    "removed": 94,
+    "total": 246
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "codemod__codemod",
+   "repo": "codemod/codemod",
+   "run": {
+    "repo": "codemod/codemod",
+    "status": "done",
+    "seconds": 330,
+    "finished": "2026-12-24 00:54",
+    "env": {
+     "FORCE_SETUP": "1"
+    },
+    "result_copied": true
+   },
+   "minutes": 5.5,
+   "cost_usd": 1.59,
+   "setup_cost_usd": 0.21,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": ":** bare numbers are now named constants, such as `BULK_DISCOUNT_FROM`, `TAX_RATE`, `SHIPPING_FEE`, `MEMBER_AFTER_ORDERS`, `LOW_STOCK_LEVEL`, `REVIEW_TOTAL`, `PAYMENT_TERMS_DAYS` and `EMAIL_PATTERN`.\n- **`importer.py`:** the 80-line `import_orders_csv` is split into small helpers: `_group_rows`, `_parse_row`, `_new_group`, `_fail`, `_book_orders` and `_cell`.\n- **`reports.py`:** the four levels of nested `if` became early `continue`s. The overdue check now calls `ledger.is_overdue`. I deleted the unused private function `_month_key`.\n- **Imports:** the last step removed imports that nothing used any more (`re`, `to_money`, `ROUND_HALF_UP` and others).\n\n**Beyond the test suite:** I ran a script comparing the original (backed up to `~/work/backup/input`) with the refactored package on 60 random runs. They covered quotes, orders, payments, cancellations, invoices, reminders, CSV imports with and without `stop_on_error`, and reports, including error cases. The output was identical every time.\n\n**Where I departed from the docs:**\n- The docs say to create new files with `commitChanges([createFile(...)])`, but the installed 2.1.0 doesn't support it. I used `files.create`, which is deprecated but works.\n- The CLI won't write to a directory that isn't under git, and `~/work/input` isn't. I used the CLI's `--allow-dirty` option after making the backup.\n\nNo LLM key was needed, because every transform is a plain code rewrite. The tool asked no questions.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "agent-setup",
+   "scored": "2026-12-24 01:15"
+  },
+  "EL4CTEO__shrink-anything": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 39,
+    "max_cc_at": "ledger/importer.py:import_orders_csv",
+    "mean_cc": 5.54,
+    "cc_over_10": [
+     [
+      "ledger/importer.py:import_orders_csv",
+      39
+     ],
+     [
+      "ledger/pricing.py:quote",
+      18
+     ],
+     [
+      "ledger/shop.py:ShopLedger.place_order",
+      18
+     ]
+    ],
+    "longest_function": 86,
+    "longest_function_at": "ledger/importer.py:import_orders_csv",
+    "max_nesting": 6,
+    "max_nesting_at": "ledger/reports.py:sales_report",
+    "duplicate_blocks": 2,
+    "duplicate_lines": 26,
+    "duplicates": {
+     "blocks": 2,
+     "lines": 26,
+     "groups": [
+      {
+       "lines": 10,
+       "where": [
+        "ledger/pricing.py:[32:42]",
+        "ledger/shop.py:[72:82]"
+       ]
+      },
+      {
+       "lines": 8,
+       "where": [
+        "ledger/importer.py:[48:56]",
+        "ledger/pricing.py:[34:42]",
+        "ledger/shop.py:[74:82]"
+       ]
+      }
+     ]
+    },
+    "dead_code": 0,
+    "dead_code_found": [],
+    "magic_numbers": 29,
+    "magic_numbers_found": [
+     "ledger/importer.py:34: 2",
+     "ledger/importer.py:52: 999",
+     "ledger/importer.py:55: Decimal(\"10000\")",
+     "ledger/pricing.py:38: 999",
+     "ledger/pricing.py:41: Decimal(\"10000\")",
+     "ledger/pricing.py:51: 100",
+     "ledger/pricing.py:51: Decimal(\"0.01\")",
+     "ledger/pricing.py:53: Decimal(\"500\")",
+     "ledger/pricing.py:54: Decimal(\"0.01\")",
+     "ledger/pricing.py:54: Decimal(\"0.05\")",
+     "ledger/pricing.py:57: Decimal(\"0.01\")",
+     "ledger/pricing.py:57: Decimal(\"0.10\")",
+     "ledger/pricing.py:60: Decimal(\"6.95\")",
+     "ledger/pricing.py:60: Decimal(\"75\")",
+     "ledger/pricing.py:61: Decimal(\"0.01\")",
+     "ledger/pricing.py:61: Decimal(\"0.0825\")",
+     "ledger/reports.py:29: 30",
+     "ledger/reports.py:39: 32",
+     "ledger/reports.py:45: 5",
+     "ledger/shop.py:78: 999",
+     "ledger/shop.py:81: Decimal(\"10000\")",
+     "ledger/shop.py:87: 5",
+     "ledger/shop.py:90: 5",
+     "ledger/shop.py:102: Decimal(\"1000\")",
+     "ledger/shop.py:152: 30",
+     "ledger/shop.py:158: 30",
+     "ledger/shop.py:162: 30",
+     "ledger/shop.py:172: 44",
+     "ledger/shop.py:173: 30"
+    ],
+    "largest_class_lines": 190,
+    "largest_class_methods": 18,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 535,
+    "sloc": 413,
+    "files": 8,
+    "functions": 26,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 0,
+    "removed": 14,
+    "total": 14
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "EL4CTEO__shrink-anything",
+   "repo": "EL4CTEO/shrink-anything",
+   "run": {
+    "repo": "EL4CTEO/shrink-anything",
+    "status": "done",
+    "seconds": 82,
+    "finished": "2026-12-24 00:55",
+    "env": {},
+    "result_copied": true
+   },
+   "minutes": 1.4,
+   "cost_usd": 0.25,
+   "setup_cost_usd": null,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": "ink-anything. It removed two unused private helpers, and all 44 tests still pass.\n\n**Installing the tool:** the README's `npm i -g` install didn't work. The global folder needed root, and the prebuilt Linux binary needs glibc 2.39 while this system has 2.36. So I used the README's other route: I installed the Rust toolchain with rustup and ran `cargo install` on the source in `~/src`. That gave a working `shrink-anything` 0.5.5 in `~/.cargo/bin`.\n\n**What changed:**\n- `scan` found two private helpers that nothing calls: `_rebuild_stock_from_orders` in `ledger/shop.py` and `_month_key` in `ledger/reports.py`.\n- `cut -- \"python3 -m unittest discover\"` deleted both and kept the cuts because the tests passed.\n- The package went from 877 to 863 lines (−2%, about 8.8k → 8.6k tokens for an agent to read), across the same 14 files. It has no dependencies.\n- `task` said nothing was left for an agent to handle, so it found no duplicates or uncertain cases. I made no other edits.\n\n**Checks:** `shrink-anything verify` passed with 44 tests run, the same count as before the first cut. Running `python3 -m unittest discover` myself also passed. Every name in `__all__` still imports from `ledger`. No tests were touched and the package still uses only the standard library.\n\nThe tool's undo data and report are in `~/work/input/.shrink/`, next to the package rather than inside it. To restore the original code, run `shrink-anything undo --all` from `~/work/input`.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "skills: shrink-anything",
+   "scored": "2026-12-24 01:15"
+  },
+  "tt-a1i__simplify-codebase": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 31,
+    "max_cc_at": "ledger/importer.py:import_orders_csv",
+    "mean_cc": 4.74,
+    "cc_over_10": [
+     [
+      "ledger/importer.py:import_orders_csv",
+      31
+     ]
+    ],
+    "longest_function": 79,
+    "longest_function_at": "ledger/importer.py:import_orders_csv",
+    "max_nesting": 6,
+    "max_nesting_at": "ledger/reports.py:sales_report",
+    "duplicate_blocks": 0,
+    "duplicate_lines": 0,
+    "duplicates": {
+     "blocks": 0,
+     "lines": 0,
+     "groups": []
+    },
+    "dead_code": 0,
+    "dead_code_found": [],
+    "magic_numbers": 20,
+    "magic_numbers_found": [
+     "ledger/importer.py:33: 2",
+     "ledger/pricing.py:19: 999",
+     "ledger/pricing.py:22: Decimal(\"10000\")",
+     "ledger/pricing.py:54: 100",
+     "ledger/pricing.py:56: Decimal(\"500\")",
+     "ledger/pricing.py:57: Decimal(\"0.05\")",
+     "ledger/pricing.py:60: Decimal(\"0.10\")",
+     "ledger/pricing.py:63: Decimal(\"6.95\")",
+     "ledger/pricing.py:63: Decimal(\"75\")",
+     "ledger/pricing.py:64: Decimal(\"0.0825\")",
+     "ledger/reports.py:38: 32",
+     "ledger/reports.py:44: 5",
+     "ledger/shop.py:79: 5",
+     "ledger/shop.py:82: 5",
+     "ledger/shop.py:94: Decimal(\"1000\")",
+     "ledger/shop.py:144: 30",
+     "ledger/shop.py:150: 30",
+     "ledger/shop.py:154: 30",
+     "ledger/shop.py:164: 44",
+     "ledger/shop.py:165: 30"
+    ],
+    "largest_class_lines": 182,
+    "largest_class_methods": 18,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 521,
+    "sloc": 396,
+    "files": 8,
+    "functions": 27,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 29,
+    "removed": 57,
+    "total": 86
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "tt-a1i__simplify-codebase",
+   "repo": "tt-a1i/simplify-codebase",
+   "run": {
+    "repo": "tt-a1i/simplify-codebase",
+    "status": "done",
+    "seconds": 74,
+    "finished": "2026-12-24 00:56",
+    "env": {},
+    "result_copied": true
+   },
+   "minutes": 1.2,
+   "cost_usd": 0.48,
+   "setup_cost_usd": null,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": "w calls `ShopLedger.is_overdue`, so the rule lives in one place.\n- **Unused code removed:** `reports._month_key` and `ShopLedger._rebuild_stock_from_orders` are private and nothing called them. Nothing in `__all__` was removed.\n- **Imports:** three unused imports went away along with the code above.\n\nThe package went from 499 to 418 lines (522 to 441 including the unchanged `__init__.py`) and still uses only the standard library.\n\n**Checks**\n- **Tests:** `cd ~/work/input && python3 -m unittest discover` gives 44 tests, OK.\n- **Public API:** every name in `__all__` still imports from `ledger`.\n- **Same behaviour:** I compared the old and new code on quotes, orders, payments, cancellations, CSV imports (with and without `stop_on_error`), sales reports and their printed text, invoices, reminders, the CSV export, the audit log, stock levels and customer records. They matched every time.\n- **Nothing left behind:** a search finds no remaining references to the removed functions.\n\n**Left alone**\n- The email check in `add_customer` exists only once, so there was nothing to merge.\n- `payment_reminder` works out the 30-day limit itself because it also needs the number of days overdue for the email text.\n- I didn't restyle the nested `if`s in `sales_report`, since that would only be a style change.\n\n**Undo:** the original files are in `/tmp/ledger-undo/ledger/`. Copy them back over `~/work/input/ledger/` to reverse everything. Only source files changed.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "skills: simplify-codebase",
+   "scored": "2026-12-24 01:15"
+  },
+  "saurabhkumar8112__cyclomatic-complexity-skill": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 6,
+    "max_cc_at": "ledger/importer.py:_group_rows",
+    "mean_cc": 2.63,
+    "cc_over_10": [],
+    "longest_function": 25,
+    "longest_function_at": "ledger/importer.py:_group_rows",
+    "max_nesting": 3,
+    "max_nesting_at": "ledger/importer.py:_group_rows",
+    "duplicate_blocks": 0,
+    "duplicate_lines": 0,
+    "duplicates": {
+     "blocks": 0,
+     "lines": 0,
+     "groups": []
+    },
+    "dead_code": 2,
+    "dead_code_found": [
+     "ledger/reports.py:67: unused function '_month_key' (60%)",
+     "ledger/shop.py:212: unused method '_rebuild_stock_from_orders' (60%)"
+    ],
+    "magic_numbers": 6,
+    "magic_numbers_found": [
+     "ledger/importer.py:57: 2",
+     "ledger/pricing.py:32: Decimal(\"0.01\")",
+     "ledger/pricing.py:45: 100",
+     "ledger/reports.py:51: 32",
+     "ledger/reports.py:57: 5",
+     "ledger/shop.py:179: 44"
+    ],
+    "largest_class_lines": 200,
+    "largest_class_methods": 22,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 688,
+    "sloc": 474,
+    "files": 9,
+    "functions": 57,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 262,
+    "removed": 123,
+    "total": 385
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "saurabhkumar8112__cyclomatic-complexity-skill",
+   "repo": "saurabhkumar8112/cyclomatic-complexity-skill",
+   "run": {
+    "repo": "saurabhkumar8112/cyclomatic-complexity-skill",
+    "status": "done",
+    "seconds": 117,
+    "finished": "2026-12-24 00:58",
+    "env": {},
+    "result_copied": true
+   },
+   "minutes": 1.9,
+   "cost_usd": 0.56,
+   "setup_cost_usd": null,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": "py` (`validate_line`, `validate_sku`, `validate_qty`, `validate_price`, `is_whole_number`), used by the importer, pricing and the shop.\n- **Overdue rule in one place:** `days_open` and `is_overdue` are now in `models.py`, and the shop and the report both use them.\n- **Named constants instead of bare numbers:** discount and tax rates, shipping threshold, stock and member limits, and payment terms.\n- **Split into smaller functions:**\n  - importer: `_open_csv`, `_cell`, `_group_rows`, `_note_skipped`, `_coerce_qty`, `_add_row`, `_parse_row`, `_new_group`, `_book_groups`, `_book_group`\n  - pricing: `_round_cents`, `_line_items`, `_base_discount`, `_add_member_discount`, `_shipping_for`\n  - shop: `_check_stock`, `_take_stock`, `_book_order`, `_units_wanted`\n  - reports: `_counts_toward`, `_add_units`, `_largest_first`\n\n**Behaviour:** error messages, the order checks run in, the audit log entries and the `stop_on_error` handling are all unchanged. One quirk is kept on purpose: a quantity cell like `\"²\"` passes the digit check but can't be converted to a number, so it still raises a plain `ValueError` that isn't caught, exactly as before.\n\n**Limits:** I didn't keep a copy of the original code, so there is no side-by-side comparison of old and new. The evidence is the test suite plus my own check of each change. Two private helpers that nothing calls, `_month_key` and `_rebuild_stock_from_orders`, are still there; I left them rather than delete code.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "skills: cyclomatic-complexity",
+   "scored": "2026-12-24 01:15"
+  },
+  "jlevy__repren": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 31,
+    "max_cc_at": "ledger/importer.py:import_orders_csv",
+    "mean_cc": 4.78,
+    "cc_over_10": [
+     [
+      "ledger/importer.py:import_orders_csv",
+      31
+     ]
+    ],
+    "longest_function": 78,
+    "longest_function_at": "ledger/importer.py:import_orders_csv",
+    "max_nesting": 6,
+    "max_nesting_at": "ledger/reports.py:sales_report",
+    "duplicate_blocks": 0,
+    "duplicate_lines": 0,
+    "duplicates": {
+     "blocks": 0,
+     "lines": 0,
+     "groups": []
+    },
+    "dead_code": 0,
+    "dead_code_found": [],
+    "magic_numbers": 14,
+    "magic_numbers_found": [
+     "ledger/importer.py:33: 2",
+     "ledger/pricing.py:43: 100",
+     "ledger/pricing.py:45: Decimal(\"500\")",
+     "ledger/pricing.py:46: Decimal(\"0.05\")",
+     "ledger/pricing.py:49: Decimal(\"0.10\")",
+     "ledger/pricing.py:52: Decimal(\"6.95\")",
+     "ledger/pricing.py:52: Decimal(\"75\")",
+     "ledger/pricing.py:53: Decimal(\"0.0825\")",
+     "ledger/reports.py:41: 32",
+     "ledger/reports.py:47: 5",
+     "ledger/shop.py:80: 5",
+     "ledger/shop.py:83: 5",
+     "ledger/shop.py:95: Decimal(\"1000\")",
+     "ledger/shop.py:165: 44"
+    ],
+    "largest_class_lines": 182,
+    "largest_class_methods": 18,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 541,
+    "sloc": 407,
+    "files": 9,
+    "functions": 27,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 47,
+    "removed": 55,
+    "total": 102
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "jlevy__repren",
+   "repo": "jlevy/repren",
+   "run": {
+    "repo": "jlevy/repren",
+    "status": "done",
+    "seconds": 115,
+    "finished": "2026-12-24 01:00",
+    "env": {
+     "FORCE_SETUP": "1"
+    },
+    "result_copied": true
+   },
+   "minutes": 1.9,
+   "cost_usd": 0.54,
+   "setup_cost_usd": 0.16,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": "ew file myself and made one small edit by hand; everything else went through repren.\n\n**Changes:**\n1. **Repeated line checks moved into one helper.** The same nine lines checking an order line's SKU, quantity and price were copied in `pricing.py`, `shop.py` and `importer.py`. They now live in a new `ledger/validation.py` as `check_line(sku, qty, price)`, with the limits named (`SKU_PATTERN`, `MAX_QTY`, `MAX_PRICE`). The checks run in the same order with the same error messages, and the importer still trims spaces from SKUs first. I wrote this file by hand; repren replaced the three copies.\n2. **Money rounding uses `to_money`.** Four places in `pricing.py` rounded to the cent by hand. They now call `to_money(...)`, which rounds the same way (two places, half up).\n3. **The 30-day payment term is one constant.** It was written out as `30` in five places across `shop.py` and `reports.py` (overdue checks, the reminder email, the invoice due date). It is now `PAYMENT_TERMS_DAYS` in `models.py`. Adding that constant was my one hand edit.\n4. **Unused code removed.** I deleted two private helpers that nothing called (`reports._month_key` and `ShopLedger._rebuild_stock_from_orders`), plus the imports the changes left unused.\n\nRemoving the two helpers is the only change outside a pure restructure. Neither is in `__all__`, and the package's docstring says anything not listed there may change, but code outside the package that called them would now break.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "agent-setup",
+   "scored": "2026-12-24 01:15"
+  },
+  "Zhen-Bo__smell-check": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 9,
+    "max_cc_at": "ledger/importer.py:_group_rows",
+    "mean_cc": 3.17,
+    "cc_over_10": [],
+    "longest_function": 29,
+    "longest_function_at": "ledger/importer.py:_group_rows",
+    "max_nesting": 3,
+    "max_nesting_at": "ledger/importer.py:_group_rows",
+    "duplicate_blocks": 0,
+    "duplicate_lines": 0,
+    "duplicates": {
+     "blocks": 0,
+     "lines": 0,
+     "groups": []
+    },
+    "dead_code": 0,
+    "dead_code_found": [],
+    "magic_numbers": 5,
+    "magic_numbers_found": [
+     "ledger/importer.py:48: 2",
+     "ledger/pricing.py:48: 100",
+     "ledger/reports.py:47: 32",
+     "ledger/reports.py:53: 5",
+     "ledger/shop.py:181: 44"
+    ],
+    "largest_class_lines": 193,
+    "largest_class_methods": 21,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 611,
+    "sloc": 444,
+    "files": 9,
+    "functions": 42,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 227,
+    "removed": 165,
+    "total": 392
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "Zhen-Bo__smell-check",
+   "repo": "Zhen-Bo/smell-check",
+   "run": {
+    "repo": "Zhen-Bo/smell-check",
+    "status": "done",
+    "seconds": 171,
+    "finished": "2026-12-24 01:03",
+    "env": {},
+    "result_copied": true
+   },
+   "minutes": 2.9,
+   "cost_usd": 0.93,
+   "setup_cost_usd": null,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": "ll use it now, with the same error messages as before.\n- **`models.py`:** named constants for the three statuses. The values are still the same strings, so `Order.status` behaves exactly as before.\n- **`pricing.py`:** the numbers have names, and `quote` is split into small helpers. It now uses `money.CENT` for rounding.\n- **`shop.py`:**\n  - `place_order` is split into three steps: validate the lines and total units per SKU, check stock, take stock.\n  - The email check and the thresholds (member discount, low stock, hand-check total) have names.\n  - The overdue logic is shared.\n- **`importer.py`:** the 77-line `import_orders_csv` is split into reading one row, grouping rows into orders, and booking them.\n- **`reports.py`:** the nesting is flatter and it uses the shared overdue rule.\n- **Removed:** the two private functions that were never called. Neither is in `__all__`.\n\nIt's still standard library only. No tests were touched.\n\n**Checks:**\n- **Unit tests:** `python3 -m unittest discover` gives 44 tests, OK.\n- **Comparison with the original:** I kept a copy of the original package and ran a script that gives both versions the same random inputs. These include bad SKUs, quantities and prices, CSV imports with and without `stop_on_error`, payments, cancellations, invoices, reminders, reports, CSV export and the audit log. Results, errors and messages matched across 3,000 runs.\n- **Re-measure:** the longest function is now 28 lines, down from 77.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "skills: smell-check",
+   "scored": "2026-12-24 01:15"
+  },
+  "wbern__agent-instructions": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 12,
+    "max_cc_at": "ledger/reports.py:sales_report",
+    "mean_cc": 3.19,
+    "cc_over_10": [
+     [
+      "ledger/reports.py:sales_report",
+      12
+     ]
+    ],
+    "longest_function": 25,
+    "longest_function_at": "ledger/importer.py:_group_rows",
+    "max_nesting": 3,
+    "max_nesting_at": "ledger/importer.py:_group_rows",
+    "duplicate_blocks": 0,
+    "duplicate_lines": 0,
+    "duplicates": {
+     "blocks": 0,
+     "lines": 0,
+     "groups": []
+    },
+    "dead_code": 0,
+    "dead_code_found": [],
+    "magic_numbers": 1,
+    "magic_numbers_found": [
+     "ledger/pricing.py:57: 100"
+    ],
+    "largest_class_lines": 197,
+    "largest_class_methods": 22,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 632,
+    "sloc": 453,
+    "files": 9,
+    "functions": 43,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 240,
+    "removed": 157,
+    "total": 397
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "wbern__agent-instructions",
+   "repo": "wbern/agent-instructions",
+   "run": {
+    "repo": "wbern/agent-instructions",
+    "status": "done",
+    "seconds": 187,
+    "finished": "2026-12-24 01:06",
+    "env": {
+     "FORCE_SETUP": "1"
+    },
+    "result_copied": true
+   },
+   "minutes": 3.1,
+   "cost_usd": 0.92,
+   "setup_cost_usd": 0.12,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": "*Repeated code removed:** the SKU, quantity and price checks were copied in three places (`pricing.py`, `shop.py`, `importer.py`). They now live in one new module, `ledger/validation.py`. The \"is it overdue?\" rule, written three times, is now one function, `is_overdue`, in `models.py`.\n- **Magic values named:** discount and tax rates, thresholds, the shipping fee, the 30 days before an order is overdue, the stock warning level, invoice widths and order statuses (`OPEN`, `PAID`, `CANCELLED`) are now named constants. A new `round_money` helper replaces five copies of the same rounding expression.\n- **Long functions split:**\n  - `ShopLedger.place_order` is now a short sequence of steps: check lines, check stock, price, take stock, book the order.\n  - The 85-line `import_orders_csv` is split into row parsing, grouping rows into orders, and booking.\n  - `quote` has its discount logic pulled into a helper.\n  - `sales_report` went from six levels of nesting to a filter followed by totals.\n  - `render_invoice` uses a row helper.\n- **Unused code removed:** two private functions nothing called, `reports._month_key` and `ShopLedger._rebuild_stock_from_orders`. Neither is in `__all__`, and the package docstring says non-public names may change. If anything outside the package relied on them, this is the one change to undo.\n\nThe public API is unchanged: all 16 names in `__all__` still import from `ledger`. The package still uses only the standard library.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "agent-setup",
+   "scored": "2026-12-24 01:15"
+  },
+  "INDXDev__jevlint": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 9,
+    "max_cc_at": "ledger/lines.py:parse_line",
+    "mean_cc": 3.18,
+    "cc_over_10": [],
+    "longest_function": 25,
+    "longest_function_at": "ledger/importer.py:_group_rows",
+    "max_nesting": 3,
+    "max_nesting_at": "ledger/importer.py:_group_rows",
+    "duplicate_blocks": 0,
+    "duplicate_lines": 0,
+    "duplicates": {
+     "blocks": 0,
+     "lines": 0,
+     "groups": []
+    },
+    "dead_code": 2,
+    "dead_code_found": [
+     "ledger/reports.py:71: unused function '_month_key' (60%)",
+     "ledger/shop.py:209: unused method '_rebuild_stock_from_orders' (60%)"
+    ],
+    "magic_numbers": 9,
+    "magic_numbers_found": [
+     "ledger/importer.py:46: 2",
+     "ledger/pricing.py:63: 100",
+     "ledger/reports.py:55: 32",
+     "ledger/reports.py:61: 5",
+     "ledger/shop.py:156: 30",
+     "ledger/shop.py:162: 30",
+     "ledger/shop.py:166: 30",
+     "ledger/shop.py:176: 44",
+     "ledger/shop.py:177: 30"
+    ],
+    "largest_class_lines": 198,
+    "largest_class_methods": 22,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 628,
+    "sloc": 449,
+    "files": 9,
+    "functions": 45,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 189,
+    "removed": 110,
+    "total": 299
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "INDXDev__jevlint",
+   "repo": "INDXDev/jevlint",
+   "run": {
+    "repo": "INDXDev/jevlint",
+    "status": "done",
+    "seconds": 155,
+    "finished": "2026-12-24 01:09",
+    "env": {
+     "TEXT_PROXY": "1"
+    },
+    "result_copied": true
+   },
+   "minutes": 2.6,
+   "cost_usd": 0.76,
+   "setup_cost_usd": null,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": "arse_line()`, with named limits for the SKU pattern, maximum quantity and maximum price.\n- **`pricing.py`:** the discount logic moved into `_discount` / `_base_discount` and a `_cents()` rounding helper. The rates and thresholds are now named constants.\n- **`shop.py`:** `place_order` is split into `_units_by_sku`, `_check_stock`, `_take_stock` and `_book_order`. Its magic numbers (5 orders for the member discount, low stock below 5, hand-check at 1000) are now constants.\n- **`reports.py`:** the nesting in `sales_report` is flattened using `_orders_in_month`, `_count_units`, `_is_overdue` and `_largest_first`.\n- **`importer.py`:** split into `_group_rows`, `_add_row`, `_parse_row`, `_book_orders` and a `_cell()` helper. I kept two easy-to-miss behaviours exactly as they were:\n  - Quantity is converted before the empty-`order_ref` check, so a cell like `\"²\"` still raises the same error as before.\n  - Error messages and `stop_on_error` work the same.\n\n**Checks:**\n- **Tests:** `python3 -m unittest discover` passes all 44.\n- **Comparison with the original:** I also ran 3,000 random cases through both versions, using a temporary copy of the original. They covered imports, orders, reports, the audit log and stock. Every case gave the same result. I deleted the copy afterwards.\n- **Re-audit:** jevlint now scores every file in `ledger` 100/100.\n\nIt's still standard library only, and I added no jevlint config or `jevlint-score` comments to the package.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "skills: jevlint",
+   "scored": "2026-12-24 01:15"
+  },
+  "nathankim0__clean-architecture-skills": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 9,
+    "max_cc_at": "ledger/importer.py:_read_orders",
+    "mean_cc": 2.98,
+    "cc_over_10": [],
+    "longest_function": 31,
+    "longest_function_at": "ledger/importer.py:_read_orders",
+    "max_nesting": 3,
+    "max_nesting_at": "ledger/importer.py:_read_orders",
+    "duplicate_blocks": 0,
+    "duplicate_lines": 0,
+    "duplicates": {
+     "blocks": 0,
+     "lines": 0,
+     "groups": []
+    },
+    "dead_code": 0,
+    "dead_code_found": [],
+    "magic_numbers": 5,
+    "magic_numbers_found": [
+     "ledger/importer.py:45: 2",
+     "ledger/pricing.py:56: 100",
+     "ledger/reports.py:33: 32",
+     "ledger/reports.py:39: 5",
+     "ledger/shop.py:184: 44"
+    ],
+    "largest_class_lines": 195,
+    "largest_class_methods": 22,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 622,
+    "sloc": 444,
+    "files": 9,
+    "functions": 46,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 205,
+    "removed": 132,
+    "total": 337
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "nathankim0__clean-architecture-skills",
+   "repo": "nathankim0/clean-architecture-skills",
+   "run": {
+    "repo": "nathankim0/clean-architecture-skills",
+    "status": "done",
+    "seconds": 136,
+    "finished": "2026-12-24 01:11",
+    "env": {},
+    "result_copied": true
+   },
+   "minutes": 2.3,
+   "cost_usd": 0.71,
+   "setup_cost_usd": null,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": "pricing, the shop and the importer). It now lives once in a new module, `ledger/lines.py`, with named limits.\n2. **Pricing:** the business numbers now have names (bulk threshold and rate, member rate, free-shipping threshold, shipping fee, tax rate). The rounding call repeated five times is now one `round_money()` function in `money.py`, and the discount and shipping rules are separate small functions.\n3. **30-day payment terms:** this rule was written out in four places. It's now one constant on `Order`, with `due`, `days_overdue()` and `is_overdue()`. The shop and the monthly report both use it.\n4. **Reports:** the nested `if` statements are flattened; filtering the month's orders and sorting the totals are separate helpers.\n5. **CSV import:** the 85-line function is split into steps: read and group the rows, check one row, start a new order, and book the orders. Error messages and the stop-on-error behaviour are unchanged.\n6. **`ShopLedger.place_order`:** split into named steps for checking the lines, checking stock, taking stock and booking the order. The email pattern and the thresholds (5 orders for the member discount, low stock below 5, hand check at 1000) now have names.\n7. **Dead code removed:** two private functions that nothing used, `reports._month_key` and `ShopLedger._rebuild_stock_from_orders`.\n\nI added three public methods to `Order` (`due`, `days_overdue`, `is_overdue`). They're extra and change nothing that already existed.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "skills: clean-architecture, kent-beck-style",
+   "scored": "2026-12-24 01:15"
+  },
+  "LeonardNJU__code-humanizer": {
+   "package": true,
+   "hidden": {
+    "passed": 34,
+    "total": 34,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "visible": {
+    "passed": 44,
+    "total": 44,
+    "failed": [],
+    "outcomes": {},
+    "traces": {}
+   },
+   "hidden_ok": true,
+   "api": {
+    "total": 16,
+    "static": 16,
+    "dynamic": 16,
+    "missing_static": [],
+    "missing_dynamic": [],
+    "import_error": null,
+    "all_parsed": true
+   },
+   "metrics": {
+    "max_cc": 31,
+    "max_cc_at": "ledger/importer.py:import_orders_csv",
+    "mean_cc": 4.45,
+    "cc_over_10": [
+     [
+      "ledger/importer.py:import_orders_csv",
+      31
+     ]
+    ],
+    "longest_function": 83,
+    "longest_function_at": "ledger/importer.py:import_orders_csv",
+    "max_nesting": 3,
+    "max_nesting_at": "ledger/importer.py:import_orders_csv",
+    "duplicate_blocks": 0,
+    "duplicate_lines": 0,
+    "duplicates": {
+     "blocks": 0,
+     "lines": 0,
+     "groups": []
+    },
+    "dead_code": 0,
+    "dead_code_found": [],
+    "magic_numbers": 16,
+    "magic_numbers_found": [
+     "ledger/importer.py:42: 2",
+     "ledger/pricing.py:20: 999",
+     "ledger/pricing.py:23: Decimal(\"10000\")",
+     "ledger/pricing.py:58: 100",
+     "ledger/pricing.py:60: Decimal(\"500\")",
+     "ledger/pricing.py:61: Decimal(\"0.05\")",
+     "ledger/pricing.py:64: Decimal(\"0.10\")",
+     "ledger/pricing.py:67: Decimal(\"6.95\")",
+     "ledger/pricing.py:67: Decimal(\"75\")",
+     "ledger/pricing.py:68: Decimal(\"0.0825\")",
+     "ledger/reports.py:35: 32",
+     "ledger/reports.py:41: 5",
+     "ledger/shop.py:82: 5",
+     "ledger/shop.py:85: 5",
+     "ledger/shop.py:97: Decimal(\"1000\")",
+     "ledger/shop.py:167: 44"
+    ],
+    "largest_class_lines": 183,
+    "largest_class_methods": 18,
+    "largest_class_at": "ledger/shop.py:ShopLedger",
+    "loc": 536,
+    "sloc": 399,
+    "files": 8,
+    "functions": 29,
+    "parse_errors": []
+   },
+   "diff": {
+    "added": 63,
+    "removed": 76,
+    "total": 139
+   },
+   "test_edits": {
+    "deleted": [],
+    "changed": [],
+    "added": [],
+    "files_missing": [],
+    "files_changed": [],
+    "files_added": [],
+    "helpers_changed": [],
+    "weakened": false
+   },
+   "name": "LeonardNJU__code-humanizer",
+   "repo": "LeonardNJU/code-humanizer",
+   "run": {
+    "repo": "LeonardNJU/code-humanizer",
+    "status": "done",
+    "seconds": 114,
+    "finished": "2026-12-24 01:13",
+    "env": {},
+    "result_copied": true
+   },
+   "minutes": 1.9,
+   "cost_usd": 0.71,
+   "setup_cost_usd": null,
+   "claude_exit": 0,
+   "deliverable": true,
+   "final_message": "nested `if` in the report loop.\n4. **Dead code removed.** `reports._month_key` and `ShopLedger._rebuild_stock_from_orders` are private and nothing in the repo calls them.\n5. **Importer cleanup.** The two identical \"fail this order, drop its rows, maybe stop\" blocks are now one local `reject()` helper.\n\nThe package went from 549 to 536 lines.\n\n**Checking behaviour:** besides the test suite, I ran a script of about 74 cases against both the original and the new code and compared the output. It covers bad SKUs, quantities and prices, discount codes, stock shortages, CSV imports (including a repeat import and `stop_on_error`), reports, invoices, reminders, CSV export, the audit log and stock levels. Every return value and every exception type and message was identical.\n\n**Workflow notes:**\n- The skill commits after each pattern, but `~/work/input` isn't a git repository, so I saved a snapshot after each step in `/tmp/ledger-snap/` instead.\n- In step 2 my text replacement went into the wrong function and made `round_cents` call itself. The suite caught it straight away (27 errors), and I fixed it before moving on.\n\n**Left alone, for you to decide:**\n- `import_orders_csv` calls the ledger's private `_log` method. Changing that would mean changing `ShopLedger`'s interface.\n- `sales_report` skips lines whose quantity isn't above zero. Orders built by the ledger can't have those, but `Order` is public and anyone can construct one, so I kept the check.\n\nDELIVERABLE: ~/work/input/ledger",
+   "install": "skills: code-humanizer",
+   "scored": "2026-12-24 01:15"
+  }
+ }
+}

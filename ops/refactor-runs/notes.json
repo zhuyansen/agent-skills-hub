@@ -1,0 +1,14 @@
+{
+ "control": "Besides the tests, it compared about 1,000 random operations against the original code.",
+ "ciembor/agent-rules-books": "It used the book skill for Fowler's Refactoring and compared about 16,000 calls against the original. The only run that made the big class noticeably smaller (199 to 168 lines).",
+ "codemod/codemod": "It scaffolded a codemod with `codemod init`, wrote ast-grep steps for the Python files, dry-ran them and then ran them. The slowest and most expensive run.",
+ "EL4CTEO/shrink-anything": "A dead-code remover. Its scan found the two unused private helpers and deleted them once the tests passed, and it changed nothing else, by design. The npm package's prebuilt binary needs glibc 2.39 (the sandbox has 2.36), so it was built from source with cargo.",
+ "tt-a1i/simplify-codebase": "Change mode on the whole package: it merged the three line checks, reused the rounding helper and deleted the dead code. It left the importer function long (79 lines).",
+ "saurabhkumar8112/cyclomatic-complexity-skill": "It measured with radon and fixed the worst functions first: import_orders_csv went from 39 to 1. It left the two dead helpers in place.",
+ "jlevy/repren": "A regex search-and-replace tool, with a dry run before each change. The shared line check was written by hand, and repren replaced the three copies with it. It left the importer function long (78 lines).",
+ "Zhen-Bo/smell-check": "Audit only: its README says it never edits code, so the agent fixed the six problems it reported. The agent chose the lenient level the tool picks for code this size.",
+ "wbern/agent-instructions": "Its /refactor command is instructions, not a program. The agent also recorded 116 outputs before and after and compared them byte for byte.",
+ "INDXDev/jevlint": "Built from source (it was not installed). The agent ran `jevlint audit` and `jevlint prompt` and made the changes itself, as its skill says (no `jevlint fix` inside an agent session).",
+ "nathankim0/clean-architecture-skills": "It used the kent-beck-style skill (small steps, tests after each) and compared 3,000 random scenarios against the original.",
+ "LeonardNJU/code-humanizer": "It scanned, then fixed one pattern at a time: merged the line checks and the rounding, named the overdue rule and flattened the report loop. It left the importer function long (83 lines)."
+}
