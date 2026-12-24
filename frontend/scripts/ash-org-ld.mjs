@@ -10,8 +10,7 @@
  * until 2027-01-01. ash-org-ld.test.mjs fails when the two lists differ by anything but a retired link.
  *
  * 2026-12-06: the Wikidata item left the list. Wikidata deleted Q141986406 on 2026-12-05 for notability, so the
- * link no longer resolves. The frozen home page still writes it until 2027-01-02 (branch
- * entity/gigalinks-frozen-fixes); RETIRED_SAME_AS names it so the test and ops/geo/entity_edges.py (rule 14)
+ * link no longer resolves. RETIRED_SAME_AS names it so the test and ops/geo/entity_edges.py (rule 14)
  * tell a retired link from drift.
  */
 export const ASH_ORG_SAME_AS = Object.freeze([
