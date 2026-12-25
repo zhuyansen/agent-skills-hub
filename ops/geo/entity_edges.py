@@ -375,6 +375,12 @@ def pick(paths: list[str], n: int) -> list[str]:
     return [paths[int(i * step)] for i in range(n)]
 
 
+# sitemap-top.xml lists, after this comment, the URLs taken out of the index on 2026-12-23 so Google
+# recrawls them (frontend/scripts/withdrawn-sitemap.mjs holds the same marker). They are noindex or
+# redirects on purpose, not page templates to check. Temporary: goes when that module goes.
+WITHDRAWN_MARKER = "<!-- withdrawn-urls:"
+
+
 def sitemap_paths(http_get: HttpGet) -> tuple[dict[str, list[str]], dict[str, str]]:
     """{template: [path, ...]} from the sitemap index (sitemap-<template>.xml), and what could not be read."""
     errors: dict[str, str] = {}
@@ -391,7 +397,8 @@ def sitemap_paths(http_get: HttpGet) -> tuple[dict[str, list[str]], dict[str, st
         if c != 200:
             errors[f"sitemap:{name}"] = f"{loc} HTTP {c}"
             continue
-        groups[name] = sorted({urlparse(u).path or "/" for u in LOC.findall(b) if host(u) == host(SITE)})
+        live = b.split(WITHDRAWN_MARKER, 1)[0]
+        groups[name] = sorted({urlparse(u).path or "/" for u in LOC.findall(live) if host(u) == host(SITE)})
     return groups, errors
 
 

@@ -462,7 +462,8 @@ const MIN_EXPECTED_SKILLS = 5000;  // tighten as Hub grows; Hub is 70K+ as of 20
 // 57014. Builds should ride out a slow DB, not abort.
 const MAX_RETRIES = 8;
 
-async function fetchPageWithRetry(url, headers, attempt = 1) {
+/** One page of rows: an array, or a throw after MAX_RETRIES tries. Never a partial answer. */
+export async function fetchPageWithRetry(url, headers, attempt = 1) {
   try {
     // Per-request timeout: without it a silently-hung connection (observed on
     // slow local networks pulling all 22K rows) blocks the whole build forever

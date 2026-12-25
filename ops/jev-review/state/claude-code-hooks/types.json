@@ -3638,5 +3638,31 @@
    "tooling": 0.72
   },
   "kind": "hooks"
+ },
+ {
+  "repo": "smrafiz/claude-supercharger",
+  "stars": 18,
+  "description": "Safety hooks for Claude Code that block destructive commands and secret leaks before they run. Also cuts permission prompts, shortens long command output and tracks what each session costs.",
+  "scores": {
+   "hooks": 0.97,
+   "subagents": 0.03,
+   "statusline": 0.11,
+   "collection": 0.85,
+   "tooling": 0.83
+  },
+  "kind": "hooks"
+ },
+ {
+  "repo": "djimenezm2/blink-statusline",
+  "stars": 5,
+  "description": "A status line for Claude Code with moving bars for the context, the plan limits and the machine",
+  "scores": {
+   "hooks": 0.24,
+   "subagents": 0.03,
+   "statusline": 0.95,
+   "collection": 0.22,
+   "tooling": 0.82
+  },
+  "kind": "statusline"
  }
 ]

@@ -2773,7 +2773,9 @@
     "imagine-art/skills",
     "whiteboxlab/whitebox-live2d",
     "FernandoGomes83/claude-imagegen",
-    "Tears357/neko-workbench"
+    "Tears357/neko-workbench",
+    "SnowSky1/universal-imagegen-agent",
+    "ZhuYichuan/ComfyCanvas"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -3025,7 +3027,8 @@
     "okimesem1983/blender-ai-mcp-addon",
     "Frequencyzenrecover/Rust-3D-CAD-MCP-Server",
     "kaomei/explainer-video",
-    "liebridunin1973/meshmuse"
+    "liebridunin1973/meshmuse",
+    "ArcticCassowary/Rust-3D-CAD-MCP-Server"
    ]
   },
   "related": [
@@ -4672,7 +4675,8 @@
     "ilang-ai/autocode",
     "sunix/diderot",
     "soyenriquerocha/skill-vault",
-    "skillmds/SkillMD"
+    "skillmds/SkillMD",
+    "DevanshSharmaT-T/AI-Skill-Manager"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -5661,7 +5665,9 @@
     "Miki000000/deslopfy",
     "tisankanj/slop-check",
     "Natiq-studio/natiq-darija",
-    "devmobasa/dotnet-anti-slop"
+    "devmobasa/dotnet-anti-slop",
+    "roedyrustam/osmium",
+    "dipqi/warganetizer"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6242,7 +6248,9 @@
     "frankchiu-dev/proof-first-seo",
     "jackzhang1314/b2b-seo-onpage",
     "Datafor-dev/datafor-mcp",
-    "email-marketing-skills-hub/seo-geo-aeo-optimizer-skills"
+    "email-marketing-skills-hub/seo-geo-aeo-optimizer-skills",
+    "eticastudio/technical-seo-audit-and-site-monitoring-mcp",
+    "nitsan-technologies/ns_t3ai"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -8062,7 +8070,8 @@
     "Rimagination/easyslides",
     "andyluu98/slidemotion",
     "LY2260879/routegraph-skill",
-    "FluidForm-ai/fluiddocs-deck-builder"
+    "FluidForm-ai/fluiddocs-deck-builder",
+    "a1271981054/human-craft-ppt"
    ],
    "featured": [
     "openai/skills",
@@ -10600,7 +10609,17 @@
     "setyamickala/film-sejarah",
     "atharvamhaske/viral-hook-launch",
     "nocodehack/film-director",
-    "savepong/code-motion-skill"
+    "savepong/code-motion-skill",
+    "binkljinokef/hyperframes",
+    "runesleo/agent-video-kit",
+    "oil-oil/oil-video",
+    "ryansimmpson/reels-edit",
+    "usemosio/mosio",
+    "mayurrathi/video-reels-shorts-skills",
+    "haiderfarooq3/toon-pov",
+    "BAKUGOS1/video-studio",
+    "ZuanCrisp/claude-animation-skills",
+    "lauroguedes/stick-figure-film-skill"
    ],
    "sub_skills": [
     {
@@ -10666,7 +10685,8 @@
     "Fangx-AI/cut-director",
     "dy-hashiqi/VibeDS-skill",
     "29Sandesh/antigravity-animated-shorts",
-    "67lisalinale-netizen/Video-Skills"
+    "67lisalinale-netizen/Video-Skills",
+    "runesleo/claude-video-kit"
    ],
    "tag_matches": [],
    "required_keywords": [
@@ -11433,7 +11453,9 @@
     "linnykoleh/claude-code-statusline",
     "stepanowon/zcar-statusline",
     "kmkarakaya/qwen-subagent-for-claude",
-    "itailiors/donewell"
+    "itailiors/donewell",
+    "smrafiz/claude-supercharger",
+    "djimenezm2/blink-statusline"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",
@@ -11749,7 +11771,8 @@
     "tearhacker/UE4Dump_imGui_AnalyseToolsForMCP",
     "1193776794/frida-mcp",
     "Ablation-Tool/ablation",
-    "Mo271-del/BloxAgent-Studio-Bridge"
+    "Mo271-del/BloxAgent-Studio-Bridge",
+    "WhiteNightShadow/wx-mp-mcp"
    ],
    "reviewed_only": true,
    "sort": "stars",

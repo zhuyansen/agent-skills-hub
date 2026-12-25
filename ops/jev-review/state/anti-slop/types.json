@@ -4996,5 +4996,33 @@
    "rules": 0.08
   },
   "kind": "code"
+ },
+ {
+  "repo": "roedyrustam/osmium",
+  "stars": 136,
+  "description": "Deterministic AI engineering guardrails, 30 executable verifiers, structural AST checks, and lazy-loaded MCP server for Antigravity, Cursor, Claude Code, Windsurf & Codex.",
+  "scores": {
+   "writing": 0.12,
+   "detector": 0.87,
+   "chinese": 0.06,
+   "code": 0.59,
+   "design": 0.56,
+   "rules": 0.59
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "dipqi/warganetizer",
+  "stars": 25,
+  "description": "Skill AI untuk menulis ulang teks jadi bahasa warganet Indonesia di Threads, X, Facebook Groups, dan komentar TikTok. Turunan humanizer-indonesia. Untuk Claude, juga ChatGPT, Gemini, dan AI lain.",
+  "scores": {
+   "writing": 0.68,
+   "detector": 0.04,
+   "chinese": 0.01,
+   "code": 0.12,
+   "design": 0.03,
+   "rules": 0.4
+  },
+  "kind": "writing"
  }
 ]

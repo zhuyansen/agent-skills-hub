@@ -5774,5 +5774,37 @@
    "marketing": 0.4
   },
   "kind": "suite"
+ },
+ {
+  "repo": "eticastudio/technical-seo-audit-and-site-monitoring-mcp",
+  "stars": 49,
+  "description": "Technical SEO audit and site monitoring MCP server for AI agents (Claude, ChatGPT). Broken links, redirect chains, ranked fixes, PDF and CSV reports. Open-source Screaming Frog alternative: self-host it, or use Sitewalk in ChatGPT.",
+  "scores": {
+   "suite": 0.09,
+   "audit": 0.95,
+   "research": 0.02,
+   "data_mcp": 0.92,
+   "geo": 0.13,
+   "content": 0.04,
+   "links": 0.02,
+   "marketing": 0.03
+  },
+  "kind": "audit"
+ },
+ {
+  "repo": "nitsan-technologies/ns_t3ai",
+  "stars": 5,
+  "description": "T3AI: All-in-One TYPO3 AI Extension",
+  "scores": {
+   "suite": 0.3,
+   "audit": 0.18,
+   "research": 0.05,
+   "data_mcp": 0.03,
+   "geo": 0.15,
+   "content": 0.4,
+   "links": 0.02,
+   "marketing": 0.08
+  },
+  "kind": "content"
  }
 ]

@@ -4422,5 +4422,33 @@
    "mcp": 0.51
   },
   "kind": "open_models"
+ },
+ {
+  "repo": "SnowSky1/universal-imagegen-agent",
+  "stars": 233,
+  "description": "把图像生成、编辑和批处理接入智能体。先预览命令和输出路径，再调用兼容 OpenAI Images API 的服务。Node.js CLI · Python · Agent Skill",
+  "scores": {
+   "gpt_image": 0.62,
+   "nano_banana": 0.02,
+   "open_models": 0.05,
+   "editing": 0.11,
+   "design": 0.03,
+   "mcp": 0.54
+  },
+  "kind": "gpt_image"
+ },
+ {
+  "repo": "ZhuYichuan/ComfyCanvas",
+  "stars": 79,
+  "description": "专为 ComfyUI 打造的开源无限画布 AI 创作工作台：纯前端直连自建与云端算力（首选推荐 LightCC 镜像开箱即用），工作流槽位驱动 UI，涵盖生图/全能参考视频/首尾帧，集成 Canvas Agent 与插件生态。Pure frontend infinite canvas for ComfyUI.",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.93,
+   "editing": 0.13,
+   "design": 0.03,
+   "mcp": 0.15
+  },
+  "kind": "open_models"
  }
 ]

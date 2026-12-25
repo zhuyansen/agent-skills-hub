@@ -13912,5 +13912,185 @@
    "general": 0.21
   },
   "kind": "promo"
+ },
+ {
+  "repo": "binkljinokef/hyperframes",
+  "stars": 371,
+  "description": "hyperframes is an open-source AI video editor: edit footage, create and remake any video with Claude Code on a frame-accurate timeline.",
+  "scores": {
+   "promo": 0.49,
+   "explainer": 0.23,
+   "music": 0.11,
+   "motion": 0.1,
+   "shorts": 0.23,
+   "editing": 0.78,
+   "demo": 0.22,
+   "story": 0.07,
+   "avatar": 0.12,
+   "general": 0.24
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "runesleo/agent-video-kit",
+  "stars": 131,
+  "description": "Agent Skill + Remotion pipeline: brief/script → review receipt → narrated 9:16 explainer. RC: video-explainer skill.",
+  "scores": {
+   "promo": 0.43,
+   "explainer": 0.89,
+   "music": 0.03,
+   "motion": 0.18,
+   "shorts": 0.86,
+   "editing": 0.34,
+   "demo": 0.64,
+   "story": 0.08,
+   "avatar": 0.08,
+   "general": 0.14
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "oil-oil/oil-video",
+  "stars": 20,
+  "description": "AI motion graphics & video skill for Claude Code, Codex & Cursor — Infinite Whiteboard, macOS & iOS styles (MIT), plus Pro styles & voiceover visuals. 给 AI Agent 用的多风格动效视频 Skill。",
+  "scores": {
+   "promo": 0.67,
+   "explainer": 0.72,
+   "music": 0.09,
+   "motion": 0.59,
+   "shorts": 0.51,
+   "editing": 0.25,
+   "demo": 0.71,
+   "story": 0.2,
+   "avatar": 0.07,
+   "general": 0.53
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "ryansimmpson/reels-edit",
+  "stars": 19,
+  "description": "31 video editing styles for Claude Code: talking head, podcast clips, faceless explainers and YouTube edits",
+  "scores": {
+   "promo": 0.21,
+   "explainer": 0.49,
+   "music": 0.08,
+   "motion": 0.27,
+   "shorts": 0.91,
+   "editing": 0.79,
+   "demo": 0.23,
+   "story": 0.12,
+   "avatar": 0.1,
+   "general": 0.79
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "mayurrathi/video-reels-shorts-skills",
+  "stars": 14,
+  "description": "Turn raw clips into viral Instagram Reels, YouTube Shorts & TikToks with 14 consolidated AI agent skills (Claude Code, Antigravity, Cursor, Codex).",
+  "scores": {
+   "promo": 0.33,
+   "explainer": 0.35,
+   "music": 0.13,
+   "motion": 0.39,
+   "shorts": 0.91,
+   "editing": 0.91,
+   "demo": 0.2,
+   "story": 0.14,
+   "avatar": 0.11,
+   "general": 0.51
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "haiderfarooq3/toon-pov",
+  "stars": 6,
+  "description": "Claude Code skill that makes 2D cartoon POV story videos in code. Free and local: Canvas 2D, Kokoro voice, whisper.cpp, ffmpeg. 9:16 and 16:9.",
+  "scores": {
+   "promo": 0.11,
+   "explainer": 0.34,
+   "music": 0.03,
+   "motion": 0.07,
+   "shorts": 0.91,
+   "editing": 0.03,
+   "demo": 0.24,
+   "story": 0.93,
+   "avatar": 0.11,
+   "general": 0.05
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "BAKUGOS1/video-studio",
+  "stars": 5,
+  "description": "Portable AI video production skill for Claude Code and Codex: HyperFrames, Remotion, Shotcraft direction and fal.ai workflows.",
+  "scores": {
+   "promo": 0.87,
+   "explainer": 0.28,
+   "music": 0.09,
+   "motion": 0.25,
+   "shorts": 0.43,
+   "editing": 0.27,
+   "demo": 0.53,
+   "story": 0.23,
+   "avatar": 0.08,
+   "general": 0.74
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "ZuanCrisp/claude-animation-skills",
+  "stars": 5,
+  "description": "Six Claude Code skills that make animations for reels, no footage needed: 3D cartoon explainer, stick figure, minimal line art, 3D map route, exploded view, line graph.",
+  "scores": {
+   "promo": 0.39,
+   "explainer": 0.75,
+   "music": 0.11,
+   "motion": 0.69,
+   "shorts": 0.89,
+   "editing": 0.02,
+   "demo": 0.54,
+   "story": 0.32,
+   "avatar": 0.06,
+   "general": 0.49
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "lauroguedes/stick-figure-film-skill",
+  "stars": 5,
+  "description": "A Claude skill for making animated short films where every frame is drawn in code: stick figures, ink hatching, a cinematic camera and synced sound, rendered to MP4.",
+  "scores": {
+   "promo": 0.15,
+   "explainer": 0.15,
+   "music": 0.11,
+   "motion": 0.09,
+   "shorts": 0.12,
+   "editing": 0.03,
+   "demo": 0.16,
+   "story": 0.84,
+   "avatar": 0.03,
+   "general": 0.05
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "usemosio/mosio",
+  "stars": 16,
+  "description": "Motion for Agents: write video scenes as HTML, render deterministic MP4s",
+  "scores": {
+   "promo": 0.67,
+   "explainer": 0.46,
+   "music": 0.1,
+   "motion": 0.23,
+   "shorts": 0.46,
+   "editing": 0.37,
+   "demo": 0.59,
+   "story": 0.38,
+   "avatar": 0.1,
+   "general": 0.75
+  },
+  "kind": "general"
  }
 ]

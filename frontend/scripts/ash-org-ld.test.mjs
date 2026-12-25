@@ -23,7 +23,7 @@ test("the list is the home page's, entry for entry, without the retired links", 
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const lists = orgSameAs(home);
   assert.equal(lists.length, 1, "the home page lists the Organization's sameAs once");
-  // The frozen home page keeps a retired link until 2027-01-02; nothing else may differ.
+  // The home page dropped its retired link on 2026-12-24; one that comes back is rule 14's to report. Nothing else may differ.
   assert.deepEqual(lists[0].filter((u) => !RETIRED_SAME_AS.includes(u)), [...ASH_ORG_SAME_AS]);
 });
 

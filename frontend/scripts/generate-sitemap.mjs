@@ -13,6 +13,7 @@ import { MODIFIED_PATH, declaredDateIn } from "./scenario-modified.mjs";
 import { SKILL_MANIFEST } from "./skill-index.mjs";
 import { MIN_CATEGORY_INDEX } from "./shared-utils.mjs";
 import { withoutCloneCampaigns } from "./clone-campaigns.mjs";
+import { WITHDRAWN_FILE, withdrawnBlocks, withWithdrawnTail } from "./withdrawn-sitemap.mjs";
 
 const SUPABASE_URL = "https://vknzzecmzsfmohglpfgm.supabase.co";
 const SUPABASE_ANON_KEY =
@@ -271,6 +272,19 @@ function subSkillEntries() {
   </url>`);
 }
 
+/**
+ * Adds the withdrawn list to the end of sitemap-top.xml (see withdrawn-sitemap.mjs). `live` is
+ * every URL this build's sitemaps list as a page to index; those are left out of the tail.
+ */
+function appendWithdrawn(live) {
+  const list = `dist/${WITHDRAWN_FILE}`;
+  if (!existsSync(list)) return;
+  const blocks = withdrawnBlocks(readFileSync(list, "utf8"), live);
+  const top = "dist/sitemap-top.xml";
+  writeFileSync(top, withWithdrawnTail(readFileSync(top, "utf8"), blocks));
+  console.log(`sitemap-top.xml: plus ${blocks.length} withdrawn URLs after the marker (temporary, from ${WITHDRAWN_FILE})`);
+}
+
 async function main() {
   console.log("Fetching skills from Supabase...");
   const allSkills = await fetchAllSkills();
@@ -372,6 +386,9 @@ async function main() {
   // through the index since March and not when submitted on their own (10-16, 10-17: pending,
   // while sitemap-top was read within a second both times). The three files stay so their
   // submissions do not turn into 404s; listing a URL in two sitemaps is allowed.
+  // Checked again 2026-12-25: Search Console still shows the three as pending, and under the
+  // index it lists only static, blog, book and daily. The edge log (since 11-27) has one day
+  // with a verified Googlebot fetch for each of the three, against 22 days for sitemap-top.
   const hubEntries = [...catEntries];
   console.log(`sitemap-categories.xml: ${catsWithSkills.length} URLs (derived from data)`);
 
@@ -631,6 +648,7 @@ async function main() {
     for (const [, loc] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) submitted.add(loc);
   }
   console.log(`Total distinct sitemap URLs: ${submitted.size}`);
+  appendWithdrawn(submitted);
 }
 
 main().catch((err) => {

@@ -4632,5 +4632,33 @@
    "general": 0.54
   },
   "kind": "html"
+ },
+ {
+  "repo": "nexu-io/codex-slides",
+  "stars": 1022,
+  "description": "🎨 Open-source AI slide studio inside Codex: image-native decks, every slide a full visual canvas. ⚡ 10+ high-quality slides in ~4–5 minutes — Fast mode renders every page in parallel. 🔍 Watch the whole chain live: research → outline → style → render → edit → present → export PDF/PPTX. 🖥️ Browser-first · zero API keys · durable projects.",
+  "scores": {
+   "image": 0.44,
+   "pptx": 0.81,
+   "html": 0.17,
+   "business": 0.78,
+   "convert": 0.8,
+   "general": 0.49
+  },
+  "kind": "pptx"
+ },
+ {
+  "repo": "a1271981054/human-craft-ppt",
+  "stars": 5,
+  "description": "Principal Human Presentation Designer & Art Director Agent Skill (v3.1) — editable .pptx, anti-left-right monoculture (N1-N8), 10 visual styles + 26 drawn languages, adapted for Codex, WorkBuddy, ZCode, Qoder, DSH, Cursor & Claude Code.",
+  "scores": {
+   "image": 0.06,
+   "pptx": 0.84,
+   "html": 0.24,
+   "business": 0.87,
+   "convert": 0.32,
+   "general": 0.38
+  },
+  "kind": "business"
  }
 ]

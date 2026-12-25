@@ -14,8 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
 import { join } from "path";
 import {
-  SUPABASE_URL, SUPABASE_ANON_KEY, SITE, CATEGORY_LABELS, esc, starsK, formatDate, analyticsTags,
-  replaceShellContent,
+  SITE, CATEGORY_LABELS, esc, starsK, formatDate, analyticsTags, replaceShellContent,
 } from "./shared-utils.mjs";
 import { cleanDescription, fitClause } from "../src/lib/skillMeta.mjs";
 import {
@@ -23,6 +22,7 @@ import {
 } from "../src/lib/authorMeta.mjs";
 import { skillPageRule } from "./skill-page-rule.mjs";
 import { creatorWithdrawn } from "./creator-index.mjs";
+import { fetchAuthorSkills, fetchCreatorProfiles } from "./creator-fetch.mjs";
 
 const DIST = "dist";
 // Tightened to stop thin author pages from diluting crawl budget. GSC showed
@@ -54,51 +54,6 @@ const CATEGORY_NOUNS = {
   education: ["education resource", "education resources"],
   uncategorized: ["AI tool", "AI tools"],
 };
-
-/** Fetch verified masters + org builders (the same RPCs the SPA uses) so
- *  creator pages can be enriched LobeHub-style: real display name, bio, X
- *  handle, verified status → Person/Organization JSON-LD + sameAs links.
- *  Both are optional — a failed RPC degrades to plain author pages. */
-async function fetchCreatorProfiles() {
-  const rpc = async (fn) => {
-    try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
-        method: "POST",
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: "{}",
-      });
-      return res.ok ? await res.json() : null;
-    } catch {
-      return null;
-    }
-  };
-
-  const masterMap = new Map(); // lowercase github (or alias) → master row
-  const mastersData = await rpc("get_masters");
-  const allMasters = [
-    ...(mastersData?.masters ?? []),
-    ...(mastersData?.emerging ?? []),
-  ];
-  for (const m of allMasters) {
-    if (m.github) masterMap.set(String(m.github).toLowerCase(), m);
-    for (const alias of m.github_aliases ?? []) {
-      masterMap.set(String(alias).toLowerCase(), m);
-    }
-  }
-
-  const orgSet = new Set(); // lowercase github org names
-  const orgsData = await rpc("get_org_builders");
-  for (const o of Array.isArray(orgsData) ? orgsData : []) {
-    if (o.github) orgSet.add(String(o.github).toLowerCase());
-  }
-
-  console.log(`  Creator profiles: ${masterMap.size} master keys, ${orgSet.size} orgs`);
-  return { masterMap, orgSet };
-}
 
 // A Skill under the 50-star floor has no /skill/ page (skill-page-rule.mjs). Until 2026-11-20
 // every listed Skill linked to one: 308 dead links on 170 of the 500 author pages.
@@ -145,43 +100,6 @@ function buildCreatorJsonLd(group, master, isOrg) {
     })),
   };
   return `\n  <script type="application/ld+json">\n${JSON.stringify(entity, null, 2)}\n  </script>\n  <script type="application/ld+json">\n${JSON.stringify(list, null, 2)}\n  </script>`;
-}
-
-/** Fetch skills with author data (minimum fields, all rows). */
-async function fetchAuthorSkills() {
-  const skills = [];
-  let lastId = 0;
-  // Keyset by id, NOT deep OFFSET on stars.desc. Deep OFFSET (offset=100000)
-  // forces Postgres to sort + skip 100K rows every page → exceeds the ~8s
-  // statement_timeout the moment Supabase is slow → 57014 → failed deploy.
-  // Author grouping re-sorts anyway, so fetch order doesn't matter.
-  const limit = 300;
-  // Superset of every field SkillCard renders — the creator-data snapshot
-  // feeds real <SkillCard>s, and a missing numeric field (e.g. forks)
-  // crashes on .toLocaleString(). Keep in sync with SkillCard's accesses.
-  const fields = [
-    "id", "repo_full_name", "repo_name", "author_name", "author_avatar_url",
-    "stars", "forks", "description", "category", "score",
-    "quality_score", "security_grade", "repo_url", "language", "topics",
-    "platforms", "size_category", "repo_size_kb", "last_commit_at",
-    "first_seen", "star_momentum",
-  ].join(",");
-
-  while (true) {
-    const url = `${SUPABASE_URL}/rest/v1/skills?select=${fields}&order=id.asc&id=gt.${lastId}&limit=${limit}`;
-    const res = await fetch(url, {
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-      },
-    });
-    const data = await res.json();
-    if (!Array.isArray(data) || !data.length) break;
-    skills.push(...data);
-    lastId = data[data.length - 1].id;
-    if (data.length < limit) break;
-  }
-  return skills;
 }
 
 /** Group skills by author_name, sorted by total stars.
@@ -484,6 +402,7 @@ async function main() {
   console.log(`  Loaded ${skills.length} skills`);
 
   const profiles = await fetchCreatorProfiles();
+  console.log(`  Creator profiles: ${profiles.masterMap.size} master keys, ${profiles.orgSet.size} orgs`);
   const forceInclude = new Set([...profiles.masterMap.keys(), ...profiles.orgSet]);
   const groups = groupByAuthor(skills, forceInclude);
   console.log(`  Qualified authors: ${groups.length} (≥${MIN_SKILLS} skills & ≥${MIN_TOTAL_STARS}★, or ≥${SOLO_STAR_FLOOR}★ solo, or curated master/org; cap ${AUTHOR_LIMIT})`);

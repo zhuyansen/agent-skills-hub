@@ -2,7 +2,7 @@
  * Curated Role Workflow Stack pages (/for/ and /for/<role>/).
  *
  * Unlike /best/<scenario>/ (which compares competing tools for one single task),
- * each /for/<role>/ page combines 5 complementary, verified-SAFE skills across
+ * each /for/<role>/ page combines 5 complementary, SAFE-graded skills across
  * a role's end-to-end workflow — linking out to each skill page and to the
  * corresponding /best/<scenario>/ deep comparison guide.
  *
@@ -50,7 +50,7 @@ const spanBi = (en, zh) => `<span ${biAttrs(en, zh)}>${esc(en)}</span>`;
 
 export function combinedInstallSnippet(role) {
   const lines = [
-    `# ${role.shortEn} Starter Stack (${role.steps.length} verified SAFE skills)`,
+    `# ${role.shortEn} Starter Stack (${role.steps.length} SAFE-graded skills)`,
     ...role.steps.flatMap((s, i) => [
       "",
       `# ${i + 1}. ${s.stageEn.replace(/^\d+\.\s*/, "")}`,
@@ -235,7 +235,7 @@ export function rolePageHtml(role, liveStats = new Map()) {
         <h3 style="margin:0"><a href="/skill/${esc(s.repo)}/" class="rs-repo-link">${esc(s.repo)}</a></h3>
         <p class="rs-why" ${biAttrs(s.whyEn, s.whyZh)}>${esc(s.whyEn)}</p>
         <div class="rs-actions">
-          <a href="/skill/${esc(s.repo)}/" class="rs-btn rs-btn--primary" ${biAttrs("1-Click Install & Audit →", "一键安装与安全审计 →")}>1-Click Install &amp; Audit →</a>
+          <a href="/skill/${esc(s.repo)}/" class="rs-btn rs-btn--primary" ${biAttrs("1-Click Install & Safety Grade →", "一键安装与安全评级 →")}>1-Click Install &amp; Safety Grade →</a>
           <a href="/best/${esc(s.guideSlug)}/" class="rs-btn" ${biAttrs(`${s.guideLabelEn} →`, `${s.guideLabelZh} →`)}>${esc(s.guideLabelEn)} →</a>
         </div>
       </article>`;
@@ -296,7 +296,7 @@ ${analyticsTags()}
     <section class="rs-hero">
       <div class="rs-hero-top">
         ${roleIcon(role.slug, role.tone)}
-        <div class="rs-pill rs-pill--tone" style="--rs-tone:${role.tone}" ${biAttrs(`Verified SAFE Workflow Stack · Updated ${ROLE_STACKS_MODIFIED}`, `SAFE 安全认证工作流套装 · 更新于 ${ROLE_STACKS_MODIFIED}`)}>Verified SAFE Workflow Stack · Updated ${ROLE_STACKS_MODIFIED}</div>
+        <div class="rs-pill rs-pill--tone" style="--rs-tone:${role.tone}" ${biAttrs(`SAFE-Graded Workflow Stack · Updated ${ROLE_STACKS_MODIFIED}`, `SAFE 评级工作流套装 · 更新于 ${ROLE_STACKS_MODIFIED}`)}>SAFE-Graded Workflow Stack · Updated ${ROLE_STACKS_MODIFIED}</div>
       </div>
       <h1 ${biAttrs(role.titleEn, role.titleZh)}>${esc(role.titleEn)}</h1>
       <p ${biAttrs(role.blufEn, role.blufZh)}>${esc(role.blufEn)}</p>
@@ -357,7 +357,7 @@ export function roleHubHtml(liveStats = new Map()) {
   const year = new Date().getUTCFullYear();
   const titleEn = "Claude Code & Codex Skill Stacks by Role (2026)";
   const titleZh = "2026 按用户角色精选的 Claude Code & Codex 技能套装";
-  const descEn = "Verified-SAFE 5-skill starter packs for Content Creators, Indie Hackers, Frontend Designers, and Researchers — ready to install in Claude Code and Codex.";
+  const descEn = "SAFE-graded 5-skill starter packs for Content Creators, Indie Hackers, Frontend Designers, and Researchers — ready to install in Claude Code and Codex.";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -447,7 +447,7 @@ ${analyticsTags()}
     <section class="rs-hero">
       <div class="rs-pill" ${biAttrs("Role Starter Packs · Zero Overlap", "角色一键套装 · 职责不重叠")}>Role Starter Packs · Zero Overlap</div>
       <h1 ${biAttrs(titleEn, titleZh)}>${esc(titleEn)}</h1>
-      <p ${biAttrs("Each stack pairs 5 complementary, SAFE-audited skills across an end-to-end workflow — with a single copyable install block and links into our full /best/ benchmarks.", "每个套装把 5 个互补且通过 SAFE 安全审计的技能串成端到端工作流，附带一键安装命令，并直通对应 /best/ 深度评测榜。")}>Each stack pairs 5 complementary, SAFE-audited skills across an end-to-end workflow — with a single copyable install block and links into our full /best/ benchmarks.</p>
+      <p ${biAttrs("Each stack pairs 5 complementary, SAFE-graded skills across an end-to-end workflow — with a single copyable install block and links into our full /best/ benchmarks.", "每个套装把 5 个互补且评级为 SAFE 的技能串成端到端工作流，附带一键安装命令，并直通对应 /best/ 深度评测榜。")}>Each stack pairs 5 complementary, SAFE-graded skills across an end-to-end workflow — with a single copyable install block and links into our full /best/ benchmarks.</p>
     </section>
 
     <div class="rs-grid">

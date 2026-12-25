@@ -165,3 +165,24 @@ test("no element is nested inside a bilingual node, where the language swap woul
     assert.deepEqual(nested.map((m) => m[0].slice(0, 80)), []);
   }
 });
+
+// The grade is 44 public rules read against the README and the repository's metadata; no code is
+// run or read. /how-we-grade/ says so ("a grade is not an audit"), and these pages must not say more.
+const OVERSTATED_GRADE = /security[- ]audited|safe[- ]audited|verified[- ]safe|verified stack|install (?:&amp;|&) audit|安全审计|安全认证/gi;
+
+test("role stack pages call the grade a grade, never an audit, a verification or a certificate", () => {
+  const pages = [["/for/", roleHubHtml()], ...ROLE_STACKS.map((r) => [`/for/${r.slug}/`, rolePageHtml(r)])];
+  for (const [path, html] of pages) {
+    assert.deepEqual([...new Set(html.match(OVERSTATED_GRADE) ?? [])], [], `${path} overstates the grade`);
+  }
+});
+
+test("the content creator stack's safety answer says what the scan read, and that it is not an audit", () => {
+  const creator = ROLE_STACKS.find((r) => r.slug === "content-creator");
+  const safety = creator.faqs.find((f) => /SAFE/.test(f.aEn));
+  assert.ok(safety, "the stack keeps an answer about the SAFE grade");
+  assert.match(safety.aEn, /README/);
+  assert.match(safety.aEn, /not an audit/);
+  assert.match(safety.aZh, /README/);
+  assert.match(safety.aZh, /不是审计/);
+});
