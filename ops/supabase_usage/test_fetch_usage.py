@@ -253,3 +253,15 @@ def test_a_rows_size_is_all_the_bytes_over_all_the_rows():
 
 def test_no_page_read_no_row_size():
     assert fetch_usage.bytes_per_row([None, None]) is None and fetch_usage.bytes_per_row([]) is None
+
+
+# ── the token's expiry ──
+
+def test_the_tokens_expiry_from_the_environment_goes_into_the_file():
+    usage = fetch_usage.with_expiry({"errors": []}, {"SUPABASE_USAGE_TOKEN_EXPIRES": " 2027-12-16T04:59:59Z\n"})
+    assert usage == {"errors": [], "token_expires": "2027-12-16T04:59:59Z"}
+
+
+def test_without_an_expiry_in_the_environment_the_file_says_none():
+    assert fetch_usage.with_expiry({"errors": []}, {})["token_expires"] is None
+    assert fetch_usage.with_expiry({"errors": []}, {"SUPABASE_USAGE_TOKEN_EXPIRES": "  "})["token_expires"] is None

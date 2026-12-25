@@ -33,6 +33,7 @@ POOLER_BASE_GB = 0.46            # per day, every job but the sync
 POOLER_PER_SYNC_GB = 1.11
 TYPICAL_SYNC_MIN = 125
 AVERAGE_OVER_DAYS = 7
+MIN_HOURS_FOR_RATE = 12          # fewer hours than this in a new cycle say nothing about a day: no rate, no projection
 
 
 def _ninth(year: int, month: int) -> datetime:
@@ -142,7 +143,7 @@ def totals(days: list[dict], now: datetime) -> dict:
     used = sum(day["rest_gb"] + day["pooler_gb"] for day in days)
     start = cycle_start(now)
     whole = [day for day in _measured(days) if is_whole(day, start)][-AVERAGE_OVER_DAYS:]
-    basis = whole or [day for day in _measured(days) if day["hours"] >= 1]
+    basis = whole or [day for day in _measured(days) if day["hours"] >= MIN_HOURS_FOR_RATE]
     rate = _daily_rate(basis, "rest_gb") + _daily_rate(basis, "pooler_gb") if basis else None
     days_left = (cycle_end(now) - now).total_seconds() / 86400
     return {"used_gb": used, "daily_avg_gb": rate,

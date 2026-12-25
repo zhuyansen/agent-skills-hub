@@ -124,9 +124,14 @@ jobs:
       # this is the alert. The token reads this project's logs and metrics and nothing else. The log keeps
       # seven days, so earlier days of the billing cycle come from an earlier run's artifact (the newest
       # that has them). The output holds totals only; it is uploaded with the other JSON below.
+      # Supabase lets such a token live a year at most. Its expiry is the repository variable
+      # SUPABASE_USAGE_TOKEN_EXPIRES, and the digest reminds 30 days ahead. Renewing: a new token on the
+      # dashboard's Access Tokens page, then `gh secret set SUPABASE_USAGE_TOKEN` and
+      # `gh variable set SUPABASE_USAGE_TOKEN_EXPIRES`.
       - name: Supabase usage
         env:
           SUPABASE_USAGE_TOKEN: ${{ secrets.SUPABASE_USAGE_TOKEN }}
+          SUPABASE_USAGE_TOKEN_EXPIRES: ${{ vars.SUPABASE_USAGE_TOKEN_EXPIRES }}
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
           GH_TOKEN: ${{ github.token }}

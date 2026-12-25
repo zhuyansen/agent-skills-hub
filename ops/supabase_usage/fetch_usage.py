@@ -17,6 +17,10 @@ Env:
                           the public URL and key: one catalog page and one README page are fetched
                           the way our own build asks for them, to measure a row on the wire
   GH_TOKEN                this repository's sync runs
+  SUPABASE_USAGE_TOKEN_EXPIRES
+                          when that token expires, an ISO time (repository variable; a token lasts a year at
+                          most). The digest reminds 30 days ahead. Renewing: new token, then both `gh secret set`
+                          and `gh variable set`.
 """
 from __future__ import annotations
 
@@ -244,6 +248,11 @@ def without_token(now: datetime) -> dict:
     return {"fetched_at": stamp(now), "cycle": cycle(now), "egress": None, "disk": None, "errors": [NO_TOKEN]}
 
 
+def with_expiry(usage: dict, env: dict) -> dict:
+    """The usage plus when the access token expires, for the digest's reminder; None when nobody set it."""
+    return {**usage, "token_expires": (env.get("SUPABASE_USAGE_TOKEN_EXPIRES") or "").strip() or None}
+
+
 def load_previous(paths: list[str]) -> dict:
     """The newest earlier usage.json that carries days; a run that could not read the log wrote none."""
     for path in paths:
@@ -263,6 +272,7 @@ def main() -> None:
     args = parser.parse_args()
     now, token = datetime.now(model.UTC), os.environ.get("SUPABASE_USAGE_TOKEN", "")
     usage = collect(now, load_previous(args.previous), Source(token, dict(os.environ))) if token else without_token(now)
+    usage = with_expiry(usage, dict(os.environ))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as handle:
         json.dump(usage, handle, ensure_ascii=False, indent=2)
