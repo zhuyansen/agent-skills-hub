@@ -15,6 +15,13 @@ from urllib.parse import urlsplit
 OUTPUT = Path(__file__).resolve().parents[2] / "frontend/scripts/skill-search.json"
 PAGE_SIZE = 25_000
 WINDOW_DAYS = 94
+# A page stays on one click, or on more than this many impressions, in the window. It was 5 in
+# the first round (2026-12-23). Second round, 2026-12-25: backtested on the weeks before the
+# drop, the pages this floor removes on top of the old one went on to earn 9 to 12% of the
+# clicks of the pages this rule decides, 3 to 4% of all /skill/ clicks (ops/geo/experiments.json,
+# 2026-12-25). The pages a live guide tested or recommends, pinned pages and pages first seen
+# in the last 28 days do not depend on this file (frontend/scripts/skill-index.mjs).
+MIN_IMPRESSIONS = 50
 
 
 def qualified_repos(rows):
@@ -29,7 +36,7 @@ def qualified_repos(rows):
             counts[0] += row["clicks"]
             counts[1] += row["impressions"]
     return sorted(repo for repo, (clicks, impressions) in totals.items()
-                  if clicks >= 1 or impressions > 5)
+                  if clicks >= 1 or impressions > MIN_IMPRESSIONS)
 
 
 def fetch_pages(start, end):

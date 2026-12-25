@@ -5,7 +5,8 @@
  * them and sees the change. On 2026-12-25 the 157 /daily/<date>/ pages published until then
  * joined the list, dated that day: they went noindex with that day's deploy and left
  * sitemap-daily.xml (generate-daily-pages.mjs). Later day pages are noindex from the start and
- * are never listed.
+ * are never listed. The same day the second /skill/ round added the 852 pages it took out
+ * (ops/gsc/skill_search.py MIN_IMPRESSIONS), also dated that day.
  *
  * Since 2026-12-25 the build also writes them at the end of sitemap-top.xml, after
  * WITHDRAWN_MARKER. On its own the file was submitted to Search Console on 12-24 and named in
