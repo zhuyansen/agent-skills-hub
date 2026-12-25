@@ -119,6 +119,31 @@ jobs:
           fi
           python ops/geo/academic_index.py --json > ops/geo/out/academic-index.json || rm -f ops/geo/out/academic-index.json
 
+      # Supabase usage: the disk, and egress estimated per day from the gateway log and the sync runs.
+      # Supabase has no API for billed egress and, with the spend cap off (2026-12-25), no budget alert:
+      # this is the alert. The token reads this project's logs and metrics and nothing else. The log keeps
+      # seven days, so earlier days of the billing cycle come from an earlier run's artifact (the newest
+      # that has them). The output holds totals only; it is uploaded with the other JSON below.
+      - name: Supabase usage
+        env:
+          SUPABASE_USAGE_TOKEN: ${{ secrets.SUPABASE_USAGE_TOKEN }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          found=()
+          for id in $(gh run list --repo "$GITHUB_REPOSITORY" --workflow analytics-daily.yml --status success \
+                        --limit 6 --json databaseId -q '.[].databaseId' || true); do
+            dir="$RUNNER_TEMP/previous-usage/$id"
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --name "analytics-out-$id" --dir "$dir" >/dev/null 2>&1 || continue
+            file="$dir/supabase_usage/out/usage.json"
+            if [ -f "$file" ]; then
+              found+=("$file")
+              if grep -q '"day"' "$file"; then break; fi
+            fi
+          done
+          python ops/supabase_usage/fetch_usage.py --previous "${found[@]}" || true
+
       - name: Build digest → Step Summary
         run: |
           python ops/analytics_digest.py > digest.md
