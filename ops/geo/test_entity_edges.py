@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from entity_edges import (ASH_ORG, OPERATOR, PERSON, PERSON_SOURCE, SITE, SITEMAP,  # noqa: E402
-                          audit_entity_edges, blog_pages, check_pages, hold_frozen, pick)
+                          audit_entity_edges, blog_pages, check_pages, hold_frozen, pick, sitemap_paths)
 
 PROFILES = {"https://x.com/GoSailGlobal", "https://github.com/zhuyansen", "https://orcid.org/0009-0000-2894-6285"}
 ADDRESS = {"@type": "PostalAddress", "addressLocality": "Sheridan", "addressRegion": "WY", "addressCountry": "US"}
@@ -213,6 +213,16 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(r["coverage"], {"static": {"in_sitemap": 2, "checked": 2}, "top": {"in_sitemap": 50, "checked": 20}})
         self.assertIn(f"{SITE}/how-we-grade/", fetched)
         self.assertEqual(sum(1 for u in fetched if "/top/" in u), 20)
+
+    def test_the_withdrawn_tail_of_a_sitemap_is_not_a_template_to_check(self):
+        # sitemap-top.xml since 2026-12-25: after the marker come noindex pages and redirects.
+        top = (f"<urlset><url><loc>{SITE}/top/1/</loc></url>\n"
+               f"  <!-- withdrawn-urls: 2 URLs taken out of the index on 2026-12-23 -->\n"
+               f"  <url><loc>{SITE}/audit/a/b/</loc></url><url><loc>{SITE}/skill/cut/one/</loc></url></urlset>")
+        bodies = {SITEMAP: f"<sitemapindex><sitemap><loc>{SITE}/sitemap-top.xml</loc></sitemap></sitemapindex>",
+                  f"{SITE}/sitemap-top.xml": top}
+        groups, errors = sitemap_paths(lambda url, headers=None, timeout=12.0: (200, {}, bodies[url]))
+        self.assertEqual((groups, errors), ({"top": ["/top/1/"]}, {}))
 
     def test_no_sitemap_is_partial_not_verified(self):
         get, fetched = self.fake(sitemap_up=False)

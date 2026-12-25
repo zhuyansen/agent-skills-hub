@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Temporary, 2026-12-24: the 8,107 URLs taken out of the index on 2026-12-23 (B2 noindex, /audit/ redirected to /skill/, /category/ noindex, a few gone),
-     dated that day so Google recrawls them sooner and sees the change. Not in sitemap.xml; robots.txt points here. Remove once most are recrawled (check late Jan 2027). -->
+     dated that day so Google recrawls them sooner and sees the change. Not in sitemap.xml; robots.txt points here.
+     Since 2026-12-25 the build also lists these URLs at the end of sitemap-top.xml (frontend/scripts/withdrawn-sitemap.mjs).
+     Remove once most are recrawled (check late Jan 2027). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://agentskillshub.top/audit/09omerdgn-droid/api-model-playground-cookbook/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://agentskillshub.top/audit/0Chencc/clawgod/</loc><lastmod>2026-12-23</lastmod></url>
