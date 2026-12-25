@@ -112,13 +112,15 @@ function parseArchive(md) {
 // without its image, fetched before 11-03). Without these tags X showed no image here either.
 const OG_IMAGE = `${SITE}/og-image.png`;
 
-const HEAD = (title, desc, canonical, ld) => `<!doctype html>
+// `robots`: a day's page is noindex, follow (see DAY_ROBOTS); the /daily/ index passes nothing.
+const HEAD = (title, desc, canonical, ld, robots = "") => `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}" />
-<link rel="canonical" href="${esc(canonical)}" />
+<link rel="canonical" href="${esc(canonical)}" />${robots ? `
+<meta name="robots" content="${robots}" />` : ""}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(desc)}" />
@@ -164,6 +166,14 @@ const prettyDate = (d) =>
   });
 
 /* ── Per-day page ── */
+// A day's page stays live for the daily X post and the newsletter, which link it, but is out of the
+// index since 2026-12-25. Jason set 2027-01-02 on 12-24 (「/daily/ 每日页 1 月 2 日起 noindex，只留
+// /daily/ 首页」「也砍掉」) and moved it up on 12-25 (「/daily/ 现在就砍，不等 1 月 2 日」). Search
+// Console, 09-05 to 12-04: 117 day pages drew 17 clicks and 2,476 impressions between them; each
+// one is a list of ten repositories with their own descriptions. The 157 pages published before
+// the change are in public/sitemap-withdrawn.xml so Google comes back to them sooner.
+const DAY_ROBOTS = "noindex, follow";
+
 function dayHtml(day, prev, next) {
   const url = `${SITE}/daily/${day.date}/`;
   const title = `New AI Agent Skills — ${day.date} | Agent Skills Hub`;
@@ -206,7 +216,7 @@ function dayHtml(day, prev, next) {
       : `<span style="color:#cbd5e1">${label}</span>`;
 
   return (
-    HEAD(title, desc, url, ld) +
+    HEAD(title, desc, url, ld, DAY_ROBOTS) +
     `
   <nav style="font-size:13px;color:#64748b;margin-bottom:18px">
     <a href="/" style="color:#4f46e5;text-decoration:none">Home</a> ›
@@ -278,10 +288,10 @@ function main() {
     writeFileSync(join(dir, "index.html"), dayHtml(day, days[i + 1], days[i - 1]));
   });
 
-  // A day's report does not change after it is published, so its lastmod is its own
-  // date; the index changes when the newest day is added (2026-10-14: every URL used
-  // to carry the build date, which makes Google ignore lastmod).
-  const pages = [{ url: `${SITE}/daily/`, date: days[0]?.date }, ...days.map((d) => ({ url: `${SITE}/daily/${d.date}/`, date: d.date }))];
+  // Only the index is listed: the day pages are noindex (DAY_ROBOTS). The index changes when
+  // the newest day is added, so that day is its lastmod (2026-10-14: every URL used to carry
+  // the build date, which makes Google ignore lastmod).
+  const pages = [{ url: `${SITE}/daily/`, date: days[0]?.date }];
   const urls = pages
     .map(
       ({ url, date }) =>
@@ -292,7 +302,7 @@ function main() {
     "dist/sitemap-daily.xml",
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
   );
-  console.log(`  ✓ /daily/ index + ${days.length} day pages + sitemap-daily.xml`);
+  console.log(`  ✓ /daily/ index + ${days.length} day pages (noindex) + sitemap-daily.xml (the index only)`);
 }
 
 main();

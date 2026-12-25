@@ -38,5 +38,6 @@ Sitemap: https://agentskillshub.top/sitemap.xml
 # to /skill/, or gone), each dated that day so Google comes back sooner and sees the change. Not a
 # child of sitemap.xml. Google had not fetched this file a day after it was submitted, so since
 # 2026-12-25 the same URLs are also at the end of sitemap-top.xml (frontend/scripts/withdrawn-sitemap.mjs).
+# Since 2026-12-25 the list also holds the 157 /daily/<date>/ pages, noindex from that day.
 # Remove this line and the file once most have been recrawled (late Jan 2027).
 Sitemap: https://agentskillshub.top/sitemap-withdrawn.xml
