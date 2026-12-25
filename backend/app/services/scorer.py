@@ -22,6 +22,37 @@ SCORE_COLUMNS = (
 )
 # Progress line every this many scores written
 SCORE_LOG_EVERY = 2000
+# A new row carries the column default, score 0, until its first scoring lands. A score batch that
+# times out is rolled back and skipped (_write_scores), and a sync scores only the Repos it changed,
+# so nothing picked those rows up again: on 2026-12-25, 2,227 rows were still at 0, left by bad
+# nights in April, July, October, November and December. Each sync now takes up to this many of
+# them along with its own. No row scored on a healthy sync has come out at exactly 0.
+UNSCORED_CATCH_UP = 3000
+
+
+def unscored_repo_names(db: Session, limit: int = UNSCORED_CATCH_UP) -> list[str]:
+    """Repos still at the default score 0, newest first: the ones an earlier sync failed to score."""
+    rows = db.execute(
+        text("SELECT repo_full_name FROM skills WHERE score = 0 ORDER BY id DESC LIMIT :limit"),
+        {"limit": limit},
+    ).fetchall()
+    return [row.repo_full_name for row in rows]
+
+
+def with_unscored(changed: list[str], unscored: list[str]) -> list[str]:
+    """`changed`, then the unscored Repos that are not already in it."""
+    seen = set(changed)
+    return changed + [name for name in unscored if name not in seen]
+
+
+def with_catch_up(db: Session, changed: list[str]) -> list[str]:
+    """`changed` plus the Repos earlier syncs left unscored; just `changed` when that lookup fails."""
+    try:
+        return with_unscored(changed, unscored_repo_names(db))
+    except SQLAlchemyError as exc:
+        logger.warning("Unscored catch-up skipped: %s", exc)
+        db.rollback()
+        return changed
 
 
 class ScoringEngine:
