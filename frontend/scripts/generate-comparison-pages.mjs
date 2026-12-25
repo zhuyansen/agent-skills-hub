@@ -15,7 +15,7 @@ import {
   SUPABASE_URL, SUPABASE_ANON_KEY, SITE, CATEGORY_LABELS,
   esc, starsK, formatDate, stripMarkdown, truncate,
   extractAssetTags,
-  analyticsTags, buildStaticHeader,
+  analyticsTags, buildStaticHeader, fetchPageWithRetry,
 } from "./shared-utils.mjs";
 import { guideSlugsForComparison } from "../src/data/comparisonLinks.mjs";
 
@@ -96,14 +96,14 @@ async function fetchSkill(repoFullName) {
   ].join(",");
 
   const url = `${SUPABASE_URL}/rest/v1/skills?select=${fields}&repo_full_name=eq.${encodeURIComponent(repoFullName)}&limit=1`;
-  const res = await fetch(url, {
-    headers: {
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-    },
+  // No rows means the Repo is not in the catalog, and its pair is skipped. A database error is
+  // not that: until 2026-12-25 it read as "not found" and the page left the site until the next
+  // build. fetchPageWithRetry tries again, then stops the build.
+  const data = await fetchPageWithRetry(url, {
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
   });
-  const data = await res.json();
-  if (!Array.isArray(data) || data.length === 0) return null;
+  if (data.length === 0) return null;
   const skill = data[0];
   if (skill.readme_content) {
     skill.readme_content = skill.readme_content.slice(0, 1500);
