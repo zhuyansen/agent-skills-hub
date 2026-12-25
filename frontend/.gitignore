@@ -26,3 +26,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# What one build read from the database, kept for the generators after it (scripts/build-cache.mjs)
+.build-cache/
