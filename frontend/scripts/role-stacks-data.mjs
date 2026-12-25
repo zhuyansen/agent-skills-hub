@@ -7,6 +7,8 @@
  *
  * Test: node --test scripts/role-stacks.test.mjs
  */
+import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
+
 export const FOR_PATH = "/for/";
 export const ROLE_STACKS_MODIFIED = "2026-12-05";
 
@@ -17,9 +19,9 @@ export const ROLE_STACKS = [
     titleZh: "2026 内容创作者必装 Claude Code & Codex 技能套装",
     shortEn: "Content Creator",
     shortZh: "内容创作者",
-    taglineEn: "De-slop copy, generate editorial visuals, edit Remotion videos & build decks in one verified stack.",
-    taglineZh: "一套经过安全审计的组合：去 AI 味写稿、生成配图、剪辑 Remotion 视频、做 PPT 与全网分发。",
-    descriptionEn: "A 5-stage verified-SAFE Claude Code & Codex skill stack for content creators: Humanizer, Scenario Labs, HyperFrames + Remotion, Guizang PPT, and Last30Days.",
+    taglineEn: "De-slop copy, generate editorial visuals, edit Remotion videos & build decks in one SAFE-graded stack.",
+    taglineZh: "一套评级为 SAFE 的组合：去 AI 味写稿、生成配图、剪辑 Remotion 视频、做 PPT 与全网分发。",
+    descriptionEn: "A 5-stage SAFE-graded Claude Code & Codex skill stack for content creators: Humanizer, Scenario Labs, HyperFrames + Remotion, Guizang PPT, and Last30Days.",
     blufEn: "Instead of installing 20 overlapping creator plugins, start with 5 complementary SAFE-graded skills that cover the entire publishing pipeline — from de-slopping prose to rendering video, slide decks, and trend research.",
     blufZh: "不必装一堆功能重叠的插件：这套 5 步组合全部通过 SAFE 安全扫描，直接覆盖写稿去 AI 味、配图、视频剪辑、PPT 生成到热点选题分发完整链路。",
     tone: "#10b981",
@@ -100,10 +102,10 @@ export const ROLE_STACKS = [
         aZh: "可以。这 5 个仓库均采用开放的 SKILL.md 或 CLI 形态，Claude Code、Codex CLI 和 OpenClaw 均可直接使用。",
       },
       {
-        qEn: "Are all 5 skills security-audited?",
-        qZh: "这 5 个技能都经过安全审计了吗？",
-        aEn: "Yes. Every repository in this stack carries a SAFE grade under our 44-rule SlowMist-based static security scan (zero credential harvesting or curl | sh backdoors detected).",
-        aZh: "是的，套装内 5 个仓库均通过了基于慢雾分类法的 44 条静态安全规则扫描，评级为 SAFE。",
+        qEn: "How were these 5 skills checked for safety?",
+        qZh: "这 5 个技能的安全性是怎么查的？",
+        aEn: `Each repository carries a SAFE grade from our ${RULE_COUNT}-rule README scan. The scan reads the README and the repository's metadata; it does not run or read the code, so the grade is not an audit. The rules and their limits are listed on ${HOW_WE_GRADE_PATH}.`,
+        aZh: `5 个仓库在我们 ${RULE_COUNT} 条规则的 README 扫描里都评为 SAFE。扫描只读 README 和仓库元数据，不运行也不读代码，所以这是评级，不是审计。规则和局限见 ${HOW_WE_GRADE_PATH}。`,
       },
     ],
   },
@@ -115,7 +117,7 @@ export const ROLE_STACKS = [
     shortZh: "创业者 / 独立开发者",
     taglineEn: "Ship your MVP faster, eliminate generic AI UI, automate E2E QA, and capture organic search traffic.",
     taglineZh: "一人全栈闭环：高效开发迭代、消除 AI 模板脸、浏览器 E2E 回归测试、技术 SEO 与上线宣发。",
-    descriptionEn: "A 5-stage verified-SAFE Claude Code & Codex skill stack for solo founders and indie hackers: 100x Engineer, Taste Skill, Playwright MCP, Claude SEO, and Agent-Reach.",
+    descriptionEn: "A 5-stage SAFE-graded Claude Code & Codex skill stack for solo founders and indie hackers: 100x Engineer, Taste Skill, Playwright MCP, Claude SEO, and Agent-Reach.",
     blufEn: "Solo founders lose weeks bouncing between coding, ugly landing pages, broken deploys, and zero distribution. This 5-skill SAFE stack covers engineering execution, art direction, live browser QA, technical SEO, and launch distribution.",
     blufZh: "独立开发者最容易卡在「写完代码但页面很丑、上线后出 Bug、发完没人看」。这 5 个 SAFE 技能把工程执行、前端审美、自动化测试、技术 SEO 和全网获客串成一条闭环。",
     tone: "#f59e0b",
@@ -211,7 +213,7 @@ export const ROLE_STACKS = [
     shortZh: "前端与 UI 设计师",
     taglineEn: "Pair art direction, Figma context, GSAP motion, code de-slopping, and live visual QA in one design stack.",
     taglineZh: "打通审美规范、Figma 上下文读取、GSAP 动效、代码去 AI 味与真实浏览器视觉验收。",
-    descriptionEn: "A 5-stage verified-SAFE Claude Code & Codex skill stack for frontend and UI designers: Taste Skill, Open Design + Figma MCP, GSAP Skills, Unslop, and Playwright MCP.",
+    descriptionEn: "A 5-stage SAFE-graded Claude Code & Codex skill stack for frontend and UI designers: Taste Skill, Open Design + Figma MCP, GSAP Skills, Unslop, and Playwright MCP.",
     blufEn: "AI coding agents default to generic cards, flat gradients, and stiff transitions. This 5-skill SAFE stack gives Claude Code and Codex real taste rules, Figma tokens, GSAP choreography, layout de-slopping, and live screenshot verification.",
     blufZh: "默认状态下的 AI 写前端总爱堆砌紫色渐变和僵硬卡片。这套 5 步 SAFE 组合把艺术指导规范、Figma 设计稿上下文、GSAP 动效、视觉去噪与浏览器截图验收一次配齐。",
     tone: "#f43f5e",
@@ -307,7 +309,7 @@ export const ROLE_STACKS = [
     shortZh: "研究者 / 知识工作者",
     taglineEn: "Ingest PDFs, YouTube talks, and web sources straight into a structured Obsidian second brain.",
     taglineZh: "打通文献与视频摄入、PDF 转 Markdown、Obsidian 双向链接知识库与全网深度检索。",
-    descriptionEn: "A 5-stage verified-SAFE Claude Code & Codex skill stack for researchers: Summarize, Anthropic Skills (PDF/DOCX), Obsidian Skills, Claude-Obsidian, and Agent-Reach.",
+    descriptionEn: "A 5-stage SAFE-graded Claude Code & Codex skill stack for researchers: Summarize, Anthropic Skills (PDF/DOCX), Obsidian Skills, Claude-Obsidian, and Agent-Reach.",
     blufEn: "Research breaks down when PDFs, videos, bookmarks, and notes stay trapped in separate tabs. This 5-skill SAFE stack turns Claude Code into a local-first research pipeline that ingests any format directly into clean, linked Obsidian Markdown.",
     blufZh: "做调研最头疼的是论文 PDF、视频讲座、网页书签和笔记散落各处。这 5 个 SAFE 技能把 Claude Code 变成一套本地优先的研究流水线，直接沉淀进结构化的 Obsidian 知识库。",
     tone: "#14b8a6",
