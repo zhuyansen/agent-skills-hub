@@ -11,8 +11,8 @@ NOTHING): it is the newer one.
   python3 ops/readme_search/backfill.py --apply --from-id 120000   # go on after a stop
   python3 ops/readme_search/backfill.py --build-index    # once every skill has a row
 
-Run it when no sync, deploy or README job is running: the instance is small (1 GB class,
-shared_buffers 256 MB). Before each batch it checks pg_stat_activity and, when `gh` is on the
+Run it when no sync, deploy or README job is running: the instance is small (2 GB class,
+shared_buffers 512 MB since 2026-12-25). Before each batch it checks pg_stat_activity and, when `gh` is on the
 PATH, the repository's running workflows; if anything else is writing skills it stops and
 prints the --from-id to go on with. Every batch is its own transaction with SET LOCAL only:
 SUPABASE_DB_URL is the Supavisor pooler in transaction mode, where a plain SET would stay on
@@ -21,8 +21,9 @@ the shared connection for the next client.
 --build-index takes a SHARE lock on skill_readme_search while it builds, so a README write in
 that window (its trigger) waits for the build. It refuses to start while skills is busy.
 
-Disk: the copy and the index are new data next to the old column and its index, about 2.6 GB on
-2026-12-25 (1.5 GB of vectors, 1.1 GB of index) on a volume with 1.6 GB free. --apply and
+Disk: the copy and the index are new data next to the old column and its index, about 3.3 GB by
+this script's own estimate on 2026-12-25 (1.9 GB of vectors, 1.4 GB of index). The volume was
+grown from 8 GB to 12 GB that day for it (5.9 GB free before the copy). --apply and
 --build-index first work out what they will add and read the volume's free space from the
 project's metrics endpoint; they refuse to start unless RESERVE_FREE stays free afterwards, and
 the copy checks again every SPACE_CHECK_EVERY batches. Past 95% full the instance turns
@@ -34,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import calendar
 import json
 import os
 import re
@@ -64,6 +66,8 @@ WRITER_WORKFLOWS = {             # workflows that write skills or read it heavil
     "sync.yml", "deploy.yml", "readme-backfill.yml", "refresh-stale.yml", "renamed-repos.yml",
     "sub-skills.yml", "submissions.yml", "admission-commands.yml",
 }
+ACTIVE_STATUSES = {"in_progress", "queued", "requested", "waiting", "pending"}
+RUN_MAX_AGE_S = 24 * 3600        # a run "queued" for longer never started (one has sat there since 2026-10-07)
 
 COPY_SQL = """
 INSERT INTO skill_readme_search (skill_id, readme_search_vector)
@@ -175,16 +179,24 @@ def one_value(conn, sql: str, params: dict | None = None):
         return cur.fetchone()[0]
 
 
+def is_active(run: dict, now: float | None = None) -> bool:
+    """A workflow run that is queued or running and was created within the last day."""
+    created = calendar.timegm(time.strptime(run["created_at"], "%Y-%m-%dT%H:%M:%SZ"))
+    return run["status"] in ACTIVE_STATUSES and (now or time.time()) - created < RUN_MAX_AGE_S
+
+
 def running_workflows() -> list[str]:
-    """Writer workflows queued or running, by file name. Empty when `gh` is not installed."""
+    """Writer workflows queued or running, by file name. Empty when `gh` is not installed.
+
+    Reads the newest runs and looks at each one's status. The list filtered with ?status=in_progress
+    came back empty on 2026-12-25 while refresh-stale had been running for four minutes.
+    """
     if not shutil.which("gh"):
         return []
-    names: set[str] = set()
-    for status in ("in_progress", "queued"):
-        out = subprocess.run(["gh", "api", f"repos/{{owner}}/{{repo}}/actions/runs?status={status}&per_page=100"],
-                             capture_output=True, text=True, cwd=REPO_ROOT, check=True).stdout
-        names |= {Path(run["path"]).name for run in json.loads(out)["workflow_runs"]}
-    return sorted(names & WRITER_WORKFLOWS)
+    out = subprocess.run(["gh", "api", "repos/{owner}/{repo}/actions/runs?per_page=100"],
+                         capture_output=True, text=True, cwd=REPO_ROOT, check=True).stdout
+    active = {Path(run["path"]).name for run in json.loads(out)["workflow_runs"] if is_active(run)}
+    return sorted(active & WRITER_WORKFLOWS)
 
 
 def busy_reason(conn) -> str:
