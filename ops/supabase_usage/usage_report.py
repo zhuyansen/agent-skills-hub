@@ -7,9 +7,14 @@ left the database turns read-only.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
+
 ALERT_HEADING = "## ⚠️ Supabase 用量预警"
 SECTION_HEADING = "## 💾 Supabase 用量（估算）"
 MISSING = "- ⚠️ **今天没取到 Supabase 用量**：取数脚本没有产出文件，流量和磁盘的预警今天不生效，见 Actions 日志。"
+TOKEN_RENEW = ("在 Supabase 后台 Account → Access Tokens 新建一把（只选这个项目，Logs: Read only，最长一年），"
+               "然后 `gh secret set SUPABASE_USAGE_TOKEN` 和 `gh variable set SUPABASE_USAGE_TOKEN_EXPIRES`。")
+TOKEN_WARN_DAYS = 30             # Supabase lets an access token live a year at most; say so a month ahead
 DISK_RULE = "到 90% 会自动扩容 50% 并按量计费，扩不动时到 95% 数据库只读。"
 ESTIMATE_NOTE = "- 流量是估算：按访问日志里的请求量和同步次数算，2026-12-25 对后台分项标定过；准数看 Supabase 后台的 Usage 页。"
 OVERAGE_USD_PER_GB = 0.09
@@ -124,10 +129,28 @@ def disk_alert(disk: dict | None) -> list[str]:
     return [f"- ⚠️ **磁盘已用 {used / size * 100:.0f}%**（{used:.1f} / {size:.1f} GB）：{DISK_RULE}"]
 
 
+def _moment(text: str | None) -> datetime | None:
+    try:
+        moment = datetime.fromisoformat((text or "").strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
+
+
+def token_alert(usage: dict) -> list[str]:
+    """A reminder from TOKEN_WARN_DAYS before the access token expires, and after."""
+    expires, now = _moment(usage.get("token_expires")), _moment(usage.get("fetched_at"))
+    if not expires or not now or (expires - now).days >= TOKEN_WARN_DAYS:
+        return []
+    when = "已到期" if expires <= now else f" {max((expires - now).days, 1)} 天内到期"
+    return [f"- ⚠️ **Supabase 只读令牌{when}（{expires:%Y-%m-%d}）**：{TOKEN_RENEW}"]
+
+
 def alert_lines(usage: dict) -> list[str]:
     full = _full_days(usage["egress"]) if usage.get("egress") else []
     errors = [f"- ⚠️ **Supabase 用量没取全**：{error}" for error in usage.get("errors") or []]
-    return quota_alert(usage) + spike_alert(full) + client_alert(full) + disk_alert(usage.get("disk")) + errors
+    measured = quota_alert(usage) + spike_alert(full) + client_alert(full) + disk_alert(usage.get("disk"))
+    return measured + token_alert(usage) + errors
 
 
 def lines(usage: dict | None) -> list[str]:

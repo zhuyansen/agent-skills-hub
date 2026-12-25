@@ -196,3 +196,10 @@ def test_filled_days_are_named_and_left_out_of_the_average():
 def test_nothing_measured_gives_no_rate_and_no_projection():
     total = model.totals([], at("2027-01-09T00:00:00"))
     assert total["used_gb"] == 0 and total["daily_avg_gb"] is None and total["projected_gb"] is None
+
+
+def test_a_few_hours_into_a_cycle_there_is_no_rate_and_no_projection_yet():
+    # 02:00 on the 9th: two hours that happen to hold the tail of a sync would project past the quota.
+    total = model.totals([day("2027-01-09", 0.05, 0.55, hours=2.0)], at("2027-01-09T02:00:00"))
+    assert total["used_gb"] == pytest.approx(0.6)
+    assert total["daily_avg_gb"] is None and total["projected_gb"] is None

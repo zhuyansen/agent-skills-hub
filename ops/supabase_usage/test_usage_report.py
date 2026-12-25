@@ -137,3 +137,50 @@ def test_alerts_come_first_under_their_own_heading_then_the_section():
 
 def test_without_alerts_there_is_no_alert_heading():
     assert report.lines(usage())[0] == "## 💾 Supabase 用量（估算）"
+
+
+# ── the access token's expiry (a year at most; the date comes from a repository variable) ──
+
+RENEW = ("在 Supabase 后台 Account → Access Tokens 新建一把（只选这个项目，Logs: Read only，最长一年），"
+         "然后 `gh secret set SUPABASE_USAGE_TOKEN` 和 `gh variable set SUPABASE_USAGE_TOKEN_EXPIRES`。")
+
+
+def with_token(fetched_at: str, expires) -> dict:
+    return {**usage(), "fetched_at": fetched_at, "token_expires": expires}
+
+
+def test_no_word_about_the_token_while_it_has_more_than_thirty_days_left():
+    assert report.alert_lines(with_token("2026-12-28T02:10:00Z", "2027-12-16T04:59:59Z")) == []
+    assert report.alert_lines(with_token("2027-11-15T02:10:00Z", "2027-12-16T04:59:59Z")) == []
+
+
+def test_a_token_within_thirty_days_of_expiry_says_when_and_what_to_do():
+    alerts = report.alert_lines(with_token("2027-11-20T02:10:00Z", "2027-12-16T04:59:59Z"))
+    assert alerts == ["- ⚠️ **Supabase 只读令牌 26 天内到期（2027-12-16）**：" + RENEW]
+
+
+def test_the_last_day_still_counts_as_one_day():
+    alerts = report.alert_lines(with_token("2027-12-15T20:00:00Z", "2027-12-16T04:59:59Z"))
+    assert alerts == ["- ⚠️ **Supabase 只读令牌 1 天内到期（2027-12-16）**：" + RENEW]
+
+
+def test_an_expired_token_says_so():
+    alerts = report.alert_lines(with_token("2027-12-17T02:10:00Z", "2027-12-16T04:59:59Z"))
+    assert alerts == ["- ⚠️ **Supabase 只读令牌已到期（2027-12-16）**：" + RENEW]
+
+
+def test_a_date_without_a_time_is_read_as_utc_midnight():
+    alerts = report.alert_lines(with_token("2027-12-01T00:00:00Z", "2027-12-16"))
+    assert alerts == ["- ⚠️ **Supabase 只读令牌 15 天内到期（2027-12-16）**：" + RENEW]
+
+
+def test_a_missing_or_unreadable_expiry_is_no_alert():
+    for value in (None, "", "next year"):
+        assert report.alert_lines(with_token("2027-12-01T00:00:00Z", value)) == []
+    assert report.alert_lines(usage()) == []
+
+
+def test_the_expiry_reminder_shows_even_when_nothing_else_could_be_read():
+    data = {"fetched_at": "2027-12-01T00:00:00Z", "cycle": usage()["cycle"], "egress": None, "disk": None,
+            "errors": [], "token_expires": "2027-12-16T04:59:59Z"}
+    assert report.alert_lines(data) == ["- ⚠️ **Supabase 只读令牌 15 天内到期（2027-12-16）**：" + RENEW]
