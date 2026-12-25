@@ -30,6 +30,8 @@ LEADS_MISSING = "## ⚠️ 新留资没查成(见 Actions 日志)\n"
 # The same for ops/checkout_dropoffs.py.
 DROPOFFS_FLAG = re.compile(r"## (🛒 结账没完成 \d+ 条|⚠️ 结账没完成没查成)")
 DROPOFFS_MISSING = "## ⚠️ 结账没完成没查成(见 Actions 日志)\n"
+# The heading ops/supabase_usage/usage_report.py opens its alerts with: egress or disk needs a look.
+USAGE_FLAG = "⚠️ Supabase 用量预警"
 DIGEST_FOOTER = """<p style="font-size:12px;color:#888">AgentSkillsHub · Analytics Daily Sweep ·
 原始 JSON 在 GitHub Actions artifact(留 30 天)</p>"""
 
@@ -61,6 +63,8 @@ def subject_for(md, leads, today, dropoffs=""):
         subject = f"📊 数据日报 {today} · {conv} 个转化事件在动"
     # A lead waiting for a reply, then a buyer who didn't finish paying, outrank everything else.
     flags = [m.group(1) for m in (LEADS_FLAG.match(leads), DROPOFFS_FLAG.match(dropoffs)) if m]
+    if f"## {USAGE_FLAG}" in md:
+        flags.append(USAGE_FLAG)
     return " · ".join(flags + [subject])
 
 

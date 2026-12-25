@@ -34,3 +34,41 @@ def test_an_unnamed_surface_keeps_its_key():
 def test_no_line_without_data():
     assert digest.copy_surface_line(None, date(2026, 12, 6)) is None
     assert digest.copy_surface_line([], date(2026, 12, 6)) is None
+
+
+# ── Supabase usage (ops/supabase_usage) ──
+
+USAGE = {
+    "fetched_at": "2026-12-28T02:10:00Z",
+    "cycle": {"start": "2026-12-25T11:43:39Z", "end": "2027-01-09T00:00:00Z", "quota_gb": 250.0},
+    "egress": {"used_gb": 12.34, "daily_avg_gb": 5.1, "projected_gb": 86.2, "filled_days": [], "days": []},
+    "disk": {"size_gb": 12.57, "used_gb": 6.9},
+    "errors": [],
+}
+
+
+def digest_with(tmp_path, monkeypatch, capsys, usage):
+    import json
+    if usage is not None:
+        (tmp_path / "supabase_usage" / "out").mkdir(parents=True)
+        (tmp_path / "supabase_usage" / "out" / "usage.json").write_text(json.dumps(usage), encoding="utf-8")
+    monkeypatch.setattr(digest, "ROOT", str(tmp_path))
+    digest.main()
+    return capsys.readouterr().out
+
+
+def test_the_digest_carries_the_usage_section(tmp_path, monkeypatch, capsys):
+    out = digest_with(tmp_path, monkeypatch, capsys, USAGE)
+    assert "## 💾 Supabase 用量（估算）" in out and "约 **12.3 GB** / 250 GB" in out
+    assert "## ⚠️ Supabase 用量预警" not in out
+
+
+def test_a_usage_alert_is_printed_above_the_usage_section(tmp_path, monkeypatch, capsys):
+    out = digest_with(tmp_path, monkeypatch, capsys, {**USAGE, "disk": {"size_gb": 12.57, "used_gb": 11.0}})
+    assert out.index("## ⚠️ Supabase 用量预警") < out.index("## 💾 Supabase 用量（估算）")
+    assert "磁盘已用 88%" in out
+
+
+def test_a_digest_without_the_usage_file_says_the_check_did_not_run(tmp_path, monkeypatch, capsys):
+    out = digest_with(tmp_path, monkeypatch, capsys, None)
+    assert "## ⚠️ Supabase 用量预警" in out and "今天没取到 Supabase 用量" in out

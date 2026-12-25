@@ -12,6 +12,8 @@ import re
 import os
 from datetime import date, timedelta
 
+from supabase_usage import usage_report
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -388,6 +390,9 @@ def main():
         for c in chs:
             icon = "🔌" if c.get("ok") else "⚠️"
             print(f"- {icon} **{c['channel']}** ({c['used_by']}): {c.get('status_text', '')}")
+
+    # Supabase has no budget alert once the spend cap is off (2026-12-25): egress and disk are watched here.
+    print("\n" + "\n".join(usage_report.lines(load("supabase_usage/out/usage.json"))))
 
     print_entity_edges()
     print_fact_consistency()
