@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-25
+1. ABurakk/paywall-expert — 🆕 辅助评估付费墙与定价决策，结合营收数据判断功能上线、暂缓或回滚。（645★ 540.6/day）
+2. OnlyTerp/TerpPilot — 🆕 支持语音操控 Windows 应用，帮你自动完成日常电脑桌面操作。（300★ 129.1/day）
+3. atharvamhaske/viral-hook-launch — 🆕 输入网站链接自动提取品牌视觉，用 Remotion 生成 7 秒爆款发布视频。（117★ 67.8/day）
+4. nyosegawa/muse-talk — 🆕 创建专属语音交互空间，让你用自定义角色与声线随时开展对话。（182★ 64.8/day）
+5. current/matter — 🆕 远程操控 Claude Code 与 Codex，支持用任意电脑或手机随时接管。（332★ 32.6/day）
+6. Makisuo/bark — 提供 Mac 原生界面的类 Arc 浏览器，内置广告拦截与智能体控制。（193★ 8.5/day）
+7. fzn0x/mixmusic — 聚合本地与流媒体曲库并内置 MCP 服务，让智能体帮你跨平台无广告听歌。（543★ 8.1/day）
+8. kokonut-labs/kokonutui — 提供两百余个 UI 与 AI 组件，帮你快速构建适配各类智能体的应用界面。（2525★ 3.2/day）
+9. google-research/x-as-policies — 演化可审计的高频机器人策略代码，搭建模块化具身智能体框架。（146★ 3.1/day）
+10. hanxiao/omni-macos — 检索 Mac 本地的文档、代码与媒体文件，支持通过 MCP 开放给智能体。（382★ 1.8/day）
+🎯 今日趋势：入选项目正加速向 **跨端交互**（语音、手机远程、桌面与浏览器原生控制）和 **垂直场景落地**（定价决策、视频生成、本地语义检索、具身策略）延伸，让智能体走出纯命令行。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 177 个日期段，比对 1,746 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 102 条、去重后 98 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 29 个。**代码硬规则剔除**：L3iborisov07/goose-ai：刷星嫌疑：159★ 却 0 个 fork；charles-grove/grove：刷星嫌疑：109★ 却 0 个 fork；kiteretsu903/codex-please-stop-overdefending：刷星嫌疑：187★ 却 0 个 fork；miqdadbadjuber/luna：名字或描述像破解 / 激活 / 外挂类诱饵；Levix0501/hoot：刷星嫌疑：135★ 却 0 个 fork；55 个 security_grade 为 unknown；2 个 security_grade 为 caution。**模型排除项**：①aminulzisan/kinetic-reel-editor（104★ 74.9/day）：104 星仅 2 个 fork 且 0 个 issue，作者其余 24 个仓库最高仅 4 星，疑似单项目刷星。；②CaoGongce02/insight-research-skills（109★ 66.2/day）：作者仅 1 名粉丝、0 个 issue，其余仓库全为 0 星却单项目获 118 星，疑似刷星。；③manurueda/dardo（159★ 56.4/day）：作者仅 12 名粉丝，名下其余 33 个仓库全为 0 星却单项目获 163 星，符合刷星特征。；④Mukicheung/SymHost（152★ 50.6/day）：账号建于 2026-08-07 且仅 4 粉、0 个 issue，其余仓库最高仅 7 星却单项目达 170 星，疑似刷星。；⑤binkljinokef/hyperframes（371★ 45.9/day）：作者建号于 2026-03-30 且仅 45 粉、0 个 issue，与同日批量账号高度雷同，疑似刷星矩阵。；⑥hawerjamon/ai-character（176★ 40.3/day）：作者建号于 2026-03-30 且仅 45 粉，与同日批量账号高度雷同，疑似刷星矩阵。；⑦casoukmilert/claude-code-jailbreak（114★ 34.4/day）：内容为 Claude Code 破甲越狱词且堆砌大量 SEO 关键词，同时账号同属 2026-03-30 疑似刷星矩阵。；⑧casoukmilert/ponytail（220★ 34.3/day）：作者建号于 2026-03-30 且仅 42 粉，与同日批量账号高度雷同，疑似刷星矩阵。；⑨MateuszJuszczyk/t3-openbot（98★ 28.9/day）：作者仅 1 名粉丝、0 个 issue，其余仓库最高仅 3 星却单项目获 114 星，疑似刷星。；⑩noqter/QUANT（164★ 17.1/day）：账号建于 2026-09-15 仅 3 粉且只有这 1 个仓库，内容为通用 Windows 录屏与下载工具，与智能体无关。；11.coreplanelabs/loglane（145★ 8.0/day）：组织仅 10 名粉丝，其余 13 个仓库最高仅 6 星却单项目达 154 星，存在轻度刷星疑点。；12.Johnson-Durui/Companion-Space（1002★ 7.8/day）：作者仅 1 名粉丝，项目获 1002 星却 0 个 open issue，存在异常刷星特征。；13.PatchSenator/capri-ai-desktop（312★ 3.8/day）：账号建于 2026-10-03、0 粉丝且仅此 1 个仓库，312 星搭配 242 fork 却 0 个 issue，刷星嫌疑极高。。🆕 判定＝created_at 距今 14 天内：paywall-expert（1.2 天）、TerpPilot（2.3 天）、viral-hook-launch（1.7 天）、muse-talk（2.8 天）、matter（10.2 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-24
 1. binkljinokef/rea — 🆕 逆向工程应用行为与二进制文件，支持 Claude 代码集成与 MCP 协议。（394★ 72.8/day）
 2. bharinosha/t3code — 🆕 远程控制手机或电脑上的 Claude Code 会话，实现快速扫描连接与协同。（393★ 72.6/day）
