@@ -21,11 +21,19 @@ the shared connection for the next client.
 --build-index takes a SHARE lock on skill_readme_search while it builds, so a README write in
 that window (its trigger) waits for the build. It refuses to start while skills is busy.
 
-Env: SUPABASE_DB_URL, or backend/.env.
+Disk: the copy and the index are new data next to the old column and its index, about 2.6 GB on
+2026-12-25 (1.5 GB of vectors, 1.1 GB of index) on a volume with 1.6 GB free. --apply and
+--build-index first work out what they will add and read the volume's free space from the
+project's metrics endpoint; they refuse to start unless RESERVE_FREE stays free afterwards, and
+the copy checks again every SPACE_CHECK_EVERY batches. Past 95% full the instance turns
+read-only, so grow the disk before running this, do not count on autoscaling to keep up.
+
+Env: SUPABASE_DB_URL and SUPABASE_SERVICE_ROLE_KEY (for the free-space reading), or backend/.env.
 """
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -33,11 +41,13 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 import psycopg2
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+GB = 1e9
 BATCH_IDS = 2000                 # ids per batch: ~2,000 vectors, a few seconds each
 BATCH_TIMEOUT = "90s"            # per batch; the role default is 2 min
 RETRY_PAUSE_S = 30               # a batch that failed (a timeout, a row deleted meanwhile) waits, then runs once more
@@ -45,6 +55,11 @@ BUILD_TIMEOUT = "45min"
 BUILD_LOCK_TIMEOUT = "10s"
 BUILD_MEMORY = "128MB"           # maintenance_work_mem for the build; the default is 64 MB
 ANALYZE_TIMEOUT = "10min"
+RESERVE_FREE = 1024 ** 3         # bytes to keep free on the volume once the new data is in
+SPACE_CHECK_EVERY = 10           # batches between two free-space readings during the copy
+COPY_OVERHEAD = 1.25             # row headers, TOAST chunks and the primary key, over the vectors' own bytes
+INDEX_OVERHEAD = 1.2             # the new index, over the size of the one on skills today
+SIZE_TIMEOUT = "60s"
 WRITER_WORKFLOWS = {             # workflows that write skills or read it heavily
     "sync.yml", "deploy.yml", "readme-backfill.yml", "refresh-stale.yml", "renamed-repos.yml",
     "sub-skills.yml", "submissions.yml", "admission-commands.yml",
@@ -65,20 +80,93 @@ MISSING_SQL = """
 SELECT count(*) FROM skills s
 WHERE NOT EXISTS (SELECT 1 FROM skill_readme_search r WHERE r.skill_id = s.id)
 """
+VECTORS_LEFT_SQL = """
+SELECT count(*) FROM skills s
+WHERE s.id > %(lo)s AND s.readme_search_vector IS NOT NULL
+  AND NOT EXISTS (SELECT 1 FROM skill_readme_search r WHERE r.skill_id = s.id)
+"""
+VECTOR_BYTES_SQL = """
+SELECT coalesce(avg(pg_column_size(readme_search_vector)), 0)
+FROM skills TABLESAMPLE SYSTEM (2) WHERE readme_search_vector IS NOT NULL
+"""
+OLD_INDEX_BYTES_SQL = "SELECT coalesce(pg_relation_size(to_regclass('public.idx_skills_readme_search_vector')), 0)"
+FREE_BYTES_METRIC = re.compile(r'(?m)^node_filesystem_avail_bytes\{[^}]*mountpoint="/data"[^}]*\}\s+(\S+)')
 BUILD_SQL = """
 CREATE INDEX IF NOT EXISTS idx_skill_readme_search_vector
 ON public.skill_readme_search USING gin (readme_search_vector) WITH (fastupdate = off)
 """
 
 
-def db_url() -> str:
-    if os.environ.get("SUPABASE_DB_URL"):
-        return os.environ["SUPABASE_DB_URL"]
-    for line in (REPO_ROOT / "backend" / ".env").read_text().splitlines():
-        match = re.match(r'\s*SUPABASE_DB_URL\s*=\s*["\']?([^"\'\n]+)', line)
+def setting(name: str) -> str:
+    """A setting from the environment, else from backend/.env; '' when neither has it."""
+    if os.environ.get(name):
+        return os.environ[name]
+    env_file = REPO_ROOT / "backend" / ".env"
+    for line in env_file.read_text().splitlines() if env_file.exists() else []:
+        match = re.match(rf'\s*{name}\s*=\s*["\']?([^"\'\n]+)', line)
         if match:
             return match.group(1).strip()
-    sys.exit("SUPABASE_DB_URL is not set and backend/.env has none")
+    return ""
+
+
+def db_url() -> str:
+    return setting("SUPABASE_DB_URL") or sys.exit("SUPABASE_DB_URL is not set and backend/.env has none")
+
+
+def project_ref(url: str) -> str:
+    """The project's ref, from the pooler user (postgres.<ref>) or the direct host (db.<ref>.supabase.co)."""
+    match = re.search(r"postgres\.([a-z0-9]{20})[:@]|db\.([a-z0-9]{20})\.supabase\.co", url)
+    return (match.group(1) or match.group(2)) if match else ""
+
+
+def free_bytes() -> int | None:
+    """Bytes free on the database volume, from the project's metrics endpoint; None when it cannot be read."""
+    ref, key = project_ref(db_url()), setting("SUPABASE_SERVICE_ROLE_KEY")
+    if not ref or not key:
+        return None
+    request = urllib.request.Request(f"https://{ref}.supabase.co/customer/v1/privileged/metrics")
+    request.add_header("Authorization", "Basic " + base64.b64encode(f"service_role:{key}".encode()).decode())
+    try:
+        with urllib.request.urlopen(request, timeout=40) as response:
+            match = FREE_BYTES_METRIC.search(response.read().decode("utf-8", "replace"))
+    except OSError:
+        return None
+    return int(float(match.group(1))) if match else None
+
+
+def space_problem(free: int | None, needed: int, reserve: int = RESERVE_FREE) -> str:
+    """Why there is no room for `needed` more bytes, or '' when there is."""
+    if free is None:
+        return ("the volume's free space cannot be read (SUPABASE_SERVICE_ROLE_KEY missing, or the metrics "
+                "endpoint did not answer)")
+    if free - needed < reserve:
+        return (f"{free / GB:.2f} GB free, about {needed / GB:.2f} GB to add, and {reserve / GB:.2f} GB must stay "
+                f"free: short by {(needed + reserve - free) / GB:.2f} GB. Grow the disk first")
+    return ""
+
+
+def sized(conn, sql: str, params: dict | None = None) -> float:
+    with conn, conn.cursor() as cur:
+        cur.execute(f"SET LOCAL statement_timeout = '{SIZE_TIMEOUT}'")
+        cur.execute(sql, params)
+        return float(cur.fetchone()[0])
+
+
+def copy_bytes(conn, from_id: int) -> int:
+    """About how much the copy will add: vectors still to copy, at the sampled average size."""
+    return int(sized(conn, VECTORS_LEFT_SQL, {"lo": from_id}) * sized(conn, VECTOR_BYTES_SQL) * COPY_OVERHEAD)
+
+
+def index_bytes(conn) -> int:
+    """About how big the new index will be: the one on skills holds the same vectors."""
+    return int(sized(conn, OLD_INDEX_BYTES_SQL) * INDEX_OVERHEAD)
+
+
+def require_space(needed: int, skip: bool, what: str) -> None:
+    problem = "" if skip else space_problem(free_bytes(), needed)
+    if problem:
+        sys.exit(f"not starting {what}: {problem}")
+    print(f"{what}: about {needed / GB:.2f} GB to add" + (" (space check skipped)" if skip else ""), flush=True)
 
 
 def one_value(conn, sql: str, params: dict | None = None):
@@ -125,11 +213,20 @@ def copy_with_retry(conn, lo: int, hi: int) -> int:
         return copy_batch(conn, lo, hi)
 
 
-def copy_all(conn, from_id: int) -> None:
+def stop_reason(conn, batch: int, skip_space: bool) -> str:
+    """Why the copy should stop before this batch, or '' to go on."""
+    reason = busy_reason(conn)
+    if reason or skip_space or batch % SPACE_CHECK_EVERY:
+        return reason
+    return space_problem(free_bytes(), 0)
+
+
+def copy_all(conn, from_id: int, skip_space: bool = False) -> None:
+    require_space(copy_bytes(conn, from_id), skip_space, "the copy")
     last_id = one_value(conn, "SELECT max(id) FROM skills")
     lo, copied, started = from_id, 0, time.monotonic()
     while lo < last_id:
-        reason = busy_reason(conn)
+        reason = stop_reason(conn, (lo - from_id) // BATCH_IDS, skip_space)
         if reason:
             sys.exit(f"stopped before ids above {lo} ({reason}). Go on later with --apply --from-id {lo}")
         copied += copy_with_retry(conn, lo, lo + BATCH_IDS)
@@ -139,13 +236,14 @@ def copy_all(conn, from_id: int) -> None:
     print(f"copied {copied} rows; missing now: {one_value(conn, MISSING_SQL)}")
 
 
-def build_index(conn) -> None:
+def build_index(conn, skip_space: bool = False) -> None:
     missing = one_value(conn, MISSING_SQL)
     if missing:
         sys.exit(f"{missing} skills have no row in skill_readme_search yet: finish --apply first")
     reason = busy_reason(conn)
     if reason:
         sys.exit(f"not building now ({reason})")
+    require_space(index_bytes(conn), skip_space, "the index build")
     started = time.monotonic()
     with conn, conn.cursor() as cur:
         cur.execute(f"SET LOCAL lock_timeout = '{BUILD_LOCK_TIMEOUT}'")
@@ -169,6 +267,9 @@ def report(conn) -> None:
     side = one_value(conn, "SELECT count(*) FROM skill_readme_search")
     print(f"skills: {skills} rows; skill_readme_search: {side} rows; missing: {one_value(conn, MISSING_SQL)}")
     print(f"busy now: {busy_reason(conn) or 'no'}")
+    free = free_bytes()
+    print("free on the volume: " + ("unknown" if free is None else f"{free / GB:.2f} GB")
+          + f"; the copy would add about {copy_bytes(conn, 0) / GB:.2f} GB, the index about {index_bytes(conn) / GB:.2f} GB")
 
 
 def main() -> None:
@@ -176,14 +277,16 @@ def main() -> None:
     parser.add_argument("--apply", action="store_true", help="copy the vectors (default: dry run)")
     parser.add_argument("--from-id", type=int, default=0, help="copy ids above this one")
     parser.add_argument("--build-index", action="store_true", help="build the GIN index, then analyze")
+    parser.add_argument("--skip-space-check", action="store_true",
+                        help="start without reading the volume's free space (only after checking it yourself)")
     args = parser.parse_args()
     conn = psycopg2.connect(db_url(), connect_timeout=30)
     try:
         report(conn)
         if args.apply:
-            copy_all(conn, args.from_id)
+            copy_all(conn, args.from_id, args.skip_space_check)
         if args.build_index:
-            build_index(conn)
+            build_index(conn, args.skip_space_check)
     finally:
         conn.close()
 
