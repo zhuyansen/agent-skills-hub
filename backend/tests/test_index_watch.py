@@ -45,6 +45,19 @@ def test_a_plain_urlset_is_read_as_is_and_a_bad_lastmod_is_none():
     assert iw.sitemap("https://jasonzhu.ai/sitemap.xml", get=lambda _: xml) == {"https://jasonzhu.ai/zh/blog/a": None}
 
 
+def test_the_withdrawn_tail_of_a_urlset_is_not_watched():
+    # sitemap-top.xml on agentskillshub.top since 2026-12-25: after the marker come URLs that are
+    # noindex or redirects on purpose (frontend/scripts/withdrawn-sitemap.mjs).
+    xml = (b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+           b"<url><loc>https://agentskillshub.top/skill/kept/one/</loc><lastmod>2026-12-20</lastmod></url>\n"
+           b"  <!-- withdrawn-urls: 2 URLs taken out of the index on 2026-12-23 -->\n"
+           b"  <url><loc>https://agentskillshub.top/audit/a/b/</loc><lastmod>2026-12-23</lastmod></url>\n"
+           b"  <url><loc>https://agentskillshub.top/skill/cut/one/</loc><lastmod>2026-12-23</lastmod></url>\n"
+           b"</urlset>")
+    assert iw.entries(xml) == {"https://agentskillshub.top/skill/kept/one/": date(2026, 12, 20)}
+    assert iw.live_urlset(b"<urlset></urlset>") == b"<urlset></urlset>"
+
+
 def test_kind_is_the_first_segment_after_a_locale():
     assert iw.kind(f"{HUB}/skill/owner/repo/") == "skill"
     assert iw.kind("https://jasonzhu.ai/zh/prompts/x") == "prompts"

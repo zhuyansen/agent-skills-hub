@@ -17,6 +17,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { pathToFileURL } from "url";
+import { liveUrlset } from "./withdrawn-sitemap.mjs";
 
 const SITE = "https://agentskillshub.top";
 const FALLBACK_DAYS = 2;
@@ -28,10 +29,14 @@ export function sitemapLocs(indexXml) {
   return [...indexXml.matchAll(/<sitemap>\s*<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 }
 
-/** url -> lastmod (YYYY-MM-DD or null) for each <url> of a urlset; hreflang alternates are not entries. */
+/**
+ * url -> lastmod (YYYY-MM-DD or null) for each <url> of a urlset; hreflang alternates are not
+ * entries, and neither is the withdrawn tail of sitemap-top.xml (withdrawn-sitemap.mjs): those
+ * URLs are noindex or redirects, not pages to announce or to check.
+ */
 export function urlEntries(urlsetXml) {
   const entries = {};
-  for (const [, block] of urlsetXml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  for (const [, block] of liveUrlset(urlsetXml).matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1].trim();
     if (loc) entries[loc] = block.match(/<lastmod>(\d{4}-\d{2}-\d{2})/)?.[1] ?? null;
   }

@@ -62,6 +62,10 @@ QUOTA_HIT = 429
 INDEXED = ("Submitted and indexed", "Indexed, not submitted in sitemap")
 LOCALES = {"zh", "en", "ja", "ko"}
 NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+# agentskillshub.top's sitemap-top.xml lists, after this comment, the URLs taken out of the index on
+# 2026-12-23 so Google recrawls them (frontend/scripts/withdrawn-sitemap.mjs holds the same marker).
+# They are noindex or redirects on purpose. Temporary: goes when that module goes (late January 2027).
+WITHDRAWN_MARKER = b"<!-- withdrawn-urls:"
 UA = {"User-Agent": "index-watch (+https://agentskillshub.top)"}
 FIELDS = {  # index_checks column → indexStatusResult key
     "verdict": "verdict", "coverage_state": "coverageState", "indexing_state": "indexingState",
@@ -115,9 +119,15 @@ def fetch(url: str) -> bytes:
     return r.content
 
 
+def live_urlset(xml: bytes) -> bytes:
+    """A urlset up to its withdrawn tail, closed again; the whole of it when it has no tail."""
+    head, marker, _ = xml.partition(WITHDRAWN_MARKER)
+    return head + b"</urlset>" if marker else xml
+
+
 def entries(xml: bytes) -> dict[str, date | None]:
-    """A urlset's URLs with their lastmod."""
-    urls = ET.fromstring(xml).findall("s:url", NS)
+    """A urlset's URLs with their lastmod, without the withdrawn tail: those are not pages to watch."""
+    urls = ET.fromstring(live_urlset(xml)).findall("s:url", NS)
     return {u.findtext("s:loc", "", NS).strip(): day(u.findtext("s:lastmod", None, NS)) for u in urls}
 
 

@@ -25,6 +25,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync } from "fs";
 import { join } from "path";
 import { randomUUID } from "crypto";
+import { liveUrlset } from "./withdrawn-sitemap.mjs";
 
 const SITE = "https://agentskillshub.top";
 const DIST = "dist";
@@ -101,7 +102,8 @@ function ensureKeyFilesInDist(key) {
 
 function extractUrlsFromSitemap(sitemapPath) {
   if (!existsSync(sitemapPath)) return [];
-  const content = readFileSync(sitemapPath, "utf-8");
+  // Not the withdrawn tail of sitemap-top.xml (withdrawn-sitemap.mjs): those are not pages to announce.
+  const content = liveUrlset(readFileSync(sitemapPath, "utf-8"));
   const urls = [];
   const locRegex = /<loc>(.*?)<\/loc>/g;
   const lastmodRegex = /<lastmod>(.*?)<\/lastmod>/g;
