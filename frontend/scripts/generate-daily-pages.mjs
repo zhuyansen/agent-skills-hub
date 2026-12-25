@@ -167,9 +167,11 @@ const prettyDate = (d) =>
 
 /* ── Per-day page ── */
 // A day's page stays live for the daily X post and the newsletter, which link it, but is out of the
-// index since 2027-01-02 (Jason, 2026-12-24: 「/daily/ 每日页 1 月 2 日起 noindex，只留 /daily/ 首页」
-// 「也砍掉」). Search Console, 09-05 to 12-04: 117 day pages drew 17 clicks and 2,476 impressions
-// between them; each one is a list of ten repositories with their own descriptions.
+// index since 2026-12-25. Jason set 2027-01-02 on 12-24 (「/daily/ 每日页 1 月 2 日起 noindex，只留
+// /daily/ 首页」「也砍掉」) and moved it up on 12-25 (「/daily/ 现在就砍，不等 1 月 2 日」). Search
+// Console, 09-05 to 12-04: 117 day pages drew 17 clicks and 2,476 impressions between them; each
+// one is a list of ten repositories with their own descriptions. The 157 pages published before
+// the change are in public/sitemap-withdrawn.xml so Google comes back to them sooner.
 const DAY_ROBOTS = "noindex, follow";
 
 function dayHtml(day, prev, next) {

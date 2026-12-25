@@ -2,7 +2,10 @@
  * The withdrawn list: the 8,107 URLs taken out of the index on 2026-12-23 (cut /skill/ pages and
  * the /browse/ and /category/ pages, now noindex; /audit/ pages, now redirects to their /skill/
  * page). public/sitemap-withdrawn.xml lists them with that day as lastmod, so Google recrawls
- * them and sees the change.
+ * them and sees the change. On 2026-12-25 the 157 /daily/<date>/ pages published until then
+ * joined the list, dated that day: they went noindex with that day's deploy and left
+ * sitemap-daily.xml (generate-daily-pages.mjs). Later day pages are noindex from the start and
+ * are never listed.
  *
  * Since 2026-12-25 the build also writes them at the end of sitemap-top.xml, after
  * WITHDRAWN_MARKER. On its own the file was submitted to Search Console on 12-24 and named in
@@ -45,6 +48,6 @@ export function withdrawnBlocks(listXml, live) {
 export function withWithdrawnTail(urlsetXml, blocks) {
   const end = urlsetXml.lastIndexOf("</urlset>");
   if (blocks.length === 0 || end < 0) return urlsetXml;
-  const note = `${WITHDRAWN_MARKER} ${blocks.length} URLs taken out of the index on 2026-12-23, listed here for a while so they are recrawled -->`;
+  const note = `${WITHDRAWN_MARKER} ${blocks.length} URLs taken out of the index since 2026-12-23, listed here for a while so they are recrawled -->`;
   return `${urlsetXml.slice(0, end)}  ${note}\n${blocks.map((block) => `  ${block}`).join("\n")}\n</urlset>`;
 }
