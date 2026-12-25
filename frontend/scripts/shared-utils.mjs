@@ -7,6 +7,7 @@ import { HOW_WE_GRADE_PATH, RULE_COUNT } from "../src/lib/howWeGradeMeta.mjs";
 import { isFeaturedRepo } from "./featured-repos.mjs";
 import { withoutCloneCampaigns } from "./clone-campaigns.mjs";
 import { withAuditDate } from "./audit-meta.mjs";
+import { cacheWriter, cachedRows, readCached } from "./build-cache.mjs";
 
 export const SUPABASE_URL = "https://vknzzecmzsfmohglpfgm.supabase.co";
 export const SUPABASE_ANON_KEY =
@@ -489,57 +490,94 @@ export async function fetchPageWithRetry(url, headers, attempt = 1) {
   }
 }
 
-export async function fetchAllSkills() {
-  const skills = [];
-  let lastId = 0;
-  // 300, not 1000: a 1000-row keyset page takes 3–8s when Supabase is slow
-  // (warming after a restart, autovacuum, load) — right at the ~8s anon
-  // statement_timeout, so pages intermittently 57014 and fail the deploy.
-  // 300 rows stays ~2s even on a degraded instance. More round-trips, but the
-  // build SURVIVES a slow DB instead of aborting. Keyset scan is O(limit) so
-  // smaller pages aren't meaningfully more total work.
-  const limit = 300;
-  // NOTE: readme_content is deliberately NOT fetched here. It's a large TOASTed
-  // column; pulling it for all 106K rows (especially after the README backfill
-  // raised coverage to ~100%) made every keyset page exceed Supabase's
-  // statement_timeout → 57014 → failed deploys. Generators that need readme
-  // pull only the bounded high-star subset via fetchReadmeMap(minStars).
-  const fields = [
-    // repo_url is the authoritative GitHub link. It is USUALLY
-    // https://github.com/<repo_full_name>, but not always: when a repo is
-    // deleted or its canonical home moves, we retarget repo_url while keeping
-    // repo_full_name frozen so the indexed /skill/<name>/ URL (and its search
-    // equity) survives. Generators must render repo_url, never re-derive it.
-    "id", "repo_full_name", "repo_url", "repo_status", "repo_name", "author_name", "author_avatar_url",
-    "stars", "forks", "description", "category", "language", "score", "license",
-    "last_commit_at", "created_at", "first_seen", "topics", "tags",
-    "quality_score", "platforms", "star_momentum", "estimated_tokens",
-    "open_issues", "total_commits", "security_grade", "security_flags",
-    // When the grade was last computed, and the grader's last look since (049): the audit page's
-    // "Audited:" date is the later of the two (withAuditDate).
-    "security_scanned_at", "security_checks(checked_at)",
-    // Why a row is ungraded (see gradeState below); the marker is written by the sync and the backfill.
-    "readme_size", "readme_fetched_at",
-  ].join(",");
+const DB_HEADERS = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` };
 
-  // Keyset pagination by primary key. Deep OFFSET (offset=77000&order=stars.desc)
-  // forced Postgres to sort + skip ~77K rows on every page, exceeding Supabase's
-  // statement_timeout → 57014 errors that blocked deploys. Ordering by the
-  // indexed `id` PK turns each page into an O(limit) index range scan. No
-  // consumer depends on fetch order — every generator re-sorts its own data.
-  while (true) {
-    const url = `${SUPABASE_URL}/rest/v1/skills?select=${fields}&order=id.asc&id=gt.${lastId}&limit=${limit}`;
-    const data = await fetchPageWithRetry(url, {
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-    });
-    if (!data.length) break;
-    for (const row of data) {
-      skills.push(withAuditDate(row));
-    }
-    lastId = data[data.length - 1].id;
-    if (data.length < limit) break;
+// 300, not 1000: a 1000-row keyset page takes 3–8s when Supabase is slow
+// (warming after a restart, autovacuum, load) — right at the ~8s anon
+// statement_timeout, so pages intermittently 57014 and fail the deploy.
+// 300 rows stays ~2s even on a degraded instance. More round-trips, but the
+// build SURVIVES a slow DB instead of aborting. Keyset scan is O(limit) so
+// smaller pages aren't meaningfully more total work.
+export const CATALOG_PAGE = 300;
+
+// What fetchAllSkills returns for each row, in this order.
+// NOTE: readme_content is deliberately NOT fetched here. It's a large TOASTed
+// column; pulling it for all 106K rows (especially after the README backfill
+// raised coverage to ~100%) made every keyset page exceed Supabase's
+// statement_timeout → 57014 → failed deploys. Generators that need readme
+// pull only the bounded high-star subset via fetchReadmeMap(minStars).
+const SKILL_FIELDS = [
+  // repo_url is the authoritative GitHub link. It is USUALLY
+  // https://github.com/<repo_full_name>, but not always: when a repo is
+  // deleted or its canonical home moves, we retarget repo_url while keeping
+  // repo_full_name frozen so the indexed /skill/<name>/ URL (and its search
+  // equity) survives. Generators must render repo_url, never re-derive it.
+  "id", "repo_full_name", "repo_url", "repo_status", "repo_name", "author_name", "author_avatar_url",
+  "stars", "forks", "description", "category", "language", "score", "license",
+  "last_commit_at", "created_at", "first_seen", "topics", "tags",
+  "quality_score", "platforms", "star_momentum", "estimated_tokens",
+  "open_issues", "total_commits", "security_grade", "security_flags",
+  // When the grade was last computed, and the grader's last look since (049): the audit page's
+  // "Audited:" date is the later of the two (withAuditDate).
+  "security_scanned_at", "security_checks",
+  // Why a row is ungraded (see gradeState below); the marker is written by the sync and the backfill.
+  "readme_size", "readme_fetched_at",
+];
+// Read with the rest so one pass serves every generator: the creator pages (size_category,
+// repo_size_kb) and the CLI search index (is_official).
+const OTHER_CATALOG_FIELDS = ["size_category", "repo_size_kb", "is_official"];
+const CATALOG_SELECT = [...SKILL_FIELDS, ...OTHER_CATALOG_FIELDS]
+  .map((field) => (field === "security_checks" ? "security_checks(checked_at)" : field))
+  .join(",");
+const CATALOG_CACHE = "catalog";
+
+/** `row` with only `fields`, in that order: what a query selecting just those fields returns. */
+export function pickFields(row, fields) {
+  const picked = {};
+  for (const field of fields) picked[field] = row[field];
+  return picked;
+}
+
+/**
+ * Every catalog row, with every field any generator reads. Inside `npm run build` the first
+ * caller reads the database and the later ones read what it saved (build-cache.mjs); a script
+ * run on its own reads the database. `getPage(url, headers)` returns one page of rows and
+ * throws when it cannot; `cacheDir` is for tests.
+ *
+ * Keyset pagination by primary key. Deep OFFSET (offset=77000&order=stars.desc)
+ * forced Postgres to sort + skip ~77K rows on every page, exceeding Supabase's
+ * statement_timeout → 57014 errors that blocked deploys. Ordering by the
+ * indexed `id` PK turns each page into an O(limit) index range scan. No
+ * consumer depends on fetch order — every generator re-sorts its own data.
+ */
+export async function catalogRows(getPage = fetchPageWithRetry, cacheDir = undefined) {
+  const saved = await readCached(CATALOG_CACHE, cacheDir);
+  if (saved) {
+    console.log(`  ✓ catalog: ${saved.length} rows, read from the database earlier in this build`);
+    return saved;
   }
+  const rows = [];
+  const save = cacheWriter(CATALOG_CACHE, cacheDir);
+  for (let lastId = 0; ; ) {
+    const url = `${SUPABASE_URL}/rest/v1/skills?select=${CATALOG_SELECT}&order=id.asc&id=gt.${lastId}&limit=${CATALOG_PAGE}`;
+    const page = await getPage(url, DB_HEADERS);
+    if (!Array.isArray(page)) {
+      throw new Error(`catalog rows after id ${lastId}: expected an array, got ${JSON.stringify(page).slice(0, 160)}`);
+    }
+    for (const row of page) {
+      rows.push(row);
+      save.add(row);
+    }
+    await save.flush();
+    if (page.length < CATALOG_PAGE) break;
+    lastId = page[page.length - 1].id;
+  }
+  await save.done();
+  return rows;
+}
+
+export async function fetchAllSkills() {
+  const skills = (await catalogRows()).map((row) => withAuditDate(pickFields(row, SKILL_FIELDS)));
 
   // Threshold guard — fail fast in CI if Supabase returned suspiciously little
   if (skills.length < MIN_EXPECTED_SKILLS) {
@@ -562,34 +600,61 @@ export async function fetchAllSkills() {
  * high-star subset they actually display. Server-side stars + not-null filters
  * and a small page size keep each statement well under statement_timeout.
  *
- * Returns Map<id, readmeExcerpt>; `onFull(id, readme)` sees each full README.
+ * Returns Map<id, readmeExcerpt>; `onFull(id, readme)` sees each full README. The third
+ * argument is for tests: a stand-in for the page fetch and a cache directory.
  * Skills below the threshold (or without a
  * readme) are simply absent → callers degrade gracefully (no readme snippet).
  */
-export async function fetchReadmeMap(minStars, onFull = null) {
+export async function fetchReadmeMap(minStars, onFull = null, { getPage = fetchPageWithRetry, cacheDir = undefined } = {}) {
   const map = new Map();
-  let lastId = 0;
+  const take = (id, readme) => {
+    map.set(id, readme.slice(0, 1500));
+    // The excerpt drops most of a README; a caller that needs something further
+    // down (skill pages: the install command) reads the full text here.
+    if (onFull) onFull(id, readme);
+  };
+  // Two generators ask for the same READMEs (skill pages, then scenario pages). Inside a build
+  // the second one reads what the first saved (build-cache.mjs).
+  const cache = `readmes-${minStars}`;
+  const reused = await takeSavedReadmes(cache, take, cacheDir);
+  if (!reused) {
+    map.clear();
+    await readReadmes(minStars, take, cacheWriter(cache, cacheDir), getPage);
+  }
+  console.log(`  ✓ fetchReadmeMap(stars>=${minStars}): ${map.size} readmes${reused ? ", read from the database earlier in this build" : ""}`);
+  return map;
+}
+
+/** The READMEs this build saved under `cache`, handed to `take` a row at a time; false when there are none to use. */
+async function takeSavedReadmes(cache, take, cacheDir) {
+  const saved = cachedRows(cache, cacheDir);
+  if (!saved) return false;
+  try {
+    for await (const row of saved) take(row.id, row.readme_content);
+    return true;
+  } catch (err) {
+    console.warn(`  ⚠ saved READMEs unreadable (${err.message}); reading the database`);
+    return false;
+  }
+}
+
+/** Every README of a Repo with `minStars` stars or more, from the database, handed to `take` and to `save`. */
+async function readReadmes(minStars, take, save, getPage) {
   const limit = 200; // readmes are large; small pages stay well under the timeout
-  while (true) {
+  for (let lastId = 0; ; ) {
     const url =
       `${SUPABASE_URL}/rest/v1/skills?select=id,readme_content` +
       `&stars=gte.${minStars}&readme_content=not.is.null` +
       `&order=id.asc&id=gt.${lastId}&limit=${limit}`;
-    const data = await fetchPageWithRetry(url, {
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-    });
-    if (!data.length) break;
+    const data = await getPage(url, DB_HEADERS);
     for (const row of data) {
       if (!row.readme_content) continue;
-      map.set(row.id, row.readme_content.slice(0, 1500));
-      // The excerpt drops most of a README; a caller that needs something further
-      // down (skill pages: the install command) reads the full text here.
-      if (onFull) onFull(row.id, row.readme_content);
+      take(row.id, row.readme_content);
+      save.add({ id: row.id, readme_content: row.readme_content });
     }
-    lastId = data[data.length - 1].id;
+    await save.flush();
     if (data.length < limit) break;
+    lastId = data[data.length - 1].id;
   }
-  console.log(`  ✓ fetchReadmeMap(stars>=${minStars}): ${map.size} readmes`);
-  return map;
+  await save.done();
 }

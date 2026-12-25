@@ -11,20 +11,16 @@ import { SUB_SKILL_MANIFEST } from "./sub-skills.mjs";
 import { buildSitemapIndex } from "./sitemap-index.mjs";
 import { MODIFIED_PATH, declaredDateIn } from "./scenario-modified.mjs";
 import { SKILL_MANIFEST } from "./skill-index.mjs";
-import { MIN_CATEGORY_INDEX } from "./shared-utils.mjs";
+import { MIN_CATEGORY_INDEX, catalogRows, pickFields } from "./shared-utils.mjs";
 import { withoutCloneCampaigns } from "./clone-campaigns.mjs";
 import { WITHDRAWN_FILE, withdrawnBlocks, withWithdrawnTail } from "./withdrawn-sitemap.mjs";
 
-const SUPABASE_URL = "https://vknzzecmzsfmohglpfgm.supabase.co";
-const SUPABASE_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZrbnp6ZWNtenNmbW9oZ2xwZmdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI4MDQ3MzIsImV4cCI6MjA4ODM4MDczMn0.zFAGZH-lDcL-GwyMkR-9sSV8pJToVzomsJ_fuXZIoDo";
 const SITE = "https://agentskillshub.top";
 
 // Sitemap generation is crawl-budget-critical: a partial or empty sitemap
 // withdraws thousands of skill URLs from Google, so a transient Supabase blip
-// must NOT be allowed to ship one. Retry each page, and refuse to emit if the
-// fetch comes back implausibly small (the catalog is 180K+ rows).
-const FETCH_MAX_RETRIES = 4;
+// must NOT be allowed to ship one. The catalog read retries each page, and this
+// script refuses to emit if it comes back implausibly small (the catalog is 180K+ rows).
 const MIN_EXPECTED_SKILLS = 10000;
 
 // Dynamically fetched from DB — no hardcoded list needed
@@ -38,50 +34,17 @@ function getPriority(stars) {
   return "0.5";
 }
 
+// The catalog fields the sitemap reads, in the order its own query used to select them.
+const SITEMAP_FIELDS = ["id", "repo_full_name", "author_name", "created_at", "stars", "last_commit_at", "category", "description", "readme_size"];
+
+/**
+ * Every catalog row, minus clone-campaign copies, from the build's one read of the catalog
+ * (catalogRows in shared-utils.mjs). A page that cannot be read throws there, and main() turns
+ * that into a non-zero exit, so the build FAILS instead of shipping a decimated sitemap.
+ */
 async function fetchAllSkills() {
-  const skills = [];
-  let lastId = 0;
-  const limit = 300; // small pages survive a slow/warming Supabase (under statement_timeout)
-
-  // Keyset pagination by primary key — deep OFFSET on the 78K-row skills table
-  // forced a sort + skip on every page and exceeded Supabase's statement_timeout
-  // (57014), failing deploys. Ordering by the indexed `id` PK keeps each page O(limit).
-  while (true) {
-    const url = `${SUPABASE_URL}/rest/v1/skills?select=id,repo_full_name,author_name,created_at,stars,last_commit_at,category,description,readme_size&order=id.asc&id=gt.${lastId}&limit=${limit}`;
-    // Retry a single page before giving up: Supabase timeout (57014) and 402
-    // blips are transient, and one flaky page must not abort the whole sitemap.
-    // If every retry fails we throw — main() turns that into a non-zero exit so
-    // the build FAILS instead of silently shipping a decimated sitemap.
-    const data = await fetchPage(url, lastId);
-    if (!data.length) break;
-    skills.push(...data);
-    lastId = data[data.length - 1].id;
-    if (data.length < limit) break;
-  }
+  const skills = (await catalogRows()).map((row) => pickFields(row, SITEMAP_FIELDS));
   return withoutCloneCampaigns(skills);
-}
-
-async function fetchPage(url, lastId) {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      const res = await fetch(url, {
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        },
-      });
-      const data = await res.json();
-      if (Array.isArray(data)) return data;
-      throw new Error(`non-array response: ${JSON.stringify(data).slice(0, 200)}`);
-    } catch (err) {
-      if (attempt >= FETCH_MAX_RETRIES) {
-        throw new Error(
-          `Sitemap skills fetch failed after ${FETCH_MAX_RETRIES} tries (id>${lastId}): ${err.message}`,
-        );
-      }
-      await new Promise((r) => setTimeout(r, 1000 * attempt));
-    }
-  }
 }
 
 function buildUrlEntries(skills) {

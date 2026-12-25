@@ -7,42 +7,32 @@
  * 54 others took their places and four more lost a Skill and turned noindex. A build that
  * stops leaves the last complete site up, and the next build tries again.
  */
-import { SUPABASE_URL, SUPABASE_ANON_KEY, fetchPageWithRetry } from "./shared-utils.mjs";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, CATALOG_PAGE, catalogRows, fetchPageWithRetry, pickFields } from "./shared-utils.mjs";
 
-// 300 rows a page stays near 2 s on a slow database; the anon statement timeout is about 8 s.
-export const PAGE_ROWS = 300;
+/** Rows a page of the catalog read holds; the tests page a fake catalog by it. */
+export const PAGE_ROWS = CATALOG_PAGE;
 const RPC_TRIES = 5;
 const RPC_TIMEOUT_MS = 20000;
 const HEADERS = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` };
 
 // Superset of every field SkillCard renders: the creator-data snapshot feeds real <SkillCard>s,
 // and a missing numeric field (forks, say) crashes on .toLocaleString(). Keep in sync with
-// what SkillCard reads.
+// what SkillCard reads. Every name here must be in the catalog read (shared-utils.mjs).
 const AUTHOR_FIELDS = [
   "id", "repo_full_name", "repo_name", "author_name", "author_avatar_url",
   "stars", "forks", "description", "category", "score",
   "quality_score", "security_grade", "repo_url", "language", "topics",
   "platforms", "size_category", "repo_size_kb", "last_commit_at",
   "first_seen", "star_momentum",
-].join(",");
+];
 
 /**
- * Every catalog row, keyset-paged by id (a deep OFFSET on stars sorts and skips 100K rows a
- * page and runs past the statement timeout; grouping re-sorts anyway).
- * `getPage(url, headers)` returns the rows of one page and throws when it cannot read them.
+ * Every catalog row with the fields a creator page shows. The rows come from the build's one
+ * read of the catalog (catalogRows); `getPage(url, headers)` returns one page of rows and
+ * throws when it cannot, so a page that fails stops the build.
  */
 export async function fetchAuthorSkills(getPage = fetchPageWithRetry) {
-  const skills = [];
-  for (let lastId = 0; ; ) {
-    const url = `${SUPABASE_URL}/rest/v1/skills?select=${AUTHOR_FIELDS}&order=id.asc&id=gt.${lastId}&limit=${PAGE_ROWS}`;
-    const page = await getPage(url, HEADERS);
-    if (!Array.isArray(page)) {
-      throw new Error(`creator rows after id ${lastId}: expected an array, got ${JSON.stringify(page).slice(0, 160)}`);
-    }
-    skills.push(...page);
-    if (page.length < PAGE_ROWS) return skills;
-    lastId = page[page.length - 1].id;
-  }
+  return (await catalogRows(getPage)).map((row) => pickFields(row, AUTHOR_FIELDS));
 }
 
 async function callRpc(fn) {

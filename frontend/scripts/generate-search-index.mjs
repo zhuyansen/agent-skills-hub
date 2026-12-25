@@ -47,7 +47,7 @@ import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { SUPABASE_URL, SUPABASE_ANON_KEY, parseJsonArray } from "./shared-utils.mjs";
+import { catalogRows, parseJsonArray } from "./shared-utils.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -150,46 +150,8 @@ const OUT_DIR = "dist";
 const MIN_STARS = 5; // quality floor: 0-star tail is abandoned/noise, never searched
 const DESC_MAX = 160; // description char cap (keeps each row ~260B)
 const TAGS_MAX = 6; // keep only the most relevant tags
-const PAGE = 1000; // keyset page size
 const MIN_EXPECTED = 8000; // CI guard: refuse to ship a suspiciously small index
-const MAX_RETRIES = 3;
 // -----------------------------------------------------------------------------
-
-const FIELDS = [
-  "id",
-  "repo_full_name",
-  "repo_name",
-  "author_name",
-  "stars",
-  "description",
-  "category",
-  "platforms",
-  "tags",
-  "quality_score",
-  "security_grade",
-  "estimated_tokens",
-  "is_official",
-].join(",");
-
-async function fetchPageWithRetry(url, attempt = 1) {
-  try {
-    const res = await fetch(url, {
-      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
-    });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 160)}`);
-    }
-    const data = await res.json();
-    if (!Array.isArray(data)) throw new Error(`Expected array, got ${JSON.stringify(data).slice(0, 160)}`);
-    return data;
-  } catch (err) {
-    if (attempt >= MAX_RETRIES) throw new Error(`fetchPage failed after ${MAX_RETRIES}: ${err.message}`);
-    const wait = 1000 * 2 ** (attempt - 1);
-    console.warn(`  ⚠ attempt ${attempt} failed (${err.message.slice(0, 70)}); retry in ${wait}ms`);
-    await new Promise((r) => setTimeout(r, wait));
-    return fetchPageWithRetry(url, attempt + 1);
-  }
-}
 
 function normTags(raw) {
   const arr = Array.isArray(raw) ? raw : parseJsonArray(raw);
@@ -226,30 +188,16 @@ function toRow(r) {
   };
 }
 
+/**
+ * The index rows: every catalog row with MIN_STARS stars or more, from the build's one read of
+ * the catalog (catalogRows in shared-utils.mjs). The stars floor is applied here, not in the
+ * query: a `stars=gte.5` filter made Postgres scan + filter and intermittently hit
+ * statement_timeout (57014), while the plain id-keyset read never does.
+ */
 async function fetchIndexRows() {
-  const rows = [];
-  let lastId = 0;
-  let scanned = 0;
-  // Plain id-keyset, NO server-side filter — the exact query fetchAllSkills runs
-  // reliably every deploy. Each page is an O(limit) PK index range scan that
-  // never times out. A `stars=gte.5` filter, by contrast, made Postgres scan +
-  // filter and intermittently hit statement_timeout (57014). We pull all ~106K
-  // lightweight rows (no readme → far lighter than fetchAllSkills) and apply the
-  // stars floor in JS. Reliability in the deploy path beats a smaller fetch.
-  while (true) {
-    const url =
-      `${SUPABASE_URL}/rest/v1/skills?select=${FIELDS}` +
-      `&order=id.asc&id=gt.${lastId}&limit=${PAGE}`;
-    const data = await fetchPageWithRetry(url);
-    if (!data.length) break;
-    scanned += data.length;
-    for (const r of data) {
-      if (r.repo_full_name && (r.stars ?? 0) >= MIN_STARS) rows.push(toRow(r));
-    }
-    lastId = data[data.length - 1].id;
-    if (data.length < PAGE) break;
-  }
-  console.log(`  · scanned ${scanned} rows → ${rows.length} pass stars >= ${MIN_STARS}`);
+  const all = await catalogRows();
+  const rows = all.filter((r) => r.repo_full_name && (r.stars ?? 0) >= MIN_STARS).map(toRow);
+  console.log(`  · scanned ${all.length} rows → ${rows.length} pass stars >= ${MIN_STARS}`);
   return rows;
 }
 
