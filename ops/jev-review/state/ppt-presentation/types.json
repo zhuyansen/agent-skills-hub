@@ -4660,5 +4660,33 @@
    "general": 0.38
   },
   "kind": "business"
+ },
+ {
+  "repo": "Nigmat-future/sci-vector",
+  "stars": 26,
+  "description": "Drag an antibody out of a painting. Make editable scientific illustrations in PowerPoint from images, papers or a sentence. Python CLI + Codex skill.",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.96,
+   "html": 0.07,
+   "business": 0.11,
+   "convert": 0.14,
+   "general": 0.06
+  },
+  "kind": "pptx"
+ },
+ {
+  "repo": "TeacherXuAI/corridor-3d-lesson",
+  "stars": 6,
+  "description": "corridor-3d-lesson（SlideCraft 3D-PPT）· 一句话生成可交互 3D 立体 PPT（离线 HTML）与可编辑 PPTX 的通用 AI 技能。内置 12 组立体配色与 35 张精品版式参考，豆包工作打磨，兼容 WorkBuddy、Codex 等全平台，由徐老师AI维护。",
+  "scores": {
+   "image": 0.05,
+   "pptx": 0.86,
+   "html": 0.95,
+   "business": 0.19,
+   "convert": 0.14,
+   "general": 0.82
+  },
+  "kind": "general"
  }
 ]

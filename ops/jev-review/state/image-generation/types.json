@@ -4450,5 +4450,33 @@
    "mcp": 0.15
   },
   "kind": "open_models"
+ },
+ {
+  "repo": "felixpy/openai-image",
+  "stars": 5,
+  "description": "MCP server for OpenAI gpt-image generation and editing via npx",
+  "scores": {
+   "gpt_image": 0.95,
+   "nano_banana": 0.02,
+   "open_models": 0.03,
+   "editing": 0.25,
+   "design": 0.13,
+   "mcp": 0.52
+  },
+  "kind": "gpt_image"
+ },
+ {
+  "repo": "imagine-art/Imagine-Blender-Plugin",
+  "stars": 27,
+  "description": "ImagineArt for Blender: generate images, video, materials, skies, cutouts, sound and 3D models in Blender, and let any AI app drive it (MCP).",
+  "scores": {
+   "gpt_image": 0.03,
+   "nano_banana": 0.03,
+   "open_models": 0.07,
+   "editing": 0.08,
+   "design": 0.03,
+   "mcp": 0.61
+  },
+  "kind": "mcp"
  }
 ]

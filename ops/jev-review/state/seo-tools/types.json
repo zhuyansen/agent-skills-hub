@@ -5806,5 +5806,37 @@
    "marketing": 0.08
   },
   "kind": "content"
+ },
+ {
+  "repo": "onlineopti/seo-skills-ai",
+  "stars": 34,
+  "description": "SEO Skills AI: Universal AI SEO Agent & Technical Optimization Suite across Claude Code, Antigravity, Cursor, Windsurf, Copilot, ChatGPT, and Cline.",
+  "scores": {
+   "suite": 0.92,
+   "audit": 0.71,
+   "research": 0.19,
+   "data_mcp": 0.63,
+   "geo": 0.14,
+   "content": 0.28,
+   "links": 0.07,
+   "marketing": 0.05
+  },
+  "kind": "suite"
+ },
+ {
+  "repo": "zaynstackdev/seo-crew",
+  "stars": 9,
+  "description": "120 AI subagents check your website one by one, as swinging 3D badges on your own computer. SEO, content, offer and launch. Uses your own Claude Code.",
+  "scores": {
+   "suite": 0.9,
+   "audit": 0.92,
+   "research": 0.25,
+   "data_mcp": 0.09,
+   "geo": 0.21,
+   "content": 0.19,
+   "links": 0.05,
+   "marketing": 0.78
+  },
+  "kind": "audit"
  }
 ]

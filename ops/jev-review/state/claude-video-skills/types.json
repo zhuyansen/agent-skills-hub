@@ -14092,5 +14092,95 @@
    "general": 0.75
   },
   "kind": "general"
+ },
+ {
+  "repo": "Ajian-Motion/ajian-motion",
+  "stars": 176,
+  "description": "Procedural human animation with editable gestures, pose reconstruction, an offline viewer and a Codex Skill.",
+  "scores": {
+   "promo": 0.7,
+   "explainer": 0.24,
+   "music": 0.06,
+   "motion": 0.17,
+   "shorts": 0.09,
+   "editing": 0.04,
+   "demo": 0.89,
+   "story": 0.1,
+   "avatar": 0.15,
+   "general": 0.11
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "Kanvis-chen/kanvis-cut",
+  "stars": 10,
+  "description": "Kanvis Cut v4.0 (MIT): Open-source AI video editing & motion-graphics Skill for WorkBuddy / Codex / Claude Code — 37 deterministic 2D/3D & Screen-Studio tutorial lenses (KD-01..37), 6 style packs, hand-drawn annotations, optical log-zoom & 1080P renderer.",
+  "scores": {
+   "promo": 0.47,
+   "explainer": 0.71,
+   "music": 0.1,
+   "motion": 0.26,
+   "shorts": 0.41,
+   "editing": 0.87,
+   "demo": 0.64,
+   "story": 0.12,
+   "avatar": 0.58,
+   "general": 0.64
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "techfireco/what-if-story-video",
+  "stars": 7,
+  "description": "Free Claude skill: \"What if you could...?\" animated story videos, drawn in code with HTML canvas + ffmpeg",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.21,
+   "music": 0.06,
+   "motion": 0.36,
+   "shorts": 0.08,
+   "editing": 0.04,
+   "demo": 0.3,
+   "story": 0.97,
+   "avatar": 0.03,
+   "general": 0.09
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "cyfcyfff/3d-cutaway-explainer",
+  "stars": 7,
+  "description": "Two-stage, multi-backend 9:16 3D cutaway explainer video Agent Skill (external VO + SRT, 3D-anchored callouts, Playwright QA gates, deterministic MP4 export)",
+  "scores": {
+   "promo": 0.05,
+   "explainer": 0.99,
+   "music": 0.02,
+   "motion": 0.17,
+   "shorts": 0.92,
+   "editing": 0.06,
+   "demo": 0.1,
+   "story": 0.06,
+   "avatar": 0.03,
+   "general": 0.11
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "adonishdi99-ops/keyform",
+  "stars": 6,
+  "description": "Motion design for AI agents: describe an animation, get a production-ready Lottie file.",
+  "scores": {
+   "promo": 0.24,
+   "explainer": 0.16,
+   "music": 0.03,
+   "motion": 0.96,
+   "shorts": 0.05,
+   "editing": 0.04,
+   "demo": 0.34,
+   "story": 0.07,
+   "avatar": 0.02,
+   "general": 0.07
+  },
+  "kind": "motion"
  }
 ]

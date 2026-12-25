@@ -44500,5 +44500,41 @@
   "days": 1,
   "stars_per_day": 50.0,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "romiluz13/Hybrid-Search-RAG",
+  "name": "Hybrid-Search-RAG",
+  "stars": 68,
+  "description": "Hybrid search, knowledge bases and agent memory on MongoDB, in one small Python package",
+  "topics": [
+   "agent-memory",
+   "hybrid-search",
+   "knowledge-base",
+   "mcp",
+   "mongodb",
+   "python",
+   "rag",
+   "vector-search",
+   "voyage-ai"
+  ],
+  "created": "2025-12-15",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 4960,
+  "names_model": false,
+  "on_subject": 0.96,
+  "is_software": 0.99,
+  "shows_result": 0.9,
+  "one_command_start": 0.28,
+  "specific_outcome": 0.93,
+  "complete_docs": 0.97,
+  "novel_angle": 0.72,
+  "shareable_output": 0.87,
+  "quality": 0.77,
+  "tier": "高",
+  "hit_prior": 0.8300000000000001,
+  "days": 375,
+  "stars_per_day": 0.18133333333333335,
+  "verdict": "admit"
  }
 ]

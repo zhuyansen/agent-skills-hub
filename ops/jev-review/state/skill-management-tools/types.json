@@ -3008,5 +3008,19 @@
    "general": 0.09
   },
   "kind": "cli"
+ },
+ {
+  "repo": "yxdwind/skillshuttle",
+  "stars": 5,
+  "description": "Skillshuttle (askill) - cross-platform skill manager for 14 domestic AI agent products. One central repo, linked everywhere.",
+  "scores": {
+   "cli": 0.9,
+   "sync": 0.65,
+   "app": 0.1,
+   "registry": 0.11,
+   "team": 0.11,
+   "general": 0.11
+  },
+  "kind": "cli"
  }
 ]

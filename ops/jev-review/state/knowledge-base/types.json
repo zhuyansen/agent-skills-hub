@@ -5892,5 +5892,19 @@
    "personal": 0.21
   },
   "kind": "rag_platform"
+ },
+ {
+  "repo": "romiluz13/Hybrid-Search-RAG",
+  "stars": 68,
+  "description": "Hybrid search, knowledge bases and agent memory on MongoDB, in one small Python package",
+  "scores": {
+   "llm_wiki": 0.08,
+   "rag_platform": 0.67,
+   "mcp": 0.87,
+   "docs_qa": 0.82,
+   "graph": 0.72,
+   "personal": 0.11
+  },
+  "kind": "mcp"
  }
 ]

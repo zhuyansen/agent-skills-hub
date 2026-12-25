@@ -119,7 +119,8 @@
     "minetechnic2012-lang/claude-ops-inspector",
     "mturac/simulacra",
     "mattzcarey/shippie",
-    "w1ckedxt/cynical-sally"
+    "w1ckedxt/cynical-sally",
+    "electricsheephq/evaos-code-review-bot-neondiff"
    ]
   },
   "related": [
@@ -2268,7 +2269,8 @@
     "Vicious-Cycle/shirdal",
     "keyvanarasteh/workers-lab",
     "Moorgan21/bluechat",
-    "metawka/tg-bot-ultra-skill"
+    "metawka/tg-bot-ultra-skill",
+    "Fractera/web4-node-starter-kit"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2775,7 +2777,9 @@
     "FernandoGomes83/claude-imagegen",
     "Tears357/neko-workbench",
     "SnowSky1/universal-imagegen-agent",
-    "ZhuYichuan/ComfyCanvas"
+    "ZhuYichuan/ComfyCanvas",
+    "imagine-art/Imagine-Blender-Plugin",
+    "felixpy/openai-image"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -3004,7 +3008,11 @@
     "ShuaixinHuang/sculta-rattle",
     "Lynays/tressform",
     "fahniazz/shorts-studio-skills",
-    "lighfu/unity-agent"
+    "lighfu/unity-agent",
+    "aimrdy/dotta-experiments",
+    "zerakii12/blender-exploded-macro",
+    "Haoming9527/realistic",
+    "kajisho5/blender-skill"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4294,7 +4302,8 @@
     "Sudhendra/pretrain-index",
     "elsefind/dir2mcp",
     "Open-Source-Legal/OpenContracts",
-    "GenesysBrainLLD/brain_core"
+    "GenesysBrainLLD/brain_core",
+    "romiluz13/Hybrid-Search-RAG"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -4676,7 +4685,8 @@
     "sunix/diderot",
     "soyenriquerocha/skill-vault",
     "skillmds/SkillMD",
-    "DevanshSharmaT-T/AI-Skill-Manager"
+    "DevanshSharmaT-T/AI-Skill-Manager",
+    "yxdwind/skillshuttle"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -6250,7 +6260,9 @@
     "Datafor-dev/datafor-mcp",
     "email-marketing-skills-hub/seo-geo-aeo-optimizer-skills",
     "eticastudio/technical-seo-audit-and-site-monitoring-mcp",
-    "nitsan-technologies/ns_t3ai"
+    "nitsan-technologies/ns_t3ai",
+    "onlineopti/seo-skills-ai",
+    "zaynstackdev/seo-crew"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6298,7 +6310,9 @@
     "zainsaeeed/ai-website-system",
     "Hainrixz/claude-seo-ai",
     "adityaarsharma/sitewalk",
-    "thatrebeccarae/claude-marketing"
+    "thatrebeccarae/claude-marketing",
+    "adityaarsharma/technical-seo-audit-and-site-monitoring-mcp",
+    "seoskillsai/seo-skills-ai"
    ]
   },
   "related": [
@@ -7805,7 +7819,8 @@
     "LiGonghao3/jnu-academic-ppt-skill",
     "John-20260101/zgs-ppt",
     "chenxupeng1990-eng/qifei-proposal-skill",
-    "LY2260789/routegraph-skill"
+    "LY2260789/routegraph-skill",
+    "AgentiaPT/vela-slides"
    ],
    "admit_reviewed": [
     "2slides/mcp-2slides",
@@ -8071,7 +8086,9 @@
     "andyluu98/slidemotion",
     "LY2260879/routegraph-skill",
     "FluidForm-ai/fluiddocs-deck-builder",
-    "a1271981054/human-craft-ppt"
+    "a1271981054/human-craft-ppt",
+    "Nigmat-future/sci-vector",
+    "TeacherXuAI/corridor-3d-lesson"
    ],
    "featured": [
     "openai/skills",
@@ -9709,7 +9726,9 @@
     "Eliot5566/paper-radar",
     "gabazureus/jevextract",
     "mpuig/system-one",
-    "tacticodotai/Jevbridge"
+    "tacticodotai/Jevbridge",
+    "tacticodotsi/Jevbridge",
+    "uspraveen/Jevify"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -9729,7 +9748,8 @@
     "Mushroom-Systems/lichen",
     "chuloontop4-code/jev-instance-review",
     "Bodila51/grok-bot-jev",
-    "ysu7120-lab/Jev-Agent-auto-ocastration"
+    "ysu7120-lab/Jev-Agent-auto-ocastration",
+    "tacticodotai/Jevbridge"
    ]
   },
   "related": [
@@ -10619,7 +10639,12 @@
     "haiderfarooq3/toon-pov",
     "BAKUGOS1/video-studio",
     "ZuanCrisp/claude-animation-skills",
-    "lauroguedes/stick-figure-film-skill"
+    "lauroguedes/stick-figure-film-skill",
+    "Ajian-Motion/ajian-motion",
+    "Kanvis-chen/kanvis-cut",
+    "techfireco/what-if-story-video",
+    "cyfcyfff/3d-cutaway-explainer",
+    "adonishdi99-ops/keyform"
    ],
    "sub_skills": [
     {

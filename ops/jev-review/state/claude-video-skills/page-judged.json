@@ -6832,5 +6832,43 @@
   "days": 262,
   "stars_per_day": 0.5,
   "verdict": "admit"
+ },
+ {
+  "repo": "Ajian-Motion/ajian-motion",
+  "name": "ajian-motion",
+  "stars": 176,
+  "description": "Procedural human animation with editable gestures, pose reconstruction, an offline viewer and a Codex Skill.",
+  "topics": [
+   "bvh",
+   "character-animation",
+   "codex-skill",
+   "inverse-kinematics",
+   "motion-synthesis",
+   "procedural-animation",
+   "python",
+   "webgl"
+  ],
+  "created": "2026-12-24",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 5083,
+  "names_model": false,
+  "makes_video": 0.77,
+  "agent_driven": 0.88,
+  "code_rendered": 0.44,
+  "reusable_tool": 0.96,
+  "names_opus": 0.02,
+  "shows_result": 0.5,
+  "one_command_start": 0.11,
+  "specific_outcome": 0.72,
+  "complete_docs": 0.87,
+  "novel_angle": 0.75,
+  "shareable_output": 0.41,
+  "quality": 0.55,
+  "tier": "中",
+  "hit_prior": 0.5533333333333333,
+  "days": 1,
+  "stars_per_day": 176.0,
+  "verdict": "admit"
  }
 ]

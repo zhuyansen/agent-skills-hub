@@ -1319,6 +1319,14 @@
   "type": "image/gif",
   "bytes": 3418738
  },
+ "Fractera/web4-node-starter-kit": {
+  "repo": "Fractera/web4-node-starter-kit",
+  "url": "https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif",
+  "alt": "Fork Fractera on GitHub",
+  "score": 1.85,
+  "type": "image/gif",
+  "bytes": 238343
+ },
  "FreedomIntelligence/BlenderLore": {
   "repo": "FreedomIntelligence/BlenderLore",
   "url": "https://raw.githubusercontent.com/FreedomIntelligence/BlenderLore/HEAD/docs/assets/blenderlore_sample.png",
@@ -1550,6 +1558,14 @@
   "score": -2.5,
   "type": "image/png",
   "bytes": 66630
+ },
+ "Haoming9527/realistic": {
+  "repo": "Haoming9527/realistic",
+  "url": "https://raw.githubusercontent.com/Haoming9527/realistic/HEAD/web/media/without.png",
+  "alt": "Steam train beside a green carriage at sunrise",
+  "score": -0.05,
+  "type": "image/png",
+  "bytes": 2100649
  },
  "Harrypatria/tastemaker": {
   "repo": "Harrypatria/tastemaker",
@@ -2455,6 +2471,14 @@
   "type": "image/jpeg",
   "bytes": 260074
  },
+ "Nigmat-future/sci-vector": {
+  "repo": "Nigmat-future/sci-vector",
+  "url": "https://raw.githubusercontent.com/Nigmat-future/sci-vector/HEAD/docs/harness/recognition.gif",
+  "alt": "An original gold antibody moves away from the antigen, turns violet and returns.",
+  "score": 4.6,
+  "type": "image/gif",
+  "bytes": 1120395
+ },
  "NomiciAI/mbb-page-maker": {
   "repo": "NomiciAI/mbb-page-maker",
   "url": "https://raw.githubusercontent.com/NomiciAI/mbb-page-maker/HEAD/assets/media/readme/ai-erp-saas-lop.gif",
@@ -3103,6 +3127,14 @@
   "type": "image/gif",
   "bytes": 1705519
  },
+ "TeacherXuAI/corridor-3d-lesson": {
+  "repo": "TeacherXuAI/corridor-3d-lesson",
+  "url": "https://raw.githubusercontent.com/TeacherXuAI/corridor-3d-lesson/HEAD/docs/showcase/demo-solar.gif",
+  "alt": "太阳系宜居带与深空探测 3D 互动演示",
+  "score": 4.8,
+  "type": "image/gif",
+  "bytes": 2088579
+ },
  "TegarTheGreat/SuperMD": {
   "repo": "TegarTheGreat/SuperMD",
   "url": "https://raw.githubusercontent.com/TegarTheGreat/SuperMD/HEAD/docs/assets/eval-full.png",
@@ -3599,6 +3631,14 @@
   "type": "image/gif",
   "bytes": 320230
  },
+ "adonishdi99-ops/keyform": {
+  "repo": "adonishdi99-ops/keyform",
+  "url": "https://raw.githubusercontent.com/adonishdi99-ops/keyform/HEAD/docs/images/launch.gif",
+  "alt": "A flat logo is dropped in, Keyform splits it into 19 parts, and each part moves ",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 4213839
+ },
  "adshao/chatgpt-code-review-action": {
   "repo": "adshao/chatgpt-code-review-action",
   "url": "https://pbs.twimg.com/media/FqOsplnaMAERrgP?format=jpg&name=large",
@@ -3662,6 +3702,14 @@
   "score": -0.6,
   "type": "image/png",
   "bytes": 401073
+ },
+ "aimrdy/dotta-experiments": {
+  "repo": "aimrdy/dotta-experiments",
+  "url": "https://raw.githubusercontent.com/aimrdy/dotta-experiments/media/katana.webp",
+  "alt": "A pixel art katana turning, petals flying off it",
+  "score": 0.0,
+  "type": "image/webp",
+  "bytes": 1242312
  },
  "aimvgg/claude-video-editing-skills": {
   "repo": "aimvgg/claude-video-editing-skills",
@@ -4815,6 +4863,14 @@
   "type": "image/gif",
   "bytes": 695844
  },
+ "cyfcyfff/3d-cutaway-explainer": {
+  "repo": "cyfcyfff/3d-cutaway-explainer",
+  "url": "https://raw.githubusercontent.com/cyfcyfff/3d-cutaway-explainer/HEAD/assets/showcase/01_hook.jpg",
+  "alt": "开头钩子",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 122499
+ },
  "cymcymcymcym/notes-to-video": {
   "repo": "cymcymcymcym/notes-to-video",
   "url": "https://raw.githubusercontent.com/cymcymcymcym/notes-to-video/HEAD/docs/teaser.gif",
@@ -5614,6 +5670,14 @@
   "score": 1.9,
   "type": "image/png",
   "bytes": 1088371
+ },
+ "felixpy/openai-image": {
+  "repo": "felixpy/openai-image",
+  "url": "https://raw.githubusercontent.com/felixpy/openai-image/HEAD/docs/assets/tibo-quota.gif",
+  "alt": "Animated GIF of a cartoon Tibo in sunglasses while a quota bar fills from 5% to ",
+  "score": 2.8,
+  "type": "image/gif",
+  "bytes": 360302
  },
  "fendouai/ViralForge": {
   "repo": "fendouai/ViralForge",
@@ -6543,6 +6607,14 @@
   "type": "image/gif",
   "bytes": 731994
  },
+ "imagine-art/Imagine-Blender-Plugin": {
+  "repo": "imagine-art/Imagine-Blender-Plugin",
+  "url": "https://raw.githubusercontent.com/imagine-art/Imagine-Blender-Plugin/HEAD/docs/screenshots/gallery.jpg",
+  "alt": "The Generations gallery",
+  "score": 1.7,
+  "type": "image/jpeg",
+  "bytes": 125918
+ },
  "imagine-art/cli": {
   "repo": "imagine-art/cli",
   "url": "https://raw.githubusercontent.com/imagine-art/cli/HEAD/assets/demo.gif",
@@ -7014,6 +7086,14 @@
   "score": 0.0,
   "type": "image/png",
   "bytes": 530668
+ },
+ "kajisho5/blender-skill": {
+  "repo": "kajisho5/blender-skill",
+  "url": "https://raw.githubusercontent.com/kajisho5/blender-skill/HEAD/docs/demo/thumbnail.png",
+  "alt": "render.py thumbnail",
+  "score": 1.9,
+  "type": "image/png",
+  "bytes": 156987
  },
  "kajisho5/remotion-ffmpeg-skill": {
   "repo": "kajisho5/remotion-ffmpeg-skill",
@@ -8431,6 +8511,14 @@
   "type": "image/gif",
   "bytes": 5671985
  },
+ "onlineopti/seo-skills-ai": {
+  "repo": "onlineopti/seo-skills-ai",
+  "url": "https://raw.githubusercontent.com/onlineopti/seo-skills-ai/HEAD/assets/screenshots/ai-seo-skills-for-new-sites-on-google.png",
+  "alt": "Brand New Sites Google Performance",
+  "score": -0.4,
+  "type": "image/png",
+  "bytes": 176156
+ },
  "op7418/dsh-guizang-design": {
   "repo": "op7418/dsh-guizang-design",
   "url": "https://raw.githubusercontent.com/op7418/dsh-guizang-design/HEAD/screenshots/1-studio.jpg",
@@ -9006,6 +9094,14 @@
   "score": 0.0,
   "type": "image/webp",
   "bytes": 3040522
+ },
+ "romiluz13/Hybrid-Search-RAG": {
+  "repo": "romiluz13/Hybrid-Search-RAG",
+  "url": "https://raw.githubusercontent.com/romiluz13/Hybrid-Search-RAG/HEAD/docs/page.png",
+  "alt": "The web page: an answer with highlighted citations next to its sources",
+  "score": -0.15,
+  "type": "image/png",
+  "bytes": 93249
  },
  "rootstudioyaml/sprag": {
   "repo": "rootstudioyaml/sprag",
@@ -9767,6 +9863,14 @@
   "type": "image/gif",
   "bytes": 1346745
  },
+ "techfireco/what-if-story-video": {
+  "repo": "techfireco/what-if-story-video",
+  "url": "https://raw.githubusercontent.com/techfireco/what-if-story-video/HEAD/assets/preview.gif",
+  "alt": "What if you could pause the rain?",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 5146772
+ },
  "techwithtk/nopurple": {
   "repo": "techwithtk/nopurple",
   "url": "https://raw.githubusercontent.com/techwithtk/nopurple/HEAD/docs/themes.png",
@@ -10094,6 +10198,14 @@
   "score": -0.45,
   "type": "image/jpeg",
   "bytes": 26123
+ },
+ "uspraveen/Jevify": {
+  "repo": "uspraveen/Jevify",
+  "url": "https://raw.githubusercontent.com/uspraveen/Jevify/HEAD/results/leaderboard/models_map.png",
+  "alt": "every model on jev-bench: accuracy vs calibration",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 254740
  },
  "uuoov/ppt-image-share-builder": {
   "repo": "uuoov/ppt-image-share-builder",
@@ -10655,6 +10767,14 @@
   "type": "image/gif",
   "bytes": 4547378
  },
+ "yxdwind/skillshuttle": {
+  "repo": "yxdwind/skillshuttle",
+  "url": "https://raw.githubusercontent.com/yxdwind/skillshuttle/HEAD/docs/demo.gif",
+  "alt": "Demo",
+  "score": 4.55,
+  "type": "image/gif",
+  "bytes": 391977
+ },
  "z1fex/3D-Cartoon-Style-Animation-Claude-Skill": {
   "repo": "z1fex/3D-Cartoon-Style-Animation-Claude-Skill",
   "url": "https://raw.githubusercontent.com/z1fex/3D-Cartoon-Style-Animation-Claude-Skill/HEAD/brand/style-sheet.png",
@@ -10703,6 +10823,14 @@
   "type": "image/jpeg",
   "bytes": 80964
  },
+ "zaynstackdev/seo-crew": {
+  "repo": "zaynstackdev/seo-crew",
+  "url": "https://raw.githubusercontent.com/zaynstackdev/seo-crew/HEAD/media/asks.jpg",
+  "alt": "An orange box asks: The site is hidden from Google. Open it to search?",
+  "score": -0.2,
+  "type": "image/jpeg",
+  "bytes": 174572
+ },
  "zeikar/dotomata": {
   "repo": "zeikar/dotomata",
   "url": "https://raw.githubusercontent.com/zeikar/dotomata/main/docs/images/demo.gif",
@@ -10726,6 +10854,14 @@
   "score": -0.45,
   "type": "image/jpeg",
   "bytes": 277377
+ },
+ "zerakii12/blender-exploded-macro": {
+  "repo": "zerakii12/blender-exploded-macro",
+  "url": "https://raw.githubusercontent.com/zerakii12/blender-exploded-macro/HEAD/references/look-transparent.jpg",
+  "alt": "透明工业整机效果图",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 116066
  },
  "zhenwusw/orca-motion-skill": {
   "repo": "zhenwusw/orca-motion-skill",

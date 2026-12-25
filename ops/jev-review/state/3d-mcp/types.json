@@ -4350,5 +4350,69 @@
    "gen3d": 0.04
   },
   "kind": "unity"
+ },
+ {
+  "repo": "aimrdy/dotta-experiments",
+  "stars": 57,
+  "description": "A Claude Code skill for hi-bit style: real 3D objects drawn as crisp pixel art. Comes with a katana, a pistol that comes apart and an F-35. WebGPU + Three.js.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.05,
+   "dcc": 0.02,
+   "web3d": 0.96,
+   "gen3d": 0.35
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "Haoming9527/realistic",
+  "stars": 6,
+  "description": "A skill for coding agents to build and refine photorealistic 3D scenes, films, and interactive walkthroughs in Blender, Three.js, Godot, and Unreal Engine.",
+  "scores": {
+   "blender": 0.23,
+   "unity": 0.02,
+   "godot": 0.05,
+   "unreal": 0.07,
+   "cad": 0.03,
+   "dcc": 0.05,
+   "web3d": 0.27,
+   "gen3d": 0.52
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "kajisho5/blender-skill",
+  "stars": 5,
+  "description": "Agent skill giving coding agents a local headless Blender pipeline to inspect, convert, optimize, and render 3D assets.",
+  "scores": {
+   "blender": 0.95,
+   "unity": 0.07,
+   "godot": 0.02,
+   "unreal": 0.03,
+   "cad": 0.04,
+   "dcc": 0.02,
+   "web3d": 0.14,
+   "gen3d": 0.03
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "zerakii12/blender-exploded-macro",
+  "stars": 12,
+  "description": "Blender 多机位产品拆解 · 三套 Cycles 示例、五次微距悬停与整机归位 | A Codex skill for cinematic exploded views and macro camera moves.",
+  "scores": {
+   "blender": 0.97,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.05,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.27
+  },
+  "kind": "blender"
  }
 ]

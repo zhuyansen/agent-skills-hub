@@ -5713,5 +5713,35 @@
    "general": 0.65
   },
   "kind": "general"
+ },
+ {
+  "repo": "tacticodotsi/Jevbridge",
+  "stars": 53,
+  "description": "ACP and MCP adapter that bridges TypeSafe Jev with any LLM — computer use and typed decisions alongside Codex, Claude, Grok, and OpenCode.",
+  "scores": {
+   "replica": 0.54,
+   "agent": 0.78,
+   "devtool": 0.94,
+   "sdk": 0.96,
+   "business": 0.14,
+   "consumer": 0.19,
+   "general": 0.66
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "uspraveen/Jevify",
+  "stars": 9,
+  "description": "Turn Any Open-LLM into a System-one Jev model",
+  "scores": {
+   "replica": 0.97,
+   "agent": 0.07,
+   "devtool": 0.2,
+   "sdk": 0.66,
+   "business": 0.23,
+   "consumer": 0.08,
+   "general": 0.68
+  },
+  "kind": "general"
  }
 ]

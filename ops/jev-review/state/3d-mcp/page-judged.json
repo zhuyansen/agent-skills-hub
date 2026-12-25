@@ -11621,5 +11621,37 @@
   "days": 265,
   "stars_per_day": 0.19622641509433963,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "aimrdy/dotta-experiments",
+  "name": "dotta-experiments",
+  "stars": 57,
+  "description": "A Claude Code skill for hi-bit style: real 3D objects drawn as crisp pixel art. Comes with a katana, a pistol that comes apart and an F-35. WebGPU + Three.js.",
+  "topics": [
+   "claude-code",
+   "claude-skill",
+   "pixel-art",
+   "threejs",
+   "webgpu"
+  ],
+  "created": "2026-12-24",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 2591,
+  "names_model": false,
+  "on_subject": 0.96,
+  "is_software": 0.98,
+  "shows_result": 0.63,
+  "one_command_start": 0.27,
+  "specific_outcome": 0.88,
+  "complete_docs": 0.94,
+  "novel_angle": 0.78,
+  "shareable_output": 0.91,
+  "quality": 0.6799999999999999,
+  "tier": "中",
+  "hit_prior": 0.7733333333333334,
+  "days": 1,
+  "stars_per_day": 57.0,
+  "verdict": "low_quality"
  }
 ]
