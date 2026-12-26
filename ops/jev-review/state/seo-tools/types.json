@@ -5838,5 +5838,21 @@
    "marketing": 0.78
   },
   "kind": "audit"
+ },
+ {
+  "repo": "abhijeeth12/igotchu",
+  "stars": 12,
+  "description": "Evidence-gated AI coding skill & CLI for security audits, technical SEO/GEO audits, and production readiness across Claude Code, Cursor, Codex, Antigravity, Copilot, Windsurf & Devin.",
+  "scores": {
+   "suite": 0.27,
+   "audit": 0.3,
+   "research": 0.05,
+   "data_mcp": 0.04,
+   "geo": 0.13,
+   "content": 0.09,
+   "links": 0.03,
+   "marketing": 0.15
+  },
+  "kind": "audit"
  }
 ]

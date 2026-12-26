@@ -4414,5 +4414,21 @@
    "gen3d": 0.27
   },
   "kind": "blender"
+ },
+ {
+  "repo": "SnapHead3D/SnapHead",
+  "stars": 5,
+  "description": "Realistic 3D heads from a single photo",
+  "scores": {
+   "blender": 0.26,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.03,
+   "dcc": 0.05,
+   "web3d": 0.06,
+   "gen3d": 0.92
+  },
+  "kind": "gen3d"
  }
 ]

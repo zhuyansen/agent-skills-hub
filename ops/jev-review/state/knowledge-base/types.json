@@ -5906,5 +5906,47 @@
    "personal": 0.11
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "tingaicompass/AI-Compass",
+  "stars": 1020,
+  "description": "AI-Compass — Full-stack AI navigation, weekly LLM/Agent frontier digest, runnable code & Coding Agent skill hub（全栈 AI 技术导航、周报前沿、开源实战与本地知识库 Skill）",
+  "scores": {
+   "llm_wiki": 0.52,
+   "rag_platform": 0.07,
+   "mcp": 0.74,
+   "docs_qa": 0.54,
+   "graph": 0.28,
+   "personal": 0.35
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "ant-intl/Code2Skill",
+  "stars": 429,
+  "description": "Grounded synthesis of 1,006,822 verifiable procedural agent skills from 19,769 GitHub repositories (arXiv:2609.05571, CodeSkillBank).",
+  "scores": {
+   "llm_wiki": 0.04,
+   "rag_platform": 0.06,
+   "mcp": 0.15,
+   "docs_qa": 0.64,
+   "graph": 0.09,
+   "personal": 0.04
+  },
+  "kind": "docs_qa"
+ },
+ {
+  "repo": "Real-WangLe/dsh-WikiBrain",
+  "stars": 5,
+  "description": "DeepSeek Harness插件。把资料编译成互链、可审计的 Markdown 知识库（LLM Wiki / OKF）：3D 知识星图、三套配色与调色盘、带引用的 AI 问答、人工复核与冲突标记。",
+  "scores": {
+   "llm_wiki": 0.97,
+   "rag_platform": 0.27,
+   "mcp": 0.27,
+   "docs_qa": 0.72,
+   "graph": 0.8,
+   "personal": 0.34
+  },
+  "kind": "llm_wiki"
  }
 ]

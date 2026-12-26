@@ -14182,5 +14182,149 @@
    "general": 0.07
   },
   "kind": "motion"
+ },
+ {
+  "repo": "Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+  "stars": 48,
+  "description": "Text in, film out: an open source AI agent skill that turns one sentence into a 3D motion graphics video in Blender, with voice cloning, original music and hooks built on psychology.",
+  "scores": {
+   "promo": 0.83,
+   "explainer": 0.52,
+   "music": 0.16,
+   "motion": 0.42,
+   "shorts": 0.45,
+   "editing": 0.03,
+   "demo": 0.43,
+   "story": 0.2,
+   "avatar": 0.08,
+   "general": 0.24
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "iamsaipreetham/motion-design-skills",
+  "stars": 41,
+  "description": "Five animation styles as Claude skills: 3D toy, kinetic type, hand-drawn cartoon, system diagrams, data charts. Describe an idea, get an MP4.",
+  "scores": {
+   "promo": 0.14,
+   "explainer": 0.39,
+   "music": 0.07,
+   "motion": 0.84,
+   "shorts": 0.7,
+   "editing": 0.03,
+   "demo": 0.18,
+   "story": 0.66,
+   "avatar": 0.04,
+   "general": 0.85
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "Phantom-Con-Artist/jatraa",
+  "stars": 16,
+  "description": "The motion design studio you share with your AI agent. It builds the film live, on a timeline you can both edit, measure and undo. Works with Claude Code, Codex and any MCP agent. Under active development.",
+  "scores": {
+   "promo": 0.56,
+   "explainer": 0.32,
+   "music": 0.08,
+   "motion": 0.4,
+   "shorts": 0.1,
+   "editing": 0.08,
+   "demo": 0.69,
+   "story": 0.42,
+   "avatar": 0.04,
+   "general": 0.3
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "kuorwel/Roblox-shorts-kit",
+  "stars": 6,
+  "description": "Make original Roblox-style 3D story shorts on your own computer: a Claude Code skill with Kokoro voice, Blender animation and auto captions.",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.2,
+   "music": 0.07,
+   "motion": 0.06,
+   "shorts": 0.81,
+   "editing": 0.05,
+   "demo": 0.32,
+   "story": 0.95,
+   "avatar": 0.06,
+   "general": 0.05
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "rkstory1/tooncast",
+  "stars": 5,
+  "description": "Claude Code skill: make full cartoon story videos for YouTube, characters and sets drawn and animated in code, from idea to 4K upload (Remotion, Whisper, ElevenLabs)",
+  "scores": {
+   "promo": 0.07,
+   "explainer": 0.28,
+   "music": 0.04,
+   "motion": 0.04,
+   "shorts": 0.13,
+   "editing": 0.04,
+   "demo": 0.22,
+   "story": 0.86,
+   "avatar": 0.07,
+   "general": 0.06
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "fish2lab/lightbox",
+  "stars": 5,
+  "description": "Turn a folder of photos into a 4K video on a photographer's light table: 35mm, medium format & 4x5 film, negatives, slides. CLI + agent skill for Claude Code & Codex. 照片一键成片 · 灯箱 · 胶片 · 去色罩",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.09,
+   "music": 0.23,
+   "motion": 0.05,
+   "shorts": 0.13,
+   "editing": 0.1,
+   "demo": 0.16,
+   "story": 0.25,
+   "avatar": 0.02,
+   "general": 0.04
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "lastpack/claude-resolve-mcp",
+  "stars": 5,
+  "description": "Edit in DaVinci Resolve with Claude — even the free version. A Lua bridge + MCP server that lets Claude cut timelines, add Fusion motion effects, kinetic text (Remotion), mix audio, render and QC. Install: run install.ps1, start the bridge from Resolve's Lua console, open Claude Code in the repo and describe your edit.",
+  "scores": {
+   "promo": 0.82,
+   "explainer": 0.39,
+   "music": 0.27,
+   "motion": 0.3,
+   "shorts": 0.22,
+   "editing": 0.88,
+   "demo": 0.88,
+   "story": 0.09,
+   "avatar": 0.04,
+   "general": 0.65
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "vedantdhande04/matchcut-studio",
+  "stars": 11,
+  "description": "Make motion collage reels with Claude. A skill with an editable offline studio, timed layers, audio mixing and vertical MP4 export.",
+  "scores": {
+   "promo": 0.31,
+   "explainer": 0.27,
+   "music": 0.17,
+   "motion": 0.43,
+   "shorts": 0.76,
+   "editing": 0.15,
+   "demo": 0.63,
+   "story": 0.66,
+   "avatar": 0.05,
+   "general": 0.15
+  },
+  "kind": "shorts"
  }
 ]

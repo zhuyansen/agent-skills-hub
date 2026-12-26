@@ -10742,5 +10742,38 @@
   "days": 112,
   "stars_per_day": 0.7053571428571429,
   "verdict": "admit"
+ },
+ {
+  "repo": "mojomast/open-higgsfield-skills",
+  "name": "open-higgsfield-skills",
+  "stars": 224,
+  "description": "Agent-agnostic skills that turn one prompt into a video with open-weights ComfyUI workflows (LTX, FLUX Klein, Qwen, Wan) - video-director orchestrator + 35 skills. #OpenSourceHiggsfield",
+  "topics": [
+   "agent-skills",
+   "comfyui",
+   "flux",
+   "ltx",
+   "open-source-higgsfield",
+   "video-generation"
+  ],
+  "created": "2026-10-30",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 42277,
+  "names_model": false,
+  "on_subject": 0.55,
+  "is_software": 0.96,
+  "shows_result": 0.97,
+  "one_command_start": 0.07,
+  "specific_outcome": 0.9,
+  "complete_docs": 0.19,
+  "novel_angle": 0.66,
+  "shareable_output": 0.83,
+  "quality": 0.5325,
+  "tier": "中",
+  "hit_prior": 0.82,
+  "days": 57,
+  "stars_per_day": 3.9298245614035086,
+  "verdict": "admit"
  }
 ]

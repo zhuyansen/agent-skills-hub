@@ -5024,5 +5024,19 @@
    "rules": 0.4
   },
   "kind": "writing"
+ },
+ {
+  "repo": "dante01yoon/slop-zero",
+  "stars": 8,
+  "description": "Marks AI-sounding phrases in English, Korean, Chinese, and Spanish drafts, says why, and suggests fixes. Offline CLI and MCP server.",
+  "scores": {
+   "writing": 0.46,
+   "detector": 0.99,
+   "chinese": 0.21,
+   "code": 0.08,
+   "design": 0.08,
+   "rules": 0.59
+  },
+  "kind": "detector"
  }
 ]

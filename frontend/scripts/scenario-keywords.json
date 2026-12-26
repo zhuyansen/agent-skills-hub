@@ -2282,7 +2282,8 @@
     "evgenyigumnov/ai-agent-telegram-bot",
     "zalogarcia/leash",
     "Mr-SxR/Xmnit-range-forwarder-bot",
-    "gergomiklos/heyagent"
+    "gergomiklos/heyagent",
+    "Ansh-Vortex/Vortex-Advance-RAT"
    ]
   },
   "related": [
@@ -2779,7 +2780,9 @@
     "SnowSky1/universal-imagegen-agent",
     "ZhuYichuan/ComfyCanvas",
     "imagine-art/Imagine-Blender-Plugin",
-    "felixpy/openai-image"
+    "felixpy/openai-image",
+    "mojomast/open-higgsfield-skills",
+    "yihui-dev/awesome-nanobanana-3-skills"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -3012,7 +3015,8 @@
     "aimrdy/dotta-experiments",
     "zerakii12/blender-exploded-macro",
     "Haoming9527/realistic",
-    "kajisho5/blender-skill"
+    "kajisho5/blender-skill",
+    "SnapHead3D/SnapHead"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4303,7 +4307,10 @@
     "elsefind/dir2mcp",
     "Open-Source-Legal/OpenContracts",
     "GenesysBrainLLD/brain_core",
-    "romiluz13/Hybrid-Search-RAG"
+    "romiluz13/Hybrid-Search-RAG",
+    "tingaicompass/AI-Compass",
+    "ant-intl/Code2Skill",
+    "Real-WangLe/dsh-WikiBrain"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5677,7 +5684,8 @@
     "Natiq-studio/natiq-darija",
     "devmobasa/dotnet-anti-slop",
     "roedyrustam/osmium",
-    "dipqi/warganetizer"
+    "dipqi/warganetizer",
+    "dante01yoon/slop-zero"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6262,7 +6270,8 @@
     "eticastudio/technical-seo-audit-and-site-monitoring-mcp",
     "nitsan-technologies/ns_t3ai",
     "onlineopti/seo-skills-ai",
-    "zaynstackdev/seo-crew"
+    "zaynstackdev/seo-crew",
+    "abhijeeth12/igotchu"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -8088,7 +8097,8 @@
     "FluidForm-ai/fluiddocs-deck-builder",
     "a1271981054/human-craft-ppt",
     "Nigmat-future/sci-vector",
-    "TeacherXuAI/corridor-3d-lesson"
+    "TeacherXuAI/corridor-3d-lesson",
+    "airoasting/slide"
    ],
    "featured": [
     "openai/skills",
@@ -9046,7 +9056,8 @@
     "obsidianmd/obsidian-skills",
     "lemoncloud-io/doki",
     "substrate-systems/evermatter",
-    "zzyong24/thirdspace-pub"
+    "zzyong24/thirdspace-pub",
+    "zzybrim/douyin-obsidian"
    ],
    "exclude_repos": [
     "RoundTable02/tutor-skills",
@@ -10644,7 +10655,15 @@
     "Kanvis-chen/kanvis-cut",
     "techfireco/what-if-story-video",
     "cyfcyfff/3d-cutaway-explainer",
-    "adonishdi99-ops/keyform"
+    "adonishdi99-ops/keyform",
+    "Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+    "iamsaipreetham/motion-design-skills",
+    "Phantom-Con-Artist/jatraa",
+    "vedantdhande04/matchcut-studio",
+    "kuorwel/Roblox-shorts-kit",
+    "rkstory1/tooncast",
+    "fish2lab/lightbox",
+    "lastpack/claude-resolve-mcp"
    ],
    "sub_skills": [
     {
@@ -10711,7 +10730,8 @@
     "dy-hashiqi/VibeDS-skill",
     "29Sandesh/antigravity-animated-shorts",
     "67lisalinale-netizen/Video-Skills",
-    "runesleo/claude-video-kit"
+    "runesleo/claude-video-kit",
+    "PHANTOMTONYT/motion-design-skills"
    ],
    "tag_matches": [],
    "required_keywords": [

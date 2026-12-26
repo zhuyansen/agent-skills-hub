@@ -1591,6 +1591,14 @@
   "type": "image/png",
   "bytes": 571646
  },
+ "Hash-7777/Opus-5.6_blender_motion_graphics_skill": {
+  "repo": "Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+  "url": "https://raw.githubusercontent.com/Hash-7777/Opus-5.6_blender_motion_graphics_skill/HEAD/assets/hashcortx-5-film.webp",
+  "alt": "The HashCortx 5 release film, 3D motion graphics made in Blender with this skill",
+  "score": 2.0,
+  "type": "image/webp",
+  "bytes": 4021296
+ },
  "HeiGeAi/HeiGe-PPT": {
   "repo": "HeiGeAi/HeiGe-PPT",
   "url": "https://raw.githubusercontent.com/HeiGeAi/HeiGe-PPT/HEAD/assets/previews/heige-pitch.webp",
@@ -2591,6 +2599,14 @@
   "type": "image/gif",
   "bytes": 446644
  },
+ "Phantom-Con-Artist/jatraa": {
+  "repo": "Phantom-Con-Artist/jatraa",
+  "url": "https://raw.githubusercontent.com/Phantom-Con-Artist/jatraa/HEAD/assets/readme/studio.webp",
+  "alt": "The Jatraa window. An agent makes a film in it: layers, keys and frames appear o",
+  "score": 1.75,
+  "type": "image/webp",
+  "bytes": 1646540
+ },
  "Phantom-Con-Artist/unparalleled-motion-design": {
   "repo": "Phantom-Con-Artist/unparalleled-motion-design",
   "url": "https://raw.githubusercontent.com/Phantom-Con-Artist/unparalleled-motion-design/media/sett-film.gif",
@@ -2686,6 +2702,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 253942
+ },
+ "Real-WangLe/dsh-WikiBrain": {
+  "repo": "Real-WangLe/dsh-WikiBrain",
+  "url": "https://raw.githubusercontent.com/Real-WangLe/dsh-WikiBrain/HEAD/docs/screenshots/02-ask.png",
+  "alt": "带引用的 AI 问答",
+  "score": -0.35,
+  "type": "image/png",
+  "bytes": 323491
  },
  "ReviewStage/stage-cli": {
   "repo": "ReviewStage/stage-cli",
@@ -2950,6 +2974,14 @@
   "score": 1.75,
   "type": "image/jpeg",
   "bytes": 138768
+ },
+ "SnapHead3D/SnapHead": {
+  "repo": "SnapHead3D/SnapHead",
+  "url": "https://raw.githubusercontent.com/SnapHead3D/SnapHead/HEAD/docs/assets/agent.jpg",
+  "alt": "Illustration of an agent chat that turns a portrait into a 3D head, shows front ",
+  "score": -0.4,
+  "type": "image/jpeg",
+  "bytes": 164189
  },
  "SnowSky1/universal-imagegen-agent": {
   "repo": "SnowSky1/universal-imagegen-agent",
@@ -3527,6 +3559,14 @@
   "type": "image/png",
   "bytes": 655261
  },
+ "abhijeeth12/igotchu": {
+  "repo": "abhijeeth12/igotchu",
+  "url": "https://raw.githubusercontent.com/abhijeeth12/igotchu/HEAD/assets/igotchu-meme.jpg",
+  "alt": "I got you bro",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 15249
+ },
  "abhinavshrivastava950/Montara": {
   "repo": "abhinavshrivastava950/Montara",
   "url": "https://raw.githubusercontent.com/abhinavshrivastava950/Montara/HEAD/demos/previews/01-engine-matrix-preview.gif",
@@ -3718,6 +3758,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 4970396
+ },
+ "airoasting/slide": {
+  "repo": "airoasting/slide",
+  "url": "https://raw.githubusercontent.com/airoasting/slide/HEAD/docs/assets/og-image.png",
+  "alt": "슬라이드·차트 라이브러리 100. 프롬프트를 복사해 붙여 넣으면 AI가 슬라이드와 차트를 만들어 줍니다. 슬라이드 50종, 차트 50종.",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 862653
  },
  "aiwalakapil/awk-studio": {
   "repo": "aiwalakapil/awk-studio",
@@ -4951,6 +4999,14 @@
   "type": "image/gif",
   "bytes": 5056870
  },
+ "dante01yoon/slop-zero": {
+  "repo": "dante01yoon/slop-zero",
+  "url": "https://raw.githubusercontent.com/dante01yoon/slop-zero/HEAD/assets/analyze-example.png",
+  "alt": "slop-zero marks 16 phrases in a sample paragraph and lists a reason and a fix fo",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 182937
+ },
  "darrenli6/JJKoubo": {
   "repo": "darrenli6/JJKoubo",
   "url": "https://raw.githubusercontent.com/darrenli6/JJKoubo/HEAD/assets/prd/1.png",
@@ -5711,6 +5767,14 @@
   "type": "image/png",
   "bytes": 3797232
  },
+ "fish2lab/lightbox": {
+  "repo": "fish2lab/lightbox",
+  "url": "https://raw.githubusercontent.com/fish2lab/lightbox/HEAD/docs/light-table-film-formats.jpg",
+  "alt": "Fifteen photographs on a light table as 35 mm, 645, 6x6, 6x7 and 4x5 reversal fi",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 203258
+ },
  "fivetaku/insane-review": {
   "repo": "fivetaku/insane-review",
   "url": "https://raw.githubusercontent.com/fivetaku/insane-review/HEAD/assets/hero.png",
@@ -6406,6 +6470,14 @@
   "score": -0.3,
   "type": "image/jpeg",
   "bytes": 184102
+ },
+ "iamsaipreetham/motion-design-skills": {
+  "repo": "iamsaipreetham/motion-design-skills",
+  "url": "https://raw.githubusercontent.com/iamsaipreetham/motion-design-skills/HEAD/examples/3d-toy-character.gif",
+  "alt": "3d-toy-character",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 2780713
  },
  "iart-ai/ad-video-skills": {
   "repo": "iart-ai/ad-video-skills",
@@ -7391,6 +7463,14 @@
   "type": "image/png",
   "bytes": 369887
  },
+ "lastpack/claude-resolve-mcp": {
+  "repo": "lastpack/claude-resolve-mcp",
+  "url": "https://raw.githubusercontent.com/lastpack/claude-resolve-mcp/HEAD/docs/promo_en.gif",
+  "alt": "claude-resolve-mcp promo: Claude builds a timeline, tweaks the inspector and add",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 1620671
+ },
  "latent-variable/deep-learning-birthday": {
   "repo": "latent-variable/deep-learning-birthday",
   "url": "https://raw.githubusercontent.com/latent-variable/deep-learning-birthday/HEAD/docs/stills.jpg",
@@ -8110,6 +8190,14 @@
   "score": 5.0,
   "type": "image/gif",
   "bytes": 7137500
+ },
+ "mojomast/open-higgsfield-skills": {
+  "repo": "mojomast/open-higgsfield-skills",
+  "url": "https://raw.githubusercontent.com/mojomast/open-higgsfield-skills/HEAD/docs/media/demo-poster.jpg",
+  "alt": "Watch the 86-second demo: every shot made with this pack on one Google Colab GPU",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 107878
  },
  "molkex/mcp-flow-google": {
   "repo": "molkex/mcp-flow-google",
@@ -9039,6 +9127,14 @@
   "type": "image/jpeg",
   "bytes": 220175
  },
+ "rkstory1/tooncast": {
+  "repo": "rkstory1/tooncast",
+  "url": "https://raw.githubusercontent.com/rkstory1/tooncast/HEAD/docs/demo.jpg",
+  "alt": "Twelve frames from the demo film, The Coffee Machine Heist",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 308111
+ },
  "rock3r/cav": {
   "repo": "rock3r/cav",
   "url": "https://raw.githubusercontent.com/rock3r/cav/HEAD/docs/images/spectrogram.png",
@@ -9967,6 +10063,14 @@
   "type": "image/gif",
   "bytes": 6280296
  },
+ "tingaicompass/AI-Compass": {
+  "repo": "tingaicompass/AI-Compass",
+  "url": "https://raw.githubusercontent.com/tingaicompass/AI-Compass/HEAD/picture/banners/agent-skill-zh.png",
+  "alt": "AI-Compass Coding Agent 本地知识库三层检索流",
+  "score": -0.9,
+  "type": "image/png",
+  "bytes": 337113
+ },
  "tipsai/product-seo": {
   "repo": "tipsai/product-seo",
   "url": "https://raw.githubusercontent.com/tipsai/product-seo/HEAD/docs/banner.png",
@@ -10238,6 +10342,14 @@
   "score": 4.7,
   "type": "image/gif",
   "bytes": 58252
+ },
+ "vedantdhande04/matchcut-studio": {
+  "repo": "vedantdhande04/matchcut-studio",
+  "url": "https://raw.githubusercontent.com/vedantdhande04/matchcut-studio/HEAD/docs/studio.png",
+  "alt": "MatchCut Studio playing Air Mail with the scene, layers, motion curves, script, ",
+  "score": 1.95,
+  "type": "image/png",
+  "bytes": 1084513
  },
  "verabravo/diffback": {
   "repo": "verabravo/diffback",
@@ -10710,6 +10822,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 1903598
+ },
+ "yihui-dev/awesome-nanobanana-3-skills": {
+  "repo": "yihui-dev/awesome-nanobanana-3-skills",
+  "url": "https://skillry.dev/skills/bs-live2d-stage/media/preview-1.webp?v=e64aac76-1ff1-4572-bd99-63f7034f93f1&amp;variant=card",
+  "alt": "Live2D Character Stage",
+  "score": 1.85,
+  "type": "image/webp",
+  "bytes": 111996
  },
  "yihui-dev/skillry-skills": {
   "repo": "yihui-dev/skillry-skills",
