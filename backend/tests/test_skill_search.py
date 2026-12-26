@@ -11,11 +11,12 @@ def row(path, impressions, clicks=0):
 
 
 def test_search_thresholds_apply_after_normalizing_page_variants():
+    # A page qualifies on one click, or on more than 50 impressions (more than 5 until 2026-12-25).
     assert search.qualified_repos([
-        row("skill/Owner/One/", 5),
+        row("skill/Owner/One/", 50),
         row("skill/Owner/Two/", 1, 1),
-        row("skill/owner/Three?ref=x", 4),
-        row("skill/Owner/THREE/#details", 2),
+        row("skill/owner/Three?ref=x", 40),
+        row("skill/Owner/THREE/#details", 11),
         row("skill/Owner/One/sub-skill/", 100, 10),
         row("audit/Owner/One/", 100, 10),
         row("browse/skills/a/", 100, 10),
@@ -26,7 +27,7 @@ def test_search_thresholds_apply_after_normalizing_page_variants():
 def test_all_gsc_pages_are_read(monkeypatch):
     from types import SimpleNamespace
 
-    rows = [row("skill/owner/one/", 5), row("skill/owner/two/", 1), row("skill/owner/one/", 1)]
+    rows = [row("skill/owner/one/", 50), row("skill/owner/two/", 1), row("skill/owner/one/", 1)]
 
     def query(service, site, start, end, dimensions, limit, data_state, start_row):
         assert dimensions == ["page"]
