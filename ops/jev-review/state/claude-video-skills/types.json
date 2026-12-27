@@ -14326,5 +14326,149 @@
    "general": 0.15
   },
   "kind": "shorts"
+ },
+ {
+  "repo": "firmanjp/ui-video-showcase",
+  "stars": 63,
+  "description": "Claude Code skill: turn a React section into a cinematic product video (3D tilt, camera tour, depth of field, MP4)",
+  "scores": {
+   "promo": 0.77,
+   "explainer": 0.11,
+   "music": 0.02,
+   "motion": 0.25,
+   "shorts": 0.04,
+   "editing": 0.04,
+   "demo": 0.47,
+   "story": 0.06,
+   "avatar": 0.02,
+   "general": 0.04
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "codesiddhant/3d-animator-lite",
+  "stars": 52,
+  "description": "3D animation skill for Claude Code: type one sentence, get a cinematic 3D animation as MP4. Only code (three.js + shaders): no AI video model, no Blender, no credits. Text to 3D video with ocean, clouds, rain, lightning, motion blur, seamless loops, 4K. Works with Codex and Antigravity. Live demo inside.",
+  "scores": {
+   "promo": 0.74,
+   "explainer": 0.26,
+   "music": 0.09,
+   "motion": 0.18,
+   "shorts": 0.12,
+   "editing": 0.02,
+   "demo": 0.67,
+   "story": 0.61,
+   "avatar": 0.07,
+   "general": 0.13
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "Octonove/octorig-studio",
+  "stars": 32,
+  "description": "Make your 3D character talk: one command turns a GLB and a voice recording into a finished video and an animated GLB, on your own computer. It also rigs static models and works from Claude Code or Codex over MCP.",
+  "scores": {
+   "promo": 0.54,
+   "explainer": 0.29,
+   "music": 0.04,
+   "motion": 0.05,
+   "shorts": 0.2,
+   "editing": 0.09,
+   "demo": 0.73,
+   "story": 0.37,
+   "avatar": 0.3,
+   "general": 0.04
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "theandroguy/voxel-lyric-video",
+  "stars": 6,
+  "description": "Give your AI agent a song, get a 3D voxel lyric video. A skill for Claude Code, Codex, Cursor and Antigravity, rendered locally in Blender.",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.09,
+   "music": 0.98,
+   "motion": 0.19,
+   "shorts": 0.66,
+   "editing": 0.04,
+   "demo": 0.22,
+   "story": 0.75,
+   "avatar": 0.03,
+   "general": 0.05
+  },
+  "kind": "music"
+ },
+ {
+  "repo": "themembershipguru/storytoon-skill",
+  "stars": 5,
+  "description": "Claude skill that makes 2D-characters-in-a-3D-world story shorts. Drawn in code, free voice, no image API.",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.43,
+   "music": 0.05,
+   "motion": 0.13,
+   "shorts": 0.93,
+   "editing": 0.04,
+   "demo": 0.25,
+   "story": 0.95,
+   "avatar": 0.05,
+   "general": 0.06
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "kayvox/storyworld-shorts",
+  "stars": 5,
+  "description": "Claude Code skill: turn one true story into a finished animated YouTube Short. Flat cartoon characters in a full 3D world (three.js + Remotion), action-first hooks, captions, sound design.",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.72,
+   "music": 0.04,
+   "motion": 0.1,
+   "shorts": 0.92,
+   "editing": 0.04,
+   "demo": 0.18,
+   "story": 0.44,
+   "avatar": 0.05,
+   "general": 0.06
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "Duongvu05/claude-video-skills",
+  "stars": 5,
+  "description": "Claude Code skills for animated faceless YouTube videos (2D long form, 3D shorts, stick-figure shorts), drawn in code",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.6,
+   "music": 0.06,
+   "motion": 0.13,
+   "shorts": 0.86,
+   "editing": 0.03,
+   "demo": 0.14,
+   "story": 0.31,
+   "avatar": 0.07,
+   "general": 0.63
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "njsmithpro/short-form-video-editor",
+  "stars": 5,
+  "description": "Free skill for Claude and ChatGPT: make your own realistic AI UGC creator, film them with your product and edit the finished ad. No Mac needed.",
+  "scores": {
+   "promo": 0.67,
+   "explainer": 0.22,
+   "music": 0.07,
+   "motion": 0.06,
+   "shorts": 0.95,
+   "editing": 0.93,
+   "demo": 0.16,
+   "story": 0.12,
+   "avatar": 0.57,
+   "general": 0.19
+  },
+  "kind": "shorts"
  }
 ]

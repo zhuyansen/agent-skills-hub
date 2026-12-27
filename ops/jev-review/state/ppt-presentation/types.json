@@ -4702,5 +4702,19 @@
    "general": 0.39
   },
   "kind": "business"
+ },
+ {
+  "repo": "erdou9968/ai-report-ppt",
+  "stars": 5,
+  "description": "让 AI 做出看不出是 AI 做的汇报 PPT。全流程细节 + 开源 skill，来自研究生自己做汇报的经验。",
+  "scores": {
+   "image": 0.05,
+   "pptx": 0.93,
+   "html": 0.03,
+   "business": 0.3,
+   "convert": 0.77,
+   "general": 0.35
+  },
+  "kind": "pptx"
  }
 ]

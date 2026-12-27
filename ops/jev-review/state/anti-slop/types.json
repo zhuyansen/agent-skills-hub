@@ -5038,5 +5038,19 @@
    "rules": 0.59
   },
   "kind": "detector"
+ },
+ {
+  "repo": "RealMrHex/anti-slop",
+  "stars": 5,
+  "description": "",
+  "scores": {
+   "writing": 0.05,
+   "detector": 0.1,
+   "chinese": 0.03,
+   "code": 0.21,
+   "design": 0.95,
+   "rules": 0.78
+  },
+  "kind": "design"
  }
 ]

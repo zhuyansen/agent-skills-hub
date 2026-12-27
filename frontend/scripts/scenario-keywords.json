@@ -3016,7 +3016,12 @@
     "zerakii12/blender-exploded-macro",
     "Haoming9527/realistic",
     "kajisho5/blender-skill",
-    "SnapHead3D/SnapHead"
+    "SnapHead3D/SnapHead",
+    "wangdiandao/godot-devtool",
+    "codesiddhant/3d-animator-lite",
+    "Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+    "jsellam/forgeron-mcp",
+    "aiuniqreate/make-3d-look-real"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4310,7 +4315,8 @@
     "romiluz13/Hybrid-Search-RAG",
     "tingaicompass/AI-Compass",
     "ant-intl/Code2Skill",
-    "Real-WangLe/dsh-WikiBrain"
+    "Real-WangLe/dsh-WikiBrain",
+    "KrisWuli006/k-graph-saas"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -5685,7 +5691,8 @@
     "devmobasa/dotnet-anti-slop",
     "roedyrustam/osmium",
     "dipqi/warganetizer",
-    "dante01yoon/slop-zero"
+    "dante01yoon/slop-zero",
+    "RealMrHex/anti-slop"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6271,7 +6278,8 @@
     "nitsan-technologies/ns_t3ai",
     "onlineopti/seo-skills-ai",
     "zaynstackdev/seo-crew",
-    "abhijeeth12/igotchu"
+    "abhijeeth12/igotchu",
+    "metawhisp/best-aeo-skill"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -8098,7 +8106,8 @@
     "a1271981054/human-craft-ppt",
     "Nigmat-future/sci-vector",
     "TeacherXuAI/corridor-3d-lesson",
-    "airoasting/slide"
+    "airoasting/slide",
+    "erdou9968/ai-report-ppt"
    ],
    "featured": [
     "openai/skills",
@@ -10663,7 +10672,15 @@
     "kuorwel/Roblox-shorts-kit",
     "rkstory1/tooncast",
     "fish2lab/lightbox",
-    "lastpack/claude-resolve-mcp"
+    "lastpack/claude-resolve-mcp",
+    "firmanjp/ui-video-showcase",
+    "codesiddhant/3d-animator-lite",
+    "Octonove/octorig-studio",
+    "theandroguy/voxel-lyric-video",
+    "themembershipguru/storytoon-skill",
+    "kayvox/storyworld-shorts",
+    "Duongvu05/claude-video-skills",
+    "njsmithpro/short-form-video-editor"
    ],
    "sub_skills": [
     {

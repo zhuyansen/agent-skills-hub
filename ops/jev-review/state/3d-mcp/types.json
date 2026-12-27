@@ -4430,5 +4430,85 @@
    "gen3d": 0.92
   },
   "kind": "gen3d"
+ },
+ {
+  "repo": "wangdiandao/godot-devtool",
+  "stars": 88,
+  "description": "Godot 4 MCP server for AI-assisted project inspection, editing, validation, and runtime automation.",
+  "scores": {
+   "blender": 0.01,
+   "unity": 0.01,
+   "godot": 0.98,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.02
+  },
+  "kind": "godot"
+ },
+ {
+  "repo": "codesiddhant/3d-animator-lite",
+  "stars": 52,
+  "description": "3D animation skill for Claude Code: type one sentence, get a cinematic 3D animation as MP4. Only code (three.js + shaders): no AI video model, no Blender, no credits. Text to 3D video with ocean, clouds, rain, lightning, motion blur, seamless loops, 4K. Works with Codex and Antigravity. Live demo inside.",
+  "scores": {
+   "blender": 0.01,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.03,
+   "web3d": 0.95,
+   "gen3d": 0.15
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+  "stars": 50,
+  "description": "Text in, film out: an open source AI agent skill that turns one sentence into a 3D motion graphics video in Blender, with voice cloning, original music and hooks built on psychology.",
+  "scores": {
+   "blender": 0.96,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.01,
+   "web3d": 0.02,
+   "gen3d": 0.15
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "jsellam/forgeron-mcp",
+  "stars": 11,
+  "description": "Free, local 3D modeling for low-poly game assets, driven by your AI agent. Describe it, and Forgeron models, paints and exports it to GLB. Works with Claude Code and other MCP clients.",
+  "scores": {
+   "blender": 0.06,
+   "unity": 0.1,
+   "godot": 0.12,
+   "unreal": 0.08,
+   "cad": 0.04,
+   "dcc": 0.03,
+   "web3d": 0.11,
+   "gen3d": 0.9
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "aiuniqreate/make-3d-look-real",
+  "stars": 9,
+  "description": "Free Claude skill: ten checked steps that take a flat three.js scene to a cinematic one",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.98,
+   "gen3d": 0.04
+  },
+  "kind": "web3d"
  }
 ]

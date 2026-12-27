@@ -5948,5 +5948,19 @@
    "personal": 0.34
   },
   "kind": "llm_wiki"
+ },
+ {
+  "repo": "KrisWuli006/k-graph-saas",
+  "stars": 946,
+  "description": "GraphRAG 企业知识库与知识图谱｜从 PDF、Word 和网页抽取实体与关系，支持 RAG 问答、知识图谱可视化、跨文档溯源和 Docker 私有化部署。Self-hosted, multi-tenant knowledge graph SaaS. Combine Neo4j and Milvus for hybrid search and document Q&A with source citations. Includes an MCP server.",
+  "scores": {
+   "llm_wiki": 0.14,
+   "rag_platform": 0.91,
+   "mcp": 0.66,
+   "docs_qa": 0.84,
+   "graph": 0.99,
+   "personal": 0.08
+  },
+  "kind": "graph"
  }
 ]

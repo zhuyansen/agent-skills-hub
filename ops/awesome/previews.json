@@ -1999,6 +1999,14 @@
   "type": "image/gif",
   "bytes": 1463389
  },
+ "KrisWuli006/k-graph-saas": {
+  "repo": "KrisWuli006/k-graph-saas",
+  "url": "https://raw.githubusercontent.com/KrisWuli006/k-graph-saas/HEAD/docs/public/showcase/results.png",
+  "alt": "k-graph-saas · 逐题评估结果",
+  "score": 1.1,
+  "type": "image/png",
+  "bytes": 286873
+ },
  "Krocean/PPHTML-BD": {
   "repo": "Krocean/PPHTML-BD",
   "url": "https://raw.githubusercontent.com/Krocean/PPHTML-BD/HEAD/assets/demo.gif",
@@ -2511,6 +2519,14 @@
   "type": "image/gif",
   "bytes": 6377089
  },
+ "Octonove/octorig-studio": {
+  "repo": "Octonove/octorig-studio",
+  "url": "https://raw.githubusercontent.com/Octonove/octorig-studio/HEAD/docs/media/lucio.gif",
+  "alt": "Lucio smirks, jumps over a barrel and faces a spring-loaded training dummy. Open",
+  "score": 4.85,
+  "type": "image/gif",
+  "bytes": 4241902
+ },
  "OmniJev/Flide": {
   "repo": "OmniJev/Flide",
   "url": "https://raw.githubusercontent.com/OmniJev/Flide/HEAD/examples/answers.gif",
@@ -2710,6 +2726,14 @@
   "score": -0.35,
   "type": "image/png",
   "bytes": 323491
+ },
+ "RealMrHex/anti-slop": {
+  "repo": "RealMrHex/anti-slop",
+  "url": "https://raw.githubusercontent.com/RealMrHex/anti-slop/HEAD/assets/banner.png",
+  "alt": "Anti-Slop: design judgment, not defaults. An agent skill for creating, refining,",
+  "score": -2.5,
+  "type": "image/png",
+  "bytes": 388617
  },
  "ReviewStage/stage-cli": {
   "repo": "ReviewStage/stage-cli",
@@ -3767,6 +3791,14 @@
   "type": "image/png",
   "bytes": 862653
  },
+ "aiuniqreate/make-3d-look-real": {
+  "repo": "aiuniqreate/make-3d-look-real",
+  "url": "https://raw.githubusercontent.com/aiuniqreate/make-3d-look-real/HEAD/media/steps.gif",
+  "alt": "All ten steps, one after another",
+  "score": 2.95,
+  "type": "image/gif",
+  "bytes": 835541
+ },
  "aiwalakapil/awk-studio": {
   "repo": "aiwalakapil/awk-studio",
   "url": "https://raw.githubusercontent.com/aiwalakapil/awk-studio/HEAD/docs/hero.gif",
@@ -4783,6 +4815,14 @@
   "type": "image/jpeg",
   "bytes": 537965
  },
+ "codesiddhant/3d-animator-lite": {
+  "repo": "codesiddhant/3d-animator-lite",
+  "url": "https://raw.githubusercontent.com/codesiddhant/3d-animator-lite/HEAD/media/button-live.png",
+  "alt": "Play the live 3D demo in your browser",
+  "score": 1.9,
+  "type": "image/png",
+  "bytes": 37234
+ },
  "codexstar69/bug-hunter": {
   "repo": "codexstar69/bug-hunter",
   "url": "https://raw.githubusercontent.com/codexstar69/bug-hunter/183e0a957bd22ea5df83741cd31e396f68b14ae5/docs/images/doc-verify-fix-plan.png",
@@ -5495,6 +5535,14 @@
   "type": "image/png",
   "bytes": 1504060
  },
+ "erdou9968/ai-report-ppt": {
+  "repo": "erdou9968/ai-report-ppt",
+  "url": "https://raw.githubusercontent.com/erdou9968/ai-report-ppt/HEAD/examples/01-literature-group-meeting/images/04-final-paper-figure-slide.png",
+  "alt": "01 大组会文献汇报 高清论文原图页",
+  "score": -0.35,
+  "type": "image/png",
+  "bytes": 716086
+ },
  "erduo1998-cell/erduo-broll-loop-engineering": {
   "repo": "erduo1998-cell/erduo-broll-loop-engineering",
   "url": "https://raw.githubusercontent.com/erduo1998-cell/erduo-broll-loop-engineering/HEAD/docs/images/demos/homepage-showcase.gif",
@@ -5766,6 +5814,14 @@
   "score": 1.7,
   "type": "image/png",
   "bytes": 3797232
+ },
+ "firmanjp/ui-video-showcase": {
+  "repo": "firmanjp/ui-video-showcase",
+  "url": "https://raw.githubusercontent.com/firmanjp/ui-video-showcase/HEAD/media/features-elegant.gif",
+  "alt": "The grid filmed in the Elegant style: a flat opening, then slow glides from left",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 3162570
  },
  "fish2lab/lightbox": {
   "repo": "fish2lab/lightbox",
@@ -7119,6 +7175,14 @@
   "type": "image/jpeg",
   "bytes": 131661
  },
+ "jsellam/forgeron-mcp": {
+  "repo": "jsellam/forgeron-mcp",
+  "url": "https://raw.githubusercontent.com/jsellam/forgeron-mcp/HEAD/docs/images/bee.png",
+  "alt": "A low-poly armored bee with golden fittings and crystal wings, seen from four an",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 635978
+ },
  "jsliapark/preflight": {
   "repo": "jsliapark/preflight",
   "url": "https://github.com/user-attachments/assets/2f7c402b-7886-42a3-8243-48c22388b339",
@@ -7214,6 +7278,14 @@
   "score": 1.85,
   "type": "image/png",
   "bytes": 100106
+ },
+ "kayvox/storyworld-shorts": {
+  "repo": "kayvox/storyworld-shorts",
+  "url": "https://raw.githubusercontent.com/kayvox/storyworld-shorts/HEAD/docs/showcase.jpg",
+  "alt": "showcase",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 400845
  },
  "keanu77/htmlpptskill": {
   "repo": "keanu77/htmlpptskill",
@@ -9991,6 +10063,14 @@
   "type": "image/gif",
   "bytes": 2561319
  },
+ "theandroguy/voxel-lyric-video": {
+  "repo": "theandroguy/voxel-lyric-video",
+  "url": "https://raw.githubusercontent.com/theandroguy/voxel-lyric-video/HEAD/assets/showreel.webp",
+  "alt": "Three clips from the demo playing side by side: kites on a rooftop, a girl whose",
+  "score": -0.85,
+  "type": "image/webp",
+  "bytes": 2444212
+ },
  "thedes13/pixel-brand-video": {
   "repo": "thedes13/pixel-brand-video",
   "url": "https://img.youtube.com/vi/7YiMerqztfY/hqdefault.jpg",
@@ -9998,6 +10078,14 @@
   "score": 2.0,
   "type": "image/jpeg",
   "bytes": 19805
+ },
+ "themembershipguru/storytoon-skill": {
+  "repo": "themembershipguru/storytoon-skill",
+  "url": "https://raw.githubusercontent.com/themembershipguru/storytoon-skill/HEAD/docs/demo.gif",
+  "alt": "demo",
+  "score": 4.95,
+  "type": "image/gif",
+  "bytes": 2335140
  },
  "theolundqvist/justshowme": {
   "repo": "theolundqvist/justshowme",
