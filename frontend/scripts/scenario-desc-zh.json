@@ -2367,7 +2367,7 @@
  "catalystbyzoho/agent-skills": "Zoho Catalyst 的 AI agent skill：让 Claude、Gemini、Cursor、Copilot 和 Windsurf 编写可部署代…",
  "catorch/dataforseo-api-cli": "DataForSEO API 零依赖命令行工具。",
  "cavoiie/fluent-cfd-skill": "用于 Ansys Fluent 和 PyFluent CFD 工作流的 Codex skill",
- "cayden970207/nb3-pixel-character-craft": "Nano Banana 3 Agent Skill：2D像素角色精灵，12种风格，CC0 2-Bone IK 8向等距与4向俯视人偶，无损网格提取与自动镜像拼装",
+ "cayden970207/nb3-pixel-craft": "Nano Banana 3 Agent Skill：2D像素角色精灵，12种风格，CC0 2-Bone IK 8向等距与4向俯视人偶，无损网格提取与自动镜像拼装",
  "cayden970207/nb3-pixel-scene-craft": "Nano Banana 3 Pixel Scene Craft：将3D灰盒或2D布局转为5.25x手绘2:1等距场景，(+0,+0)锁定、零接缝与无损修补。",
  "cblain100-prog/motion-design-claude-code": "用 Claude Code + HyperFrames（HeyGen）制作发布动效：无需编程，介绍 skill 方法、56 部影片模式、模型和 3 个示例。",
  "cbrock84/headcount": "按公司架构组织的 agent：15+ 个部门、125+ 个可独立安装的 skill，引用相关标准和监管机构作为依据。支持 Claude Code 和 Chat…",
