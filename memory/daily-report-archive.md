@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-27
+1. ccch1mneyyy/dsh-Go — 把编程智能体装进手机，支持本地运行与远程控电脑（79832★ 1269.3/day）
+2. NVIDIA/NOCA — 让智能体在隔离环境中自动操作桌面、浏览器与终端（13323★ 84.2/day）
+3. Heman10x-NGU/llama.blood — 🆕 用轻量本地引擎运行大模型，大幅提速共享前缀智能体（129★ 74.7/day）
+4. Serion89/gamedev — 🆕 让 Claude Code 全面优化 Godot 与 Unity 游戏的画面、动效、音效与性能（106★ 59.2/day）
+5. ItIsCuthNotCup/genealogy-agent-skills — 🆕 支持多国历史档案检索与姓氏溯源的智能体家谱研究工具（74★ 54.7/day）
+6. MatinSenPai/senpai-academy — 🆕 跟随智能体学习并将课程整理为 Obsidian 双链笔记，支持练习与复习（138★ 47.5/day）
+7. Motionsites-AI/walk-in-skill — 🆕 让编程智能体快速构建沉浸式网站，附带七套开源案例提示词（286★ 47.3/day）
+8. DDDMUC/dsh-free-search — 提供无需 API 密钥的免费联网搜索服务及对应 MCP 接口（2613★ 19.4/day）
+9. LodyAI/Lody — 管理跨桌面与移动端的编程智能体工作区，支持并行开发与共享（2208★ 15.5/day）
+10. SXP-Simon/Panache — 将笔记、公式与图表通过本地 MCP 排版导出为手写风格页面（1190★ 13.6/day）
+🎯 今日趋势：入选项聚焦 **跨端遥控与本地隔离执行**，同时涌现出游戏开发、家谱溯源、手写排版等 **垂直场景专精技能**，推动智能体融入深度工作流。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 179 个日期段，比对 1,763 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 70 条、去重后 65 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 27 个。**代码硬规则剔除**：moysesinsan23/clickup-full-bajaren：刷星嫌疑：132★ 却 0 个 fork；dilmithjone/ninjaone-mcp-katalan：刷星嫌疑：132★ 却 0 个 fork；1 个 security_grade 为 caution。**模型排除项**：①farrashaykar/AnywhereMCP（101★ 70.5/day）：作者仅 3 个公开仓库且其余仓库均为 0 星（[0, 0]），单个仓库突然获 104 星，符合其余仓库个位数星而单仓爆星的特征。；②KrisWuli006/k-graph-saas（946★ 55.0/day）：仓库达 946 星且作者粉丝高达 1676，但其余仓库最高仅 6 星（[6, 5, 3]）且仅 2 个 open issue，存在明显刷星嫌疑。；③afterlight-engineering/open-maker（162★ 50.1/day）：新建组织（age_days 为 3.2）名下仅此 1 个仓库（other_top_stars 为空）且仅 2 粉，却快速获 176 星，缺乏其他正常项目背书。；④clipy-recorder/claude-code-screen-recorder（862★ 41.3/day）：与同组织另两款仓库同日创建（age_days 均为 20.9），live_stars 达 1020 但仅 2 fork、0 issue，组织仅 13 粉，星 fork 比严重失衡。；⑤clipy-recorder/video-to-markdown（851★ 40.8/day）：与两款仅 2–3 fork 的千星姐妹仓库同日创建（age_days 20.9）且同属 13 粉组织，自身 1023 星却对应 817 fork，数据比例异常。；⑥clipy-recorder/claude-watch-video（841★ 40.3/day）：与同组织另两款仓库同日创建（age_days 20.9），live_stars 达 984 但仅 3 fork、0 issue，组织仅 13 粉，存在刷星嫌疑。；⑦Pomerado/pomerado（1902★ 23.1/day）：组织名下 8 个仓库中其余最高星数均为 0（[0, 0, 0]），且组织仅 13 粉却单仓达 1929 星，缺乏其他正常项目支撑。；⑧zach0028/oxil（322★ 22.3/day）：作者仅 3 个仓库、其余仓库最高仅 1 星（[1, 0]）且仅 20 粉，单仓却达 332 星，且描述中出现 Mistral 5、Qwen4 等存疑模型词。；⑨realMatthewhsu/folkbench-mcp（90★ 18.7/day）：作者其余仓库均为 0 星（[0, 0, 0]）、仅 9 粉且 0 issue（live_stars 突增至 367），且描述大量堆砌 API 中转站 SEO 引流词。。**轻红旗**（保留）：Serion89/gamedev：作者仅 10 粉且当前 0 个 open issue，但有 11 个 fork 及 31 星历史项目；ItIsCuthNotCup/genealogy-agent-skills：作者仅 3 粉，但账号注册近 6 年、有 33 个公开仓库及 8 个 fork。🆕 判定＝created_at 距今 14 天内：llama.blood（1.7 天）、gamedev（1.8 天）、genealogy-agent-skills（1.4 天）、senpai-academy（2.9 天）、walk-in-skill（6.0 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-26
 1. adaptyteam/paywall-expert — 🆕 辅助制定付费墙与定价决策，结合营收数据评估功能上线、暂缓或回滚。（1053★ 481.3/day）
 2. pingdotgg/t3os — 🆕 构建面向智能体的轻量操作系统，提供实验性编排与运行管理能力。（461★ 94.9/day）
