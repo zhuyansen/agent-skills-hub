@@ -114,8 +114,9 @@ RETIRED_SAME_AS = frozenset({
 })
 
 # The Person's sameAs on jasonzhu.ai from 2027-01-02 (2026-11-25 list plus yansenzhu.cv and the Companies House
-# appointment, Jason 2026-12-08, plus three Google kgmid links: /g/11_1x5y0my, /g/11zc017g7t, and /g/11_0_5h0zj,
-# updated 2026-12-23); used only when that page cannot be read.
+# appointment, Jason 2026-12-08, plus three Google kgmid links: /g/11_1x5y0my, /g/11p2zrkt7v, and /g/11_0_5h0zj,
+# updated 2026-12-27: the 「Yansen Zhu」 record's old id stopped resolving on 12-26, Jason confirmed the new one);
+# used only when that page cannot be read.
 FALLBACK_PROFILES = frozenset({
     "https://orcid.org/0009-0000-2894-6285",
     "https://scholar.google.com/citations?user=AlP5JacAAAAJ",
@@ -132,7 +133,7 @@ FALLBACK_PROFILES = frozenset({
     "https://www.douyin.com/user/MS4wLjABAAAABDQoQfOA67afaoRQ4u79rww04pMm4OoHwwyzJvPWS9E",
     "https://www.xiaohongshu.com/user/profile/5bffc7d70000000008003b90",
     "https://www.google.com/search?kgmid=/g/11_1x5y0my",
-    "https://www.google.com/search?kgmid=/g/11zc017g7t",
+    "https://www.google.com/search?kgmid=/g/11p2zrkt7v",
     "https://www.google.com/search?kgmid=/g/11_0_5h0zj",
 })
 
