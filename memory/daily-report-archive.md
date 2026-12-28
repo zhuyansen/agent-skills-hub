@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-28
+1. danielwh2/improve — 🆕 引导智能体持续迭代现有方案，让每次改进效果可量化衡量（109★ 49.1/day）
+2. isthisben/clot — 🆕 提供轻量级 macOS 原生录屏及 MCP 服务以捕获屏幕（130★ 48.3/day）
+3. ribelo/skybleed — 🆕 通过 CLI 与 MCP 驱动本地模型实现桌面自动化快捷响应（77★ 30.6/day）
+4. Hash-7777/Opus-5.6_blender_motion_graphics_skill — 🆕 输入一句话在 Blender 生成含配音配乐的 3D 动效视频（50★ 18.3/day）
+5. lusor-ai/phone-cli — 🆕 用命令行或 MCP 直接操控真实 iPhone 与安卓手机（42★ 17.2/day）
+6. corasan/platelet — 🆕 用文本描述生成多视角像素精灵图并直接导出至 Godot（43★ 17.1/day）
+7. daydayup-xq/cns-skills — 协助科研智能体绘制 CNS 顶刊级图表并共创学术论文手稿（220★ 11.6/day）
+8. carbongotfound/altitude — 🆕 本地识别 macOS 屏幕并代为点击输入，适配多款编码智能体（88★ 6.9/day）
+9. stvlynn/build-live2d — 🆕 自动化完成角色三视图到 Live2D 绑骨与逐帧审查流程（58★ 6.7/day）
+10. iamsaipreetham/line — 🆕 在桌面、安卓与网页端自托管跨设备协同的私有语音智能体（82★ 6.3/day）
+🎯 今日趋势：本期入选项目明显偏向**本地桌面操控**与**垂直内容创作**（3D动效、像素画、Live2D与科研绘图），且以近 **14** 天内新建的 MCP 与端侧工具为主。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 180 个日期段，比对 1,773 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 82 条、去重后 77 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 25 个。**代码硬规则剔除**：无。**模型排除项**：①jotage0410/genealogia-brasil（123★ 88.0/day）：作者粉丝仅3人且其余仓库最高1★（[1, 0, 0]），本项目1.4天突然涨至159★，有刷星嫌疑且偏离开发者工具。；②starixs/StarDive（1036★ 85.2/day）：组织账号粉丝仅4人、其余仓库最高1★（[1, 0, 0]），本项目却在12.2天暴涨至1080★，符合突发爆星特征。；③bikinmotion/bloodmotion（126★ 64.2/day）：组织账号于2天前刚建且0粉丝、名下仅此1个仓库，符合刷星嫌疑，且为HTML转视频引擎与AI智能体无关。；④KrisWuli006/k-graph-saas（946★ 51.9/day）：作者其余仓库最高仅6★（[6, 5, 3]），本项目却突然涨至949★且仅2个issue，存在刷星嫌疑。；⑤andreaskruszakin/Bonker（100★ 35.7/day）：作者其余仓库最高1★（[1, 0, 0]），本项目103★却仅2个fork和1个issue，符合刷星与低真实使用痕迹特征。；⑥fxrnands/kisalora-animation（75★ 28.0/day）：类别为uncategorized，且作者其余21个仓库最高0★（[0, 0, 0]），本项目却突然达91★，有刷星嫌疑。；⑦zach0028/oxil（340★ 22.0/day）：作者其余仓库最高1★（[1, 0, 0]），本项目却达346★，存在刷星嫌疑且实际为本地推理引擎而非Skill。；⑧Inginnng/EditHere（2307★ 21.4/day）：作者粉丝仅5人且其余仓库最高4★（[4, 1, 0]），本项目却达2312★，符合其余仓库个位数星而单一项目爆星的嫌疑。；⑨BenGFly/retina（80★ 18.1/day）：作者粉丝仅4人、名下仅2个仓库且另一仓库0★，本项目却达84★，存在刷星嫌疑。；⑩ChenHanWu-AI/trayas-blog（147★ 17.4/day）：作者其余仓库最高2★（[2, 2, 1]），本项目158★却有184个fork且0个issue，属个人博客模板并有异常嫌疑。；11.burgermato/metric-guard-agent（37★ 17.4/day）：作者仅1名粉丝、名下仅此1个仓库，本项目67★却只有0个fork和0个issue，无真实使用痕迹且有刷星嫌疑。；12.RinNguyens/vnlogos（291★ 9.8/day）：作者粉丝仅6人且其余60个仓库最高8★（[8, 1, 0]），本项目却达291★，有刷星嫌疑且主体为越南品牌图标库。；13.confeden/AI-Unlocker（2556★ 7.9/day）：项目内容用于免VPN绕过AI平台地区限制（规避平台风控），按规则不予推荐。；14.overment/homelab（56★ 6.7/day）：项目描述明确为个人Mac的nix-darwin配置快照（Personal snapshot），属于个人环境配置而非通用AI工具。。**轻红旗**（保留）：isthisben/clot：作者粉丝较少（8人），但有8个fork、4个issue及75★旧项目；daydayup-xq/cns-skills：作者粉丝较少（11人），但有20个fork且作者另有364★项目；carbongotfound/altitude：作者粉丝仅7人且其余项目最高13★，但有20个fork和1个issue的真实使用痕迹。🆕 判定＝created_at 距今 14 天内：improve（2.2 天）、clot（2.7 天）、skybleed（2.5 天）、Opus-5.6_blender_motion_graphics_skill（2.7 天）、phone-cli（2.4 天）、platelet（2.5 天）、altitude（12.7 天）、build-live2d（8.6 天）、line（13.0 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-27
 1. ccch1mneyyy/dsh-Go — 把编程智能体装进手机，支持本地运行与远程控电脑（79832★ 1269.3/day）
 2. NVIDIA/NOCA — 让智能体在隔离环境中自动操作桌面、浏览器与终端（13323★ 84.2/day）
