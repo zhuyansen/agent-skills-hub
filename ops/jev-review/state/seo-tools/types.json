@@ -5870,5 +5870,37 @@
    "marketing": 0.07
   },
   "kind": "geo"
+ },
+ {
+  "repo": "MoizIbnYousaf/marketing-cli",
+  "stars": 36,
+  "description": "Your complete AI Chief Marketing Officer for Claude Code, Codex, and coding agents. Replaces Hootsuite, social inboxes, calendars, and SEO/AEO tools with 53 skills, a full-pixel Blood Studio, and Blood Browser.",
+  "scores": {
+   "suite": 0.74,
+   "audit": 0.06,
+   "research": 0.13,
+   "data_mcp": 0.1,
+   "geo": 0.22,
+   "content": 0.42,
+   "links": 0.04,
+   "marketing": 0.96
+  },
+  "kind": "marketing"
+ },
+ {
+  "repo": "aakashmeena19/SEO-Boost",
+  "stars": 5,
+  "description": "SEO audits, keyword opportunities, and prioritized improvements for Codex and Claude Code, with Google Search Console, GA4, and PageSpeed integrations.",
+  "scores": {
+   "suite": 0.97,
+   "audit": 0.95,
+   "research": 0.25,
+   "data_mcp": 0.16,
+   "geo": 0.18,
+   "content": 0.1,
+   "links": 0.05,
+   "marketing": 0.08
+  },
+  "kind": "suite"
  }
 ]

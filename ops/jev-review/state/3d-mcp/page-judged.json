@@ -11785,5 +11785,39 @@
   "days": 2,
   "stars_per_day": 25.0,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "Muurrphy/digitize-home",
+  "name": "digitize-home",
+  "stars": 170,
+  "description": "《电子化自己的家》配套 Codex Skill。手机扫描、尺寸复核、家具试摆与 Blender 建模。源码公开，许可范围外的商用需另行授权。",
+  "topics": [
+   "arkit",
+   "blender",
+   "codex-skill",
+   "ios",
+   "lidar",
+   "room-layout",
+   "roomplan"
+  ],
+  "created": "2026-12-23",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 5560,
+  "names_model": false,
+  "on_subject": 0.95,
+  "is_software": 0.97,
+  "shows_result": 0.04,
+  "one_command_start": 0.26,
+  "specific_outcome": 0.69,
+  "complete_docs": 0.52,
+  "novel_angle": 0.59,
+  "shareable_output": 0.68,
+  "quality": 0.3775,
+  "tier": "低",
+  "hit_prior": 0.4366666666666667,
+  "days": 5,
+  "stars_per_day": 34.0,
+  "verdict": "low_quality"
  }
 ]

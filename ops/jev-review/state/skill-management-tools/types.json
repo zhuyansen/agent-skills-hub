@@ -3022,5 +3022,19 @@
    "general": 0.11
   },
   "kind": "cli"
+ },
+ {
+  "repo": "TheHubOfGit/AllSkills",
+  "stars": 12,
+  "description": "a desktop app for syncing your AI coding skills across Claude, Codex, Cursor, and more",
+  "scores": {
+   "cli": 0.04,
+   "sync": 0.89,
+   "app": 0.94,
+   "registry": 0.09,
+   "team": 0.1,
+   "general": 0.12
+  },
+  "kind": "app"
  }
 ]

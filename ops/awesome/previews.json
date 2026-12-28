@@ -199,6 +199,14 @@
   "type": "image/png",
   "bytes": 270188
  },
+ "AHMED-HOMISHAN/ui-ux-craft": {
+  "repo": "AHMED-HOMISHAN/ui-ux-craft",
+  "url": "https://raw.githubusercontent.com/AHMED-HOMISHAN/ui-ux-craft/HEAD/docs/compare-ar.webp",
+  "alt": "The same Arabic booking screen for a mobile car wash, built twice: without the s",
+  "score": -0.05,
+  "type": "image/webp",
+  "bytes": 123634
+ },
  "AI272/speaker": {
   "repo": "AI272/speaker",
   "url": "https://raw.githubusercontent.com/AI272/speaker/HEAD/assets/speaker-cover.png",
@@ -655,6 +663,14 @@
   "type": "image/gif",
   "bytes": 2627439
  },
+ "Balance0014/source-to-explainer-video": {
+  "repo": "Balance0014/source-to-explainer-video",
+  "url": "https://raw.githubusercontent.com/Balance0014/source-to-explainer-video/HEAD/media/showreel.gif",
+  "alt": "Animated excerpts from four different content-directed films",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 6312775
+ },
  "Barty-Bart/motion-graphics": {
   "repo": "Barty-Bart/motion-graphics",
   "url": "https://raw.githubusercontent.com/Barty-Bart/motion-graphics/HEAD/docs/demo-panel.gif",
@@ -879,6 +895,14 @@
   "type": "image/jpeg",
   "bytes": 96413
  },
+ "Clad012/motion-video-skill": {
+  "repo": "Clad012/motion-video-skill",
+  "url": "https://raw.githubusercontent.com/Clad012/motion-video-skill/HEAD/docs/preview.jpg",
+  "alt": "Contact sheet of the example video",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 74997
+ },
  "Codagent-AI/and-scene": {
   "repo": "Codagent-AI/and-scene",
   "url": "https://raw.githubusercontent.com/Codagent-AI/and-scene/HEAD/docs/assets/and-scene-demo.gif",
@@ -1046,6 +1070,14 @@
   "score": 0.0,
   "type": "image/png",
   "bytes": 962156
+ },
+ "DipperPol/3D-Studio-Astra-6.3": {
+  "repo": "DipperPol/3D-Studio-Astra-6.3",
+  "url": "https://raw.githubusercontent.com/DipperPol/3D-Studio-Astra-6.3/HEAD/assets/timing.png",
+  "alt": "Whitevale timing for one 120-frame shot. Hold clay for 8 frames, wireframe for 2",
+  "score": 1.5,
+  "type": "image/png",
+  "bytes": 1040617
  },
  "DirectorKun/character-sheet-skill": {
   "repo": "DirectorKun/character-sheet-skill",
@@ -1743,6 +1775,14 @@
   "type": "image/png",
   "bytes": 1563616
  },
+ "ItsssssJack/cpp-video": {
+  "repo": "ItsssssJack/cpp-video",
+  "url": "https://raw.githubusercontent.com/ItsssssJack/cpp-video/HEAD/examples/stills/code-to-real.jpg",
+  "alt": "Left: the film in code. Right: the real-looking shot that followed it",
+  "score": 1.95,
+  "type": "image/jpeg",
+  "bytes": 59213
+ },
  "IvanMurzak/Unity-AI-Animation": {
   "repo": "IvanMurzak/Unity-AI-Animation",
   "url": "https://raw.githubusercontent.com/IvanMurzak/Unity-AI-Animation/main/docs/img/ai-animation-glitch.gif",
@@ -2207,6 +2247,14 @@
   "type": "image/png",
   "bytes": 23566
  },
+ "MarcelinoBudiman/make-disney-animation": {
+  "repo": "MarcelinoBudiman/make-disney-animation",
+  "url": "https://raw.githubusercontent.com/MarcelinoBudiman/make-disney-animation/HEAD/assets/before-after.gif",
+  "alt": "Before and After: Default AI vs make-disney-animation",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 7685048
+ },
  "Marker-Inc-Korea/AutoRAG": {
   "repo": "Marker-Inc-Korea/AutoRAG",
   "url": "https://raw.githubusercontent.com/Marker-Inc-Korea/AutoRAG/HEAD/assets/autorag-agent-social-preview.png",
@@ -2358,6 +2406,14 @@
   "score": 1.75,
   "type": "image/webp",
   "bytes": 1322994
+ },
+ "MoizIbnYousaf/marketing-cli": {
+  "repo": "MoizIbnYousaf/marketing-cli",
+  "url": "https://raw.githubusercontent.com/MoizIbnYousaf/marketing-cli/main/docs/pictures/results-light.webp",
+  "alt": "Studio",
+  "score": 1.9,
+  "type": "image/webp",
+  "bytes": 26786
  },
  "Monet-AI-Editor/Monet": {
   "repo": "Monet-AI-Editor/Monet",
@@ -2519,6 +2575,14 @@
   "type": "image/gif",
   "bytes": 6377089
  },
+ "OasisAtlas/design-atlas": {
+  "repo": "OasisAtlas/design-atlas",
+  "url": "https://raw.githubusercontent.com/OasisAtlas/design-atlas/HEAD/preview.png",
+  "alt": "Design Atlas 风格库的杂志视图",
+  "score": 2.0,
+  "type": "image/png",
+  "bytes": 548025
+ },
  "Octonove/octorig-studio": {
   "repo": "Octonove/octorig-studio",
   "url": "https://raw.githubusercontent.com/Octonove/octorig-studio/HEAD/docs/media/lucio.gif",
@@ -2678,6 +2742,14 @@
   "score": 0.0,
   "type": "image/png",
   "bytes": 1588070
+ },
+ "QromaDigital/sculptis": {
+  "repo": "QromaDigital/sculptis",
+  "url": "https://raw.githubusercontent.com/QromaDigital/sculptis/HEAD/docs/table.png",
+  "alt": "A walnut table with a blue vase, a copper bowl and a brass lamp, rendered by Scu",
+  "score": -0.05,
+  "type": "image/png",
+  "bytes": 223264
  },
  "RahmanBuildsAI/ravyn-reel-kit": {
   "repo": "RahmanBuildsAI/ravyn-reel-kit",
@@ -2975,6 +3047,14 @@
   "type": "image/png",
   "bytes": 258296
  },
+ "SirjanSingh/mohalla-motion": {
+  "repo": "SirjanSingh/mohalla-motion",
+  "url": "https://raw.githubusercontent.com/SirjanSingh/mohalla-motion/HEAD/docs/reel.webp",
+  "alt": "A Reel made of small cubes: a boy waits in the rain, a train comes, he meets a g",
+  "score": -0.05,
+  "type": "image/webp",
+  "bytes": 2402768
+ },
  "SkillMelody/PPT-Smith": {
   "repo": "SkillMelody/PPT-Smith",
   "url": "https://raw.githubusercontent.com/SkillMelody/PPT-Smith/HEAD/assets/samples/v5-declarative-design-native-preview.png",
@@ -3230,6 +3310,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 649440
+ },
+ "TheHubOfGit/AllSkills": {
+  "repo": "TheHubOfGit/AllSkills",
+  "url": "https://raw.githubusercontent.com/TheHubOfGit/AllSkills/HEAD/docs/screenshots/library-dark.png",
+  "alt": "The skill library, with a row for each skill and a column for each app showing w",
+  "score": -0.05,
+  "type": "image/png",
+  "bytes": 491230
  },
  "TheMarco/godot-game-skills": {
   "repo": "TheMarco/godot-game-skills",
@@ -3663,6 +3751,14 @@
   "type": "image/webp",
   "bytes": 1851528
  },
+ "actorgunmin-cmd/blender-one-take": {
+  "repo": "actorgunmin-cmd/blender-one-take",
+  "url": "https://raw.githubusercontent.com/actorgunmin-cmd/blender-one-take/HEAD/examples/ignition.png",
+  "alt": "실린더 점화 예제의 3D 절개 모형과 피스톤",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 2339041
+ },
  "addsumtech/slides_maker": {
   "repo": "addsumtech/slides_maker",
   "url": "https://slides.addsum.top/docs/assets/screenshots/preview_en_quarterly-review.png",
@@ -3750,6 +3846,14 @@
   "score": 4.95,
   "type": "image/gif",
   "bytes": 642659
+ },
+ "ahmed-sysy/interactive-presentation-director": {
+  "repo": "ahmed-sysy/interactive-presentation-director",
+  "url": "https://raw.githubusercontent.com/ahmed-sysy/interactive-presentation-director/HEAD/docs/demo-en-contact-sheet.jpg",
+  "alt": "English Interactive Deck Contact Sheet",
+  "score": 1.8,
+  "type": "image/jpeg",
+  "bytes": 179819
  },
  "ahmettasdemirusa/threejs-product-skills": {
   "repo": "ahmettasdemirusa/threejs-product-skills",
@@ -5127,6 +5231,14 @@
   "type": "image/webp",
   "bytes": 196142
  },
+ "deenukhan/deenu-anime-story": {
+  "repo": "deenukhan/deenu-anime-story",
+  "url": "https://raw.githubusercontent.com/deenukhan/deenu-anime-story/HEAD/media/golgappa.webp",
+  "alt": "Anime: a tiny hiccup becomes a giant bird of fire",
+  "score": -0.1,
+  "type": "image/webp",
+  "bytes": 682116
+ },
  "deenukhan/stick-figure-shorts": {
   "repo": "deenukhan/stick-figure-shorts",
   "url": "https://raw.githubusercontent.com/deenukhan/stick-figure-shorts/HEAD/assets/preview/three_doors_sheet.jpg",
@@ -5670,6 +5782,14 @@
   "score": -2.5,
   "type": "image/png",
   "bytes": 374994
+ },
+ "f/face-3d-skill": {
+  "repo": "f/face-3d-skill",
+  "url": "https://raw.githubusercontent.com/f/face-3d-skill/HEAD/assets/readme/preview.webp",
+  "alt": "A face is measured in video frames, becomes wire, clay and skin, and then moves ",
+  "score": 2.0,
+  "type": "image/webp",
+  "bytes": 2815080
  },
  "fabriziosalmi/brutal-coding-tool": {
   "repo": "fabriziosalmi/brutal-coding-tool",
@@ -6703,6 +6823,14 @@
   "type": "image/png",
   "bytes": 288301
  },
+ "ilham-mulia/animasi-roblox": {
+  "repo": "ilham-mulia/animasi-roblox",
+  "url": "https://raw.githubusercontent.com/ilham-mulia/animasi-roblox/HEAD/contoh/animasi-pulau.gif",
+  "alt": "Animasi contoh dengan subtitle: pulau kampung, Pak Tani kaget, anak berlari di d",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 6949662
+ },
  "illien-dev/quiron": {
   "repo": "illien-dev/quiron",
   "url": "https://raw.githubusercontent.com/illien-dev/quiron/HEAD/assets/demo/quiron-demo-light.gif",
@@ -7022,6 +7150,14 @@
   "score": -0.05,
   "type": "image/jpeg",
   "bytes": 34284
+ },
+ "jeevapravin/pitch-a-project": {
+  "repo": "jeevapravin/pitch-a-project",
+  "url": "https://raw.githubusercontent.com/jeevapravin/pitch-a-project/HEAD/media/four-looks.gif",
+  "alt": "The same story, told in four looks",
+  "score": 2.95,
+  "type": "image/gif",
+  "bytes": 3449154
  },
  "jeonghun-app/pptx-deck-skill": {
   "repo": "jeonghun-app/pptx-deck-skill",
@@ -7518,6 +7654,14 @@
   "score": 5.0,
   "type": "image/gif",
   "bytes": 296167
+ },
+ "lalalalulu2/uni-slides": {
+  "repo": "lalalalulu2/uni-slides",
+  "url": "https://raw.githubusercontent.com/lalalalulu2/uni-slides/HEAD/docs/assets/showcase_inner.png",
+  "alt": "6 所核心高校真实模板公式与内页效果",
+  "score": 1.65,
+  "type": "image/png",
+  "bytes": 584641
  },
  "lanceli93/aws-html-slides": {
   "repo": "lanceli93/aws-html-slides",
@@ -9191,6 +9335,14 @@
   "type": "image/png",
   "bytes": 165166
  },
+ "rkstory1/realcast": {
+  "repo": "rkstory1/realcast",
+  "url": "https://raw.githubusercontent.com/rkstory1/realcast/HEAD/docs/demo.jpg",
+  "alt": "demo",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 434832
+ },
  "rkstory1/shortcast": {
   "repo": "rkstory1/shortcast",
   "url": "https://raw.githubusercontent.com/rkstory1/shortcast/HEAD/docs/demo.jpg",
@@ -9358,6 +9510,14 @@
   "score": -2.55,
   "type": "image/png",
   "bytes": 1238869
+ },
+ "sanskarprajapati/claude-2D-animation": {
+  "repo": "sanskarprajapati/claude-2D-animation",
+  "url": "https://raw.githubusercontent.com/sanskarprajapati/claude-2D-animation/HEAD/images/1-one-trip.gif",
+  "alt": "One trip",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 837484
  },
  "sanskarprajapati/parallax-doc": {
   "repo": "sanskarprajapati/parallax-doc",

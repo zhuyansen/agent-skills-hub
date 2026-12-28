@@ -4510,5 +4510,85 @@
    "gen3d": 0.04
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "Muurrphy/digitize-home",
+  "stars": 170,
+  "description": "《电子化自己的家》配套 Codex Skill。手机扫描、尺寸复核、家具试摆与 Blender 建模。源码公开，许可范围外的商用需另行授权。",
+  "scores": {
+   "blender": 0.52,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.1,
+   "dcc": 0.03,
+   "web3d": 0.04,
+   "gen3d": 0.32
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "rkstory1/realcast",
+  "stars": 5,
+  "description": "Claude Code skill: realistic 3D explainer Shorts rendered in real Blender (MPFB people, x-ray views, one smooth camera), from a topic to upload",
+  "scores": {
+   "blender": 0.93,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.23
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "QromaDigital/sculptis",
+  "stars": 5,
+  "description": "Fast, small 3D modelling and rendering engine for AI agents, written in Blood",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.56,
+   "dcc": 0.02,
+   "web3d": 0.09,
+   "gen3d": 0.41
+  },
+  "kind": "cad"
+ },
+ {
+  "repo": "actorgunmin-cmd/blender-one-take",
+  "stars": 6,
+  "description": "Blender 원테이크 CG 자동 제작 스킬 · 장면과 카메라 설계, 3D 점화 효과, Cycles 렌더, 영상 검수와 부분 재렌더 · 한국어 지침서와 실습",
+  "scores": {
+   "blender": 0.97,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.16
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "f/face-3d-skill",
+  "stars": 25,
+  "description": "Claude Code skill: turn a few phone videos of your face into a realistic 3D head that moves, in the browser and in Blender",
+  "scores": {
+   "blender": 0.15,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.03,
+   "dcc": 0.05,
+   "web3d": 0.67,
+   "gen3d": 0.55
+  },
+  "kind": "web3d"
  }
 ]

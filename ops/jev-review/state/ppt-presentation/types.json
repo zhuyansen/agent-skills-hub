@@ -4716,5 +4716,61 @@
    "general": 0.35
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "lalalalulu2/uni-slides",
+  "stars": 27,
+  "description": "AI Agent Skill for university & workplace slides (PPTX / offline Marp HTML / LaTeX Beamer) reusing real templates across 213 global & Chinese universities (985/211, Overseas Top, CAS, HK/Macau) + 7 corporate themes",
+  "scores": {
+   "image": 0.02,
+   "pptx": 0.94,
+   "html": 0.93,
+   "business": 0.41,
+   "convert": 0.98,
+   "general": 0.73
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "ahmed-sysy/interactive-presentation-director",
+  "stars": 6,
+  "description": "AI Agent Skill & Playwright CLI for single-file interactive 16:9 HTML presentations — Click-to-Reveal, animated Bar/Line/Donut charts, Presenter Mode, PDF/PPTX export, Brand Onboarding & Arabic RTL.",
+  "scores": {
+   "image": 0.04,
+   "pptx": 0.76,
+   "html": 0.97,
+   "business": 0.83,
+   "convert": 0.24,
+   "general": 0.26
+  },
+  "kind": "html"
+ },
+ {
+  "repo": "2hbeta/PPT-skill-for-academia",
+  "stars": 5,
+  "description": "",
+  "scores": {
+   "image": 0.04,
+   "pptx": 0.84,
+   "html": 0.74,
+   "business": 0.03,
+   "convert": 0.88,
+   "general": 0.39
+  },
+  "kind": "convert"
+ },
+ {
+  "repo": "yinzige/pptx-motion-lite",
+  "stars": 5,
+  "description": "A lightweight Codex skill that adds native PowerPoint motion to existing PPTX files.",
+  "scores": {
+   "image": 0.02,
+   "pptx": 0.94,
+   "html": 0.01,
+   "business": 0.69,
+   "convert": 0.05,
+   "general": 0.03
+  },
+  "kind": "pptx"
  }
 ]

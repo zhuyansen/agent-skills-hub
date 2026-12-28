@@ -2782,7 +2782,8 @@
     "imagine-art/Imagine-Blender-Plugin",
     "felixpy/openai-image",
     "mojomast/open-higgsfield-skills",
-    "yihui-dev/awesome-nanobanana-3-skills"
+    "yihui-dev/awesome-nanobanana-3-skills",
+    "deenukhan/deenu-anime-story"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2795,7 +2796,8 @@
     "DenRakEiw/scumble",
     "webkubor/museav-mcp",
     "Hikhakk/higgsfield-mcp-unified",
-    "kodelyx/flow-agent"
+    "kodelyx/flow-agent",
+    "missuo/design-bridge"
    ],
    "featured": [
     "helloianneo/ian-xiaohei-illustrations",
@@ -3021,7 +3023,12 @@
     "codesiddhant/3d-animator-lite",
     "Hash-7777/Opus-5.6_blender_motion_graphics_skill",
     "jsellam/forgeron-mcp",
-    "aiuniqreate/make-3d-look-real"
+    "aiuniqreate/make-3d-look-real",
+    "Muurrphy/digitize-home",
+    "f/face-3d-skill",
+    "actorgunmin-cmd/blender-one-take",
+    "rkstory1/realcast",
+    "QromaDigital/sculptis"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4699,7 +4706,8 @@
     "soyenriquerocha/skill-vault",
     "skillmds/SkillMD",
     "DevanshSharmaT-T/AI-Skill-Manager",
-    "yxdwind/skillshuttle"
+    "yxdwind/skillshuttle",
+    "TheHubOfGit/AllSkills"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -5692,7 +5700,9 @@
     "roedyrustam/osmium",
     "dipqi/warganetizer",
     "dante01yoon/slop-zero",
-    "RealMrHex/anti-slop"
+    "RealMrHex/anti-slop",
+    "index-pages/humanizer-all",
+    "crruton/MAN"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6279,7 +6289,9 @@
     "onlineopti/seo-skills-ai",
     "zaynstackdev/seo-crew",
     "abhijeeth12/igotchu",
-    "metawhisp/best-aeo-skill"
+    "metawhisp/best-aeo-skill",
+    "MoizIbnYousaf/marketing-cli",
+    "aakashmeena19/SEO-Boost"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6839,7 +6851,9 @@
     "iamshakibali/editorial-taste",
     "brendanciccone/storysync",
     "delevski/finesse",
-    "cheesesocrates/dopedesign"
+    "cheesesocrates/dopedesign",
+    "OasisAtlas/design-atlas",
+    "AHMED-HOMISHAN/ui-ux-craft"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -8107,7 +8121,11 @@
     "Nigmat-future/sci-vector",
     "TeacherXuAI/corridor-3d-lesson",
     "airoasting/slide",
-    "erdou9968/ai-report-ppt"
+    "erdou9968/ai-report-ppt",
+    "lalalalulu2/uni-slides",
+    "ahmed-sysy/interactive-presentation-director",
+    "2hbeta/PPT-skill-for-academia",
+    "yinzige/pptx-motion-lite"
    ],
    "featured": [
     "openai/skills",
@@ -10680,7 +10698,20 @@
     "themembershipguru/storytoon-skill",
     "kayvox/storyworld-shorts",
     "Duongvu05/claude-video-skills",
-    "njsmithpro/short-form-video-editor"
+    "njsmithpro/short-form-video-editor",
+    "LobzyJay/motion-design-with-claude-and-codex",
+    "fournarin/claymation",
+    "MarcelinoBudiman/make-disney-animation",
+    "sanskarprajapati/claude-2D-animation",
+    "jeevapravin/pitch-a-project",
+    "ItsssssJack/cpp-video",
+    "DipperPol/3D-Studio-Astra-6.3",
+    "ilham-mulia/animasi-roblox",
+    "atlan-oss/video-creation-skills",
+    "Balance0014/source-to-explainer-video",
+    "Clad012/motion-video-skill",
+    "rayrollapp/rayroll-engine",
+    "SirjanSingh/mohalla-motion"
    ],
    "sub_skills": [
     {
@@ -11530,7 +11561,8 @@
     "chiefautism/warm-start",
     "possibilities/claude-code-generic-hooks",
     "minetechnic2012-lang/claude-ops-inspector",
-    "awesomezun/claude-statusline"
+    "awesomezun/claude-statusline",
+    "aunysillyme/lean-browser-use"
    ]
   },
   "related": [
