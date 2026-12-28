@@ -307,6 +307,34 @@
   "2026-12-20": {
    "count": 12,
    "uniques": 9
+  },
+  "2026-12-21": {
+   "count": 15,
+   "uniques": 8
+  },
+  "2026-12-22": {
+   "count": 5,
+   "uniques": 5
+  },
+  "2026-12-23": {
+   "count": 6,
+   "uniques": 4
+  },
+  "2026-12-24": {
+   "count": 3,
+   "uniques": 3
+  },
+  "2026-12-25": {
+   "count": 4,
+   "uniques": 4
+  },
+  "2026-12-26": {
+   "count": 4,
+   "uniques": 4
+  },
+  "2026-12-27": {
+   "count": 5,
+   "uniques": 4
   }
  },
  "clones": {
@@ -617,6 +645,34 @@
   "2026-12-20": {
    "count": 24,
    "uniques": 17
+  },
+  "2026-12-21": {
+   "count": 22,
+   "uniques": 16
+  },
+  "2026-12-22": {
+   "count": 18,
+   "uniques": 15
+  },
+  "2026-12-23": {
+   "count": 21,
+   "uniques": 14
+  },
+  "2026-12-24": {
+   "count": 29,
+   "uniques": 19
+  },
+  "2026-12-25": {
+   "count": 26,
+   "uniques": 18
+  },
+  "2026-12-26": {
+   "count": 20,
+   "uniques": 16
+  },
+  "2026-12-27": {
+   "count": 20,
+   "uniques": 13
   }
  },
  "referrers": {
@@ -848,6 +904,38 @@
     "referrer": "search.brave.com",
     "count": 2,
     "uniques": 2
+   },
+   {
+    "referrer": "claude.ai",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-28": [
+   {
+    "referrer": "Google",
+    "count": 54,
+    "uniques": 42
+   },
+   {
+    "referrer": "github.com",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 2,
+    "uniques": 1
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 1,
+    "uniques": 1
    },
    {
     "referrer": "claude.ai",
@@ -1125,6 +1213,43 @@
     "path": "/zhuyansen/awesome-claude-code-review/commit/10501b3f99575e8c6dbe88baaf6c9b5135685f90",
     "count": 2,
     "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/blob/main/README.md",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/blob/main/assets/previews/truskovskiyk__pr-reviewer.jpg",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/tree/main/assets/previews",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-28": [
+   {
+    "path": "/zhuyansen/awesome-claude-code-review",
+    "count": 93,
+    "uniques": 68
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/blob/main/README.zh-CN.md",
+    "count": 9,
+    "uniques": 6
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/blob/main/data/skills.json",
+    "count": 2,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-code-review/tree/main/data",
+    "count": 2,
+    "uniques": 2
    },
    {
     "path": "/zhuyansen/awesome-claude-code-review/blob/main/README.md",

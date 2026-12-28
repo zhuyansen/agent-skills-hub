@@ -367,6 +367,34 @@
   "2026-12-20": {
    "count": 140,
    "uniques": 98
+  },
+  "2026-12-21": {
+   "count": 146,
+   "uniques": 120
+  },
+  "2026-12-22": {
+   "count": 141,
+   "uniques": 103
+  },
+  "2026-12-23": {
+   "count": 291,
+   "uniques": 201
+  },
+  "2026-12-24": {
+   "count": 227,
+   "uniques": 153
+  },
+  "2026-12-25": {
+   "count": 176,
+   "uniques": 120
+  },
+  "2026-12-26": {
+   "count": 148,
+   "uniques": 116
+  },
+  "2026-12-27": {
+   "count": 142,
+   "uniques": 103
   }
  },
  "clones": {
@@ -737,6 +765,34 @@
   "2026-12-20": {
    "count": 48,
    "uniques": 35
+  },
+  "2026-12-21": {
+   "count": 72,
+   "uniques": 55
+  },
+  "2026-12-22": {
+   "count": 120,
+   "uniques": 95
+  },
+  "2026-12-23": {
+   "count": 169,
+   "uniques": 121
+  },
+  "2026-12-24": {
+   "count": 167,
+   "uniques": 112
+  },
+  "2026-12-25": {
+   "count": 113,
+   "uniques": 83
+  },
+  "2026-12-26": {
+   "count": 112,
+   "uniques": 81
+  },
+  "2026-12-27": {
+   "count": 147,
+   "uniques": 96
   }
  },
  "referrers": {
@@ -1132,6 +1188,58 @@
     "referrer": "claude.ai",
     "count": 2,
     "uniques": 2
+   }
+  ],
+  "2026-12-28": [
+   {
+    "referrer": "Google",
+    "count": 1468,
+    "uniques": 1214
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 95,
+    "uniques": 64
+   },
+   {
+    "referrer": "github.com",
+    "count": 26,
+    "uniques": 23
+   },
+   {
+    "referrer": "chatgpt.com",
+    "count": 24,
+    "uniques": 20
+   },
+   {
+    "referrer": "perplexity.ai",
+    "count": 4,
+    "uniques": 4
+   },
+   {
+    "referrer": "l.facebook.com",
+    "count": 4,
+    "uniques": 2
+   },
+   {
+    "referrer": "Bing",
+    "count": 4,
+    "uniques": 1
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "referrer": "claude.ai",
+    "count": 3,
+    "uniques": 3
+   },
+   {
+    "referrer": "l.meta.ai",
+    "count": 1,
+    "uniques": 1
    }
   ]
  },
@@ -1578,6 +1686,58 @@
    {
     "path": "/zhuyansen/awesome-claude-design-skills/tree/main/assets",
     "count": 6,
+    "uniques": 5
+   }
+  ],
+  "2026-12-28": [
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills",
+    "count": 2009,
+    "uniques": 1491
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/README.md",
+    "count": 57,
+    "uniques": 49
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/README.zh-CN.md",
+    "count": 44,
+    "uniques": 34
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/data",
+    "count": 34,
+    "uniques": 30
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main",
+    "count": 31,
+    "uniques": 23
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/assets/previews",
+    "count": 27,
+    "uniques": 18
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/data/skills.json",
+    "count": 15,
+    "uniques": 14
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/.github/ISSUE_TEMPLATE",
+    "count": 15,
+    "uniques": 13
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/tree/main/assets",
+    "count": 8,
+    "uniques": 7
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-design-skills/blob/main/.github/ISSUE_TEMPLATE/add-a-repo.yml",
+    "count": 8,
     "uniques": 5
    }
   ]
