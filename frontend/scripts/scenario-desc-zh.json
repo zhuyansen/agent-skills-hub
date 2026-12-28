@@ -2972,7 +2972,7 @@
  "fidetolabs/qanat": "用于量化因子处理和回测的 MCP server，连接到 agent 后即可提问。",
  "fightingPig/claude-statusline": "Claude Code 状态栏：显示目录、分支、模型、effort、上下文进度和 PR",
  "findavoulot1973/Blender-AI-MCP-Suite": "Blender AI MCP Suite 是 Blender 的 AI 助手和内置 MCP server，可将自然语言转为可检查、审批和撤销的 3D 场景操作…",
- "finic-ai/rag-stack": "在 VPC 中部署私有 ChatGPT 替代方案，连接组织知识库。支持 Llama 2、Falcon 和 GPT4All 等开源 LLM。",
+ "jasonwcfan/rag-stack": "在 VPC 中部署私有 ChatGPT 替代方案，连接组织知识库。支持 Llama 2、Falcon 和 GPT4All 等开源 LLM。",
  "firmanjp/ui-video-showcase": "Claude Code skill：将 React 区块转为电影感产品视频（3D 倾斜、镜头漫游、景深、MP4）",
  "fish2lab/lightbox": "将照片文件夹转为灯箱4K视频，支持35mm、中画幅、4x5胶片、负片、幻灯片与去色罩，含CLI及Claude Code、Codex的agent skill。",
  "fitchmultz/pi-agent-browser-native": "pi 扩展，将 agent-browser 作为原生工具用于浏览器自动化",
