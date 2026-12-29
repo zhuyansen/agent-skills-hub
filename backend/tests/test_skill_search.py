@@ -11,7 +11,7 @@ def row(path, impressions, clicks=0):
 
 
 def test_search_thresholds_apply_after_normalizing_page_variants():
-    # A page qualifies on one click, or on more than 50 impressions (more than 5 until 2026-12-25).
+    # A page qualifies on one click, or on more than 50 impressions (more than 5 until 2026-12-29).
     assert search.qualified_repos([
         row("skill/Owner/One/", 50),
         row("skill/Owner/Two/", 1, 1),
