@@ -358,6 +358,93 @@ def print_gsc_brand_and_intents(humans):
             print(f"| {label} | {cnt} | {mc} | {mi:,} | {sample} |")
 
 
+# ── Google, day by day (added 2026-12-29, Jason: 「日报加一栏 Google 每天的点击」) ──
+# The other GSC sections are 90- and 28-day totals. Since the 12-13 drop they still mostly show
+# the weeks before it, and a site-wide turn (the January 2027 core update, or a further drop) would
+# not show in them for weeks. gsc/out/daily.json is the last three weeks per day (dataState all);
+# gsc/out/google-status.json is Google's own list of core and spam updates (gsc/google_status.py).
+# send_digest_email.py puts both headings below into the subject.
+GOOGLE_FLAG = "⚠️ Google 搜索流量明显变了"
+ROLLING_FLAG = "🔄 Google 核心更新在跑"
+DAILY_SHOWN = 14
+RECENT_DAYS = 3
+BASE_DAYS = 7
+# A change counts when the last three whole days average at least three times the seven days before
+# them, or a third of them, and the gap is at least this much a day. The base is seven days, not
+# all the earlier days fetched: on 12-29 the window still reached back to 12-09..12-12, before the
+# second drop, and would have called the flat suppressed days a fall. 12-21..12-27 had 6.6 clicks
+# and 145 impressions a day; the week before the drop (11-28..12-04) 657 and 32,632.
+MIN_GAP = {"clicks": 20, "impressions": 500}
+BEFORE_DROP = "掉量前（11-28..12-04）每天 657 次点击、32,632 次展示"
+
+
+def google_daily_change(rows):
+    """(direction or None, recent averages, earlier averages, earlier day count) over whole days,
+    or None with too few days. The newest day is still filling in and is left out."""
+    days = sorted(rows or [], key=lambda r: r["date"])[:-1]
+    if len(days) < RECENT_DAYS + BASE_DAYS:
+        return None
+    recent, earlier = days[-RECENT_DAYS:], days[-(RECENT_DAYS + BASE_DAYS):-RECENT_DAYS]
+    cur = {k: sum(r[k] for r in recent) / len(recent) for k in MIN_GAP}
+    base = {k: sum(r[k] for r in earlier) / len(earlier) for k in MIN_GAP}
+    up = any(cur[k] >= 3 * base[k] and cur[k] - base[k] >= gap for k, gap in MIN_GAP.items())
+    down = any(3 * cur[k] <= base[k] and base[k] - cur[k] >= gap for k, gap in MIN_GAP.items())
+    return ("up" if up else "down" if down else None), cur, base, len(earlier)
+
+
+def google_status_line(e):
+    """One status-page update in words, e.g. 「January 2027 core update：12-16 预告，还没发布」."""
+    if e["state"] == "preannounced":
+        state = f"{e['announced'][5:]} 预告，还没发布"
+    elif e["state"] == "rolling":
+        state = f"{e['released'][5:]} 发布，还在跑"
+        if e.get("released_posted") and e["released_posted"] != e["released"]:
+            state += f"（状态页 {e['released_posted'][5:]} 才写）"
+    else:
+        state = (f"{e['released'][5:]} 发布，" if e.get("released") else "") + f"{e['end'][5:]} 跑完"
+    return f"{e['name']}：{state}"
+
+
+def print_google_daily():
+    rows = load("gsc/out/daily.json")
+    status = load("gsc/out/google-status.json")
+    change = google_daily_change(rows)
+    if change and change[0]:
+        direction, cur, base, n = change
+        print(f"\n## {GOOGLE_FLAG}\n")
+        print(f"- 最近 {RECENT_DAYS} 个整天日均 **{cur['clicks']:.0f} 次点击、{cur['impressions']:,.0f} 次展示**，"
+              f"之前 {n} 天日均 {base['clicks']:.1f} 次、{base['impressions']:,.0f} 次："
+              f"{'明显涨了' if direction == 'up' else '明显掉了'}。{BEFORE_DROP}。")
+        print("- 先对一下下面的状态页，再看 Search Console 的小时数据，定在哪个小时变的。")
+    rolling = [e for e in status or [] if e["state"] == "rolling" and "core update" in e["name"].lower()]
+    if rolling:
+        print(f"\n## {ROLLING_FLAG}\n")
+        for e in rolling:
+            print(f"- {google_status_line(e)}")
+    section(f"GSC · Google 每天的点击（最近 {DAILY_SHOWN} 天，太平洋时间）")
+    if rows:
+        newest = max(r["date"] for r in rows)
+        print("| 日期 | 点击 | 展示 | 平均排名 |")
+        print("|---|--:|--:|--:|")
+        for r in sorted(rows, key=lambda r: r["date"], reverse=True)[:DAILY_SHOWN]:
+            day = r["date"][5:] + ("（还在补数）" if r["date"] == newest else "")
+            print(f"| {day} | {r['clicks']} | {r['impressions']:,} | {r['position']} |")
+        if change:
+            _, cur, base, n = change
+            print(f"\n*最近 {RECENT_DAYS} 个整天日均 {cur['clicks']:.1f} 次点击、{cur['impressions']:,.0f} 次展示，"
+                  f"之前 {n} 天 {base['clicks']:.1f} 次、{base['impressions']:,.0f} 次；{BEFORE_DROP}。*")
+    else:
+        print("- ⚠️ 今天没取到每天的点击（看 Actions 日志里的 GSC 那一步）。")
+    if status is None:
+        print("\n- ⚠️ 今天没读到 Google 状态页。")
+    elif status:
+        print("\n**Google 排名更新（状态页）：**")
+        for e in status[:4]:
+            print(f"- {google_status_line(e)}")
+    else:
+        print("\n- Google 状态页：最近 120 天没有核心更新或垃圾内容更新。")
+
+
 def main():
     print("# 数据四件套日报 · Analytics Daily Digest")
 
@@ -417,6 +504,7 @@ def main():
         )
 
     # ── GSC ──
+    print_google_daily()
     q = load("gsc/out/queries.json")
     if q:
         # Quoted queries are exact-match search OPERATORS. A human almost never

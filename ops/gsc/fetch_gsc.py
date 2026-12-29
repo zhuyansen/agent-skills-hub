@@ -10,6 +10,7 @@ Usage (from backend venv):
   python ops/gsc/fetch_gsc.py page-queries <url-substr>   # queries hitting one page
   python ops/gsc/fetch_gsc.py compare [--days 28]         # this period vs previous
   python ops/gsc/fetch_gsc.py new     [--days 7]          # queries first seen this period
+  python ops/gsc/fetch_gsc.py daily   [--days 21]         # clicks per day up to today (daily.json)
   python ops/gsc/fetch_gsc.py dump    [--days 28]         # everything → ops/gsc/out/*.json
 
 Output goes to stdout as aligned tables AND ops/gsc/out/*.json for AI analysis.
@@ -289,6 +290,15 @@ def main():
             print(f"  {r['impressions']:>5} 曝光 {r['clicks']:>3} 点击  {r['query'][:60]}  → "
                   f"{r['page'].replace('https://agentskillshub.top', '')}")
         save("new", rows)
+    elif cmd == "daily":
+        # Google clicks per day (Pacific), the newest days too while they still fill in
+        # (dataState all). Added 2026-12-29 (Jason: 「日报加一栏 Google 每天的点击」): the
+        # digest's other GSC sections are 90- and 28-day totals, so a site-wide turn such as
+        # the January 2027 core update would stay invisible there for weeks.
+        last = date.today()
+        first = last - timedelta(days=arg("--days", 21) - 1)
+        print(f"daily: {first} → {last} (dataState all)")
+        save("daily", query(svc, site, first, last, ["date"], data_state="all"))
     elif cmd == "dump":
         save("queries", query(svc, site, start, end, ["query"]))
         save("pages", query(svc, site, start, end, ["page"]))
