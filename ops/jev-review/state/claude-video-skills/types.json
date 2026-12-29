@@ -14704,5 +14704,149 @@
    "general": 0.13
   },
   "kind": "story"
+ },
+ {
+  "repo": "HaD0Yun/CozyClay",
+  "stars": 1811,
+  "description": "The 3D environment made for coding agents. A Three.js editor with a built-in MCP server: tell Claude Code or Codex a scene, adjust it by hand, export the film. CozyClay Desktop (Mac app) is a separate product: questions on Discord.",
+  "scores": {
+   "promo": 0.43,
+   "explainer": 0.32,
+   "music": 0.07,
+   "motion": 0.2,
+   "shorts": 0.12,
+   "editing": 0.05,
+   "demo": 0.59,
+   "story": 0.63,
+   "avatar": 0.04,
+   "general": 0.29
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "bangtutorial/bang-animation-roblox",
+  "stars": 54,
+  "description": "Agent skill for narrated 3D kids' Shorts with blocky avatar characters, built in three.js: synopsis → voice-over script → HTML preview player → GPU MP4.",
+  "scores": {
+   "promo": 0.11,
+   "explainer": 0.22,
+   "music": 0.06,
+   "motion": 0.12,
+   "shorts": 0.88,
+   "editing": 0.03,
+   "demo": 0.23,
+   "story": 0.96,
+   "avatar": 0.1,
+   "general": 0.06
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "helicerat/claude-code-character-videos",
+  "stars": 5,
+  "description": "Make short vertical videos with an AI character, driven by Claude Code: idea, character, song, animation, word timings, an edit written as code (HyperFrames + GSAP), render.",
+  "scores": {
+   "promo": 0.12,
+   "explainer": 0.35,
+   "music": 0.79,
+   "motion": 0.39,
+   "shorts": 0.92,
+   "editing": 0.47,
+   "demo": 0.29,
+   "story": 0.42,
+   "avatar": 0.69,
+   "general": 0.13
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "SandeshYaar/stick-figure-shorts",
+  "stars": 5,
+  "description": "Antigravity skill for stick-figure story shorts rendered in code with Remotion and ElevenLabs",
+  "scores": {
+   "promo": 0.09,
+   "explainer": 0.61,
+   "music": 0.06,
+   "motion": 0.19,
+   "shorts": 0.28,
+   "editing": 0.04,
+   "demo": 0.24,
+   "story": 0.94,
+   "avatar": 0.04,
+   "general": 0.05
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "conceptmates/kiln-3d",
+  "stars": 5,
+  "description": "Open-source 3D and video studio for AI agents. Claude Code, Codex and Cursor write a scene as text, check it and render pictures and films on your own graphics card. MCP server, skills, path tracing, physics, film editing. Rust, alpha.",
+  "scores": {
+   "promo": 0.47,
+   "explainer": 0.19,
+   "music": 0.08,
+   "motion": 0.17,
+   "shorts": 0.15,
+   "editing": 0.09,
+   "demo": 0.54,
+   "story": 0.42,
+   "avatar": 0.04,
+   "general": 0.69
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "justifyman/gpt-js-animations",
+  "stars": 5,
+  "description": "A JavaScript motion graphics engine and GPT skill for creating polished, programmatic videos. It lets GPT models like GPT-6 Astra and GPT-6.1 Sol design, animate, visually inspect, and render frame-exact animations using JavaScript, Chromium, and FFmpeg.",
+  "scores": {
+   "promo": 0.2,
+   "explainer": 0.31,
+   "music": 0.33,
+   "motion": 0.51,
+   "shorts": 0.4,
+   "editing": 0.24,
+   "demo": 0.53,
+   "story": 0.21,
+   "avatar": 0.12,
+   "general": 0.38
+  },
+  "kind": "motion"
+ },
+ {
+  "repo": "mrgoraya/stickman-explainer",
+  "stars": 5,
+  "description": "Free Claude Code plugin: stickman finance explainer videos in Remotion. Stick-figure narrator, doodle props, real source documents with highlighter, free AI voice, one-command install.",
+  "scores": {
+   "promo": 0.17,
+   "explainer": 0.97,
+   "music": 0.03,
+   "motion": 0.22,
+   "shorts": 0.24,
+   "editing": 0.04,
+   "demo": 0.37,
+   "story": 0.09,
+   "avatar": 0.08,
+   "general": 0.06
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "ViktorElenich/comic-print-short",
+  "stars": 20,
+  "description": "Vertical animated shorts in pure code: 2D comic heroes in a 3D world, with their own music. A Claude Code skill.",
+  "scores": {
+   "promo": 0.15,
+   "explainer": 0.44,
+   "music": 0.2,
+   "motion": 0.41,
+   "shorts": 0.72,
+   "editing": 0.04,
+   "demo": 0.31,
+   "story": 0.89,
+   "avatar": 0.1,
+   "general": 0.09
+  },
+  "kind": "story"
  }
 ]

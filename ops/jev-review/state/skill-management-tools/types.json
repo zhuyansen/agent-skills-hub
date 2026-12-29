@@ -3036,5 +3036,19 @@
    "general": 0.12
   },
   "kind": "app"
+ },
+ {
+  "repo": "arynull/skillden",
+  "stars": 5,
+  "description": "Package manager for agent skills — discover, vet, and install skills into any coding agent with one command",
+  "scores": {
+   "cli": 0.97,
+   "sync": 0.17,
+   "app": 0.05,
+   "registry": 0.54,
+   "team": 0.47,
+   "general": 0.07
+  },
+  "kind": "cli"
  }
 ]

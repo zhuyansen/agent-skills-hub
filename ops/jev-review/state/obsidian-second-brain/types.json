@@ -2169,5 +2169,18 @@
    "sync": 0.96
   },
   "kind": "sync"
+ },
+ {
+  "repo": "quanru/lifeos-skill",
+  "stars": 10,
+  "description": "LifeOS Skill for Codex and Claude Code. Find open tasks in local Markdown and Obsidian vaults, cite source lines, and build weekly reviews with @life-os/cli.",
+  "scores": {
+   "skill": 0.98,
+   "mcp": 0.11,
+   "plugin": 0.04,
+   "second_brain": 0.17,
+   "sync": 0.23
+  },
+  "kind": "skill"
  }
 ]

@@ -5743,5 +5743,20 @@
    "general": 0.68
   },
   "kind": "general"
+ },
+ {
+  "repo": "tamkimd/tamev",
+  "stars": 5,
+  "description": "Open-source multi-device Jev-like decision models you can train and run yourself: 5.33 ms on one CPU thread. Apache-2.0.",
+  "scores": {
+   "replica": 0.97,
+   "agent": 0.19,
+   "devtool": 0.39,
+   "sdk": 0.47,
+   "business": 0.65,
+   "consumer": 0.08,
+   "general": 0.38
+  },
+  "kind": "replica"
  }
 ]

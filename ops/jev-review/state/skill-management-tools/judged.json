@@ -14262,5 +14262,40 @@
   "days": 181,
   "stars_per_day": 0.055248618784530384,
   "verdict": "off_topic"
+ },
+ {
+  "repo": "arynull/skillden",
+  "name": "skillden",
+  "stars": 5,
+  "description": "Package manager for agent skills — discover, vet, and install skills into any coding agent with one command",
+  "topics": [
+   "agent-skills",
+   "ai-agents",
+   "cli",
+   "developer-tools",
+   "package-manager",
+   "python",
+   "self-hosted",
+   "sqlite"
+  ],
+  "created": "2026-10-04",
+  "pushed": "2026-12-28",
+  "source": "topic",
+  "readme_chars": 10064,
+  "names_model": false,
+  "on_subject": 0.98,
+  "is_software": 0.98,
+  "shows_result": 0.51,
+  "one_command_start": 0.83,
+  "specific_outcome": 0.89,
+  "complete_docs": 0.82,
+  "novel_angle": 0.44,
+  "shareable_output": 0.67,
+  "quality": 0.7625,
+  "tier": "高",
+  "hit_prior": 0.54,
+  "days": 86,
+  "stars_per_day": 0.05813953488372093,
+  "verdict": "admit"
  }
 ]

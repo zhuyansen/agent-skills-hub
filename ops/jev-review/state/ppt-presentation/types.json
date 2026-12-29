@@ -4772,5 +4772,33 @@
    "general": 0.03
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "xintu1314/pptbench",
+  "stars": 11,
+  "description": "The PPT workbench for the AI era — HTML PPT design system library, visual editor, editable animated PPTX export & MCP server for Claude Code, Cursor, Codex, Windsurf & Antigravity.",
+  "scores": {
+   "image": 0.04,
+   "pptx": 0.89,
+   "html": 0.93,
+   "business": 0.88,
+   "convert": 0.17,
+   "general": 0.59
+  },
+  "kind": "html"
+ },
+ {
+  "repo": "islide-team/skills",
+  "stars": 5,
+  "description": "Agent Skill for creating editable PowerPoint presentations with iSlide template design guidelines.",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.9,
+   "html": 0.02,
+   "business": 0.59,
+   "convert": 0.83,
+   "general": 0.05
+  },
+  "kind": "pptx"
  }
 ]

@@ -4590,5 +4590,37 @@
    "gen3d": 0.55
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "bangtutorial/bang-animation-roblox",
+  "stars": 54,
+  "description": "Agent skill for narrated 3D kids' Shorts with blocky avatar characters, built in three.js: synopsis → voice-over script → HTML preview player → GPU MP4.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.94,
+   "gen3d": 0.12
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "zhudaandzhuer/zhuda-laya-engine",
+  "stars": 5,
+  "description": "Open-source game engine made to be driven by coding agents: 2D, 3D and Spine on LayaAir 3.4.2, in TypeScript from the command line. 61 routes, 9 playable reference games, MCP tools. Play them in the browser ↓",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.18,
+   "gen3d": 0.02
+  },
+  "kind": "web3d"
  }
 ]

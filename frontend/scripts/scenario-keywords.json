@@ -2783,7 +2783,8 @@
     "felixpy/openai-image",
     "mojomast/open-higgsfield-skills",
     "yihui-dev/awesome-nanobanana-3-skills",
-    "deenukhan/deenu-anime-story"
+    "deenukhan/deenu-anime-story",
+    "Lukshys/chatgpt-comfyui-bridge"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -3028,7 +3029,9 @@
     "f/face-3d-skill",
     "actorgunmin-cmd/blender-one-take",
     "rkstory1/realcast",
-    "QromaDigital/sculptis"
+    "QromaDigital/sculptis",
+    "bangtutorial/bang-animation-roblox",
+    "zhudaandzhuer/zhuda-laya-engine"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4323,7 +4326,9 @@
     "tingaicompass/AI-Compass",
     "ant-intl/Code2Skill",
     "Real-WangLe/dsh-WikiBrain",
-    "KrisWuli006/k-graph-saas"
+    "KrisWuli006/k-graph-saas",
+    "krouter-memory/KRouter",
+    "Xqqqskye/legal-rag-experiment-platform"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -4707,7 +4712,8 @@
     "skillmds/SkillMD",
     "DevanshSharmaT-T/AI-Skill-Manager",
     "yxdwind/skillshuttle",
-    "TheHubOfGit/AllSkills"
+    "TheHubOfGit/AllSkills",
+    "arynull/skillden"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -5702,7 +5708,9 @@
     "dante01yoon/slop-zero",
     "RealMrHex/anti-slop",
     "index-pages/humanizer-all",
-    "crruton/MAN"
+    "crruton/MAN",
+    "farrashaykar/not-just-x",
+    "ruarfff/anti-slop-python"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6291,7 +6299,11 @@
     "abhijeeth12/igotchu",
     "metawhisp/best-aeo-skill",
     "MoizIbnYousaf/marketing-cli",
-    "aakashmeena19/SEO-Boost"
+    "aakashmeena19/SEO-Boost",
+    "Albert-Weasker/niubigeo",
+    "lucasm/skills",
+    "alexsorokoletov/seo-quality-rater",
+    "DevBruceWayne/geo-check"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6853,7 +6865,9 @@
     "delevski/finesse",
     "cheesesocrates/dopedesign",
     "OasisAtlas/design-atlas",
-    "AHMED-HOMISHAN/ui-ux-craft"
+    "AHMED-HOMISHAN/ui-ux-craft",
+    "liyupi/awesome-vibe-coding-websites",
+    "OrderG-X/dsh-design-studio"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -8125,7 +8139,9 @@
     "lalalalulu2/uni-slides",
     "ahmed-sysy/interactive-presentation-director",
     "2hbeta/PPT-skill-for-academia",
-    "yinzige/pptx-motion-lite"
+    "yinzige/pptx-motion-lite",
+    "xintu1314/pptbench",
+    "islide-team/skills"
    ],
    "featured": [
     "openai/skills",
@@ -9084,7 +9100,8 @@
     "lemoncloud-io/doki",
     "substrate-systems/evermatter",
     "zzyong24/thirdspace-pub",
-    "zzybrim/douyin-obsidian"
+    "zzybrim/douyin-obsidian",
+    "quanru/lifeos-skill"
    ],
    "exclude_repos": [
     "RoundTable02/tutor-skills",
@@ -9766,7 +9783,8 @@
     "mpuig/system-one",
     "tacticodotai/Jevbridge",
     "tacticodotsi/Jevbridge",
-    "uspraveen/Jevify"
+    "uspraveen/Jevify",
+    "tamkimd/tamev"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -10711,7 +10729,15 @@
     "Balance0014/source-to-explainer-video",
     "Clad012/motion-video-skill",
     "rayrollapp/rayroll-engine",
-    "SirjanSingh/mohalla-motion"
+    "SirjanSingh/mohalla-motion",
+    "HaD0Yun/CozyClay",
+    "bangtutorial/bang-animation-roblox",
+    "ViktorElenich/comic-print-short",
+    "helicerat/claude-code-character-videos",
+    "SandeshYaar/stick-figure-shorts",
+    "conceptmates/kiln-3d",
+    "justifyman/gpt-js-animations",
+    "mrgoraya/stickman-explainer"
    ],
    "sub_skills": [
     {
@@ -10779,7 +10805,9 @@
     "29Sandesh/antigravity-animated-shorts",
     "67lisalinale-netizen/Video-Skills",
     "runesleo/claude-video-kit",
-    "PHANTOMTONYT/motion-design-skills"
+    "PHANTOMTONYT/motion-design-skills",
+    "erduo1998-cell/erduo-broll-loop-engineering",
+    "erduo1998-cell/vidmuse-video-creator"
    ],
    "tag_matches": [],
    "required_keywords": [

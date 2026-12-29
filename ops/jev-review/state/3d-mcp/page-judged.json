@@ -11819,5 +11819,31 @@
   "days": 5,
   "stars_per_day": 34.0,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "bangtutorial/bang-animation-roblox",
+  "name": "bang-animation-roblox",
+  "stars": 54,
+  "description": "Agent skill for narrated 3D kids' Shorts with blocky avatar characters, built in three.js: synopsis → voice-over script → HTML preview player → GPU MP4.",
+  "topics": [],
+  "created": "2026-12-18",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 11007,
+  "names_model": false,
+  "on_subject": 0.92,
+  "is_software": 0.85,
+  "shows_result": 0.1,
+  "one_command_start": 0.1,
+  "specific_outcome": 0.91,
+  "complete_docs": 0.08,
+  "novel_angle": 0.89,
+  "shareable_output": 0.88,
+  "quality": 0.2975,
+  "tier": "低",
+  "hit_prior": 0.6233333333333334,
+  "days": 11,
+  "stars_per_day": 4.909090909090909,
+  "verdict": "low_quality"
  }
 ]

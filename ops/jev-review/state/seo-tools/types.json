@@ -5902,5 +5902,69 @@
    "marketing": 0.08
   },
   "kind": "suite"
+ },
+ {
+  "repo": "Albert-Weasker/niubigeo",
+  "stars": 11470,
+  "description": "Open-source GEO & AI visibility CLI, TypeScript SDK, GitHub Action & B2B lead finder for ChatGPT, Perplexity, Claude, Gemini & Asian AI (niubigeo.ai).",
+  "scores": {
+   "suite": 0.18,
+   "audit": 0.07,
+   "research": 0.23,
+   "data_mcp": 0.14,
+   "geo": 0.98,
+   "content": 0.15,
+   "links": 0.17,
+   "marketing": 0.33
+  },
+  "kind": "geo"
+ },
+ {
+  "repo": "lucasm/skills",
+  "stars": 15,
+  "description": "🟡⚙️ Free AI skills to audit Web Apps for AI readiness, SEO, performance, security, accessibility, and more.",
+  "scores": {
+   "suite": 0.19,
+   "audit": 0.89,
+   "research": 0.06,
+   "data_mcp": 0.06,
+   "geo": 0.28,
+   "content": 0.12,
+   "links": 0.04,
+   "marketing": 0.62
+  },
+  "kind": "audit"
+ },
+ {
+  "repo": "alexsorokoletov/seo-quality-rater",
+  "stars": 12,
+  "description": "Skill for Claude Code and Codex: checks a page against Google's Search Quality Rater Guidelines (E-E-A-T, Needs Met) before you publish. Publish, fix or stop, with evidence.",
+  "scores": {
+   "suite": 0.09,
+   "audit": 0.13,
+   "research": 0.03,
+   "data_mcp": 0.02,
+   "geo": 0.06,
+   "content": 0.27,
+   "links": 0.02,
+   "marketing": 0.04
+  },
+  "kind": "content"
+ },
+ {
+  "repo": "DevBruceWayne/geo-check",
+  "stars": 5,
+  "description": "Zero-dependency SEO, GEO & AI Visibility OS (v4.0) — pSEO generator, Omni-Presence matrix, 7-platform Maps, crawler, schema, blog & backlink engine, 16-tool MCP server, Local Studio v2 & 9 specialist agent skills.",
+  "scores": {
+   "suite": 0.87,
+   "audit": 0.73,
+   "research": 0.29,
+   "data_mcp": 0.7,
+   "geo": 0.84,
+   "content": 0.65,
+   "links": 0.15,
+   "marketing": 0.39
+  },
+  "kind": "suite"
  }
 ]

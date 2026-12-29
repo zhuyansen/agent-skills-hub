@@ -4520,5 +4520,19 @@
    "mcp": 0.19
   },
   "kind": "nano_banana"
+ },
+ {
+  "repo": "Lukshys/chatgpt-comfyui-bridge",
+  "stars": 6,
+  "description": "Your imagination. Your hardware. Your AI. Connect ChatGPT and Codex to your own ComfyUI workflows on Windows.",
+  "scores": {
+   "gpt_image": 0.03,
+   "nano_banana": 0.02,
+   "open_models": 0.75,
+   "editing": 0.02,
+   "design": 0.02,
+   "mcp": 0.96
+  },
+  "kind": "mcp"
  }
 ]

@@ -5080,5 +5080,33 @@
    "rules": 0.68
   },
   "kind": "detector"
+ },
+ {
+  "repo": "farrashaykar/not-just-x",
+  "stars": 640,
+  "description": "Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). Detects machine-made habits, keeps facts and voice. No frontier model required.",
+  "scores": {
+   "writing": 0.94,
+   "detector": 0.98,
+   "chinese": 0.4,
+   "code": 0.63,
+   "design": 0.11,
+   "rules": 0.91
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "ruarfff/anti-slop-python",
+  "stars": 5,
+  "description": "Opinionated pre-commit rules for rejecting unpleasant python patterns. ",
+  "scores": {
+   "writing": 0.04,
+   "detector": 0.22,
+   "chinese": 0.02,
+   "code": 0.29,
+   "design": 0.06,
+   "rules": 0.29
+  },
+  "kind": "code"
  }
 ]

@@ -5962,5 +5962,33 @@
    "personal": 0.08
   },
   "kind": "graph"
+ },
+ {
+  "repo": "krouter-memory/KRouter",
+  "stars": 82,
+  "description": "KRouter Memory: zero-LLM-ingest plain-Markdown memory & MCP server for coding agents (Claude Code, Codex, Cursor). 91.0–92.6% LongMemEval S, 81.5% LoCoMo; heldout3 wrong: 26.1% lexical / 0% host-judged / 1.7% Gate.",
+  "scores": {
+   "llm_wiki": 0.31,
+   "rag_platform": 0.16,
+   "mcp": 0.97,
+   "docs_qa": 0.36,
+   "graph": 0.33,
+   "personal": 0.76
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "Xqqqskye/legal-rag-experiment-platform",
+  "stars": 78,
+  "description": "Graph-Guided Multi-Turn Legal Agent：基于四层法律知识图谱驱动的多轮对话追问与要件补全系统，集成总则/分则意图门控路由、检索前多版本日期硬过滤（错期泄露 81.2%→0%）、独立 Agent Runtime（KV-Cache 降本 56.6% / HITL / MCP 2.0 / Python 沙箱 / 并行 Subagent）与企业多模态 RBAC 私域知识库。",
+  "scores": {
+   "llm_wiki": 0.05,
+   "rag_platform": 0.47,
+   "mcp": 0.48,
+   "docs_qa": 0.73,
+   "graph": 0.98,
+   "personal": 0.06
+  },
+  "kind": "graph"
  }
 ]

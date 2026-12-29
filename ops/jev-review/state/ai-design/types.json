@@ -3456,5 +3456,33 @@
    "review": 0.84
   },
   "kind": "ui"
+ },
+ {
+  "repo": "liyupi/awesome-vibe-coding-websites",
+  "stars": 577,
+  "description": "Vibe coding library: 1010+ AI website templates, 160+ shadcn React & Tailwind UI components, 140+ 60fps motion & video effects & 80 free DESIGN.md design systems by 17 AI models (Claude, GPT, MiniMax, GLM, Gemini, Kimi, Grok, DeepSeek). Live demos, prompts, side-by-side benchmarks, MCP & Agent Skills for Claude Code, Cursor, Codex & Windsurf.",
+  "scores": {
+   "ui": 0.81,
+   "system": 0.85,
+   "tool_mcp": 0.1,
+   "to_code": 0.34,
+   "graphics": 0.18,
+   "review": 0.13
+  },
+  "kind": "system"
+ },
+ {
+  "repo": "OrderG-X/dsh-design-studio",
+  "stars": 410,
+  "description": "开源 AI 设计工作台（DSH + Codex / Claude Code / Cursor / MCP）｜画布实时生成、旧项目改版、130 模板 · 54 风格 · 168 组件 · 199 博物馆真素材，逐像素比对转代码。AI design workbench for MCP agents & DSH.",
+  "scores": {
+   "ui": 0.72,
+   "system": 0.78,
+   "tool_mcp": 0.38,
+   "to_code": 0.94,
+   "graphics": 0.78,
+   "review": 0.1
+  },
+  "kind": "to_code"
  }
 ]
