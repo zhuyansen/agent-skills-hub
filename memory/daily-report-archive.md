@@ -1,5 +1,20 @@
 # Daily Report Archive
 
+## 2026-12-29
+1. Albert-Weasker/niubigeo — 监测品牌在主流大模型中的可见度并挖掘线索，提供 CLI 与 SDK（11470★ 98.3/day）
+2. starixs/StarDive — 🆕 结合语音与屏幕感知自动操控桌面应用，支持本地 Ollama 与 MCP（1126★ 85.3/day）
+3. sherwinvishesh/bungee — 🆕 指派桌面智能体跨应用自动干活，不满意可随时一键回退状态（304★ 49.7/day）
+4. Inginnng/EditHere — 标注截图并直接调整页面布局，把修改意图精准交给 AI 执行（2307★ 21.2/day）
+5. converge-ai-labs/agent-foundation — 部署并规模化管理自有基础设施上的智能体，支持多模型持久化执行（2505★ 18.9/day）
+6. StashDock/StashDock — 收集链接、文件与提示词规则到本地上下文库，通过 MCP 跨端复用（1208★ 17.1/day）
+7. Evvvvvvvan/MemoDock — 🆕 检索并迁移跨客户端本地 AI 对话与笔记，借 MCP 复用历史经验（131★ 12.1/day）
+8. FujiwaraChoki/supoclip — 拆条长视频并自动生成带字幕短视频，支持 Docker 自托管与 MCP（4654★ 9.0/day）
+9. chenchaoge/myvoice — 🆕 克隆个人音色并在本机一键部署，免费生成多语言 AI 本地配音（61★ 9.0/day）
+🎯 今日趋势：从 86 个去重候选中脱颖而出的项目，正集中发力 **桌面级智能操控**（语音屏幕感知、可回退执行、截图改布局）与 **本地上下文跨端复用**，并普遍通过 **MCP 服务** 打通多客户端工作流。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 181 个日期段，比对 1,783 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 87 条、去重后 86 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 27 个。**代码硬规则剔除**：LiteLoaderCC/LiteloaderCC：名字或描述像破解 / 激活 / 外挂类诱饵；nataliarichardson/phase-one-capture-one-for-sony：刷星嫌疑：405★ 却 0 个 fork；david-pigent/self-improving-ai-tools：刷星嫌疑：115★ 却 0 个 fork；1 个 security_grade 为 unknown。**模型排除项**：①farrashaykar/not-just-x（633★ 633.0/day）：640★却仅有1个fork和0个open issue，建库1天即爆星但缺乏真实复用互动，符合刷星特征。；②hawerjamon/claude-prompts（437★ 51.9/day）：436★仅8个fork和1个issue，建库8.4天且与binkljinokef同日注册、同58粉14仓模板，疑似站群刷星。；③iprotsiuk/garage（89★ 46.5/day）：1.9天获122★但作者0粉丝且其余22个仓库全为0星，符合其余仓库个位数星而单仓突爆的特征。；④khang99kl/claude-skills-zh（335★ 39.8/day）：335★仅13个fork，与同批8.4天建库账号同为2026-04-20注册及github.io模板库，疑似站群刷星。；⑤binkljinokef/claude-code-skills（329★ 39.1/day）：331★仅9个fork和1个issue，与hawerjamon同为8.4天建库、2026-03-30注册且同58粉14仓，疑似站群刷星。；⑥yyexee/prompt-injection（260★ 30.9/day）：描述末尾堆砌中英文SEO关键词，且与同批8.4天建库、2026-04-20注册的站群模板高度一致。；⑦Muurrphy/digitize-home（170★ 29.5/day）：191★但0个open issue，作者其余仓库最高仅5星，符合其余仓库个位数星而单仓突爆的特征。；⑧whyyagswhy/freebubbles（245★ 26.7/day）：244★却仅有2个fork，且作者仅有8粉、其余仓库最高仅1星，星数与fork比例严重失衡。；⑨zaserbinomk/lsposed（164★ 19.5/day）：LSPosed改区改机模块与AI智能体工具无关，且同样属于8.4天同日建库的站群账号模板。；⑩purrlord/purrlord（65★ 16.5/day）：组织刚建仅数日且0粉丝，其余仓库0星、0个open issue，符合新组织0粉刷星特征。；11.flashonion/ThreadDelta（45★ 14.6/day）：作者0粉丝且其余仓库均0星，建库3.1天即获81★与40个fork，存在刷星嫌疑。；12.aalmamunsikder/hackbook（74★ 12.1/day）：用于生成OpenCore EFI的Hackintosh装机工具，与AI智能体及AI开发工具无关。；13.burgermato/metric-guard-agent（37★ 11.7/day）：68★但0个fork和0个open issue，作者仅1粉且名下只有这1个仓库，缺乏真实使用痕迹。；14.Jasper-Jiang01/uitune（102★ 11.3/day）：作者仅1粉，名下两个9天前同日创建的仓库均精确102★、3个fork、0个issue且共用同一主页，疑似刷星。；15.Jasper-Jiang01/frameleaf（102★ 11.3/day）：与uitune同为9天前创建、同102★、3个fork、0个issue及同一主页链接，作者仅1粉，疑似刷星。。**轻红旗**（保留）：starixs/StarDive：组织粉丝仅4且其余仓库≤1星，但有171 fork和153 issue真实活跃度；Inginnng/EditHere：作者仅5粉且其余仓库≤4星，但建库逾百天且有147 fork与14 issue；converge-ai-labs/agent-foundation：组织其余仓库≤3星，但建库逾4个月且有86 fork、20 issue及官网；StashDock/StashDock：组织名下仅此1个仓库且0 open issue，但有52粉、69 fork及官网。🆕 判定＝created_at 距今 14 天内：StarDive（13.2 天）、bungee（6.1 天）、MemoDock（10.8 天）、myvoice（6.7 天）。security_grade：入选 9 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-28
 1. danielwh2/improve — 🆕 引导智能体持续迭代现有方案，让每次改进效果可量化衡量（109★ 49.1/day）
 2. isthisben/clot — 🆕 提供轻量级 macOS 原生录屏及 MCP 服务以捕获屏幕（130★ 48.3/day）
