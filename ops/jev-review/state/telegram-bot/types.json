@@ -3876,5 +3876,19 @@
    "business": 0.13
   },
   "kind": "framework"
+ },
+ {
+  "repo": "Fractera/web4-node-starter-kit",
+  "stars": 70,
+  "description": "AI agentic workspace you host yourself: an open source AI agent architecture with an orchestrator, microservices with their own Claude Code agents, deep memory, a knowledge graph and roles. Runs on your computer or VPS, managed from Telegram.",
+  "scores": {
+   "assistant": 0.36,
+   "remote": 0.9,
+   "framework": 0.29,
+   "utility": 0.05,
+   "fun": 0.05,
+   "business": 0.12
+  },
+  "kind": "remote"
  }
 ]

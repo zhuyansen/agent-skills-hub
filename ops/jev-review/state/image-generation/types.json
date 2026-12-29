@@ -4450,5 +4450,75 @@
    "mcp": 0.15
   },
   "kind": "open_models"
+ },
+ {
+  "repo": "felixpy/openai-image",
+  "stars": 5,
+  "description": "MCP server for OpenAI gpt-image generation and editing via npx",
+  "scores": {
+   "gpt_image": 0.95,
+   "nano_banana": 0.02,
+   "open_models": 0.03,
+   "editing": 0.25,
+   "design": 0.13,
+   "mcp": 0.52
+  },
+  "kind": "gpt_image"
+ },
+ {
+  "repo": "imagine-art/Imagine-Blender-Plugin",
+  "stars": 27,
+  "description": "ImagineArt for Blender: generate images, video, materials, skies, cutouts, sound and 3D models in Blender, and let any AI app drive it (MCP).",
+  "scores": {
+   "gpt_image": 0.03,
+   "nano_banana": 0.03,
+   "open_models": 0.07,
+   "editing": 0.08,
+   "design": 0.03,
+   "mcp": 0.61
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "mojomast/open-higgsfield-skills",
+  "stars": 224,
+  "description": "Agent-agnostic skills that turn one prompt into a video with open-weights ComfyUI workflows (LTX, FLUX Klein, Qwen, Wan) - video-director orchestrator + 35 skills. #OpenSourceHiggsfield",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.96,
+   "editing": 0.07,
+   "design": 0.02,
+   "mcp": 0.23
+  },
+  "kind": "open_models"
+ },
+ {
+  "repo": "yihui-dev/awesome-nanobanana-3-skills",
+  "stars": 5,
+  "description": "26 free, open-source Nano Banana 3 Skills for Claude Code and Codex, with interactive demos at https://skillry.dev/nano-banana-3",
+  "scores": {
+   "gpt_image": 0.09,
+   "nano_banana": 0.49,
+   "open_models": 0.09,
+   "editing": 0.1,
+   "design": 0.06,
+   "mcp": 0.08
+  },
+  "kind": "nano_banana"
+ },
+ {
+  "repo": "deenukhan/deenu-anime-story",
+  "stars": 6,
+  "description": "Free Claude skill: type one line, get an anime short with a story, voices and sound (Nano Banana 3 + Kling 4.5 on Runway)",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.34,
+   "open_models": 0.06,
+   "editing": 0.02,
+   "design": 0.03,
+   "mcp": 0.19
+  },
+  "kind": "nano_banana"
  }
 ]

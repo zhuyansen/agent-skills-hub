@@ -10192,5 +10192,40 @@
   "days": 314,
   "stars_per_day": 164.51592356687897,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "zzybrim/douyin-obsidian",
+  "name": "douyin-obsidian",
+  "stars": 88,
+  "description": "抖音内容提取与归档工具（视频 + 图文），专为 Obsidian 知识库设计。",
+  "topics": [
+   "ai-skill",
+   "claude-code",
+   "douyin",
+   "knowledge-base",
+   "obsidian",
+   "playwright",
+   "siliconflow",
+   "whisper"
+  ],
+  "created": "2026-08-06",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 6955,
+  "names_model": false,
+  "on_subject": 0.95,
+  "is_software": 0.99,
+  "shows_result": 0.11,
+  "one_command_start": 0.54,
+  "specific_outcome": 0.88,
+  "complete_docs": 0.73,
+  "novel_angle": 0.58,
+  "shareable_output": 0.72,
+  "quality": 0.5650000000000001,
+  "tier": "中",
+  "hit_prior": 0.47,
+  "days": 142,
+  "stars_per_day": 0.6197183098591549,
+  "verdict": "low_quality"
  }
 ]

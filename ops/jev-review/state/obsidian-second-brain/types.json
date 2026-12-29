@@ -2156,5 +2156,18 @@
    "sync": 0.67
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "zzybrim/douyin-obsidian",
+  "stars": 88,
+  "description": "抖音内容提取与归档工具（视频 + 图文），专为 Obsidian 知识库设计。",
+  "scores": {
+   "skill": 0.88,
+   "mcp": 0.31,
+   "plugin": 0.06,
+   "second_brain": 0.12,
+   "sync": 0.96
+  },
+  "kind": "sync"
  }
 ]

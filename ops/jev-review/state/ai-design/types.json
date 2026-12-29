@@ -3428,5 +3428,33 @@
    "review": 0.43
   },
   "kind": "ui"
+ },
+ {
+  "repo": "OasisAtlas/design-atlas",
+  "stars": 6,
+  "description": "134 brand design guides & offline live skin switcher + single-brand DESIGN.md Agent Skill for Codex, Claude Code, Antigravity & Cursor (remove AI template UI)",
+  "scores": {
+   "ui": 0.98,
+   "system": 0.97,
+   "tool_mcp": 0.08,
+   "to_code": 0.3,
+   "graphics": 0.46,
+   "review": 0.45
+  },
+  "kind": "ui"
+ },
+ {
+  "repo": "AHMED-HOMISHAN/ui-ux-craft",
+  "stars": 5,
+  "description": "Agent skill for mobile and web interfaces that look like your product and handle dark mode and errors. Arabic (RTL) and English. | مهارة لأي وكيل ذكاء اصطناعي لتصميم الواجهات وبنائها ومراجعتها",
+  "scores": {
+   "ui": 0.97,
+   "system": 0.76,
+   "tool_mcp": 0.04,
+   "to_code": 0.41,
+   "graphics": 0.72,
+   "review": 0.84
+  },
+  "kind": "ui"
  }
 ]

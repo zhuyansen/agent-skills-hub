@@ -5024,5 +5024,61 @@
    "rules": 0.4
   },
   "kind": "writing"
+ },
+ {
+  "repo": "dante01yoon/slop-zero",
+  "stars": 8,
+  "description": "Marks AI-sounding phrases in English, Korean, Chinese, and Spanish drafts, says why, and suggests fixes. Offline CLI and MCP server.",
+  "scores": {
+   "writing": 0.46,
+   "detector": 0.99,
+   "chinese": 0.21,
+   "code": 0.08,
+   "design": 0.08,
+   "rules": 0.59
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "RealMrHex/anti-slop",
+  "stars": 5,
+  "description": "",
+  "scores": {
+   "writing": 0.05,
+   "detector": 0.1,
+   "chinese": 0.03,
+   "code": 0.21,
+   "design": 0.95,
+   "rules": 0.78
+  },
+  "kind": "design"
+ },
+ {
+  "repo": "index-pages/humanizer-all",
+  "stars": 25,
+  "description": "humanizer-all: an AI text humanizer skill for Claude Code and Agent Skills. Edits AI-sounding writing in 33 languages so it reads naturally and keeps every fact. No dependencies.",
+  "scores": {
+   "writing": 0.94,
+   "detector": 0.6,
+   "chinese": 0.23,
+   "code": 0.14,
+   "design": 0.07,
+   "rules": 0.84
+  },
+  "kind": "writing"
+ },
+ {
+  "repo": "crruton/MAN",
+  "stars": 5,
+  "description": "MAN - My Anti-Neuroslop: a skill that finds and rewrites Russian AI slop",
+  "scores": {
+   "writing": 0.91,
+   "detector": 0.95,
+   "chinese": 0.02,
+   "code": 0.17,
+   "design": 0.07,
+   "rules": 0.68
+  },
+  "kind": "detector"
  }
 ]

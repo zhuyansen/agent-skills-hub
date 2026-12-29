@@ -4350,5 +4350,245 @@
    "gen3d": 0.04
   },
   "kind": "unity"
+ },
+ {
+  "repo": "aimrdy/dotta-experiments",
+  "stars": 57,
+  "description": "A Claude Code skill for hi-bit style: real 3D objects drawn as crisp pixel art. Comes with a katana, a pistol that comes apart and an F-35. WebGPU + Three.js.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.05,
+   "dcc": 0.02,
+   "web3d": 0.96,
+   "gen3d": 0.35
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "Haoming9527/realistic",
+  "stars": 6,
+  "description": "A skill for coding agents to build and refine photorealistic 3D scenes, films, and interactive walkthroughs in Blender, Three.js, Godot, and Unreal Engine.",
+  "scores": {
+   "blender": 0.23,
+   "unity": 0.02,
+   "godot": 0.05,
+   "unreal": 0.07,
+   "cad": 0.03,
+   "dcc": 0.05,
+   "web3d": 0.27,
+   "gen3d": 0.52
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "kajisho5/blender-skill",
+  "stars": 5,
+  "description": "Agent skill giving coding agents a local headless Blender pipeline to inspect, convert, optimize, and render 3D assets.",
+  "scores": {
+   "blender": 0.95,
+   "unity": 0.07,
+   "godot": 0.02,
+   "unreal": 0.03,
+   "cad": 0.04,
+   "dcc": 0.02,
+   "web3d": 0.14,
+   "gen3d": 0.03
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "zerakii12/blender-exploded-macro",
+  "stars": 12,
+  "description": "Blender 多机位产品拆解 · 三套 Cycles 示例、五次微距悬停与整机归位 | A Codex skill for cinematic exploded views and macro camera moves.",
+  "scores": {
+   "blender": 0.97,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.05,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.27
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "SnapHead3D/SnapHead",
+  "stars": 5,
+  "description": "Realistic 3D heads from a single photo",
+  "scores": {
+   "blender": 0.26,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.03,
+   "dcc": 0.05,
+   "web3d": 0.06,
+   "gen3d": 0.92
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "wangdiandao/godot-devtool",
+  "stars": 88,
+  "description": "Godot 4 MCP server for AI-assisted project inspection, editing, validation, and runtime automation.",
+  "scores": {
+   "blender": 0.01,
+   "unity": 0.01,
+   "godot": 0.98,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.02
+  },
+  "kind": "godot"
+ },
+ {
+  "repo": "codesiddhant/3d-animator-lite",
+  "stars": 52,
+  "description": "3D animation skill for Claude Code: type one sentence, get a cinematic 3D animation as MP4. Only code (three.js + shaders): no AI video model, no Blender, no credits. Text to 3D video with ocean, clouds, rain, lightning, motion blur, seamless loops, 4K. Works with Codex and Antigravity. Live demo inside.",
+  "scores": {
+   "blender": 0.01,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.03,
+   "web3d": 0.95,
+   "gen3d": 0.15
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+  "stars": 50,
+  "description": "Text in, film out: an open source AI agent skill that turns one sentence into a 3D motion graphics video in Blender, with voice cloning, original music and hooks built on psychology.",
+  "scores": {
+   "blender": 0.96,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.01,
+   "web3d": 0.02,
+   "gen3d": 0.15
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "jsellam/forgeron-mcp",
+  "stars": 11,
+  "description": "Free, local 3D modeling for low-poly game assets, driven by your AI agent. Describe it, and Forgeron models, paints and exports it to GLB. Works with Claude Code and other MCP clients.",
+  "scores": {
+   "blender": 0.06,
+   "unity": 0.1,
+   "godot": 0.12,
+   "unreal": 0.08,
+   "cad": 0.04,
+   "dcc": 0.03,
+   "web3d": 0.11,
+   "gen3d": 0.9
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "aiuniqreate/make-3d-look-real",
+  "stars": 9,
+  "description": "Free Claude skill: ten checked steps that take a flat three.js scene to a cinematic one",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.98,
+   "gen3d": 0.04
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "Muurrphy/digitize-home",
+  "stars": 170,
+  "description": "《电子化自己的家》配套 Codex Skill。手机扫描、尺寸复核、家具试摆与 Blender 建模。源码公开，许可范围外的商用需另行授权。",
+  "scores": {
+   "blender": 0.52,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.1,
+   "dcc": 0.03,
+   "web3d": 0.04,
+   "gen3d": 0.32
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "rkstory1/realcast",
+  "stars": 5,
+  "description": "Claude Code skill: realistic 3D explainer Shorts rendered in real Blender (MPFB people, x-ray views, one smooth camera), from a topic to upload",
+  "scores": {
+   "blender": 0.93,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.23
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "QromaDigital/sculptis",
+  "stars": 5,
+  "description": "Fast, small 3D modelling and rendering engine for AI agents, written in Blood",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.56,
+   "dcc": 0.02,
+   "web3d": 0.09,
+   "gen3d": 0.41
+  },
+  "kind": "cad"
+ },
+ {
+  "repo": "actorgunmin-cmd/blender-one-take",
+  "stars": 6,
+  "description": "Blender 원테이크 CG 자동 제작 스킬 · 장면과 카메라 설계, 3D 점화 효과, Cycles 렌더, 영상 검수와 부분 재렌더 · 한국어 지침서와 실습",
+  "scores": {
+   "blender": 0.97,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.16
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "f/face-3d-skill",
+  "stars": 25,
+  "description": "Claude Code skill: turn a few phone videos of your face into a realistic 3D head that moves, in the browser and in Blender",
+  "scores": {
+   "blender": 0.15,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.02,
+   "cad": 0.03,
+   "dcc": 0.05,
+   "web3d": 0.67,
+   "gen3d": 0.55
+  },
+  "kind": "web3d"
  }
 ]

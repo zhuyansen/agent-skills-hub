@@ -4,7 +4,10 @@ import math
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
-from app.services.scorer import ScoringEngine
+from sqlalchemy.exc import OperationalError
+
+from app.services.scorer import (UNSCORED_CATCH_UP, ScoringEngine, unscored_repo_names, with_catch_up,
+                                 with_unscored)
 
 
 def _make_skill(**overrides):
@@ -295,3 +298,58 @@ def test_bulk_sql_end_to_end_on_real_session():
         assert row.score == 50.0 + idx
         assert row.star_momentum == 0.5
 
+
+class _ScoreDb:
+    """Answers the one query unscored_repo_names runs, over rows of (id, repo_full_name, score)."""
+
+    def __init__(self, rows):
+        self.rows, self.statements = rows, []
+
+    def execute(self, statement, params):
+        self.statements.append((str(statement), dict(params)))
+        left = sorted((r for r in self.rows if r[2] == 0), key=lambda r: -r[0])[:params["limit"]]
+        return SimpleNamespace(fetchall=lambda: [SimpleNamespace(repo_full_name=r[1]) for r in left])
+
+
+class TestUnscoredCatchUp:
+    """Rows whose first scoring failed sit at the default 0; the next sync takes them along."""
+
+    def test_only_rows_at_zero_newest_first(self):
+        db = _ScoreDb([(1, "o/old-zero", 0), (2, "o/scored", 41.5), (3, "o/new-zero", 0.0), (4, "o/low", 0.1)])
+        assert unscored_repo_names(db) == ["o/new-zero", "o/old-zero"]
+
+    def test_the_query_reads_the_score_index_and_is_capped(self):
+        db = _ScoreDb([(i, f"o/r{i}", 0) for i in range(1, 11)])
+        assert unscored_repo_names(db, limit=4) == ["o/r10", "o/r9", "o/r8", "o/r7"]
+        statement, params = db.statements[0]
+        assert "WHERE score = 0" in statement and "ORDER BY id DESC" in statement
+        assert params == {"limit": 4}
+        unscored_repo_names(db)
+        assert db.statements[1][1] == {"limit": UNSCORED_CATCH_UP}
+
+    def test_changed_repos_come_first_and_none_is_listed_twice(self):
+        changed = ["o/a", "o/b"]
+        assert with_unscored(changed, ["o/z", "o/b", "o/y"]) == ["o/a", "o/b", "o/z", "o/y"]
+        assert changed == ["o/a", "o/b"]
+
+    def test_nothing_left_behind_changes_nothing(self):
+        assert with_unscored(["o/a"], []) == ["o/a"]
+        assert with_unscored([], ["o/z"]) == ["o/z"]
+
+    def test_the_sync_scores_its_own_repos_plus_the_ones_left_at_zero(self):
+        db = _ScoreDb([(1, "o/left", 0), (2, "o/changed", 0), (3, "o/fine", 55.0)])
+        assert with_catch_up(db, ["o/changed", "o/other"]) == ["o/changed", "o/other", "o/left"]
+
+    def test_a_failed_lookup_never_stops_the_sync(self):
+        class _Down:
+            rolled_back = False
+
+            def execute(self, statement, params):
+                raise OperationalError("SELECT", params, Exception("canceling statement due to statement timeout"))
+
+            def rollback(self):
+                self.rolled_back = True
+
+        db = _Down()
+        assert with_catch_up(db, ["o/a"]) == ["o/a"]
+        assert db.rolled_back

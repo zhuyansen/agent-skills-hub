@@ -3008,5 +3008,33 @@
    "general": 0.09
   },
   "kind": "cli"
+ },
+ {
+  "repo": "yxdwind/skillshuttle",
+  "stars": 5,
+  "description": "Skillshuttle (askill) - cross-platform skill manager for 14 domestic AI agent products. One central repo, linked everywhere.",
+  "scores": {
+   "cli": 0.9,
+   "sync": 0.65,
+   "app": 0.1,
+   "registry": 0.11,
+   "team": 0.11,
+   "general": 0.11
+  },
+  "kind": "cli"
+ },
+ {
+  "repo": "TheHubOfGit/AllSkills",
+  "stars": 12,
+  "description": "a desktop app for syncing your AI coding skills across Claude, Codex, Cursor, and more",
+  "scores": {
+   "cli": 0.04,
+   "sync": 0.89,
+   "app": 0.94,
+   "registry": 0.09,
+   "team": 0.1,
+   "general": 0.12
+  },
+  "kind": "app"
  }
 ]

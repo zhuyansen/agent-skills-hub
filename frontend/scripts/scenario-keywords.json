@@ -119,7 +119,8 @@
     "minetechnic2012-lang/claude-ops-inspector",
     "mturac/simulacra",
     "mattzcarey/shippie",
-    "w1ckedxt/cynical-sally"
+    "w1ckedxt/cynical-sally",
+    "electricsheephq/evaos-code-review-bot-neondiff"
    ]
   },
   "related": [
@@ -2268,7 +2269,8 @@
     "Vicious-Cycle/shirdal",
     "keyvanarasteh/workers-lab",
     "Moorgan21/bluechat",
-    "metawka/tg-bot-ultra-skill"
+    "metawka/tg-bot-ultra-skill",
+    "Fractera/web4-node-starter-kit"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2280,7 +2282,8 @@
     "evgenyigumnov/ai-agent-telegram-bot",
     "zalogarcia/leash",
     "Mr-SxR/Xmnit-range-forwarder-bot",
-    "gergomiklos/heyagent"
+    "gergomiklos/heyagent",
+    "Ansh-Vortex/Vortex-Advance-RAT"
    ]
   },
   "related": [
@@ -2760,7 +2763,7 @@
     "celesteimnskirakira/paper-shadowbox",
     "machina-exm/banana-studio",
     "maobao-ai/banana3-3d-poster",
-    "cayden970207/nb3-pixel-character-craft",
+    "cayden970207/nb3-pixel-craft",
     "burnerous/ai-image-studio",
     "youngstudent2/img2live2d-skill",
     "zeikar/dotomata",
@@ -2775,7 +2778,12 @@
     "FernandoGomes83/claude-imagegen",
     "Tears357/neko-workbench",
     "SnowSky1/universal-imagegen-agent",
-    "ZhuYichuan/ComfyCanvas"
+    "ZhuYichuan/ComfyCanvas",
+    "imagine-art/Imagine-Blender-Plugin",
+    "felixpy/openai-image",
+    "mojomast/open-higgsfield-skills",
+    "yihui-dev/awesome-nanobanana-3-skills",
+    "deenukhan/deenu-anime-story"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -2788,7 +2796,8 @@
     "DenRakEiw/scumble",
     "webkubor/museav-mcp",
     "Hikhakk/higgsfield-mcp-unified",
-    "kodelyx/flow-agent"
+    "kodelyx/flow-agent",
+    "missuo/design-bridge"
    ],
    "featured": [
     "helloianneo/ian-xiaohei-illustrations",
@@ -3004,7 +3013,22 @@
     "ShuaixinHuang/sculta-rattle",
     "Lynays/tressform",
     "fahniazz/shorts-studio-skills",
-    "lighfu/unity-agent"
+    "lighfu/unity-agent",
+    "aimrdy/dotta-experiments",
+    "zerakii12/blender-exploded-macro",
+    "Haoming9527/realistic",
+    "kajisho5/blender-skill",
+    "SnapHead3D/SnapHead",
+    "wangdiandao/godot-devtool",
+    "codesiddhant/3d-animator-lite",
+    "Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+    "jsellam/forgeron-mcp",
+    "aiuniqreate/make-3d-look-real",
+    "Muurrphy/digitize-home",
+    "f/face-3d-skill",
+    "actorgunmin-cmd/blender-one-take",
+    "rkstory1/realcast",
+    "QromaDigital/sculptis"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -4294,7 +4318,12 @@
     "Sudhendra/pretrain-index",
     "elsefind/dir2mcp",
     "Open-Source-Legal/OpenContracts",
-    "GenesysBrainLLD/brain_core"
+    "GenesysBrainLLD/brain_core",
+    "romiluz13/Hybrid-Search-RAG",
+    "tingaicompass/AI-Compass",
+    "ant-intl/Code2Skill",
+    "Real-WangLe/dsh-WikiBrain",
+    "KrisWuli006/k-graph-saas"
    ],
    "exclude_repos": [
     "Laurent00TT/pharos",
@@ -4676,7 +4705,9 @@
     "sunix/diderot",
     "soyenriquerocha/skill-vault",
     "skillmds/SkillMD",
-    "DevanshSharmaT-T/AI-Skill-Manager"
+    "DevanshSharmaT-T/AI-Skill-Manager",
+    "yxdwind/skillshuttle",
+    "TheHubOfGit/AllSkills"
    ],
    "featured": [
     "zhuyansen/skills-manager"
@@ -5667,7 +5698,11 @@
     "Natiq-studio/natiq-darija",
     "devmobasa/dotnet-anti-slop",
     "roedyrustam/osmium",
-    "dipqi/warganetizer"
+    "dipqi/warganetizer",
+    "dante01yoon/slop-zero",
+    "RealMrHex/anti-slop",
+    "index-pages/humanizer-all",
+    "crruton/MAN"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6250,7 +6285,13 @@
     "Datafor-dev/datafor-mcp",
     "email-marketing-skills-hub/seo-geo-aeo-optimizer-skills",
     "eticastudio/technical-seo-audit-and-site-monitoring-mcp",
-    "nitsan-technologies/ns_t3ai"
+    "nitsan-technologies/ns_t3ai",
+    "onlineopti/seo-skills-ai",
+    "zaynstackdev/seo-crew",
+    "abhijeeth12/igotchu",
+    "metawhisp/best-aeo-skill",
+    "MoizIbnYousaf/marketing-cli",
+    "aakashmeena19/SEO-Boost"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6298,7 +6339,9 @@
     "zainsaeeed/ai-website-system",
     "Hainrixz/claude-seo-ai",
     "adityaarsharma/sitewalk",
-    "thatrebeccarae/claude-marketing"
+    "thatrebeccarae/claude-marketing",
+    "adityaarsharma/technical-seo-audit-and-site-monitoring-mcp",
+    "seoskillsai/seo-skills-ai"
    ]
   },
   "related": [
@@ -6808,7 +6851,9 @@
     "iamshakibali/editorial-taste",
     "brendanciccone/storysync",
     "delevski/finesse",
-    "cheesesocrates/dopedesign"
+    "cheesesocrates/dopedesign",
+    "OasisAtlas/design-atlas",
+    "AHMED-HOMISHAN/ui-ux-craft"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -7805,7 +7850,8 @@
     "LiGonghao3/jnu-academic-ppt-skill",
     "John-20260101/zgs-ppt",
     "chenxupeng1990-eng/qifei-proposal-skill",
-    "LY2260789/routegraph-skill"
+    "LY2260789/routegraph-skill",
+    "AgentiaPT/vela-slides"
    ],
    "admit_reviewed": [
     "2slides/mcp-2slides",
@@ -8071,7 +8117,15 @@
     "andyluu98/slidemotion",
     "LY2260879/routegraph-skill",
     "FluidForm-ai/fluiddocs-deck-builder",
-    "a1271981054/human-craft-ppt"
+    "a1271981054/human-craft-ppt",
+    "Nigmat-future/sci-vector",
+    "TeacherXuAI/corridor-3d-lesson",
+    "airoasting/slide",
+    "erdou9968/ai-report-ppt",
+    "lalalalulu2/uni-slides",
+    "ahmed-sysy/interactive-presentation-director",
+    "2hbeta/PPT-skill-for-academia",
+    "yinzige/pptx-motion-lite"
    ],
    "featured": [
     "openai/skills",
@@ -9029,7 +9083,8 @@
     "obsidianmd/obsidian-skills",
     "lemoncloud-io/doki",
     "substrate-systems/evermatter",
-    "zzyong24/thirdspace-pub"
+    "zzyong24/thirdspace-pub",
+    "zzybrim/douyin-obsidian"
    ],
    "exclude_repos": [
     "RoundTable02/tutor-skills",
@@ -9709,7 +9764,9 @@
     "Eliot5566/paper-radar",
     "gabazureus/jevextract",
     "mpuig/system-one",
-    "tacticodotai/Jevbridge"
+    "tacticodotai/Jevbridge",
+    "tacticodotsi/Jevbridge",
+    "uspraveen/Jevify"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -9729,7 +9786,8 @@
     "Mushroom-Systems/lichen",
     "chuloontop4-code/jev-instance-review",
     "Bodila51/grok-bot-jev",
-    "ysu7120-lab/Jev-Agent-auto-ocastration"
+    "ysu7120-lab/Jev-Agent-auto-ocastration",
+    "tacticodotai/Jevbridge"
    ]
   },
   "related": [
@@ -10619,7 +10677,41 @@
     "haiderfarooq3/toon-pov",
     "BAKUGOS1/video-studio",
     "ZuanCrisp/claude-animation-skills",
-    "lauroguedes/stick-figure-film-skill"
+    "lauroguedes/stick-figure-film-skill",
+    "Ajian-Motion/ajian-motion",
+    "Kanvis-chen/kanvis-cut",
+    "techfireco/what-if-story-video",
+    "cyfcyfff/3d-cutaway-explainer",
+    "adonishdi99-ops/keyform",
+    "Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+    "iamsaipreetham/motion-design-skills",
+    "Phantom-Con-Artist/jatraa",
+    "vedantdhande04/matchcut-studio",
+    "kuorwel/Roblox-shorts-kit",
+    "rkstory1/tooncast",
+    "fish2lab/lightbox",
+    "lastpack/claude-resolve-mcp",
+    "firmanjp/ui-video-showcase",
+    "codesiddhant/3d-animator-lite",
+    "Octonove/octorig-studio",
+    "theandroguy/voxel-lyric-video",
+    "themembershipguru/storytoon-skill",
+    "kayvox/storyworld-shorts",
+    "Duongvu05/claude-video-skills",
+    "njsmithpro/short-form-video-editor",
+    "LobzyJay/motion-design-with-claude-and-codex",
+    "fournarin/claymation",
+    "MarcelinoBudiman/make-disney-animation",
+    "sanskarprajapati/claude-2D-animation",
+    "jeevapravin/pitch-a-project",
+    "ItsssssJack/cpp-video",
+    "DipperPol/3D-Studio-Astra-6.3",
+    "ilham-mulia/animasi-roblox",
+    "atlan-oss/video-creation-skills",
+    "Balance0014/source-to-explainer-video",
+    "Clad012/motion-video-skill",
+    "rayrollapp/rayroll-engine",
+    "SirjanSingh/mohalla-motion"
    ],
    "sub_skills": [
     {
@@ -10686,7 +10778,8 @@
     "dy-hashiqi/VibeDS-skill",
     "29Sandesh/antigravity-animated-shorts",
     "67lisalinale-netizen/Video-Skills",
-    "runesleo/claude-video-kit"
+    "runesleo/claude-video-kit",
+    "PHANTOMTONYT/motion-design-skills"
    ],
    "tag_matches": [],
    "required_keywords": [
@@ -11468,7 +11561,8 @@
     "chiefautism/warm-start",
     "possibilities/claude-code-generic-hooks",
     "minetechnic2012-lang/claude-ops-inspector",
-    "awesomezun/claude-statusline"
+    "awesomezun/claude-statusline",
+    "aunysillyme/lean-browser-use"
    ]
   },
   "related": [

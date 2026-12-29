@@ -396,7 +396,7 @@ async def sync_all_skills(sync_log_id: Optional[int] = None, incremental: bool =
     from app.database import SessionLocal
     from app.models.skill import Skill, SyncLog
     from app.services.data_cleaner import DataCleaner
-    from app.services.scorer import ScoringEngine
+    from app.services.scorer import ScoringEngine, with_catch_up
 
     sync_started = time.monotonic()  # the security scan's deadline counts from here
     db = SessionLocal()
@@ -875,8 +875,13 @@ async def sync_all_skills(sync_log_id: Optional[int] = None, incremental: bool =
         # This reduces scoring time from ~90 min to ~10 min.
         changed_names = [r["repo_full_name"] for r in cleaned]
         logger.info("Scoring %d changed skills (incremental mode)", len(changed_names))
+        # Plus the rows an earlier sync failed to score: they sit at the default 0 and no later
+        # sync would touch them until their Repo changed again (scorer.with_catch_up).
+        to_score = with_catch_up(db, changed_names)
+        if len(to_score) > len(changed_names):
+            logger.info("Scoring %d more that earlier syncs left at score 0", len(to_score) - len(changed_names))
         scoring_engine = ScoringEngine()
-        scoring_engine.score_all(db, changed_repo_names=changed_names)
+        scoring_engine.score_all(db, changed_repo_names=to_score)
 
         # Refresh DB connection before composability
         try:

@@ -14092,5 +14092,617 @@
    "general": 0.75
   },
   "kind": "general"
+ },
+ {
+  "repo": "Ajian-Motion/ajian-motion",
+  "stars": 176,
+  "description": "Procedural human animation with editable gestures, pose reconstruction, an offline viewer and a Codex Skill.",
+  "scores": {
+   "promo": 0.7,
+   "explainer": 0.24,
+   "music": 0.06,
+   "motion": 0.17,
+   "shorts": 0.09,
+   "editing": 0.04,
+   "demo": 0.89,
+   "story": 0.1,
+   "avatar": 0.15,
+   "general": 0.11
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "Kanvis-chen/kanvis-cut",
+  "stars": 10,
+  "description": "Kanvis Cut v4.0 (MIT): Open-source AI video editing & motion-graphics Skill for WorkBuddy / Codex / Claude Code — 37 deterministic 2D/3D & Screen-Studio tutorial lenses (KD-01..37), 6 style packs, hand-drawn annotations, optical log-zoom & 1080P renderer.",
+  "scores": {
+   "promo": 0.47,
+   "explainer": 0.71,
+   "music": 0.1,
+   "motion": 0.26,
+   "shorts": 0.41,
+   "editing": 0.87,
+   "demo": 0.64,
+   "story": 0.12,
+   "avatar": 0.58,
+   "general": 0.64
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "techfireco/what-if-story-video",
+  "stars": 7,
+  "description": "Free Claude skill: \"What if you could...?\" animated story videos, drawn in code with HTML canvas + ffmpeg",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.21,
+   "music": 0.06,
+   "motion": 0.36,
+   "shorts": 0.08,
+   "editing": 0.04,
+   "demo": 0.3,
+   "story": 0.97,
+   "avatar": 0.03,
+   "general": 0.09
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "cyfcyfff/3d-cutaway-explainer",
+  "stars": 7,
+  "description": "Two-stage, multi-backend 9:16 3D cutaway explainer video Agent Skill (external VO + SRT, 3D-anchored callouts, Playwright QA gates, deterministic MP4 export)",
+  "scores": {
+   "promo": 0.05,
+   "explainer": 0.99,
+   "music": 0.02,
+   "motion": 0.17,
+   "shorts": 0.92,
+   "editing": 0.06,
+   "demo": 0.1,
+   "story": 0.06,
+   "avatar": 0.03,
+   "general": 0.11
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "adonishdi99-ops/keyform",
+  "stars": 6,
+  "description": "Motion design for AI agents: describe an animation, get a production-ready Lottie file.",
+  "scores": {
+   "promo": 0.24,
+   "explainer": 0.16,
+   "music": 0.03,
+   "motion": 0.96,
+   "shorts": 0.05,
+   "editing": 0.04,
+   "demo": 0.34,
+   "story": 0.07,
+   "avatar": 0.02,
+   "general": 0.07
+  },
+  "kind": "motion"
+ },
+ {
+  "repo": "Hash-7777/Opus-5.6_blender_motion_graphics_skill",
+  "stars": 48,
+  "description": "Text in, film out: an open source AI agent skill that turns one sentence into a 3D motion graphics video in Blender, with voice cloning, original music and hooks built on psychology.",
+  "scores": {
+   "promo": 0.83,
+   "explainer": 0.52,
+   "music": 0.16,
+   "motion": 0.42,
+   "shorts": 0.45,
+   "editing": 0.03,
+   "demo": 0.43,
+   "story": 0.2,
+   "avatar": 0.08,
+   "general": 0.24
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "iamsaipreetham/motion-design-skills",
+  "stars": 41,
+  "description": "Five animation styles as Claude skills: 3D toy, kinetic type, hand-drawn cartoon, system diagrams, data charts. Describe an idea, get an MP4.",
+  "scores": {
+   "promo": 0.14,
+   "explainer": 0.39,
+   "music": 0.07,
+   "motion": 0.84,
+   "shorts": 0.7,
+   "editing": 0.03,
+   "demo": 0.18,
+   "story": 0.66,
+   "avatar": 0.04,
+   "general": 0.85
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "Phantom-Con-Artist/jatraa",
+  "stars": 16,
+  "description": "The motion design studio you share with your AI agent. It builds the film live, on a timeline you can both edit, measure and undo. Works with Claude Code, Codex and any MCP agent. Under active development.",
+  "scores": {
+   "promo": 0.56,
+   "explainer": 0.32,
+   "music": 0.08,
+   "motion": 0.4,
+   "shorts": 0.1,
+   "editing": 0.08,
+   "demo": 0.69,
+   "story": 0.42,
+   "avatar": 0.04,
+   "general": 0.3
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "kuorwel/Roblox-shorts-kit",
+  "stars": 6,
+  "description": "Make original Roblox-style 3D story shorts on your own computer: a Claude Code skill with Kokoro voice, Blender animation and auto captions.",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.2,
+   "music": 0.07,
+   "motion": 0.06,
+   "shorts": 0.81,
+   "editing": 0.05,
+   "demo": 0.32,
+   "story": 0.95,
+   "avatar": 0.06,
+   "general": 0.05
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "rkstory1/tooncast",
+  "stars": 5,
+  "description": "Claude Code skill: make full cartoon story videos for YouTube, characters and sets drawn and animated in code, from idea to 4K upload (Remotion, Whisper, ElevenLabs)",
+  "scores": {
+   "promo": 0.07,
+   "explainer": 0.28,
+   "music": 0.04,
+   "motion": 0.04,
+   "shorts": 0.13,
+   "editing": 0.04,
+   "demo": 0.22,
+   "story": 0.86,
+   "avatar": 0.07,
+   "general": 0.06
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "fish2lab/lightbox",
+  "stars": 5,
+  "description": "Turn a folder of photos into a 4K video on a photographer's light table: 35mm, medium format & 4x5 film, negatives, slides. CLI + agent skill for Claude Code & Codex. 照片一键成片 · 灯箱 · 胶片 · 去色罩",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.09,
+   "music": 0.23,
+   "motion": 0.05,
+   "shorts": 0.13,
+   "editing": 0.1,
+   "demo": 0.16,
+   "story": 0.25,
+   "avatar": 0.02,
+   "general": 0.04
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "lastpack/claude-resolve-mcp",
+  "stars": 5,
+  "description": "Edit in DaVinci Resolve with Claude — even the free version. A Lua bridge + MCP server that lets Claude cut timelines, add Fusion motion effects, kinetic text (Remotion), mix audio, render and QC. Install: run install.ps1, start the bridge from Resolve's Lua console, open Claude Code in the repo and describe your edit.",
+  "scores": {
+   "promo": 0.82,
+   "explainer": 0.39,
+   "music": 0.27,
+   "motion": 0.3,
+   "shorts": 0.22,
+   "editing": 0.88,
+   "demo": 0.88,
+   "story": 0.09,
+   "avatar": 0.04,
+   "general": 0.65
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "vedantdhande04/matchcut-studio",
+  "stars": 11,
+  "description": "Make motion collage reels with Claude. A skill with an editable offline studio, timed layers, audio mixing and vertical MP4 export.",
+  "scores": {
+   "promo": 0.31,
+   "explainer": 0.27,
+   "music": 0.17,
+   "motion": 0.43,
+   "shorts": 0.76,
+   "editing": 0.15,
+   "demo": 0.63,
+   "story": 0.66,
+   "avatar": 0.05,
+   "general": 0.15
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "firmanjp/ui-video-showcase",
+  "stars": 63,
+  "description": "Claude Code skill: turn a React section into a cinematic product video (3D tilt, camera tour, depth of field, MP4)",
+  "scores": {
+   "promo": 0.77,
+   "explainer": 0.11,
+   "music": 0.02,
+   "motion": 0.25,
+   "shorts": 0.04,
+   "editing": 0.04,
+   "demo": 0.47,
+   "story": 0.06,
+   "avatar": 0.02,
+   "general": 0.04
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "codesiddhant/3d-animator-lite",
+  "stars": 52,
+  "description": "3D animation skill for Claude Code: type one sentence, get a cinematic 3D animation as MP4. Only code (three.js + shaders): no AI video model, no Blender, no credits. Text to 3D video with ocean, clouds, rain, lightning, motion blur, seamless loops, 4K. Works with Codex and Antigravity. Live demo inside.",
+  "scores": {
+   "promo": 0.74,
+   "explainer": 0.26,
+   "music": 0.09,
+   "motion": 0.18,
+   "shorts": 0.12,
+   "editing": 0.02,
+   "demo": 0.67,
+   "story": 0.61,
+   "avatar": 0.07,
+   "general": 0.13
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "Octonove/octorig-studio",
+  "stars": 32,
+  "description": "Make your 3D character talk: one command turns a GLB and a voice recording into a finished video and an animated GLB, on your own computer. It also rigs static models and works from Claude Code or Codex over MCP.",
+  "scores": {
+   "promo": 0.54,
+   "explainer": 0.29,
+   "music": 0.04,
+   "motion": 0.05,
+   "shorts": 0.2,
+   "editing": 0.09,
+   "demo": 0.73,
+   "story": 0.37,
+   "avatar": 0.3,
+   "general": 0.04
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "theandroguy/voxel-lyric-video",
+  "stars": 6,
+  "description": "Give your AI agent a song, get a 3D voxel lyric video. A skill for Claude Code, Codex, Cursor and Antigravity, rendered locally in Blender.",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.09,
+   "music": 0.98,
+   "motion": 0.19,
+   "shorts": 0.66,
+   "editing": 0.04,
+   "demo": 0.22,
+   "story": 0.75,
+   "avatar": 0.03,
+   "general": 0.05
+  },
+  "kind": "music"
+ },
+ {
+  "repo": "themembershipguru/storytoon-skill",
+  "stars": 5,
+  "description": "Claude skill that makes 2D-characters-in-a-3D-world story shorts. Drawn in code, free voice, no image API.",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.43,
+   "music": 0.05,
+   "motion": 0.13,
+   "shorts": 0.93,
+   "editing": 0.04,
+   "demo": 0.25,
+   "story": 0.95,
+   "avatar": 0.05,
+   "general": 0.06
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "kayvox/storyworld-shorts",
+  "stars": 5,
+  "description": "Claude Code skill: turn one true story into a finished animated YouTube Short. Flat cartoon characters in a full 3D world (three.js + Remotion), action-first hooks, captions, sound design.",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.72,
+   "music": 0.04,
+   "motion": 0.1,
+   "shorts": 0.92,
+   "editing": 0.04,
+   "demo": 0.18,
+   "story": 0.44,
+   "avatar": 0.05,
+   "general": 0.06
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "Duongvu05/claude-video-skills",
+  "stars": 5,
+  "description": "Claude Code skills for animated faceless YouTube videos (2D long form, 3D shorts, stick-figure shorts), drawn in code",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.6,
+   "music": 0.06,
+   "motion": 0.13,
+   "shorts": 0.86,
+   "editing": 0.03,
+   "demo": 0.14,
+   "story": 0.31,
+   "avatar": 0.07,
+   "general": 0.63
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "njsmithpro/short-form-video-editor",
+  "stars": 5,
+  "description": "Free skill for Claude and ChatGPT: make your own realistic AI UGC creator, film them with your product and edit the finished ad. No Mac needed.",
+  "scores": {
+   "promo": 0.67,
+   "explainer": 0.22,
+   "music": 0.07,
+   "motion": 0.06,
+   "shorts": 0.95,
+   "editing": 0.93,
+   "demo": 0.16,
+   "story": 0.12,
+   "avatar": 0.57,
+   "general": 0.19
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "LobzyJay/motion-design-with-claude-and-codex",
+  "stars": 54,
+  "description": "Claude Code & ChatGpt skills for motion designers in Blender and After Effects",
+  "scores": {
+   "promo": 0.17,
+   "explainer": 0.61,
+   "music": 0.27,
+   "motion": 0.35,
+   "shorts": 0.43,
+   "editing": 0.09,
+   "demo": 0.35,
+   "story": 0.36,
+   "avatar": 0.11,
+   "general": 0.36
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "fournarin/claymation",
+  "stars": 51,
+  "description": "Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent.",
+  "scores": {
+   "promo": 0.38,
+   "explainer": 0.21,
+   "music": 0.04,
+   "motion": 0.73,
+   "shorts": 0.15,
+   "editing": 0.03,
+   "demo": 0.4,
+   "story": 0.49,
+   "avatar": 0.03,
+   "general": 0.1
+  },
+  "kind": "motion"
+ },
+ {
+  "repo": "MarcelinoBudiman/make-disney-animation",
+  "stars": 21,
+  "description": "AI agent skill for cinematic procedural 3D/2D animation (Disney 12 Principles, GLSL VFX, 7-stem stereo sound) in Remotion & Three.js",
+  "scores": {
+   "promo": 0.33,
+   "explainer": 0.44,
+   "music": 0.06,
+   "motion": 0.28,
+   "shorts": 0.58,
+   "editing": 0.06,
+   "demo": 0.51,
+   "story": 0.34,
+   "avatar": 0.04,
+   "general": 0.12
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "sanskarprajapati/claude-2D-animation",
+  "stars": 18,
+  "description": "A skill that lets Claude make short 2D cartoon clips with voice, lip sync and sound. Works with any image tool.",
+  "scores": {
+   "promo": 0.13,
+   "explainer": 0.27,
+   "music": 0.05,
+   "motion": 0.17,
+   "shorts": 0.13,
+   "editing": 0.05,
+   "demo": 0.29,
+   "story": 0.89,
+   "avatar": 0.07,
+   "general": 0.05
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "jeevapravin/pitch-a-project",
+  "stars": 14,
+  "description": "Turn a git repo, a product or an idea into an explainer film, slides, a script and a short document, all in one style. A skill for Claude Code and other coding agents.",
+  "scores": {
+   "promo": 0.33,
+   "explainer": 0.87,
+   "music": 0.09,
+   "motion": 0.17,
+   "shorts": 0.6,
+   "editing": 0.06,
+   "demo": 0.49,
+   "story": 0.12,
+   "avatar": 0.06,
+   "general": 0.19
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "ItsssssJack/cpp-video",
+  "stars": 10,
+  "description": "A free Claude Code skill: describe a film, and Claude draws it with C++ code.",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.22,
+   "music": 0.02,
+   "motion": 0.15,
+   "shorts": 0.06,
+   "editing": 0.06,
+   "demo": 0.25,
+   "story": 0.9,
+   "avatar": 0.03,
+   "general": 0.15
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "ilham-mulia/animasi-roblox",
+  "stars": 6,
+  "description": "Skill Claude untuk video kartun pendek vertikal bergaya blok (karakter kotak 3D orisinal): ide, naskah, voiceover, sampai MP4",
+  "scores": {
+   "promo": 0.07,
+   "explainer": 0.12,
+   "music": 0.07,
+   "motion": 0.14,
+   "shorts": 0.88,
+   "editing": 0.04,
+   "demo": 0.14,
+   "story": 0.96,
+   "avatar": 0.06,
+   "general": 0.04
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "atlan-oss/video-creation-skills",
+  "stars": 5,
+  "description": "Claude Code plugin: branded explainer videos, product demos and 9:16 reels with captions, local voice and quality gates, built from your brand kit.",
+  "scores": {
+   "promo": 0.71,
+   "explainer": 0.76,
+   "music": 0.27,
+   "motion": 0.24,
+   "shorts": 0.81,
+   "editing": 0.21,
+   "demo": 0.83,
+   "story": 0.07,
+   "avatar": 0.07,
+   "general": 0.33
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "Balance0014/source-to-explainer-video",
+  "stars": 5,
+  "description": "Explainer video skill for coding agents: turn a GitHub repo, product page or document into a short, source-backed motion video, rendered locally. Built for Codex.",
+  "scores": {
+   "promo": 0.22,
+   "explainer": 0.9,
+   "music": 0.03,
+   "motion": 0.65,
+   "shorts": 0.14,
+   "editing": 0.04,
+   "demo": 0.72,
+   "story": 0.09,
+   "avatar": 0.05,
+   "general": 0.1
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "Clad012/motion-video-skill",
+  "stars": 5,
+  "description": "Playful motion-graphics videos from one story.json: kinetic type, media cards, ElevenLabs voices synced word by word, synthesized music and sound effects. Includes a SKILL.md for AI agents.",
+  "scores": {
+   "promo": 0.63,
+   "explainer": 0.64,
+   "music": 0.15,
+   "motion": 0.73,
+   "shorts": 0.85,
+   "editing": 0.03,
+   "demo": 0.69,
+   "story": 0.18,
+   "avatar": 0.06,
+   "general": 0.52
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "rayrollapp/rayroll-engine",
+  "stars": 5,
+  "description": "Open-source animation engine written in Rust for AI agents. Render editable JSON scenes locally to MP4 or PNG without Chrome or any other browser. Includes Codex and Claude Code skills.",
+  "scores": {
+   "promo": 0.73,
+   "explainer": 0.62,
+   "music": 0.06,
+   "motion": 0.37,
+   "shorts": 0.13,
+   "editing": 0.03,
+   "demo": 0.92,
+   "story": 0.25,
+   "avatar": 0.03,
+   "general": 0.5
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "SirjanSingh/mohalla-motion",
+  "stars": 5,
+  "description": "Give your AI a song and an idea, get a 3D story Reel in low-poly or voxel style. A skill for Claude Code, Codex and Antigravity that writes the story, builds the shots in Blender and cuts them on the beat.",
+  "scores": {
+   "promo": 0.22,
+   "explainer": 0.2,
+   "music": 0.98,
+   "motion": 0.25,
+   "shorts": 0.82,
+   "editing": 0.06,
+   "demo": 0.46,
+   "story": 0.96,
+   "avatar": 0.04,
+   "general": 0.08
+  },
+  "kind": "music"
+ },
+ {
+  "repo": "DipperPol/3D-Studio-Astra-6.3",
+  "stars": 9,
+  "description": "Plan a 3D short from a voice note with GPT-6.3 Astra in T3 Code. Includes a Codex skill, Astra 3D Chrome tools for Blender Cycles and three film breakdowns.",
+  "scores": {
+   "promo": 0.12,
+   "explainer": 0.38,
+   "music": 0.06,
+   "motion": 0.16,
+   "shorts": 0.12,
+   "editing": 0.05,
+   "demo": 0.34,
+   "story": 0.89,
+   "avatar": 0.04,
+   "general": 0.13
+  },
+  "kind": "story"
  }
 ]

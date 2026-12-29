@@ -307,6 +307,34 @@
   "2026-12-20": {
    "count": 12,
    "uniques": 10
+  },
+  "2026-12-21": {
+   "count": 11,
+   "uniques": 11
+  },
+  "2026-12-22": {
+   "count": 12,
+   "uniques": 10
+  },
+  "2026-12-23": {
+   "count": 11,
+   "uniques": 10
+  },
+  "2026-12-24": {
+   "count": 9,
+   "uniques": 6
+  },
+  "2026-12-25": {
+   "count": 8,
+   "uniques": 7
+  },
+  "2026-12-26": {
+   "count": 9,
+   "uniques": 7
+  },
+  "2026-12-27": {
+   "count": 6,
+   "uniques": 6
   }
  },
  "clones": {
@@ -617,6 +645,34 @@
   "2026-12-20": {
    "count": 24,
    "uniques": 20
+  },
+  "2026-12-21": {
+   "count": 40,
+   "uniques": 28
+  },
+  "2026-12-22": {
+   "count": 38,
+   "uniques": 32
+  },
+  "2026-12-23": {
+   "count": 51,
+   "uniques": 43
+  },
+  "2026-12-24": {
+   "count": 55,
+   "uniques": 45
+  },
+  "2026-12-25": {
+   "count": 54,
+   "uniques": 44
+  },
+  "2026-12-26": {
+   "count": 34,
+   "uniques": 28
+  },
+  "2026-12-27": {
+   "count": 45,
+   "uniques": 35
   }
  },
  "referrers": {
@@ -843,6 +899,33 @@
     "referrer": "search.brave.com",
     "count": 2,
     "uniques": 1
+   },
+   {
+    "referrer": "t.co",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-28": [
+   {
+    "referrer": "Google",
+    "count": 67,
+    "uniques": 61
+   },
+   {
+    "referrer": "github.com",
+    "count": 8,
+    "uniques": 8
+   },
+   {
+    "referrer": "search.brave.com",
+    "count": 4,
+    "uniques": 2
+   },
+   {
+    "referrer": "agentskillshub.top",
+    "count": 3,
+    "uniques": 2
    },
    {
     "referrer": "t.co",
@@ -1278,6 +1361,58 @@
    },
    {
     "path": "/tos-cn-i-ik7evvg4ik/rc/supertask/0f1cff6576ec42c49c7423cfca5c4783~tplv-a9rns2rl98-image.image",
+    "count": 1,
+    "uniques": 1
+   }
+  ],
+  "2026-12-28": [
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills",
+    "count": 132,
+    "uniques": 100
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/blob/main/README.zh-CN.md",
+    "count": 13,
+    "uniques": 11
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/blob/main/data/skills.json",
+    "count": 3,
+    "uniques": 2
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/blob/main/CONTRIBUTING.md",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/blob/main/assets/previews/Advance-Labs__aeo-toolkit.jpg",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/commit/42a42a36cc7d3a5866acf27aecaa117a4b138de3",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/issues",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/issues/7",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/tree/main/assets/previews",
+    "count": 1,
+    "uniques": 1
+   },
+   {
+    "path": "/zhuyansen/awesome-claude-seo-skills/tree/main/data",
     "count": 1,
     "uniques": 1
    }
