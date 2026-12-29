@@ -57,6 +57,10 @@ jobs:
           python ops/gsc/fetch_gsc.py queries --days 90 || true
           python ops/gsc/fetch_gsc.py compare --days 28 || true
           python ops/gsc/fetch_gsc.py brand --days 90 || true
+          # Day by day, and Google's list of ranking updates (2026-12-29): the tables above are
+          # 90- and 28-day totals and would hide a site-wide turn for weeks.
+          python ops/gsc/fetch_gsc.py daily --days 21 || true
+          python ops/gsc/google_status.py || true
 
       - name: Google Analytics
         run: python ops/ga/fetch_ga.py dump --days 28 || true

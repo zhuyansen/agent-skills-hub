@@ -32,6 +32,9 @@ DROPOFFS_FLAG = re.compile(r"## (🛒 结账没完成 \d+ 条|⚠️ 结账没�
 DROPOFFS_MISSING = "## ⚠️ 结账没完成没查成(见 Actions 日志)\n"
 # The heading ops/supabase_usage/usage_report.py opens its alerts with: egress or disk needs a look.
 USAGE_FLAG = "⚠️ Supabase 用量预警"
+# The headings analytics_digest.print_google_daily() prints (same strings as GOOGLE_FLAG and
+# ROLLING_FLAG there): Google clicks or impressions turned sharply, or a core update is rolling out.
+GOOGLE_FLAGS = ("⚠️ Google 搜索流量明显变了", "🔄 Google 核心更新在跑")
 DIGEST_FOOTER = """<p style="font-size:12px;color:#888">AgentSkillsHub · Analytics Daily Sweep ·
 原始 JSON 在 GitHub Actions artifact(留 30 天)</p>"""
 
@@ -65,6 +68,7 @@ def subject_for(md, leads, today, dropoffs=""):
     flags = [m.group(1) for m in (LEADS_FLAG.match(leads), DROPOFFS_FLAG.match(dropoffs)) if m]
     if f"## {USAGE_FLAG}" in md:
         flags.append(USAGE_FLAG)
+    flags += [flag for flag in GOOGLE_FLAGS if f"## {flag}" in md]
     return " · ".join(flags + [subject])
 
 
