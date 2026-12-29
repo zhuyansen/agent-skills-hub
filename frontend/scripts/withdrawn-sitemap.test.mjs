@@ -70,23 +70,36 @@ test("readers of live pages stop at the marker: the IndexNow diff and the live-p
   assert.deepEqual(sample(Object.keys(entries), 3), [`${SITE}/best/`, `${SITE}/skill/kept/one/`]);
 });
 
-test("the list in public/: 8,107 URLs dated 2026-12-23 and the 157 /daily/ day pages dated 2026-12-25, all distinct", () => {
+test("the list in public/: 8,107 URLs dated 2026-12-23, 157 /daily/ day pages dated 2026-12-25, 858 /skill/ pages dated 2026-12-29, all distinct", () => {
   const xml = readFileSync(new URL(`../public/${WITHDRAWN_FILE}`, import.meta.url), "utf8");
   const blocks = withdrawnBlocks(xml, new Set());
   const locs = blocks.map((block) => block.match(/<loc>([^<]+)<\/loc>/)[1]);
   assert.equal(new Set(locs).size, blocks.length);
-  // The day pages went noindex with the 2026-12-25 deploy, everything else on 2026-12-23.
+  const dated = (day) => locs.filter((loc, i) => blocks[i] === `<url><loc>${loc}</loc><lastmod>${day}</lastmod></url>`);
+  // First round, 2026-12-23: cut /skill/, /audit/ redirects, /browse/, /category/.
+  assert.equal(dated("2026-12-23").length, 8107);
+  // 2026-12-25: the day pages went noindex.
   const dayPage = /^https:\/\/agentskillshub\.top\/daily\/\d{4}-\d{2}-\d{2}\/$/;
-  const days = locs.filter((loc) => dayPage.test(loc));
+  const days = dated("2026-12-25");
   assert.equal(days.length, 157);
-  assert.equal(locs.length - days.length, 8107);
-  blocks.forEach((block, i) => {
-    const date = dayPage.test(locs[i]) ? "2026-12-25" : "2026-12-23";
-    assert.equal(block, `<url><loc>${locs[i]}</loc><lastmod>${date}</lastmod></url>`);
-    assert.ok(locs[i].startsWith("https://agentskillshub.top/"), locs[i]);
-  });
+  assert.ok(days.every((loc) => dayPage.test(loc)));
+  // 2026-12-29: the second /skill/ round raised the search floor.
+  const repoPage = /^https:\/\/agentskillshub\.top\/skill\/[\w.-]+\/[\w.-]+\/$/;
+  const second = dated("2026-12-29");
+  assert.equal(second.length, 858);
+  assert.ok(second.every((loc) => repoPage.test(loc)));
+  assert.equal(locs.length, 8107 + 157 + 858);
   // The /daily/ index stays a page to index and must never be listed here.
   assert.ok(!locs.includes("https://agentskillshub.top/daily/"));
+});
+
+test("a /skill/ page withdrawn in the second round is not in the search snapshot any more", () => {
+  // The two files change together: the snapshot loses a repo, the list gains its page.
+  const xml = readFileSync(new URL(`../public/${WITHDRAWN_FILE}`, import.meta.url), "utf8");
+  const second = [...xml.matchAll(/<loc>https:\/\/agentskillshub\.top\/skill\/([\w.-]+\/[\w.-]+)\/<\/loc><lastmod>2026-12-29<\/lastmod>/g)].map((m) => m[1].toLowerCase());
+  const snapshot = new Set(JSON.parse(readFileSync(new URL("./skill-search.json", import.meta.url), "utf8")).repos);
+  assert.equal(second.length, 858);
+  assert.deepEqual(second.filter((repo) => snapshot.has(repo)), []);
 });
 
 test("the tail's note does not date every URL to the first day", () => {
