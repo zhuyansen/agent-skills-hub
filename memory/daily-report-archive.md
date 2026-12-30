@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-30
+1. andrew-babo/gflow4ai — 🆕 让 Claude、Cursor 等智能体调用本地 Google Flow 账号生成图片和视频（2044★ 2044.0/day）
+2. farrashaykar/not-just-x — 🆕 检测并消除 AI 写作腔，保留事实与个人风格，支持中英印尼语（643★ 327.8/day）
+3. LayoutXML/Umber-Finch-check — 🆕 检查电脑上是否运行过 Claude Desktop 的隐藏设备检测（367★ 259.8/day）
+4. abedelez/assemblium — 🆕 用不到 1MB 纯汇编实现支持 MCP 的现代网页与智能体浏览器（211★ 88.2/day）
+5. R44VC0RP/bleed — 🆕 在浏览器中为人类和智能体提供集排版、修图与代码于一体的画布（86★ 86.0/day）
+6. zhengxinlan1995-code/Atelier-Canvas — 🆕 为设计师与智能体提供基于无限画布的 AI 创意桌面工作室（65★ 65.0/day）
+7. frankchu91/elemental-agent-skills — 🆕 为自主智能体提供设计原则、项目目标与实证研究的闭环技能集（72★ 59.0/day）
+8. iprotsiuk/garage — 🆕 用 AI 智能体生成并运行汽车 3D 维修指南，覆盖多款车型作业（160★ 55.5/day）
+9. thinkrail/thinkrail — 提供越用越顺手的智能体集成开发环境，助力高效编码与迭代（8655★ 49.5/day）
+10. hawerjamon/claude-prompts — 🆕 为 Claude Code 提供手绘风格的提示词配方与创作技能（437★ 46.6/day）
+🎯 今日趋势：从 **108 个**去重候选中脱颖而出的项目，集中发力于 **MCP 创意画布**、**智能体开发工具**与 **Claude 技能生态**。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 182 个日期段，比对 1,792 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 115 条、去重后 108 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 29 个。**代码硬规则剔除**：LiteLoaderCC/LiteloaderCC：名字或描述像破解 / 激活 / 外挂类诱饵；superdesk-one/superdesk：刷星嫌疑：作者 1 粉、其余仓库最高 4★，2050★ 只有 1 个 fork；nataliarichardson/phase-one-capture-one-for-sony：刷星嫌疑：445★ 却 0 个 fork；S4xena1990/isl-online-standard：刷星嫌疑：作者 1 粉、其余仓库最高 0★，75★ 只有 0 个 fork；david-pigent/self-improving-ai-tools：刷星嫌疑：115★ 却 0 个 fork。**模型排除项**：①HHAKOBIAN/claudus（300★ 177.6/day）：作者仅 5 粉且其余仓库均为 0 星，本仓库 310 星却只有 4 个 fork 和 0 个 issue，存在刷星嫌疑。**轻红旗**（保留）：iprotsiuk/garage：作者仅 4 粉且其余仓库 0 星，但有 29 个 fork 和 5 个 issue，属于真实使用项目。🆕 判定＝created_at 距今 14 天内：gflow4ai（0.9 天）、not-just-x（2.0 天）、Umber-Finch-check（1.4 天）、assemblium（2.4 天）、bleed（0.6 天）、Atelier-Canvas（0.7 天）、elemental-agent-skills（1.2 天）、garage（2.9 天）、claude-prompts（9.4 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-29
 1. Albert-Weasker/niubigeo — 监测品牌在主流大模型中的可见度并挖掘线索，提供 CLI 与 SDK（11470★ 98.3/day）
 2. starixs/StarDive — 🆕 结合语音与屏幕感知自动操控桌面应用，支持本地 Ollama 与 MCP（1126★ 85.3/day）
