@@ -5586,7 +5586,7 @@
  "voidful/Slider": "将研究论文转为证据可溯源演讲的 Agent skill：单个 HTML 文件，带演讲备注、计时器，支持手机查看下一页。",
  "volcengine/OpenViking": "AI Agent 的自演化上下文数据库，统一 Agent 记忆、知识 RAG 和 skill。",
  "voodootikigod/adversarial-review": "对 git diff 或分支进行审慎的发布与否对抗式代码审查，支持任意 LLM（API 或本地 CLI agent）",
- "vostride/agent-qa": "软件团队的 QA agent，带记忆的测试工具。用自然语言为网页和移动端编写测试。agent-qa 从每次运行中学习，适应界面变化，在发布前发现回归问题。",
+ "vostride/vostride": "软件团队的 QA agent，带记忆的测试工具。用自然语言为网页和移动端编写测试。agent-qa 从每次运行中学习，适应界面变化，在发布前发现回归问题。",
  "vouchdev/vouch": "面向 AI agents 的 Git 原生审核知识库：它们提议写入，你审批。每条声明引用来源，每次变更均为仓库中的 diff。MCP + CLI。",
  "voyager-so/vork": "面向 AI agent 的 3D、VFX 和动态图形引擎，使用 Rust 基于 Vulkan 和 Metal 编写，可在 GPU 上快速渲染。",
  "vstorm-co/content-skills": "内容工作室 skill 包，支持博客、社交媒体、幻灯片、视频和信息图；遵循品牌规范，内置反低质机制。支持 Claude Code、Codex 和 AGENTS…",
