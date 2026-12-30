@@ -160,6 +160,17 @@ test("a report whose repository has a /skill/ page is merged into it; the rest s
   assert.deepEqual(reports.map((s) => s.repo_full_name), ["b/two"]);
 });
 
+test("a star-farmed repo without a /skill/ page gets no report either (2026-12-30)", () => {
+  const graded = [
+    { repo_full_name: "a/kept", stars: 900, forks: 0 },
+    { repo_full_name: "b/forked", stars: 900, forks: 3 },
+    { repo_full_name: "c/farmed", stars: 900, forks: 0 },
+  ];
+  const { merged, reports } = splitReports(graded, (name) => name === "a/kept");
+  assert.deepEqual(merged.map((s) => s.repo_full_name), ["a/kept"]);
+  assert.deepEqual(reports.map((s) => s.repo_full_name), ["b/forked"]);
+});
+
 test("an old name's audit URL goes straight to the new name's /skill/ page when there is one", () => {
   const hasSkillPage = (name) => name === "new/with-page";
   assert.equal(oldNameSection("new/with-page", hasSkillPage), "skill");

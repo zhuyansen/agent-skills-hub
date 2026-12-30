@@ -10,6 +10,7 @@
  * stay; the site name goes (a results page shows it above the title).
  */
 import { DESCRIPTION_LIMIT, TITLE_MAX_WIDTH, displayWidth, fitName } from "../src/lib/skillMeta.mjs";
+import { looksStarFarmed } from "./star-farm.mjs";
 import { brandedName } from "../src/lib/repoBrand.mjs";
 import { hash32, seeded } from "./related-links.mjs";
 
@@ -81,12 +82,17 @@ export function auditTitleVariant(skill, gradeLabel, sharedNames = new Set()) {
 /**
  * One page per repository since 12-23 (Jason: 「把 /audit/ 的安全报告并进 /skill/ 页」): a report
  * whose repository has a /skill/ page becomes a redirect to it, because the /skill/ page carries
- * the same verdict. The few without a /skill/ page keep their report.
+ * the same verdict. The few without a /skill/ page keep their report, except a star-farmed repo
+ * (star-farm.mjs): it has no /skill/ page on purpose since 2026-12-30, and without this it would
+ * get its "Safe" verdict back here as a report.
  */
 export function splitReports(graded, hasSkillPage) {
   const merged = [];
   const reports = [];
-  for (const s of graded) (hasSkillPage(s.repo_full_name) ? merged : reports).push(s);
+  for (const s of graded) {
+    if (hasSkillPage(s.repo_full_name)) merged.push(s);
+    else if (!looksStarFarmed(s)) reports.push(s);
+  }
   return { merged, reports };
 }
 

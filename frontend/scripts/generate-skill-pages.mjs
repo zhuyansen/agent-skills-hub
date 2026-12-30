@@ -25,6 +25,7 @@
 import { installCommands, installSectionHtml } from "./skill-install.mjs";
 import { skillIndexRule, SKILL_MANIFEST } from "./skill-index.mjs";
 import { skillPageRule } from "./skill-page-rule.mjs";
+import { looksStarFarmed } from "./star-farm.mjs";
 import { testedEntries, testedHtml, testedMeta } from "./skill-tested.mjs";
 import { spotlightHtml } from "./skill-spotlight.mjs";
 import { guidesHtml, guidesIndex, guidesMeta } from "./skill-guides.mjs";
@@ -899,6 +900,7 @@ async function main() {
   // Generate skill pages
   let ok = 0;
   let skipped = 0;
+  let farmedSkipped = 0;
   let indexedCount = 0;
   let noindexCount = 0;
   const t0 = Date.now();
@@ -914,6 +916,7 @@ async function main() {
     const indexed = indexedById.has(skill.id);
     if (!hasPage(skill)) {
       skipped++;
+      if (looksStarFarmed(skill)) farmedSkipped++;
       continue;
     }
 
@@ -935,7 +938,7 @@ async function main() {
   // pages from this same build, even if a sync runs before it is assembled.
   writeFileSync(join(distDir, SKILL_MANIFEST), JSON.stringify(manifest));
   const elapsed1 = ((Date.now() - t0) / 1000).toFixed(1);
-  console.log(`Skill pages: ${ok} generated (${indexedCount} indexed, ${noindexCount} noindex), ${skipped} skipped (${elapsed1}s)`);
+  console.log(`Skill pages: ${ok} generated (${indexedCount} indexed, ${noindexCount} noindex), ${skipped} skipped, ${farmedSkipped} of them star-farmed (${elapsed1}s)`);
 
   // Generate category pages — use actual categories from data, not hardcoded list
   const t1 = Date.now();
