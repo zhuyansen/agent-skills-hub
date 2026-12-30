@@ -6,7 +6,9 @@
  * joined the list, dated that day: they went noindex with that day's deploy and left
  * sitemap-daily.xml (generate-daily-pages.mjs). Later day pages are noindex from the start and
  * are never listed. On 2026-12-29 the second /skill/ round added the 858 pages it took out
- * (ops/gsc/skill_search.py MIN_IMPRESSIONS), dated that day.
+ * (ops/gsc/skill_search.py MIN_IMPRESSIONS), dated that day. Since 2026-12-30, 44 of the first
+ * round's URLs (42 /audit/, 2 /skill/) answer 404 instead: their repos look star-farmed
+ * (star-farm.mjs) and get no page at all.
  *
  * Since 2026-12-25 the build also writes them at the end of sitemap-top.xml, after
  * WITHDRAWN_MARKER. On its own the file was submitted to Search Console on 12-24 and named in

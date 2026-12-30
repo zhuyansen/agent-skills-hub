@@ -8,9 +8,12 @@
  * The lists keep their pre-B2 eligibility during the freeze and leave out NSFW repos, which stay
  * off every curated list (owner's rule, 2026-10-27), and what the homepage rails leave out: game
  * cheats, popularity that looks bought, deleted repos (src/lib/projectSignals.mjs, 2026-12-05).
+ * Since 2026-12-30 they also leave out a repo the build writes no page for (skill-page-rule.mjs:
+ * star-farmed repos), so a list never links a 404; that day it changed nothing on / or /zh/.
  */
 import { esc, isHomeListCandidate } from "./shared-utils.mjs";
 import { excludedFromRails } from "../src/lib/projectSignals.mjs";
+import { skillPageRule } from "./skill-page-rule.mjs";
 
 /** Where the lists go, inside the home copy between the SHELL-CONTENT markers of index.html. */
 export const HOME_LISTS_MARKER = "<!--HOME-LISTS-->";
@@ -42,7 +45,8 @@ const COPY = {
 /** Topics arrive from the REST API as one string; a test or another caller may pass an array. */
 const topicsText = (topics) => (Array.isArray(topics) ? topics.join(" ") : String(topics ?? ""));
 const isNsfw = (s) => NSFW.test(`${s.repo_full_name} ${s.description ?? ""} ${topicsText(s.topics)}`);
-const hasPage = (s) => s.repo_full_name.split("/").length === 2 && isHomeListCandidate(s);
+const hasSkillPage = skillPageRule();
+const hasPage = (s) => s.repo_full_name.split("/").length === 2 && isHomeListCandidate(s) && hasSkillPage(s);
 const listable = (s) => hasPage(s) && !isNsfw(s) && !excludedFromRails(s);
 
 function shortDescription(text) {

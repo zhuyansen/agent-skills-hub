@@ -73,10 +73,10 @@ test("the HTML, related links, A–Z directory and sitemap agree on B2", async (
       const size = Math.min(10000 - offset, Number(q.get("limit")));
       return Response.json(Array.from({length: size}, (_, i) => {
         const id = offset + i + 1;
-        const repo_name = id === 1 ? "quiet" : id === 2 ? "new" : "other-" + id;
+        const repo_name = id === 1 ? "quiet" : id === 2 ? "new" : id === 3 ? "farmed" : "other-" + id;
         return { id, repo_name, author_name: "owner", repo_full_name: "owner/" + repo_name,
-          category: "agent-tool", stars: id <= 2 ? 9000 : 0, security_grade: "safe",
-          first_seen: id === 2 && q.get("select").includes("first_seen") ? "2026-12-16" : "2025-01-01" };
+          category: "agent-tool", stars: id <= 3 ? 9000 : 0, forks: id === 3 ? 0 : undefined, security_grade: "safe",
+          first_seen: (id === 2 || id === 3) && q.get("select").includes("first_seen") ? "2026-12-16" : "2025-01-01" };
       }));
     };
   `);
@@ -103,4 +103,12 @@ test("the HTML, related links, A–Z directory and sitemap agree on B2", async (
   assert.ok(top.includes("/skill/owner/new/</loc>"));
   assert.ok(top.includes("/skill/owner/quiet/nested/</loc>"));
   assert.doesNotMatch(top, /\/(audit|browse)\/|\/skill\/owner\/quiet\/<\/loc>/);
+  // 12-30: a star-farmed repo (9,000 stars, no fork) gets no /skill/ page and no /audit/ report,
+  // and nothing links to it, although it is new enough to be indexed.
+  assert.ok(!existsSync(join(dist, "skill/owner/farmed")));
+  assert.ok(!existsSync(join(dist, "audit/owner/farmed")));
+  assert.ok(!read("skill/owner/new/index.html").includes("/skill/owner/farmed/"));
+  assert.ok(!read("index.html").includes("/skill/owner/farmed/"));
+  assert.ok(!read("browse/skills/o/index.html").includes("owner/farmed"));
+  assert.doesNotMatch(top, /owner\/farmed/);
 });

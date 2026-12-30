@@ -13,6 +13,14 @@ export const SKILL_MANIFEST = ".skill-pages.json";
 const compared = new Set(COMPARISON_LINKS.flatMap(({ a, b }) => [a.toLowerCase(), b.toLowerCase()]));
 const DAY = 86_400_000;
 
+/** Whether a comparison page sets this repo against another (owner/repo, any case). */
+export const isCompared = (name) => compared.has(String(name || "").toLowerCase());
+
+/** The search snapshot (ops/gsc/skill_search.py): lowercased repos with search demand of their own. */
+export function readSearchSnapshot() {
+  return JSON.parse(readFileSync(new URL("./skill-search.json", import.meta.url), "utf8"));
+}
+
 // Supabase timestamps without an offset are UTC. Use the same midnight cutoff
 // as the B2 inventory, even when the build host uses a different time zone.
 function firstSeenMs(value) {
@@ -21,7 +29,7 @@ function firstSeenMs(value) {
 }
 
 /** Classify only repositories for which this build is writing a page. */
-export function skillIndexRule(day, snapshot = JSON.parse(readFileSync(new URL("./skill-search.json", import.meta.url), "utf8"))) {
+export function skillIndexRule(day, snapshot = readSearchSnapshot()) {
   if (!Array.isArray(snapshot.repos) || !snapshot.repos.length) throw new Error("Empty skill search snapshot");
   const search = new Set(snapshot.repos);
   const midnight = Date.parse(day + "T00:00:00Z");
@@ -29,7 +37,7 @@ export function skillIndexRule(day, snapshot = JSON.parse(readFileSync(new URL("
     const name = skill.repo_full_name.toLowerCase();
     if (isPinnedTopSkill(name)) return "index";
     if ((skill.stars ?? 0) < MIN_STARS_FOR_PAGE) return "unlisted";
-    if (isFeaturedRepo(name) || compared.has(name)) return "index";
+    if (isFeaturedRepo(name) || isCompared(name)) return "index";
     if (skill.stars < MIN_STARS_TO_INDEX) return "unlisted";
     const seen = firstSeenMs(skill.first_seen);
     const recent = seen > midnight - 28 * DAY && seen < midnight + DAY;

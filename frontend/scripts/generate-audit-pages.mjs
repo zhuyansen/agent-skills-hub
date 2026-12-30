@@ -271,7 +271,8 @@ async function main() {
     writeFileSync(join(auditDir(skill.repo_full_name), "index.html"), pageHtml(skill, titles[i]));
   }
   writeFileSync(join(distDir, AUDIT_MANIFEST), JSON.stringify(reports.map((s) => s.repo_full_name)));
-  console.log(`  ✓ ${merged.length} audit URLs → redirect to their /skill/ page; ${reports.length} reports kept (noindex, follow)`);
+  const farmed = graded.length - merged.length - reports.length;
+  console.log(`  ✓ ${merged.length} audit URLs → redirect to their /skill/ page; ${reports.length} reports kept (noindex, follow); ${farmed} star-farmed get none`);
   // A title only stays over the limit when the owner/repo alone does not fit.
   const tooLong = titles.filter((t) => displayWidth(t) > TITLE_MAX_WIDTH).length;
   const repeated = titles.length - new Set(titles.map((t) => t.toLowerCase())).size;
