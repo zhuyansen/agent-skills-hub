@@ -2583,6 +2583,14 @@
   "type": "image/gif",
   "bytes": 59738
  },
+ "NotMmd/tgharness": {
+  "repo": "NotMmd/tgharness",
+  "url": "https://raw.githubusercontent.com/NotMmd/tgharness/HEAD/assets/banner.jpg",
+  "alt": "TGHarness",
+  "score": -2.5,
+  "type": "image/jpeg",
+  "bytes": 476705
+ },
  "NyxTides/ppt-image-first": {
   "repo": "NyxTides/ppt-image-first",
   "url": "https://raw.githubusercontent.com/NyxTides/ppt-image-first/HEAD/docs/images/sample-meteorology-defense-deck.png",
@@ -4326,6 +4334,14 @@
   "score": 5.0,
   "type": "image/gif",
   "bytes": 168092
+ },
+ "ashikurrahmanminha/bangla-explainer-shorts-skill": {
+  "repo": "ashikurrahmanminha/bangla-explainer-shorts-skill",
+  "url": "https://raw.githubusercontent.com/ashikurrahmanminha/bangla-explainer-shorts-skill/HEAD/docs/references.jpg",
+  "alt": "Twelve frames from delivered explainer videos on different topics",
+  "score": 1.95,
+  "type": "image/jpeg",
+  "bytes": 340034
  },
  "astro-koko/ppt-lai": {
   "repo": "astro-koko/ppt-lai",
@@ -6335,6 +6351,14 @@
   "type": "image/gif",
   "bytes": 36296
  },
+ "gustavosextaro/AI-SLOP-VIDEO": {
+  "repo": "gustavosextaro/AI-SLOP-VIDEO",
+  "url": "https://raw.githubusercontent.com/gustavosextaro/AI-SLOP-VIDEO/HEAD/imagens/pixel-explicativo.webp",
+  "alt": "Exemplo animado do modelo Pixel explicativo",
+  "score": 0.0,
+  "type": "image/webp",
+  "bytes": 1503574
+ },
  "gzimmerdev/consulting-slide-skill": {
   "repo": "gzimmerdev/consulting-slide-skill",
   "url": "https://raw.githubusercontent.com/gzimmerdev/consulting-slide-skill/HEAD/docs/images/example-mix_olive.png",
@@ -6535,6 +6559,14 @@
   "type": "image/gif",
   "bytes": 2688362
  },
+ "hlibsuslov/web-parallax-studio": {
+  "repo": "hlibsuslov/web-parallax-studio",
+  "url": "https://raw.githubusercontent.com/hlibsuslov/web-parallax-studio/HEAD/docs/media/planes.webp",
+  "alt": "The valley scene's planes fanned out along the depth axis: sky, ridges, valley, ",
+  "score": 1.65,
+  "type": "image/webp",
+  "bytes": 994094
+ },
  "hoangsonww/RAG-LangChain-AI-System": {
   "repo": "hoangsonww/RAG-LangChain-AI-System",
   "url": "https://raw.githubusercontent.com/hoangsonww/RAG-LangChain-AI-System/HEAD/resources/RAG_System_Diagram.JPG",
@@ -6678,6 +6710,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 1416259
+ },
+ "hututu-ai/personal-story-pixel-mv": {
+  "repo": "hututu-ai/personal-story-pixel-mv",
+  "url": "https://raw.githubusercontent.com/hututu-ai/personal-story-pixel-mv/HEAD/assets/v4_showcase.gif",
+  "alt": "Personal Story Pixel MV Studio v4.1 — 100% Code-Driven Pixel Cinema Showcase",
+  "score": 4.8,
+  "type": "image/gif",
+  "bytes": 2394901
  },
  "huynhcongdac/story-video-skill": {
   "repo": "huynhcongdac/story-video-skill",
@@ -8479,6 +8519,14 @@
   "type": "image/png",
   "bytes": 820721
  },
+ "mizunoreisuke/film-realism-workflow": {
+  "repo": "mizunoreisuke/film-realism-workflow",
+  "url": "https://raw.githubusercontent.com/mizunoreisuke/film-realism-workflow/HEAD/showcase/studio.jpg",
+  "alt": "控制台真实运行截图",
+  "score": -0.05,
+  "type": "image/jpeg",
+  "bytes": 123467
+ },
  "mlimarenko/IronRAG": {
   "repo": "mlimarenko/IronRAG",
   "url": "https://raw.githubusercontent.com/mlimarenko/IronRAG/HEAD/docs/assets/readme-flow.gif",
@@ -8831,6 +8879,14 @@
   "type": "image/gif",
   "bytes": 6067825
  },
+ "norwelltw/ui-motion": {
+  "repo": "norwelltw/ui-motion",
+  "url": "https://raw.githubusercontent.com/norwelltw/ui-motion/media/how.webp",
+  "alt": "Four stages of one film: the plan, the key frames, the film, the checks",
+  "score": 1.7,
+  "type": "image/webp",
+  "bytes": 4030546
+ },
  "nugrahalabib/AgentBuff-Presentation-Skills": {
   "repo": "nugrahalabib/AgentBuff-Presentation-Skills",
   "url": "https://raw.githubusercontent.com/nugrahalabib/AgentBuff-Presentation-Skills/HEAD/assets/screenshots/block-frame-1.png",
@@ -9078,6 +9134,14 @@
   "score": 1.8,
   "type": "image/jpeg",
   "bytes": 249973
+ },
+ "padduwcs/PADStudio": {
+  "repo": "padduwcs/PADStudio",
+  "url": "https://raw.githubusercontent.com/padduwcs/PADStudio/HEAD/docs/bach-dang.webp",
+  "alt": "Lacquer-style river battle: the tide falls and warships are caught on stakes",
+  "score": 1.2,
+  "type": "image/webp",
+  "bytes": 866772
  },
  "pascalorg/editor": {
   "repo": "pascalorg/editor",
@@ -9438,6 +9502,14 @@
   "score": 1.1,
   "type": "image/webp",
   "bytes": 1142826
+ },
+ "rissalhedna/skills": {
+  "repo": "rissalhedna/skills",
+  "url": "https://raw.githubusercontent.com/rissalhedna/skills/HEAD/assets/typographic-slides/rule-01.webp",
+  "alt": "Rule 1: One clear focal point",
+  "score": -0.05,
+  "type": "image/webp",
+  "bytes": 151566
  },
  "riteouschris-max/journal-club-ppt": {
   "repo": "riteouschris-max/journal-club-ppt",
@@ -11366,6 +11438,14 @@
   "score": 2.0,
   "type": "image/jpeg",
   "bytes": 116066
+ },
+ "zhengnaichuan2022/image-to-editable-ppt": {
+  "repo": "zhengnaichuan2022/image-to-editable-ppt",
+  "url": "https://raw.githubusercontent.com/zhengnaichuan2022/image-to-editable-ppt/HEAD/examples/images/v2_person.png",
+  "alt": "人物：原图、v1 逐点拼贴、v2 统一元素",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 220691
  },
  "zhenwusw/orca-motion-skill": {
   "repo": "zhenwusw/orca-motion-skill",

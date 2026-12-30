@@ -3484,5 +3484,19 @@
    "review": 0.1
   },
   "kind": "to_code"
+ },
+ {
+  "repo": "hhikr/endfield-ui-skill",
+  "stars": 335,
+  "description": "帮助agent做出终末地风格的ui",
+  "scores": {
+   "ui": 0.97,
+   "system": 0.96,
+   "tool_mcp": 0.04,
+   "to_code": 0.38,
+   "graphics": 0.18,
+   "review": 0.1
+  },
+  "kind": "ui"
  }
 ]

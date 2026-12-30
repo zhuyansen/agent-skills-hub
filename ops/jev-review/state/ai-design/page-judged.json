@@ -16391,5 +16391,40 @@
   "days": 71,
   "stars_per_day": 5.774647887323944,
   "verdict": "admit"
+ },
+ {
+  "repo": "hhikr/endfield-ui-skill",
+  "name": "endfield-ui-skill",
+  "stars": 335,
+  "description": "帮助agent做出终末地风格的ui",
+  "topics": [
+   "agent-skills",
+   "arknights-endfield",
+   "claude-code",
+   "codex",
+   "css",
+   "design-system",
+   "flutter",
+   "ui-design"
+  ],
+  "created": "2026-10-17",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 7881,
+  "names_model": false,
+  "on_subject": 0.95,
+  "is_software": 0.98,
+  "shows_result": 0.88,
+  "one_command_start": 0.85,
+  "specific_outcome": 0.63,
+  "complete_docs": 0.82,
+  "novel_angle": 0.79,
+  "shareable_output": 0.86,
+  "quality": 0.7949999999999999,
+  "tier": "高",
+  "hit_prior": 0.8433333333333334,
+  "days": 74,
+  "stars_per_day": 4.527027027027027,
+  "verdict": "admit"
  }
 ]

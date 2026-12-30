@@ -4534,5 +4534,19 @@
    "mcp": 0.96
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "hlibsuslov/web-parallax-studio",
+  "stars": 5,
+  "description": "Agent Skill that turns a single image or a brief into a layered 2.5D parallax composition for the web, powered by Nano Banana 3. Works with Claude Code, Codex and Antigravity.",
+  "scores": {
+   "gpt_image": 0.04,
+   "nano_banana": 0.6,
+   "open_models": 0.07,
+   "editing": 0.1,
+   "design": 0.05,
+   "mcp": 0.21
+  },
+  "kind": "nano_banana"
  }
 ]

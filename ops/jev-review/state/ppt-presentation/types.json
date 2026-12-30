@@ -4800,5 +4800,33 @@
    "general": 0.05
   },
   "kind": "pptx"
+ },
+ {
+  "repo": "zhengnaichuan2022/image-to-editable-ppt",
+  "stars": 5,
+  "description": "Agent skill that re-draws paper figures as fully editable native PowerPoint (heatmaps, colour bars, curves, equations; zero embedded images)",
+  "scores": {
+   "image": 0.03,
+   "pptx": 0.96,
+   "html": 0.02,
+   "business": 0.1,
+   "convert": 0.12,
+   "general": 0.04
+  },
+  "kind": "pptx"
+ },
+ {
+  "repo": "syv-ai/prezzi",
+  "stars": 5,
+  "description": "Beautiful, interactive slide decks for the agentic era: Slidev with a visual editor, audience participation and one-click export.",
+  "scores": {
+   "image": 0.04,
+   "pptx": 0.37,
+   "html": 0.97,
+   "business": 0.33,
+   "convert": 0.12,
+   "general": 0.29
+  },
+  "kind": "html"
  }
 ]

@@ -4622,5 +4622,85 @@
    "gen3d": 0.02
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "threews/three.ws",
+  "stars": 315,
+  "description": "Give your AI agent a 3D body: text or photo to rigged GLB avatars and 3D models through a free MCP server and Claude Code plugin, a one-tag Three.js embed, an LLM brain and a Solana wallet.",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.04,
+   "dcc": 0.03,
+   "web3d": 0.83,
+   "gen3d": 0.48
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "smallchao/EvoForge",
+  "stars": 84,
+  "description": "The Agent-Native World Engine & Self-Evolving Local-First Desktop Workbench (Rust + Tauri · Native / WebGPU / Godot / Unreal Engine 5)",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.02,
+   "godot": 0.1,
+   "unreal": 0.06,
+   "cad": 0.02,
+   "dcc": 0.04,
+   "web3d": 0.15,
+   "gen3d": 0.22
+  },
+  "kind": "gen3d"
+ },
+ {
+  "repo": "YiHuiShiBY/threejs-miniature-world",
+  "stars": 5,
+  "description": "Standalone Agent Skill for building interactive Three.js miniature diorama worlds from a reference image to Web & Bilibili Toy delivery (distilled from Glass Town).",
+  "scores": {
+   "blender": 0.02,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.03,
+   "dcc": 0.02,
+   "web3d": 0.98,
+   "gen3d": 0.39
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "mizunoreisuke/film-realism-workflow",
+  "stars": 8,
+  "description": "从一句故事到写实三维短片 · Codex Skill for storyboarding, Blender Cycles animation, rendering, quality checks and revision.",
+  "scores": {
+   "blender": 0.92,
+   "unity": 0.02,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.04,
+   "gen3d": 0.23
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "MarcelinoBudiman/make-disney-animation",
+  "stars": 30,
+  "description": "AI agent skill for cinematic procedural 3D/2D animation (Disney 12 Principles, GLSL VFX, 7-stem stereo sound) in Remotion & Three.js",
+  "scores": {
+   "blender": 0.35,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.03,
+   "dcc": 0.08,
+   "web3d": 0.67,
+   "gen3d": 0.09
+  },
+  "kind": "web3d"
  }
 ]

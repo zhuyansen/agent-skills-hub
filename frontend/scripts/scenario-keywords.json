@@ -2270,7 +2270,8 @@
     "keyvanarasteh/workers-lab",
     "Moorgan21/bluechat",
     "metawka/tg-bot-ultra-skill",
-    "Fractera/web4-node-starter-kit"
+    "Fractera/web4-node-starter-kit",
+    "NotMmd/tgharness"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -2784,7 +2785,8 @@
     "mojomast/open-higgsfield-skills",
     "yihui-dev/awesome-nanobanana-3-skills",
     "deenukhan/deenu-anime-story",
-    "Lukshys/chatgpt-comfyui-bridge"
+    "Lukshys/chatgpt-comfyui-bridge",
+    "hlibsuslov/web-parallax-studio"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -3031,7 +3033,12 @@
     "rkstory1/realcast",
     "QromaDigital/sculptis",
     "bangtutorial/bang-animation-roblox",
-    "zhudaandzhuer/zhuda-laya-engine"
+    "zhudaandzhuer/zhuda-laya-engine",
+    "threews/three.ws",
+    "smallchao/EvoForge",
+    "MarcelinoBudiman/make-disney-animation",
+    "mizunoreisuke/film-realism-workflow",
+    "YiHuiShiBY/threejs-miniature-world"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -3055,7 +3062,8 @@
     "Frequencyzenrecover/Rust-3D-CAD-MCP-Server",
     "kaomei/explainer-video",
     "liebridunin1973/meshmuse",
-    "ArcticCassowary/Rust-3D-CAD-MCP-Server"
+    "ArcticCassowary/Rust-3D-CAD-MCP-Server",
+    "nirholas/three.ws"
    ]
   },
   "related": [
@@ -5710,7 +5718,9 @@
     "index-pages/humanizer-all",
     "crruton/MAN",
     "farrashaykar/not-just-x",
-    "ruarfff/anti-slop-python"
+    "ruarfff/anti-slop-python",
+    "rissalhedna/skills",
+    "ItzYourHacker/no-slop"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6867,7 +6877,8 @@
     "OasisAtlas/design-atlas",
     "AHMED-HOMISHAN/ui-ux-craft",
     "liyupi/awesome-vibe-coding-websites",
-    "OrderG-X/dsh-design-studio"
+    "OrderG-X/dsh-design-studio",
+    "hhikr/endfield-ui-skill"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -8141,7 +8152,9 @@
     "2hbeta/PPT-skill-for-academia",
     "yinzige/pptx-motion-lite",
     "xintu1314/pptbench",
-    "islide-team/skills"
+    "islide-team/skills",
+    "zhengnaichuan2022/image-to-editable-ppt",
+    "syv-ai/prezzi"
    ],
    "featured": [
     "openai/skills",
@@ -10737,7 +10750,15 @@
     "SandeshYaar/stick-figure-shorts",
     "conceptmates/kiln-3d",
     "justifyman/gpt-js-animations",
-    "mrgoraya/stickman-explainer"
+    "mrgoraya/stickman-explainer",
+    "norwelltw/ui-motion",
+    "mizunoreisuke/film-realism-workflow",
+    "gustavosextaro/AI-SLOP-VIDEO",
+    "syydaniel/skills",
+    "ashikurrahmanminha/bangla-explainer-shorts-skill",
+    "hututu-ai/personal-story-pixel-mv",
+    "adnvli/roblox-cinematic-animation",
+    "padduwcs/PADStudio"
    ],
    "sub_skills": [
     {
@@ -11576,7 +11597,8 @@
     "kmkarakaya/qwen-subagent-for-claude",
     "itailiors/donewell",
     "smrafiz/claude-supercharger",
-    "djimenezm2/blink-statusline"
+    "djimenezm2/blink-statusline",
+    "romiluz13/cc10x"
    ],
    "exclude_repos": [
     "Astro-Han/claude-lens",

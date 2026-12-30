@@ -5108,5 +5108,33 @@
    "rules": 0.29
   },
   "kind": "code"
+ },
+ {
+  "repo": "rissalhedna/skills",
+  "stars": 13,
+  "description": "Open-source Agent Skills for codebase tightening, zero-slack AST gates, and anti-slop editing.",
+  "scores": {
+   "writing": 0.82,
+   "detector": 0.94,
+   "chinese": 0.07,
+   "code": 0.88,
+   "design": 0.74,
+   "rules": 0.25
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "ItzYourHacker/no-slop",
+  "stars": 10,
+  "description": "Stop AI slop in your coding agent: short answers, small code changes, proof before done. One skill for Claude Code, Codex, Antigravity, Cursor, Gemini CLI and more.",
+  "scores": {
+   "writing": 0.08,
+   "detector": 0.15,
+   "chinese": 0.03,
+   "code": 0.46,
+   "design": 0.92,
+   "rules": 0.93
+  },
+  "kind": "rules"
  }
 ]

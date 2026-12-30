@@ -3890,5 +3890,19 @@
    "business": 0.12
   },
   "kind": "remote"
+ },
+ {
+  "repo": "NotMmd/tgharness",
+  "stars": 8,
+  "description": "Telegram CLI and local MCP server for AI agents. Manage user accounts and bots via MTProto or the HTTP Bot API. Search chats and review messages before sending.",
+  "scores": {
+   "assistant": 0.09,
+   "remote": 0.79,
+   "framework": 0.64,
+   "utility": 0.14,
+   "fun": 0.05,
+   "business": 0.08
+  },
+  "kind": "remote"
  }
 ]

@@ -14848,5 +14848,149 @@
    "general": 0.09
   },
   "kind": "story"
+ },
+ {
+  "repo": "norwelltw/ui-motion",
+  "stars": 9,
+  "description": "You type. It films. A skill that turns Claude Code and Codex into a motion design studio.",
+  "scores": {
+   "promo": 0.9,
+   "explainer": 0.3,
+   "music": 0.12,
+   "motion": 0.56,
+   "shorts": 0.15,
+   "editing": 0.05,
+   "demo": 0.49,
+   "story": 0.61,
+   "avatar": 0.09,
+   "general": 0.29
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "gustavosextaro/AI-SLOP-VIDEO",
+  "stars": 7,
+  "description": "Skill para o Claude Code que transforma um roteiro em vídeo vertical para Reels, TikTok e Shorts",
+  "scores": {
+   "promo": 0.13,
+   "explainer": 0.81,
+   "music": 0.1,
+   "motion": 0.29,
+   "shorts": 0.86,
+   "editing": 0.05,
+   "demo": 0.18,
+   "story": 0.37,
+   "avatar": 0.11,
+   "general": 0.45
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "syydaniel/skills",
+  "stars": 7,
+  "description": "我做视频用的 skill 总表，带安装脚本和插件市场。My skills for making videos with Claude Code, with an installer and a plugin marketplace.",
+  "scores": {
+   "promo": 0.24,
+   "explainer": 0.72,
+   "music": 0.21,
+   "motion": 0.19,
+   "shorts": 0.17,
+   "editing": 0.45,
+   "demo": 0.78,
+   "story": 0.15,
+   "avatar": 0.26,
+   "general": 0.88
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "ashikurrahmanminha/bangla-explainer-shorts-skill",
+  "stars": 7,
+  "description": "Agent Skill for Claude Code: make Bangla (Bengali) explainer YouTube Shorts with 2D motion graphics, word-highlight captions, quiz and real sound effects",
+  "scores": {
+   "promo": 0.36,
+   "explainer": 0.94,
+   "music": 0.04,
+   "motion": 0.68,
+   "shorts": 0.88,
+   "editing": 0.04,
+   "demo": 0.17,
+   "story": 0.06,
+   "avatar": 0.03,
+   "general": 0.04
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "hututu-ai/personal-story-pixel-mv",
+  "stars": 5,
+  "description": "Zero AI-video lottery. Deterministic, pure-code 1080p pixel-art Music Video Agent Skill (Claude Code / Codex / Antigravity / Cursor) with 6-plane depth, rainy-night reflections & 2.5D dioramas.",
+  "scores": {
+   "promo": 0.35,
+   "explainer": 0.12,
+   "music": 0.95,
+   "motion": 0.08,
+   "shorts": 0.09,
+   "editing": 0.04,
+   "demo": 0.44,
+   "story": 0.88,
+   "avatar": 0.04,
+   "general": 0.13
+  },
+  "kind": "music"
+ },
+ {
+  "repo": "adnvli/roblox-cinematic-animation",
+  "stars": 5,
+  "description": "Claude Code skill that makes Claude build pro-level Roblox animations and cinematics, using measured mocap and film data, auto-polish tools, and visual self-checks.",
+  "scores": {
+   "promo": 0.32,
+   "explainer": 0.15,
+   "music": 0.08,
+   "motion": 0.1,
+   "shorts": 0.08,
+   "editing": 0.09,
+   "demo": 0.21,
+   "story": 0.71,
+   "avatar": 0.05,
+   "general": 0.07
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "padduwcs/PADStudio",
+  "stars": 5,
+  "description": "A skill that lets your coding agent make animated videos in 2D and 3D, with voices, music and sound. Skill làm video hoạt họa cho coding agent.",
+  "scores": {
+   "promo": 0.41,
+   "explainer": 0.85,
+   "music": 0.86,
+   "motion": 0.17,
+   "shorts": 0.69,
+   "editing": 0.06,
+   "demo": 0.37,
+   "story": 0.71,
+   "avatar": 0.08,
+   "general": 0.3
+  },
+  "kind": "music"
+ },
+ {
+  "repo": "mizunoreisuke/film-realism-workflow",
+  "stars": 8,
+  "description": "从一句故事到写实三维短片 · Codex Skill for storyboarding, Blender Cycles animation, rendering, quality checks and revision.",
+  "scores": {
+   "promo": 0.42,
+   "explainer": 0.25,
+   "music": 0.04,
+   "motion": 0.1,
+   "shorts": 0.07,
+   "editing": 0.04,
+   "demo": 0.75,
+   "story": 0.7,
+   "avatar": 0.03,
+   "general": 0.14
+  },
+  "kind": "story"
  }
 ]

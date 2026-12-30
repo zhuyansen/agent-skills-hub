@@ -3664,5 +3664,18 @@
    "tooling": 0.82
   },
   "kind": "statusline"
+ },
+ {
+  "repo": "romiluz13/cc10x",
+  "stars": 167,
+  "description": "The Loop Engine for Claude Code — engineer the loop, not the prompt. 1 router · 14 agents · 21 skills · 8 workflows. Fail-closed gates, test honesty, anti-anchored review.",
+  "scores": {
+   "hooks": 0.21,
+   "subagents": 0.68,
+   "statusline": 0.02,
+   "collection": 0.96,
+   "tooling": 0.79
+  },
+  "kind": "collection"
  }
 ]
