@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2026-12-31
+1. DeadInternetStudios/wet-pixels — 🆕 生成带实时 3D 光照与天气的像素艺术，助力智能体和 Godot 游戏开发。（1610★ 1610.0/day）
+2. anomalyco/bleed — 🆕 让用户和智能体在浏览器同画布协作排版、修图、写 shader 与代码。（412★ 250.9/day）
+3. every-app/openhawk — 🆕 替代 PostHog 自托管追踪产品数据，大幅降低成本并完全开源。（532★ 213.0/day）
+4. paipiange2/easygame — 🆕 提供 400+ 模板二创 AI 小游戏并一键上架 17 个平台，大幅简化发布。（488★ 97.5/day）
+5. Misakago/dji-vibe-mic — 🆕 将大疆麦克风变成语音编程遥控器，跨应用一键听写、发送与撤销。（173★ 57.8/day）
+6. Aero-by-AI/demiurge — 🆕 让智能体通过 MCP 剖析运行中模型的注意力头与专家层，验证选词原因。（82★ 41.4/day）
+7. kkmookhey/outpace — 🆕 提供实战日志扫描器与安全技能，检测并响应 AI 驱动的高速网络入侵。（64★ 30.7/day）
+8. opengamehq/game-character-database — 🆕 提供两千余款带骨骼动画的免费 3D 游戏角色，支持 MCP 与主流引擎调用。（183★ 21.2/day）
+9. compose-miuix-ui/miuix-skills — 🆕 帮助智能体理解和构建 Miuix 界面，轻松生成对应 UI 组件代码。（63★ 16.8/day）
+10. smmd999/product-design-rules — 提供产品设计规范、组件与审查清单，帮 Claude Code 等重构应用界面。（271★ 16.3/day）
+🎯 今日趋势：智能体技能与 MCP 工具正密集切入**游戏开发、视觉设计与硬件交互**等创作场景，同时向模型可解释性与安全应急响应等工程深水区延伸。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 183 个日期段，比对 1,802 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 102 条、去重后 96 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 25 个。**代码硬规则剔除**：1 个 security_grade 为 caution。**模型排除项**：①xraymemory/shrooms.md（325★ 325.0/day）：描述空泛（仅写「turn on, tune in, clock out. SOUL.md for after work」），看不出实际功能与使用价值。；②luisMDev/game-mechanics-skill（238★ 198.0/day）：疑似刷星：live_stars 达 470 但作者仅 8 粉，其余仓库最高仅 [2, 2, 1] 个位数星，属于单仓突然爆星。；③superdesk-one/superdesk（2050★ 189.4/day）：明显刷星嫌疑：live_stars 高达 2048 但仅 2 个 fork，组织仅 1 粉且其余仓库最高仅 [4, 2, 1] 星。；④HHAKOBIAN/claudus（323★ 120.2/day）：疑似刷星：live_stars 337 但作者仅 6 粉、0 open issues，其余仓库均为 0 星（[0, 0]）。；⑤ghostayame/data-broker-opt-out-skill（116★ 89.5/day）：疑似刷星：账号仅此 1 个公开仓库、仅 5 粉、0 open issues，却短期获得 294 星。；⑥LeoBernazzoli/co-op（845★ 54.0/day）：疑似刷星：live_stars 达 882 但仅 6 个 fork，作者仅 15 粉且其余仓库最高仅 [4, 0, 0] 个位数星。；⑦marcohildebrandmh-ops/booca-all-sports（123★ 47.6/day）：疑似刷星：作者 0 粉、0 open issues，其余仓库均为 0 星（[0, 0]），此仓却有 163 星。；⑧Benchmarks-Last-Exam/BenchAuditor（163★ 35.1/day）：疑似刷星：新组织名下只有这 1 个仓库且仅 4 粉，无其他正常项目背书却获 169 星。；⑨starl3xx/ethical-genealogy-agent-kit（95★ 30.5/day）：疑似刷星：作者仅 7 粉、0 open issues，其余仓库均为个位数星（[4, 1, 1]），此仓却获 96 星。；⑩Peteroooooooo/remote-control（1059★ 24.6/day）：疑似刷星：live_stars 达 1070 但作者仅 12 粉，其余仓库最高仅 [7, 2, 2] 个位数星。；11.AlanWPY/obsidian-agent-mesh（100★ 21.9/day）：疑似刷星：live_stars 101 但作者仅 1 粉、0 open issues，其余仓库最高仅 [10, 1, 1]。；12.Baylel-Games/susuki（331★ 19.1/day）：疑似刷星：live_stars 342 但组织仅 2 粉，其余仓库最高仅 [1, 0, 0] 个位数星。；13.setall-ai/setall（313★ 18.5/day）：疑似刷星：组织仅 3 粉且名下只有这 1 个仓库，无其他项目背书却获 314 星。。**轻红旗**（保留）：paipiange2/easygame：作者粉丝较少（11 粉），但有 83 个 fork、2 个 issue 及其他两位数星项目；smmd999/product-design-rules：作者粉丝较少（8 粉）且暂无 open issue，但有 15 个 fork 及其他正常项目。🆕 判定＝created_at 距今 14 天内：wet-pixels（0.5 天）、bleed（1.6 天）、openhawk（2.5 天）、easygame（5.0 天）、dji-vibe-mic（3.0 天）、demiurge（2.0 天）、outpace（2.1 天）、game-character-database（8.6 天）、miuix-skills（3.8 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-30
 1. andrew-babo/gflow4ai — 🆕 让 Claude、Cursor 等智能体调用本地 Google Flow 账号生成图片和视频（2044★ 2044.0/day）
 2. farrashaykar/not-just-x — 🆕 检测并消除 AI 写作腔，保留事实与个人风格，支持中英印尼语（643★ 327.8/day）
