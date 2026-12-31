@@ -3904,5 +3904,19 @@
    "business": 0.08
   },
   "kind": "remote"
+ },
+ {
+  "repo": "LNX-USER/telegram-mini-app-template",
+  "stars": 12,
+  "description": "Telegram Mini App template: Django, React, aiogram, card, Stars and TON payments, Docker. Runs without a bot token. Ready for Claude and Cursor.",
+  "scores": {
+   "assistant": 0.03,
+   "remote": 0.13,
+   "framework": 0.78,
+   "utility": 0.04,
+   "fun": 0.06,
+   "business": 0.39
+  },
+  "kind": "framework"
  }
 ]

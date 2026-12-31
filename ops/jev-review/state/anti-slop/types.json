@@ -5136,5 +5136,61 @@
    "rules": 0.93
   },
   "kind": "rules"
+ },
+ {
+  "repo": "wiltodelta/remove-ai-watermarks",
+  "stars": 6947,
+  "description": "Remove visible and invisible AI watermarks from images, video, audio, text, and SVG, and strip AI provenance metadata. CLI, Python library, MCP server, and agent skill for SynthID, C2PA, and more. By Victor Kuznetsov.",
+  "scores": {
+   "writing": 0.8,
+   "detector": 0.46,
+   "chinese": 0.04,
+   "code": 0.15,
+   "design": 0.15,
+   "rules": 0.04
+  },
+  "kind": "writing"
+ },
+ {
+  "repo": "matheusmongarde/cara-propria",
+  "stars": 65,
+  "description": "Skill para Claude Code, Codex e Cursor que tira a cara de IA de qualquer interface: método, tokens, DESIGN.md e verificação no navegador.",
+  "scores": {
+   "writing": 0.11,
+   "detector": 0.18,
+   "chinese": 0.02,
+   "code": 0.19,
+   "design": 0.95,
+   "rules": 0.91
+  },
+  "kind": "design"
+ },
+ {
+  "repo": "freitasbtw/brazilian-humanizer",
+  "stars": 33,
+  "description": "Agent skill que reescreve textos em português brasileiro com cara de IA para soar natural e direto.",
+  "scores": {
+   "writing": 0.9,
+   "detector": 0.82,
+   "chinese": 0.01,
+   "code": 0.11,
+   "design": 0.07,
+   "rules": 0.78
+  },
+  "kind": "writing"
+ },
+ {
+  "repo": "Red-Sa1t/zh-report-humanizer",
+  "stars": 5,
+  "description": "将中文课程/学术报告去AI化的skill",
+  "scores": {
+   "writing": 0.78,
+   "detector": 0.68,
+   "chinese": 0.99,
+   "code": 0.07,
+   "design": 0.07,
+   "rules": 0.87
+  },
+  "kind": "chinese"
  }
 ]

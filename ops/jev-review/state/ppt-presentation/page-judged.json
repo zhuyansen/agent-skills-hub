@@ -6116,5 +6116,33 @@
   "days": 167,
   "stars_per_day": 6.119760479041916,
   "verdict": "admit"
+ },
+ {
+  "repo": "wilingna/ai-ppt-toolkit",
+  "name": "ai-ppt-toolkit",
+  "stars": 58,
+  "description": "Three tools, one job each. A slide workflow with NotebookLM, Gemini and Gamma.",
+  "topics": [],
+  "created": "2026-03-01",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 1303,
+  "names_model": false,
+  "makes_slides": 0.97,
+  "agent_driven": 0.84,
+  "editable_output": 0.53,
+  "reusable_tool": 0.97,
+  "one_command_start": 0.34,
+  "complete_docs": 0.7,
+  "shows_result": 0.14,
+  "specific_outcome": 0.19,
+  "novel_angle": 0.83,
+  "shareable_output": 0.35,
+  "quality": 0.3425,
+  "tier": "低",
+  "hit_prior": 0.43999999999999995,
+  "days": 305,
+  "stars_per_day": 0.1901639344262295,
+  "verdict": "low_quality"
  }
 ]

@@ -215,6 +215,14 @@
   "type": "image/png",
   "bytes": 5538415
  },
+ "AIAnytime/snapcall": {
+  "repo": "AIAnytime/snapcall",
+  "url": "https://raw.githubusercontent.com/AIAnytime/snapcall/main/docs/assets/hyperparameters.jpg",
+  "alt": "Hyperparameters with explainers",
+  "score": -0.4,
+  "type": "image/jpeg",
+  "bytes": 72757
+ },
  "AIPMAndy/Andy-Video-Skill": {
   "repo": "AIPMAndy/Andy-Video-Skill",
   "url": "https://raw.githubusercontent.com/AIPMAndy/Andy-Video-Skill/HEAD/showcase/assets/images/killer-feature-manim.png",
@@ -1183,6 +1191,14 @@
   "type": "image/png",
   "bytes": 306378
  },
+ "Emp021/pov-horror-shorts": {
+  "repo": "Emp021/pov-horror-shorts",
+  "url": "https://raw.githubusercontent.com/Emp021/pov-horror-shorts/HEAD/docs/img/living-face.gif",
+  "alt": "The mouth follows the voice, the eyes follow you",
+  "score": 2.95,
+  "type": "image/gif",
+  "bytes": 2339037
+ },
  "Endgame-Labs/cerebro": {
   "repo": "Endgame-Labs/cerebro",
   "url": "https://raw.githubusercontent.com/Endgame-Labs/cerebro/main/docs/art/cerebro.light.gif",
@@ -2087,6 +2103,14 @@
   "type": "image/png",
   "bytes": 101959
  },
+ "LNX-USER/telegram-mini-app-template": {
+  "repo": "LNX-USER/telegram-mini-app-template",
+  "url": "https://raw.githubusercontent.com/LNX-USER/telegram-mini-app-template/HEAD/docs/images/demo.gif",
+  "alt": "The emulator: a menu, an order of coffee and its status",
+  "score": 4.85,
+  "type": "image/gif",
+  "bytes": 792036
+ },
  "LY2260879/routegraph-skill": {
   "repo": "LY2260879/routegraph-skill",
   "url": "https://raw.githubusercontent.com/LY2260879/routegraph-skill/HEAD/assets/examples/photonion_exterior/preview.png",
@@ -2463,6 +2487,14 @@
   "type": "image/gif",
   "bytes": 1637016
  },
+ "Motionsites-AI/3d-website-builder": {
+  "repo": "Motionsites-AI/3d-website-builder",
+  "url": "https://raw.githubusercontent.com/Motionsites-AI/3d-website-builder/HEAD/docs/big-wave-rider.webp",
+  "alt": "Big Wave Rider: a jet ski rider in front of a giant turquoise wave",
+  "score": 0.0,
+  "type": "image/webp",
+  "bytes": 1708202
+ },
  "Moviw/codex-statusline": {
   "repo": "Moviw/codex-statusline",
   "url": "https://raw.githubusercontent.com/Moviw/codex-statusline/HEAD/docs/demo.gif",
@@ -2622,6 +2654,14 @@
   "score": 4.85,
   "type": "image/gif",
   "bytes": 4241902
+ },
+ "Omar-Hosny1/vox-documentary-studio": {
+  "repo": "Omar-Hosny1/vox-documentary-studio",
+  "url": "https://raw.githubusercontent.com/Omar-Hosny1/vox-documentary-studio/HEAD/docs/assets/vox-preview.gif",
+  "alt": "Vox Triptych and Map Preview",
+  "score": 4.75,
+  "type": "image/gif",
+  "bytes": 2104090
  },
  "OmniJev/Flide": {
   "repo": "OmniJev/Flide",
@@ -2910,6 +2950,30 @@
   "score": 0.35,
   "type": "image/gif",
   "bytes": 101594
+ },
+ "Ryze-AI-Adgent/ahrefs-claude-skills": {
+  "repo": "Ryze-AI-Adgent/ahrefs-claude-skills",
+  "url": "https://raw.githubusercontent.com/Ryze-AI-Adgent/ahrefs-claude-skills/HEAD/assets/features/skill-and-ryze.gif",
+  "alt": "Ryze AI - Ahrefs export analysis skills for Claude workflow comparison",
+  "score": 0.3,
+  "type": "image/gif",
+  "bytes": 156703
+ },
+ "Ryze-AI-Adgent/seo-skills": {
+  "repo": "Ryze-AI-Adgent/seo-skills",
+  "url": "https://raw.githubusercontent.com/Ryze-AI-Adgent/seo-skills/HEAD/assets/features/skill-and-ryze.gif",
+  "alt": "Ryze AI - SEO Claude Skills for Google Search Console workflow comparison",
+  "score": 0.3,
+  "type": "image/gif",
+  "bytes": 146558
+ },
+ "Ryze-AI-Adgent/technical-seo-claude-skills": {
+  "repo": "Ryze-AI-Adgent/technical-seo-claude-skills",
+  "url": "https://raw.githubusercontent.com/Ryze-AI-Adgent/technical-seo-claude-skills/HEAD/assets/features/skill-and-ryze.gif",
+  "alt": "Ryze AI - Technical SEO Claude skills workflow comparison",
+  "score": 0.3,
+  "type": "image/gif",
+  "bytes": 154996
  },
  "S4US/Roqer": {
   "repo": "S4US/Roqer",
@@ -3615,6 +3679,14 @@
   "type": "image/png",
   "bytes": 44778
  },
+ "Yari-tuber/rap-story-video": {
+  "repo": "Yari-tuber/rap-story-video",
+  "url": "https://raw.githubusercontent.com/Yari-tuber/rap-story-video/HEAD/examples/four-styles.jpg",
+  "alt": "水墨、黏土、版画、刺绣，四条都是它做的",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 181960
+ },
  "YingYveltal/bento-ppt-skill": {
   "repo": "YingYveltal/bento-ppt-skill",
   "url": "https://raw.githubusercontent.com/YingYveltal/bento-ppt-skill/HEAD/examples/dify-intro/shots/01-cover.png",
@@ -3686,6 +3758,14 @@
   "score": -0.4,
   "type": "image/png",
   "bytes": 399447
+ },
+ "Zoro1202/Prop-Maker": {
+  "repo": "Zoro1202/Prop-Maker",
+  "url": "https://raw.githubusercontent.com/Zoro1202/Prop-Maker/HEAD/docs/demo.gif",
+  "alt": "20-second demo of the boxer engine, cable reel and cart, from studio renders to ",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 9027145
  },
  "ZuanCrisp/claude-animation-skills": {
   "repo": "ZuanCrisp/claude-animation-skills",
@@ -4174,6 +4254,14 @@
   "score": -0.15,
   "type": "image/png",
   "bytes": 145210
+ },
+ "animaquill/animaquill": {
+  "repo": "animaquill/animaquill",
+  "url": "https://raw.githubusercontent.com/animaquill/animaquill/HEAD/docs/images/scene-code.webp",
+  "alt": "在代码里换一个颜色，旁边画面里的蓝卫衣变成红的",
+  "score": 1.3,
+  "type": "image/webp",
+  "bytes": 101764
  },
  "animspark/animspark": {
   "repo": "animspark/animspark",
@@ -4743,6 +4831,14 @@
   "type": "image/gif",
   "bytes": 6918863
  },
+ "caifangwen/snakelens": {
+  "repo": "caifangwen/snakelens",
+  "url": "https://raw.githubusercontent.com/caifangwen/snakelens/HEAD/assets/workbench.png",
+  "alt": "SnakeLens 桌面工作台",
+  "score": -0.35,
+  "type": "image/png",
+  "bytes": 72574
+ },
  "caikankan/cyberbin-ppt-skill": {
   "repo": "caikankan/cyberbin-ppt-skill",
   "url": "https://raw.githubusercontent.com/caikankan/cyberbin-ppt-skill/HEAD/assets/preview/cyberbin-pinboard-preview.png",
@@ -4774,6 +4870,14 @@
   "score": 5.0,
   "type": "image/gif",
   "bytes": 4610083
+ },
+ "cbevss/claude-photorealistic-materials": {
+  "repo": "cbevss/claude-photorealistic-materials",
+  "url": "https://raw.githubusercontent.com/cbevss/claude-photorealistic-materials/HEAD/assets/previews/blender-three.jpg",
+  "alt": "Left, a Cycles render of a blue anodised handheld recorder with a lit screen, fr",
+  "score": 1.65,
+  "type": "image/jpeg",
+  "bytes": 30928
  },
  "cclank/lanshu-animated-architecture-diagram": {
   "repo": "cclank/lanshu-animated-architecture-diagram",
@@ -5919,6 +6023,14 @@
   "type": "image/gif",
   "bytes": 2401649
  },
+ "faisalkhanzemi/insta-edits-for-claude": {
+  "repo": "faisalkhanzemi/insta-edits-for-claude",
+  "url": "https://raw.githubusercontent.com/faisalkhanzemi/insta-edits-for-claude/main/assets/hero.gif",
+  "alt": "A real Claude Code session making a beat-synced Dubai in 15 seconds reel inside ",
+  "score": 2.2,
+  "type": "image/gif",
+  "bytes": 9331796
+ },
  "famfamfam/code-cartoon": {
   "repo": "famfamfam/code-cartoon",
   "url": "https://raw.githubusercontent.com/famfamfam/code-cartoon/HEAD/docs/media/lubok-sun-ship.webp",
@@ -6135,6 +6247,14 @@
   "type": "image/jpeg",
   "bytes": 138083
  },
+ "freitasbtw/brazilian-humanizer": {
+  "repo": "freitasbtw/brazilian-humanizer",
+  "url": "https://raw.githubusercontent.com/freitasbtw/brazilian-humanizer/HEAD/assets/mascot.png",
+  "alt": "Mascote do Brazilian Humanizer",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 255485
+ },
  "frmlabz/omnidev": {
   "repo": "frmlabz/omnidev",
   "url": "https://raw.githubusercontent.com/frmlabz/omnidev/HEAD/docs/img/config-sprawl.png",
@@ -6311,6 +6431,46 @@
   "type": "image/gif",
   "bytes": 80801
  },
+ "gokayfem/conceptual-smooth-rigging": {
+  "repo": "gokayfem/conceptual-smooth-rigging",
+  "url": "https://raw.githubusercontent.com/gokayfem/conceptual-smooth-rigging/HEAD/gallery/vault.webp",
+  "alt": "Orc vault",
+  "score": -0.05,
+  "type": "image/webp",
+  "bytes": 253478
+ },
+ "gokayfem/gaussian-splat-to-blender-nodes": {
+  "repo": "gokayfem/gaussian-splat-to-blender-nodes",
+  "url": "https://raw.githubusercontent.com/gokayfem/gaussian-splat-to-blender-nodes/HEAD/gallery/world-to-world-mapping.jpg",
+  "alt": "World to World Mapping release: grey and textured Blender scene comparison",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 186802
+ },
+ "gokayfem/image-to-sculpt": {
+  "repo": "gokayfem/image-to-sculpt",
+  "url": "https://raw.githubusercontent.com/gokayfem/image-to-sculpt/HEAD/gallery/inputs.jpg",
+  "alt": "Three inputs: an AI character render, a photo of a glazed ceramic figurine, a br",
+  "score": -2.5,
+  "type": "image/jpeg",
+  "bytes": 95587
+ },
+ "gokayfem/video-to-blender": {
+  "repo": "gokayfem/video-to-blender",
+  "url": "https://raw.githubusercontent.com/gokayfem/video-to-blender/HEAD/gallery/storybook/render.jpg",
+  "alt": "Storybook Street: a frame rendered from the node graphs",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 211595
+ },
+ "gokayfem/video-to-physics": {
+  "repo": "gokayfem/video-to-physics",
+  "url": "https://raw.githubusercontent.com/gokayfem/video-to-physics/HEAD/gallery/thumb_brass-pendulum.jpg",
+  "alt": "",
+  "score": 1.9,
+  "type": "image/jpeg",
+  "bytes": 25171
+ },
  "gonta223/japanese-corporate-pptx-skill": {
   "repo": "gonta223/japanese-corporate-pptx-skill",
   "url": "https://raw.githubusercontent.com/gonta223/japanese-corporate-pptx-skill/HEAD/skills/japanese-corporate-pptx/assets/japanese-corporate-ponchi-layouts.png",
@@ -6358,6 +6518,14 @@
   "score": 0.0,
   "type": "image/webp",
   "bytes": 1503574
+ },
+ "gyoridavid/short-animation-skills": {
+  "repo": "gyoridavid/short-animation-skills",
+  "url": "https://raw.githubusercontent.com/gyoridavid/short-animation-skills/HEAD/skills/short-animation-skill/references/styles/all.jpg",
+  "alt": "All 22 styles, numbered",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 696872
  },
  "gzimmerdev/consulting-slide-skill": {
   "repo": "gzimmerdev/consulting-slide-skill",
@@ -7175,6 +7343,14 @@
   "type": "image/png",
   "bytes": 137015
  },
+ "izlabs/tvckit": {
+  "repo": "izlabs/tvckit",
+  "url": "https://raw.githubusercontent.com/izlabs/tvckit/HEAD/media/shoe-commercial.webp",
+  "alt": "3D commercial for a running shoe: its layers hang in the air, close up, and the ",
+  "score": -0.15,
+  "type": "image/webp",
+  "bytes": 653584
+ },
  "jabbarlee/open-papertrail": {
   "repo": "jabbarlee/open-papertrail",
   "url": "https://raw.githubusercontent.com/jabbarlee/open-papertrail/HEAD/examples/flat-grain/walk-poster.jpg",
@@ -7967,6 +8143,14 @@
   "type": "image/jpeg",
   "bytes": 132671
  },
+ "liangdabiao/retro-tv-ad-remotion": {
+  "repo": "liangdabiao/retro-tv-ad-remotion",
+  "url": "https://raw.githubusercontent.com/liangdabiao/retro-tv-ad-remotion/HEAD/assets/demo/demo.gif",
+  "alt": "《别换台！紧急插播》复古电视广告完整演示",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 1386392
+ },
  "liaojianquan9-source/ljq-broll-video-generator": {
   "repo": "liaojianquan9-source/ljq-broll-video-generator",
   "url": "https://raw.githubusercontent.com/liaojianquan9-source/ljq-broll-video-generator/HEAD/examples/kimi-k3-000-011/media/comparison-preview.gif",
@@ -8326,6 +8510,14 @@
   "score": 4.85,
   "type": "image/gif",
   "bytes": 3988294
+ },
+ "matheusmongarde/cara-propria": {
+  "repo": "matheusmongarde/cara-propria",
+  "url": "https://raw.githubusercontent.com/matheusmongarde/cara-propria/HEAD/prints/mamaevireidev-home-1440.jpg",
+  "alt": "Home do mamaevireidev.com.br: céu de afresco, título",
+  "score": -0.4,
+  "type": "image/jpeg",
+  "bytes": 459219
  },
  "mathruffian-dot/soil-motion-deck": {
   "repo": "mathruffian-dot/soil-motion-deck",
@@ -9142,6 +9334,14 @@
   "score": 1.2,
   "type": "image/webp",
   "bytes": 866772
+ },
+ "pandeymynk/map-history-video-skill": {
+  "repo": "pandeymynk/map-history-video-skill",
+  "url": "https://raw.githubusercontent.com/pandeymynk/map-history-video-skill/HEAD/docs/thumbnail-example.jpg",
+  "alt": "Example thumbnail",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 310744
  },
  "pascalorg/editor": {
   "repo": "pascalorg/editor",
@@ -10038,6 +10238,14 @@
   "score": 0.0,
   "type": "image/webp",
   "bytes": 24594
+ },
+ "smmd999/site-design": {
+  "repo": "smmd999/site-design",
+  "url": "https://raw.githubusercontent.com/smmd999/site-design/HEAD/examples/notion-goals/top.jpg",
+  "alt": "Top of the Notion Goals concept page",
+  "score": 0.0,
+  "type": "image/jpeg",
+  "bytes": 495710
  },
  "smrafiz/claude-supercharger": {
   "repo": "smrafiz/claude-supercharger",
@@ -10982,6 +11190,22 @@
   "score": -0.5,
   "type": "image/webp",
   "bytes": 4304930
+ },
+ "wickmakes/what-if-film": {
+  "repo": "wickmakes/what-if-film",
+  "url": "https://raw.githubusercontent.com/wickmakes/what-if-film/HEAD/docs/wind.gif",
+  "alt": "A few seconds of the example film: what if the wind never stopped?",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 5598788
+ },
+ "wiltodelta/remove-ai-watermarks": {
+  "repo": "wiltodelta/remove-ai-watermarks",
+  "url": "https://raw.githubusercontent.com/wiltodelta/remove-ai-watermarks/main/demo_banana_before.png",
+  "alt": "Image with a visible Gemini watermark",
+  "score": 1.6,
+  "type": "image/png",
+  "bytes": 6027540
  },
  "wiltonesten-web/codeximage-to-editable-ppt-v1": {
   "repo": "wiltonesten-web/codeximage-to-editable-ppt-v1",

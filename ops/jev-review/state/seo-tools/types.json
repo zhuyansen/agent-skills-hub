@@ -5966,5 +5966,101 @@
    "marketing": 0.39
   },
   "kind": "suite"
+ },
+ {
+  "repo": "Ryze-AI-Adgent/seo-skills",
+  "stars": 280,
+  "description": "Claude skills for Google Search Console audits, traffic drops, indexing, and keyword research, with optional Ryze AI access.",
+  "scores": {
+   "suite": 0.77,
+   "audit": 0.63,
+   "research": 0.18,
+   "data_mcp": 0.09,
+   "geo": 0.06,
+   "content": 0.08,
+   "links": 0.02,
+   "marketing": 0.06
+  },
+  "kind": "suite"
+ },
+ {
+  "repo": "Ryze-AI-Adgent/technical-seo-claude-skills",
+  "stars": 50,
+  "description": "Claude skills to audit crawl findings, indexing, internal links and Product schema with local examples.",
+  "scores": {
+   "suite": 0.13,
+   "audit": 0.97,
+   "research": 0.02,
+   "data_mcp": 0.14,
+   "geo": 0.05,
+   "content": 0.1,
+   "links": 0.03,
+   "marketing": 0.05
+  },
+  "kind": "audit"
+ },
+ {
+  "repo": "caifangwen/snakelens",
+  "stars": 12,
+  "description": "SnakeLens — Website Intelligence | See Deeper. Rank Smarter. | Windows SEO crawler, CLI & MCP · Frida",
+  "scores": {
+   "suite": 0.88,
+   "audit": 0.79,
+   "research": 0.54,
+   "data_mcp": 0.73,
+   "geo": 0.06,
+   "content": 0.32,
+   "links": 0.05,
+   "marketing": 0.09
+  },
+  "kind": "suite"
+ },
+ {
+  "repo": "DreamwareDevelopment/BleedingFrog",
+  "stars": 5,
+  "description": "Headless Site Intelligence Engine & \"Screaming Frog for AI Agents and CI\" — single-binary site crawler, 58-rule SEO+GEO+CWV auditor, link-graph triage engine, and 12-tool MCP server in Blood.",
+  "scores": {
+   "suite": 0.5,
+   "audit": 0.96,
+   "research": 0.06,
+   "data_mcp": 0.91,
+   "geo": 0.17,
+   "content": 0.12,
+   "links": 0.11,
+   "marketing": 0.1
+  },
+  "kind": "audit"
+ },
+ {
+  "repo": "geoxuexi/ruanwen",
+  "stars": 10,
+  "description": "中文软文写作与质检的 Claude Skill：过媒体审稿、能被 AI 引用",
+  "scores": {
+   "suite": 0.09,
+   "audit": 0.04,
+   "research": 0.05,
+   "data_mcp": 0.02,
+   "geo": 0.62,
+   "content": 0.58,
+   "links": 0.03,
+   "marketing": 0.13
+  },
+  "kind": "geo"
+ },
+ {
+  "repo": "Ryze-AI-Adgent/ahrefs-claude-skills",
+  "stars": 47,
+  "description": "Ahrefs Claude skills by Ryze AI for content gaps, keyword triage, backlinks and traffic decay from CSV exports.",
+  "scores": {
+   "suite": 0.38,
+   "audit": 0.08,
+   "research": 0.64,
+   "data_mcp": 0.08,
+   "geo": 0.06,
+   "content": 0.28,
+   "links": 0.23,
+   "marketing": 0.09
+  },
+  "kind": "research"
  }
 ]

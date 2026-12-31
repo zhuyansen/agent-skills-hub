@@ -2271,7 +2271,8 @@
     "Moorgan21/bluechat",
     "metawka/tg-bot-ultra-skill",
     "Fractera/web4-node-starter-kit",
-    "NotMmd/tgharness"
+    "NotMmd/tgharness",
+    "LNX-USER/telegram-mini-app-template"
    ],
    "exclude_repos": [
     "smixs/iva",
@@ -3038,7 +3039,15 @@
     "smallchao/EvoForge",
     "MarcelinoBudiman/make-disney-animation",
     "mizunoreisuke/film-realism-workflow",
-    "YiHuiShiBY/threejs-miniature-world"
+    "YiHuiShiBY/threejs-miniature-world",
+    "gokayfem/image-to-sculpt",
+    "gokayfem/conceptual-smooth-rigging",
+    "gokayfem/video-to-blender",
+    "gokayfem/gaussian-splat-to-blender-nodes",
+    "gokayfem/video-to-physics",
+    "cbevss/claude-photorealistic-materials",
+    "Zoro1202/Prop-Maker",
+    "Motionsites-AI/3d-website-builder"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -5720,7 +5729,11 @@
     "farrashaykar/not-just-x",
     "ruarfff/anti-slop-python",
     "rissalhedna/skills",
-    "ItzYourHacker/no-slop"
+    "ItzYourHacker/no-slop",
+    "wiltodelta/remove-ai-watermarks",
+    "matheusmongarde/cara-propria",
+    "freitasbtw/brazilian-humanizer",
+    "Red-Sa1t/zh-report-humanizer"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6313,7 +6326,13 @@
     "Albert-Weasker/niubigeo",
     "lucasm/skills",
     "alexsorokoletov/seo-quality-rater",
-    "DevBruceWayne/geo-check"
+    "DevBruceWayne/geo-check",
+    "Ryze-AI-Adgent/seo-skills",
+    "Ryze-AI-Adgent/technical-seo-claude-skills",
+    "Ryze-AI-Adgent/ahrefs-claude-skills",
+    "caifangwen/snakelens",
+    "geoxuexi/ruanwen",
+    "DreamwareDevelopment/BleedingFrog"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6878,7 +6897,8 @@
     "AHMED-HOMISHAN/ui-ux-craft",
     "liyupi/awesome-vibe-coding-websites",
     "OrderG-X/dsh-design-studio",
-    "hhikr/endfield-ui-skill"
+    "hhikr/endfield-ui-skill",
+    "smmd999/site-design"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -8154,7 +8174,8 @@
     "xintu1314/pptbench",
     "islide-team/skills",
     "zhengnaichuan2022/image-to-editable-ppt",
-    "syv-ai/prezzi"
+    "syv-ai/prezzi",
+    "wilingna/ai-ppt-toolkit"
    ],
    "featured": [
     "openai/skills",
@@ -9797,7 +9818,8 @@
     "tacticodotai/Jevbridge",
     "tacticodotsi/Jevbridge",
     "uspraveen/Jevify",
-    "tamkimd/tamev"
+    "tamkimd/tamev",
+    "AIAnytime/snapcall"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -10758,7 +10780,19 @@
     "ashikurrahmanminha/bangla-explainer-shorts-skill",
     "hututu-ai/personal-story-pixel-mv",
     "adnvli/roblox-cinematic-animation",
-    "padduwcs/PADStudio"
+    "padduwcs/PADStudio",
+    "faisalkhanzemi/insta-edits-for-claude",
+    "animaquill/animaquill",
+    "rolldot/rolldot",
+    "pandeymynk/map-history-video-skill",
+    "wickmakes/what-if-film",
+    "Yari-tuber/rap-story-video",
+    "liangdabiao/retro-tv-ad-remotion",
+    "gyoridavid/short-animation-skills",
+    "Omar-Hosny1/vox-documentary-studio",
+    "Emp021/pov-horror-shorts",
+    "izlabs/tvckit",
+    "Rajesh-Royal/under-the-hood"
    ],
    "sub_skills": [
     {
@@ -10828,7 +10862,8 @@
     "runesleo/claude-video-kit",
     "PHANTOMTONYT/motion-design-skills",
     "erduo1998-cell/erduo-broll-loop-engineering",
-    "erduo1998-cell/vidmuse-video-creator"
+    "erduo1998-cell/vidmuse-video-creator",
+    "hub-ki/video-generation"
    ],
    "tag_matches": [],
    "required_keywords": [
@@ -11612,7 +11647,8 @@
     "possibilities/claude-code-generic-hooks",
     "minetechnic2012-lang/claude-ops-inspector",
     "awesomezun/claude-statusline",
-    "aunysillyme/lean-browser-use"
+    "aunysillyme/lean-browser-use",
+    "M4xSec/claude-code-token-counter"
    ]
   },
   "related": [

@@ -5758,5 +5758,20 @@
    "general": 0.38
   },
   "kind": "replica"
+ },
+ {
+  "repo": "AIAnytime/snapcall",
+  "stars": 5,
+  "description": "Build better decision models. Open-source toolkit to train, evaluate and deploy calibrated System One (Jev-style) decision models. CLI + dashboard.",
+  "scores": {
+   "replica": 0.92,
+   "agent": 0.05,
+   "devtool": 0.2,
+   "sdk": 0.36,
+   "business": 0.29,
+   "consumer": 0.09,
+   "general": 0.88
+  },
+  "kind": "general"
  }
 ]

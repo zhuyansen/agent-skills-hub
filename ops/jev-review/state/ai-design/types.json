@@ -3498,5 +3498,19 @@
    "review": 0.1
   },
   "kind": "ui"
+ },
+ {
+  "repo": "smmd999/site-design",
+  "stars": 19,
+  "description": "A design skill for Claude Code, Codex and Cursor that learns an existing website’s typography, layout and components to build consistent new pages.",
+  "scores": {
+   "ui": 0.95,
+   "system": 0.74,
+   "tool_mcp": 0.05,
+   "to_code": 0.25,
+   "graphics": 0.17,
+   "review": 0.31
+  },
+  "kind": "ui"
  }
 ]

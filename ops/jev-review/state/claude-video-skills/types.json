@@ -14992,5 +14992,221 @@
    "general": 0.14
   },
   "kind": "story"
+ },
+ {
+  "repo": "faisalkhanzemi/insta-edits-for-claude",
+  "stars": 59,
+  "description": "Instagram Edits for Mac + Claude Code: plugin and MCP server that gives Claude the full 274-tool editor. Let Claude edit your Reels: beat cuts, captions, transitions, export.",
+  "scores": {
+   "promo": 0.21,
+   "explainer": 0.48,
+   "music": 0.5,
+   "motion": 0.08,
+   "shorts": 0.65,
+   "editing": 0.91,
+   "demo": 0.59,
+   "story": 0.06,
+   "avatar": 0.05,
+   "general": 0.04
+  },
+  "kind": "editing"
+ },
+ {
+  "repo": "animaquill/animaquill",
+  "stars": 54,
+  "description": "让 AI 做视频，你随时能改：AI 写的是时间轴和画面的代码，片段、文字、画面都能拖能改，在浏览器里导出 MP4，也能用 Claude Code、Codex 来改 · Let AI make the video, and change anything any time: AI writes a timeline and scenes in code that you can drag and edit, with MP4 export in the browser and an MCP server for Claude Code and Codex",
+  "scores": {
+   "promo": 0.55,
+   "explainer": 0.48,
+   "music": 0.13,
+   "motion": 0.15,
+   "shorts": 0.6,
+   "editing": 0.13,
+   "demo": 0.52,
+   "story": 0.7,
+   "avatar": 0.09,
+   "general": 0.44
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "rolldot/rolldot",
+  "stars": 8,
+  "description": "Remotion component library and free video templates for product demos, launch films and release videos in React. shadcn registry, MCP server and agent skill. MIT.",
+  "scores": {
+   "promo": 0.9,
+   "explainer": 0.17,
+   "music": 0.04,
+   "motion": 0.6,
+   "shorts": 0.12,
+   "editing": 0.07,
+   "demo": 0.78,
+   "story": 0.4,
+   "avatar": 0.07,
+   "general": 0.34
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "pandeymynk/map-history-video-skill",
+  "stars": 7,
+  "description": "Claude skill: make animated map history/economics explainer videos, thumbnails and Shorts for YouTube — free, local, no API keys",
+  "scores": {
+   "promo": 0.08,
+   "explainer": 0.97,
+   "music": 0.03,
+   "motion": 0.1,
+   "shorts": 0.91,
+   "editing": 0.07,
+   "demo": 0.31,
+   "story": 0.07,
+   "avatar": 0.04,
+   "general": 0.04
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "wickmakes/what-if-film",
+  "stars": 7,
+  "description": "Free Claude Code skill: make animated what-if films, inspired by Miko. Every frame is code, no AI video generator.",
+  "scores": {
+   "promo": 0.14,
+   "explainer": 0.2,
+   "music": 0.07,
+   "motion": 0.18,
+   "shorts": 0.26,
+   "editing": 0.04,
+   "demo": 0.3,
+   "story": 0.9,
+   "avatar": 0.07,
+   "general": 0.06
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "Yari-tuber/rap-story-video",
+  "stars": 7,
+  "description": "把任何一个故事做成句句押韵的中文说唱短片：写词、查押韵、出歌和画图提示词、合成片子。Claude Code / Codex 通用的 skill，亚里 072 期",
+  "scores": {
+   "promo": 0.04,
+   "explainer": 0.25,
+   "music": 0.9,
+   "motion": 0.08,
+   "shorts": 0.27,
+   "editing": 0.08,
+   "demo": 0.18,
+   "story": 0.89,
+   "avatar": 0.05,
+   "general": 0.05
+  },
+  "kind": "music"
+ },
+ {
+  "repo": "liangdabiao/retro-tv-ad-remotion",
+  "stars": 6,
+  "description": "九十年代/千禧年复古电视购物整活广告 Skill — Remotion 程序化逐帧渲染，4:3 30fps、立体圆角大字、问答翻转、换台、CRT、叫卖配音（附大湾区梁工图文案例）",
+  "scores": {
+   "promo": 0.95,
+   "explainer": 0.13,
+   "music": 0.05,
+   "motion": 0.17,
+   "shorts": 0.2,
+   "editing": 0.05,
+   "demo": 0.29,
+   "story": 0.66,
+   "avatar": 0.05,
+   "general": 0.06
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "gyoridavid/short-animation-skills",
+  "stars": 5,
+  "description": "A skill to create short videos for YouTube Shorts, Tiktok, Instagram, Facebook with 22 pre-built styles",
+  "scores": {
+   "promo": 0.16,
+   "explainer": 0.81,
+   "music": 0.05,
+   "motion": 0.19,
+   "shorts": 0.87,
+   "editing": 0.04,
+   "demo": 0.23,
+   "story": 0.34,
+   "avatar": 0.05,
+   "general": 0.13
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "Omar-Hosny1/vox-documentary-studio",
+  "stars": 5,
+  "description": "Broadcast-grade Vox & Johnny Harris documentary video engine built with Remotion (React + TypeScript + SVG). Includes audio-first voiceover sync, animated maps, charts, corkboards, film grain, and built-in AI Agent Director skills.",
+  "scores": {
+   "promo": 0.23,
+   "explainer": 0.84,
+   "music": 0.04,
+   "motion": 0.13,
+   "shorts": 0.83,
+   "editing": 0.09,
+   "demo": 0.3,
+   "story": 0.18,
+   "avatar": 0.06,
+   "general": 0.24
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "Emp021/pov-horror-shorts",
+  "stars": 5,
+  "description": "AI-agent skill for first-person (POV) 3D horror Shorts and films in Remotion + React Three Fiber: hands that really hold things, a phone that tells the story, painted horror faces, first-person sound, cinema captions, checks.",
+  "scores": {
+   "promo": 0.18,
+   "explainer": 0.16,
+   "music": 0.04,
+   "motion": 0.12,
+   "shorts": 0.79,
+   "editing": 0.03,
+   "demo": 0.42,
+   "story": 0.94,
+   "avatar": 0.29,
+   "general": 0.03
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "izlabs/tvckit",
+  "stars": 5,
+  "description": "3D product commercials (TVC) and product videos in Blender, made from your photos. An open source agent skill for Claude Code and Codex. No AI video models.",
+  "scores": {
+   "promo": 0.94,
+   "explainer": 0.13,
+   "music": 0.09,
+   "motion": 0.13,
+   "shorts": 0.38,
+   "editing": 0.04,
+   "demo": 0.26,
+   "story": 0.11,
+   "avatar": 0.03,
+   "general": 0.03
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "Rajesh-Royal/under-the-hood",
+  "stars": 5,
+  "description": "A Claude Code skill that turns a tech topic or your code into an animated, narrated explainer video. Hand-drawn animation, local TTS with your own voice, synced music and sound effects, 1080p MP4.",
+  "scores": {
+   "promo": 0.15,
+   "explainer": 0.98,
+   "music": 0.05,
+   "motion": 0.14,
+   "shorts": 0.17,
+   "editing": 0.05,
+   "demo": 0.5,
+   "story": 0.1,
+   "avatar": 0.05,
+   "general": 0.1
+  },
+  "kind": "explainer"
  }
 ]

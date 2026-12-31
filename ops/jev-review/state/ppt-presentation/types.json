@@ -4828,5 +4828,19 @@
    "general": 0.29
   },
   "kind": "html"
+ },
+ {
+  "repo": "wilingna/ai-ppt-toolkit",
+  "stars": 58,
+  "description": "Three tools, one job each. A slide workflow with NotebookLM, Gemini and Gamma.",
+  "scores": {
+   "image": 0.04,
+   "pptx": 0.06,
+   "html": 0.18,
+   "business": 0.63,
+   "convert": 0.61,
+   "general": 0.29
+  },
+  "kind": "business"
  }
 ]
