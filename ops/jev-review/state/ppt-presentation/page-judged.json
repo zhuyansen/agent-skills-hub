@@ -6144,5 +6144,40 @@
   "days": 305,
   "stars_per_day": 0.1901639344262295,
   "verdict": "low_quality"
+ },
+ {
+  "repo": "Kyvin-Guan/markdownFly",
+  "name": "markdownFly",
+  "stars": 70,
+  "description": "An AI-friendly CLI tool converting Markdown to standard PPTX slides, with multi-language code highlighting and multi-domain diagram rendering for fully automated slide generation.",
+  "topics": [
+   "agent-skills",
+   "cli",
+   "codex",
+   "markdown",
+   "presentation",
+   "slides"
+  ],
+  "created": "2026-09-02",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 22140,
+  "names_model": false,
+  "makes_slides": 0.99,
+  "agent_driven": 0.92,
+  "editable_output": 0.93,
+  "reusable_tool": 0.98,
+  "one_command_start": 0.93,
+  "complete_docs": 0.77,
+  "shows_result": 0.04,
+  "specific_outcome": 0.82,
+  "novel_angle": 0.91,
+  "shareable_output": 0.7,
+  "quality": 0.64,
+  "tier": "中",
+  "hit_prior": 0.5499999999999999,
+  "days": 121,
+  "stars_per_day": 0.5785123966942148,
+  "verdict": "admit"
  }
 ]

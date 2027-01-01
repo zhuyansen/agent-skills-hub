@@ -4842,5 +4842,19 @@
    "general": 0.29
   },
   "kind": "business"
+ },
+ {
+  "repo": "Kyvin-Guan/markdownFly",
+  "stars": 70,
+  "description": "An AI-friendly CLI tool converting Markdown to standard PPTX slides, with multi-language code highlighting and multi-domain diagram rendering for fully automated slide generation.",
+  "scores": {
+   "image": 0.02,
+   "pptx": 0.92,
+   "html": 0.02,
+   "business": 0.38,
+   "convert": 0.8,
+   "general": 0.1
+  },
+  "kind": "pptx"
  }
 ]

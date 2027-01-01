@@ -4548,5 +4548,19 @@
    "mcp": 0.21
   },
   "kind": "nano_banana"
+ },
+ {
+  "repo": "anymouschina/TapCanvas",
+  "stars": 768,
+  "description": "ComfyUI-style agent-native infinite canvas directly controllable by Claude (MCP), Codex & Cursor — AI film, anime drama & multimodal workflow (1.84M+ views) | Claude / MCP 可直接操控的类似 ComfyUI 无限节点画布",
+  "scores": {
+   "gpt_image": 0.08,
+   "nano_banana": 0.03,
+   "open_models": 0.27,
+   "editing": 0.04,
+   "design": 0.02,
+   "mcp": 0.81
+  },
+  "kind": "mcp"
  }
 ]

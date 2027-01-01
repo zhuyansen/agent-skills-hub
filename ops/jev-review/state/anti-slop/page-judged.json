@@ -5824,5 +5824,31 @@
   "days": 32,
   "stars_per_day": 2.03125,
   "verdict": "admit"
+ },
+ {
+  "repo": "yasirnoori/unslop-dashboard",
+  "name": "unslop-dashboard",
+  "stars": 205,
+  "description": "A Claude skill that turns a vibecoded dashboard into one that looks designed.",
+  "topics": [],
+  "created": "2026-12-31",
+  "pushed": "",
+  "source": "catalog",
+  "readme_chars": 2596,
+  "names_model": false,
+  "on_subject": 0.83,
+  "is_software": 0.98,
+  "shows_result": 0.93,
+  "one_command_start": 0.29,
+  "specific_outcome": 0.82,
+  "complete_docs": 0.88,
+  "novel_angle": 0.53,
+  "shareable_output": 0.86,
+  "quality": 0.73,
+  "tier": "中",
+  "hit_prior": 0.7733333333333334,
+  "days": 1,
+  "stars_per_day": 205.0,
+  "verdict": "admit"
  }
 ]

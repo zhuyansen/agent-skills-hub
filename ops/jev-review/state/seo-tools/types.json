@@ -6062,5 +6062,53 @@
    "marketing": 0.09
   },
   "kind": "research"
+ },
+ {
+  "repo": "ogentoai/bloodseo",
+  "stars": 42,
+  "description": "The open source alternative to Semrush and Ahrefs: one program, a 3 MB download, for you and your AI agent. OpenSEO, rebuilt in Blood.",
+  "scores": {
+   "suite": 0.88,
+   "audit": 0.29,
+   "research": 0.9,
+   "data_mcp": 0.76,
+   "geo": 0.3,
+   "content": 0.1,
+   "links": 0.14,
+   "marketing": 0.08
+  },
+  "kind": "research"
+ },
+ {
+  "repo": "petar-teodosiev/ai-visibility-skill",
+  "stars": 10,
+  "description": "Measure whether ChatGPT, Claude, Gemini and Perplexity recommend your brand - and fix the reasons they don't. A free Agent Skill for AEO/GEO audits. No account, no database, Python stdlib only.",
+  "scores": {
+   "suite": 0.32,
+   "audit": 0.07,
+   "research": 0.14,
+   "data_mcp": 0.04,
+   "geo": 0.98,
+   "content": 0.11,
+   "links": 0.02,
+   "marketing": 0.08
+  },
+  "kind": "geo"
+ },
+ {
+  "repo": "ArgiSam/webSavior",
+  "stars": 5,
+  "description": "Open-source website audit and web design skill for Codex and Claude Code. Review accessibility, SEO and launch readiness with 38 core checks and 20 stack-specific security checks.",
+  "scores": {
+   "suite": 0.17,
+   "audit": 0.8,
+   "research": 0.02,
+   "data_mcp": 0.02,
+   "geo": 0.05,
+   "content": 0.07,
+   "links": 0.03,
+   "marketing": 0.08
+  },
+  "kind": "audit"
  }
 ]

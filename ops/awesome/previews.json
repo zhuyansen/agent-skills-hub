@@ -423,6 +423,14 @@
   "type": "image/gif",
   "bytes": 182225
  },
+ "AlbertAZ1992/every-landmark": {
+  "repo": "AlbertAZ1992/every-landmark",
+  "url": "https://raw.githubusercontent.com/AlbertAZ1992/every-landmark/HEAD/site/app/tower.webp",
+  "alt": "",
+  "score": 0.0,
+  "type": "image/webp",
+  "bytes": 18956
+ },
  "AlbertAZ1992/image-skillbook": {
   "repo": "AlbertAZ1992/image-skillbook",
   "url": "https://raw.githubusercontent.com/AlbertAZ1992/image-skillbook/HEAD/assets/examples/source-sunset.webp",
@@ -598,6 +606,14 @@
   "score": -0.05,
   "type": "image/png",
   "bytes": 3424962
+ },
+ "ArgiSam/webSavior": {
+  "repo": "ArgiSam/webSavior",
+  "url": "https://raw.githubusercontent.com/ArgiSam/webSavior/HEAD/assets/header.png",
+  "alt": "webSavior masked guardian and 38 core website checks",
+  "score": 0.0,
+  "type": "image/png",
+  "bytes": 36160
  },
  "Arindam200/fr": {
   "repo": "Arindam200/fr",
@@ -854,6 +870,14 @@
   "score": 1.95,
   "type": "image/png",
   "bytes": 546835
+ },
+ "ChangmenC/dango-engine": {
+  "repo": "ChangmenC/dango-engine",
+  "url": "https://raw.githubusercontent.com/ChangmenC/dango-engine/HEAD/docs/media/tune.webp",
+  "alt": "F2 调整效果演示",
+  "score": 1.6,
+  "type": "image/webp",
+  "bytes": 2001516
  },
  "Changroro/code-video": {
   "repo": "Changroro/code-video",
@@ -3015,6 +3039,14 @@
   "type": "image/webp",
   "bytes": 519048
  },
+ "Saintainable/in-this-town-thai": {
+  "repo": "Saintainable/in-this-town-thai",
+  "url": "https://raw.githubusercontent.com/Saintainable/in-this-town-thai/HEAD/docs/demo.gif",
+  "alt": "ตัวอย่างคลิปที่ทำจากสกิลนี้",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 3157862
+ },
  "SallyRS/video-director": {
   "repo": "SallyRS/video-director",
   "url": "https://raw.githubusercontent.com/SallyRS/video-director/HEAD/docs/images/storyboard-walkthrough.gif",
@@ -4303,6 +4335,14 @@
   "type": "image/gif",
   "bytes": 152836
  },
+ "anymouschina/TapCanvas": {
+  "repo": "anymouschina/TapCanvas",
+  "url": "https://raw.githubusercontent.com/anymouschina/TapCanvas/HEAD/assets/showcases/2026-12/award-novaframe-aix-top3.jpg",
+  "alt": "NOVAFRAME × AIX AIGC 赏金猎人计划首期获奖名单：第 3 名《大爱仙尊（仙僵篇）方源借蛊（上）》",
+  "score": 1.65,
+  "type": "image/jpeg",
+  "bytes": 99103
+ },
  "apekshik/anyscene": {
   "repo": "apekshik/anyscene",
   "url": "https://raw.githubusercontent.com/apekshik/anyscene/HEAD/docs/media/strip.jpg",
@@ -4726,6 +4766,14 @@
   "score": 0.0,
   "type": "image/jpeg",
   "bytes": 1957753
+ },
+ "bmz404/ReelCue": {
+  "repo": "bmz404/ReelCue",
+  "url": "https://raw.githubusercontent.com/bmz404/ReelCue/HEAD/examples/before-after.jpg",
+  "alt": "Before and After ReelCue frame-locked video score comparison",
+  "score": 1.7,
+  "type": "image/jpeg",
+  "bytes": 35120
  },
  "bookwjitchieni1986/blender-ai-mcp-addon": {
   "repo": "bookwjitchieni1986/blender-ai-mcp-addon",
@@ -8375,6 +8423,14 @@
   "type": "image/png",
   "bytes": 809361
  },
+ "machina-exm/humanizer-pro": {
+  "repo": "machina-exm/humanizer-pro",
+  "url": "https://raw.githubusercontent.com/machina-exm/humanizer-pro/HEAD/assets/humanizer-pro-loop-light.png",
+  "alt": "How humanizer-pro kills AI slop without dropping facts",
+  "score": -0.2,
+  "type": "image/png",
+  "bytes": 418478
+ },
  "mackswendhell/motion-code": {
   "repo": "mackswendhell/motion-code",
   "url": "https://raw.githubusercontent.com/mackswendhell/motion-code/HEAD/docs/vitrine/prancha-viva.gif",
@@ -8422,6 +8478,14 @@
   "score": 2.2,
   "type": "image/gif",
   "bytes": 4202803
+ },
+ "makeviral-ai/in-this-town-video-skill": {
+  "repo": "makeviral-ai/in-this-town-video-skill",
+  "url": "https://raw.githubusercontent.com/makeviral-ai/in-this-town-video-skill/HEAD/media/in-this-town-every-huss-makes-your-head-bigger.gif",
+  "alt": "In This Town AI video made with MakeViral from the line: in this town every huss",
+  "score": 2.8,
+  "type": "image/gif",
+  "bytes": 2477160
  },
  "makim-414/taster": {
   "repo": "makim-414/taster",
@@ -9127,6 +9191,14 @@
   "type": "image/png",
   "bytes": 752614
  },
+ "ogentoai/bloodseo": {
+  "repo": "ogentoai/bloodseo",
+  "url": "https://raw.githubusercontent.com/ogentoai/bloodseo/HEAD/docs/play.jpg",
+  "alt": "Watch the film: Blood SEO, in blood",
+  "score": 1.95,
+  "type": "image/jpeg",
+  "bytes": 125590
+ },
  "oil-oil/oil-ppt": {
   "repo": "oil-oil/oil-ppt",
   "url": "https://raw.githubusercontent.com/oil-oil/oil-ppt/HEAD/assets/readme/readme-showcase.png",
@@ -9671,6 +9743,14 @@
   "type": "image/webp",
   "bytes": 540042
  },
+ "rekty/deslop": {
+  "repo": "rekty/deslop",
+  "url": "https://raw.githubusercontent.com/rekty/deslop/HEAD/assets/screenshot.png",
+  "alt": "Deslop",
+  "score": -2.55,
+  "type": "image/png",
+  "bytes": 204697
+ },
  "renthelautomations/app-launch-video": {
   "repo": "renthelautomations/app-launch-video",
   "url": "https://raw.githubusercontent.com/renthelautomations/app-launch-video/HEAD/docs/images/preview.gif",
@@ -9878,6 +9958,14 @@
   "score": 2.0,
   "type": "image/jpeg",
   "bytes": 177661
+ },
+ "s1dashu/video-director": {
+  "repo": "s1dashu/video-director",
+  "url": "https://raw.githubusercontent.com/s1dashu/video-director/HEAD/repository-assets/examples/3d-ui-film-launch.webp",
+  "alt": "3D 界面片样片：吉祥物在真实的应用窗口上跳来跳去，图片落上画板，文件夹换上封面，图片铺满图库",
+  "score": 2.0,
+  "type": "image/webp",
+  "bytes": 5973464
  },
  "sakuraoxo-clio/weiyu-vibevideo-skills": {
   "repo": "sakuraoxo-clio/weiyu-vibevideo-skills",
@@ -11039,6 +11127,14 @@
   "type": "image/gif",
   "bytes": 1720451
  },
+ "victorjayeoba/product-launch-3d": {
+  "repo": "victorjayeoba/product-launch-3d",
+  "url": "https://raw.githubusercontent.com/victorjayeoba/product-launch-3d/HEAD/media/gone.webp",
+  "alt": "Ten second app ad: objects float in glass bubbles around a phone, join a spinnin",
+  "score": -0.25,
+  "type": "image/webp",
+  "bytes": 2018618
+ },
  "viczx1/viczx-sculpt": {
   "repo": "viczx1/viczx-sculpt",
   "url": "https://raw.githubusercontent.com/viczx1/viczx-sculpt/HEAD/assets/showcase/retro_pc_flythrough.gif",
@@ -11446,6 +11542,14 @@
   "score": -0.3,
   "type": "image/png",
   "bytes": 618296
+ },
+ "yasirnoori/unslop-dashboard": {
+  "repo": "yasirnoori/unslop-dashboard",
+  "url": "https://raw.githubusercontent.com/yasirnoori/unslop-dashboard/HEAD/images/fintrack.gif",
+  "alt": "Fintrack, before to after",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 3348626
  },
  "ybuild-ai/ai-game-art-pipeline-skill": {
   "repo": "ybuild-ai/ai-game-art-pipeline-skill",

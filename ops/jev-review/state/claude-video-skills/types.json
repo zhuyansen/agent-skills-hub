@@ -15208,5 +15208,95 @@
    "general": 0.1
   },
   "kind": "explainer"
+ },
+ {
+  "repo": "s1dashu/video-director",
+  "stars": 998,
+  "description": "An agent skill that makes product films for your software: real UI shot in 3D, with voice-over, music and editing. 让 Agent 给你的软件拍宣传片",
+  "scores": {
+   "promo": 0.95,
+   "explainer": 0.53,
+   "music": 0.15,
+   "motion": 0.22,
+   "shorts": 0.14,
+   "editing": 0.19,
+   "demo": 0.88,
+   "story": 0.72,
+   "avatar": 0.11,
+   "general": 0.44
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "bmz404/ReelCue",
+  "stars": 313,
+  "description": "ReelCue 3.0.0 · Free video scoring Skill for AI agents. Plan around dialogue, sync effects to picture and export to Remotion. Optional Studio for Web and Windows, with Local Bridge for agent tools and FFmpeg.",
+  "scores": {
+   "promo": 0.33,
+   "explainer": 0.19,
+   "music": 0.13,
+   "motion": 0.07,
+   "shorts": 0.11,
+   "editing": 0.1,
+   "demo": 0.25,
+   "story": 0.06,
+   "avatar": 0.04,
+   "general": 0.14
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "victorjayeoba/product-launch-3d",
+  "stars": 7,
+  "description": "Tell Claude what you're launching, get a 3D ad you can post. A free Claude Code skill that makes product and app videos in Three.js.",
+  "scores": {
+   "promo": 0.95,
+   "explainer": 0.21,
+   "music": 0.17,
+   "motion": 0.5,
+   "shorts": 0.53,
+   "editing": 0.04,
+   "demo": 0.27,
+   "story": 0.51,
+   "avatar": 0.06,
+   "general": 0.11
+  },
+  "kind": "promo"
+ },
+ {
+  "repo": "Saintainable/in-this-town-thai",
+  "stars": 6,
+  "description": "สกิล Claude Code ทำคลิปบล็อก 3 มิติแนว \"ในเมืองนี้...\" ภาษาไทย ตั้งแต่คิดบทจนได้วิดีโอ · Thai \"In this town\" 3D shorts skill for Claude Code",
+  "scores": {
+   "promo": 0.07,
+   "explainer": 0.25,
+   "music": 0.09,
+   "motion": 0.31,
+   "shorts": 0.81,
+   "editing": 0.07,
+   "demo": 0.23,
+   "story": 0.77,
+   "avatar": 0.05,
+   "general": 0.04
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "makeviral-ai/in-this-town-video-skill",
+  "stars": 5,
+  "description": "In This Town AI video generator skill for Claude Code: make the huss huss huss Roblox video from one idea with MakeViral.",
+  "scores": {
+   "promo": 0.11,
+   "explainer": 0.07,
+   "music": 0.15,
+   "motion": 0.14,
+   "shorts": 0.96,
+   "editing": 0.06,
+   "demo": 0.14,
+   "story": 0.93,
+   "avatar": 0.1,
+   "general": 0.02
+  },
+  "kind": "shorts"
  }
 ]

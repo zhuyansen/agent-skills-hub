@@ -5192,5 +5192,61 @@
    "rules": 0.87
   },
   "kind": "chinese"
+ },
+ {
+  "repo": "yasirnoori/unslop-dashboard",
+  "stars": 205,
+  "description": "A Claude skill that turns a vibecoded dashboard into one that looks designed.",
+  "scores": {
+   "writing": 0.04,
+   "detector": 0.07,
+   "chinese": 0.02,
+   "code": 0.13,
+   "design": 0.91,
+   "rules": 0.6
+  },
+  "kind": "design"
+ },
+ {
+  "repo": "rekty/deslop",
+  "stars": 11,
+  "description": "",
+  "scores": {
+   "writing": 0.93,
+   "detector": 0.98,
+   "chinese": 0.06,
+   "code": 0.1,
+   "design": 0.14,
+   "rules": 0.28
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "machina-exm/humanizer-pro",
+  "stars": 5,
+  "description": "Deterministic + editorial AI-slop killer skill for coding agents. Zero deps, 0-100 local slop scorer, fact preservation guard, 5 style modes & PostToolUse hook.",
+  "scores": {
+   "writing": 0.92,
+   "detector": 0.98,
+   "chinese": 0.04,
+   "code": 0.21,
+   "design": 0.1,
+   "rules": 0.42
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "jvallejoarguez/deslop-game",
+  "stars": 5,
+  "description": "AI slop bingo for your game: find what nobody chose and decide something better. A Claude Code skill.",
+  "scores": {
+   "writing": 0.05,
+   "detector": 0.91,
+   "chinese": 0.03,
+   "code": 0.13,
+   "design": 0.82,
+   "rules": 0.65
+  },
+  "kind": "detector"
  }
 ]

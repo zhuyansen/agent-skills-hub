@@ -4830,5 +4830,53 @@
    "gen3d": 0.07
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "Jayanyixing/agent-creator-all",
+  "stars": 97,
+  "description": "macOS & Windows x64 建筑/室内/工程多客户端 Agent 技能套件（MIT）：AutoCAD + SketchUp 无头/桌面双引擎 + Blender + PPTX + Photoshop",
+  "scores": {
+   "blender": 0.07,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.32,
+   "dcc": 0.41,
+   "web3d": 0.01,
+   "gen3d": 0.04
+  },
+  "kind": "dcc"
+ },
+ {
+  "repo": "ChangmenC/dango-engine",
+  "stars": 5,
+  "description": "An open-source Three.js game engine for AI coding agents. Playtest headlessly, diagnose a missed goal, and verify a single HTML export. CLI + MCP.",
+  "scores": {
+   "blender": 0.04,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.03,
+   "web3d": 0.98,
+   "gen3d": 0.04
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "AlbertAZ1992/every-landmark",
+  "stars": 13,
+  "description": "Free low-poly 3D city landmarks (near & far GLBs) + open-source MIT AI skill for Claude Code, Codex & Cursor. 86 rights-reviewed models across 57 cities with open PR review.",
+  "scores": {
+   "blender": 0.07,
+   "unity": 0.07,
+   "godot": 0.02,
+   "unreal": 0.03,
+   "cad": 0.06,
+   "dcc": 0.06,
+   "web3d": 0.7,
+   "gen3d": 0.28
+  },
+  "kind": "web3d"
  }
 ]

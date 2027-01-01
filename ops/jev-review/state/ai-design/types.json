@@ -3512,5 +3512,19 @@
    "review": 0.31
   },
   "kind": "ui"
+ },
+ {
+  "repo": "nemo-crypto/moka-design-agent",
+  "stars": 114,
+  "description": "Moka Design Agent · 用 Codex 从需求生成交互原型和 Figma 设计稿，交付后用截图对比走查 UI。47 个设计技能，涵盖设计系统、动效、响应式布局与 Web3 交互。 | Codex skills for UI/UX design, prototyping, motion and visual QA.",
+  "scores": {
+   "ui": 0.84,
+   "system": 0.94,
+   "tool_mcp": 0.97,
+   "to_code": 0.71,
+   "graphics": 0.41,
+   "review": 0.53
+  },
+  "kind": "tool_mcp"
  }
 ]

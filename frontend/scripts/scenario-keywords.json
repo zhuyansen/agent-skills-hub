@@ -2285,7 +2285,8 @@
     "zalogarcia/leash",
     "Mr-SxR/Xmnit-range-forwarder-bot",
     "gergomiklos/heyagent",
-    "Ansh-Vortex/Vortex-Advance-RAT"
+    "Ansh-Vortex/Vortex-Advance-RAT",
+    "Johnsheng1/cf-ai-TGbot"
    ]
   },
   "related": [
@@ -2787,7 +2788,8 @@
     "yihui-dev/awesome-nanobanana-3-skills",
     "deenukhan/deenu-anime-story",
     "Lukshys/chatgpt-comfyui-bridge",
-    "hlibsuslov/web-parallax-studio"
+    "hlibsuslov/web-parallax-studio",
+    "anymouschina/TapCanvas"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -3047,7 +3049,10 @@
     "gokayfem/video-to-physics",
     "cbevss/claude-photorealistic-materials",
     "Zoro1202/Prop-Maker",
-    "Motionsites-AI/3d-website-builder"
+    "Motionsites-AI/3d-website-builder",
+    "Jayanyixing/agent-creator-all",
+    "AlbertAZ1992/every-landmark",
+    "ChangmenC/dango-engine"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -5733,7 +5738,11 @@
     "wiltodelta/remove-ai-watermarks",
     "matheusmongarde/cara-propria",
     "freitasbtw/brazilian-humanizer",
-    "Red-Sa1t/zh-report-humanizer"
+    "Red-Sa1t/zh-report-humanizer",
+    "yasirnoori/unslop-dashboard",
+    "rekty/deslop",
+    "machina-exm/humanizer-pro",
+    "jvallejoarguez/deslop-game"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -6332,7 +6341,10 @@
     "Ryze-AI-Adgent/ahrefs-claude-skills",
     "caifangwen/snakelens",
     "geoxuexi/ruanwen",
-    "DreamwareDevelopment/BleedingFrog"
+    "DreamwareDevelopment/BleedingFrog",
+    "ogentoai/bloodseo",
+    "petar-teodosiev/ai-visibility-skill",
+    "ArgiSam/webSavior"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6382,7 +6394,8 @@
     "adityaarsharma/sitewalk",
     "thatrebeccarae/claude-marketing",
     "adityaarsharma/technical-seo-audit-and-site-monitoring-mcp",
-    "seoskillsai/seo-skills-ai"
+    "seoskillsai/seo-skills-ai",
+    "petar-nauka/ai-visibility-skill"
    ]
   },
   "related": [
@@ -6898,7 +6911,8 @@
     "liyupi/awesome-vibe-coding-websites",
     "OrderG-X/dsh-design-studio",
     "hhikr/endfield-ui-skill",
-    "smmd999/site-design"
+    "smmd999/site-design",
+    "nemo-crypto/moka-design-agent"
    ],
    "exclude_repos": [
     "Adityaraj0421/design-studio",
@@ -8175,7 +8189,8 @@
     "islide-team/skills",
     "zhengnaichuan2022/image-to-editable-ppt",
     "syv-ai/prezzi",
-    "wilingna/ai-ppt-toolkit"
+    "wilingna/ai-ppt-toolkit",
+    "Kyvin-Guan/markdownFly"
    ],
    "featured": [
     "openai/skills",
@@ -10792,7 +10807,12 @@
     "Omar-Hosny1/vox-documentary-studio",
     "Emp021/pov-horror-shorts",
     "izlabs/tvckit",
-    "Rajesh-Royal/under-the-hood"
+    "Rajesh-Royal/under-the-hood",
+    "s1dashu/video-director",
+    "bmz404/ReelCue",
+    "victorjayeoba/product-launch-3d",
+    "Saintainable/in-this-town-thai",
+    "makeviral-ai/in-this-town-video-skill"
    ],
    "sub_skills": [
     {
