@@ -1,0 +1,374 @@
+{
+ "schema": 1,
+ "period": "2026-12",
+ "snapshot_at": "2027-01-01T07:50:34Z",
+ "license": "CC-BY-4.0",
+ "totals": {
+  "repos": 330451,
+  "repos_5_stars": 62553,
+  "official": 152,
+  "scanned": 175924
+ },
+ "types": [
+  {
+   "key": "mcp-server",
+   "count": 127576
+  },
+  {
+   "key": "agent-tool",
+   "count": 78642
+  },
+  {
+   "key": "claude-skill",
+   "count": 48444
+  },
+  {
+   "key": "codex-skill",
+   "count": 43614
+  },
+  {
+   "key": "skill",
+   "count": 16581
+  },
+  {
+   "key": "tool",
+   "count": 10186
+  },
+  {
+   "key": "llm-plugin",
+   "count": 5118
+  },
+  {
+   "key": "agent-framework",
+   "count": 289
+  },
+  {
+   "key": "application",
+   "count": 1
+  }
+ ],
+ "growth": [
+  {
+   "month": "2025-10",
+   "total": 1855,
+   "mcp-server": 950,
+   "claude-skill": 211,
+   "codex-skill": 93,
+   "other": 601
+  },
+  {
+   "month": "2025-11",
+   "total": 1991,
+   "mcp-server": 987,
+   "claude-skill": 258,
+   "codex-skill": 71,
+   "other": 675
+  },
+  {
+   "month": "2025-12",
+   "total": 2770,
+   "mcp-server": 1321,
+   "claude-skill": 383,
+   "codex-skill": 177,
+   "other": 889
+  },
+  {
+   "month": "2026-01",
+   "total": 5677,
+   "mcp-server": 2193,
+   "claude-skill": 1061,
+   "codex-skill": 480,
+   "other": 1943
+  },
+  {
+   "month": "2026-02",
+   "total": 10214,
+   "mcp-server": 4343,
+   "claude-skill": 1582,
+   "codex-skill": 1054,
+   "other": 3235
+  },
+  {
+   "month": "2026-03",
+   "total": 32659,
+   "mcp-server": 12103,
+   "claude-skill": 5851,
+   "codex-skill": 2967,
+   "other": 11738
+  },
+  {
+   "month": "2026-04",
+   "total": 28650,
+   "mcp-server": 10542,
+   "claude-skill": 4745,
+   "codex-skill": 3169,
+   "other": 10194
+  },
+  {
+   "month": "2026-05",
+   "total": 30515,
+   "mcp-server": 10311,
+   "claude-skill": 4377,
+   "codex-skill": 4773,
+   "other": 11054
+  },
+  {
+   "month": "2026-06",
+   "total": 27358,
+   "mcp-server": 9042,
+   "claude-skill": 3681,
+   "codex-skill": 4880,
+   "other": 9755
+  },
+  {
+   "month": "2026-07",
+   "total": 28806,
+   "mcp-server": 9229,
+   "claude-skill": 3437,
+   "codex-skill": 6142,
+   "other": 9998
+  },
+  {
+   "month": "2026-08",
+   "total": 26503,
+   "mcp-server": 8761,
+   "claude-skill": 2633,
+   "codex-skill": 5560,
+   "other": 9549
+  },
+  {
+   "month": "2026-09",
+   "total": 29979,
+   "mcp-server": 11558,
+   "claude-skill": 2986,
+   "codex-skill": 4502,
+   "other": 10933
+  },
+  {
+   "month": "2026-10",
+   "total": 36018,
+   "mcp-server": 16569,
+   "claude-skill": 5818,
+   "codex-skill": 3627,
+   "other": 10004
+  },
+  {
+   "month": "2026-11",
+   "total": 27201,
+   "mcp-server": 11468,
+   "claude-skill": 5801,
+   "codex-skill": 2570,
+   "other": 7362
+  },
+  {
+   "month": "2026-12",
+   "total": 26258,
+   "mcp-server": 10714,
+   "claude-skill": 5156,
+   "codex-skill": 3121,
+   "other": 7267
+  }
+ ],
+ "security": {
+  "grades": {
+   "caution": 8276,
+   "reject": 5,
+   "safe": 166858,
+   "unknown": 2,
+   "unsafe": 783
+  },
+  "patterns": [
+   {
+    "key": "sudo_usage",
+    "count": 6927
+   },
+   {
+    "key": "tunnel_service",
+    "count": 659
+   },
+   {
+    "key": "fenced_download_exec",
+    "count": 493
+   },
+   {
+    "key": "env_access",
+    "count": 362
+   },
+   {
+    "key": "cron_persistence",
+    "count": 346
+   },
+   {
+    "key": "agent_memory_theft",
+    "count": 332
+   },
+   {
+    "key": "pages_download_lure",
+    "count": 248
+   },
+   {
+    "key": "subprocess_spawn",
+    "count": 239
+   },
+   {
+    "key": "sensitive_env_vars",
+    "count": 186
+   },
+   {
+    "key": "ssl_disabled",
+    "count": 84
+   },
+   {
+    "key": "runtime_install_exec",
+    "count": 73
+   },
+   {
+    "key": "eval_usage",
+    "count": 70
+   }
+  ]
+ },
+ "licenses": [
+  {
+   "key": "MIT",
+   "count": 165804
+  },
+  {
+   "key": "(none)",
+   "count": 107558
+  },
+  {
+   "key": "Apache-2.0",
+   "count": 24820
+  },
+  {
+   "key": "NOASSERTION",
+   "count": 20467
+  },
+  {
+   "key": "AGPL-3.0",
+   "count": 4634
+  },
+  {
+   "key": "GPL-3.0",
+   "count": 3310
+  },
+  {
+   "key": "CC0-1.0",
+   "count": 714
+  },
+  {
+   "key": "BSD-3-Clause",
+   "count": 474
+  },
+  {
+   "key": "(other)",
+   "count": 2670
+  }
+ ],
+ "platforms": [
+  {
+   "key": "claude-code",
+   "count": 146310
+  },
+  {
+   "key": "python",
+   "count": 129609
+  },
+  {
+   "key": "mcp",
+   "count": 127372
+  },
+  {
+   "key": "node",
+   "count": 92238
+  },
+  {
+   "key": "codex",
+   "count": 66779
+  },
+  {
+   "key": "cli",
+   "count": 63337
+  },
+  {
+   "key": "gemini",
+   "count": 26209
+  },
+  {
+   "key": "browser",
+   "count": 23140
+  },
+  {
+   "key": "rust",
+   "count": 8564
+  },
+  {
+   "key": "go",
+   "count": 7095
+  }
+ ],
+ "cjk_description_share_pct": 6.9,
+ "movers": [
+  {
+   "repo": "walidboulanouar/freefall",
+   "week": "2026-12-14",
+   "stars": 29206,
+   "stars_per_day": 4949.0
+  },
+  {
+   "repo": "morluto/rea",
+   "week": "2026-12-07",
+   "stars": 497986,
+   "stars_per_day": 2044.2
+  },
+  {
+   "repo": "DeadInternetStudios/wet-pixels",
+   "week": "2026-12-28",
+   "stars": 1610,
+   "stars_per_day": 1562.4
+  },
+  {
+   "repo": "wrong-nebula/sculta",
+   "week": "2026-12-21",
+   "stars": 36858,
+   "stars_per_day": 1464.5
+  },
+  {
+   "repo": "ccch1mneyyy/dsh-Go",
+   "week": "2026-12-28",
+   "stars": 87112,
+   "stars_per_day": 1292.2
+  },
+  {
+   "repo": "DietrichGebert/ponytail",
+   "week": "2026-12-07",
+   "stars": 211339,
+   "stars_per_day": 1144.8
+  },
+  {
+   "repo": "Bndrwe/bob",
+   "week": "2026-12-14",
+   "stars": 2286,
+   "stars_per_day": 1125.5
+  },
+  {
+   "repo": "Gathin23/cleanyourtv",
+   "week": "2026-12-07",
+   "stars": 64471,
+   "stars_per_day": 1125.0
+  },
+  {
+   "repo": "mattpocock/skills",
+   "week": "2026-12-07",
+   "stars": 345760,
+   "stars_per_day": 1104.0
+  },
+  {
+   "repo": "saadkamal/opensky",
+   "week": "2026-12-14",
+   "stars": 6545,
+   "stars_per_day": 1096.1
+  }
+ ]
+}
