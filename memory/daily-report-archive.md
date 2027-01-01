@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2027-01-01
+1. luisMDev/game-mechanics-skill — 🆕 为 Claude Code 注入 20 种经典游戏设计机制，提升开发趣味性（596★ 267.7/day）
+2. yasirnoori/unslop-dashboard — 🆕 将 AI 随手生成的粗糙仪表盘改造为更具设计感的专业界面（205★ 205.0/day）
+3. sunmodza/picgrep — 🆕 用 Rust 在本地终端按物体、布局和 OCR 快速检索图片，供智能体调用（196★ 78.2/day）
+4. gokayfem/conceptual-smooth-rigging — 🆕 提供 Blender 骨骼绑定工作流与形变检查方案，附带完整跑酷场景（376★ 59.0/day）
+5. marcohildebrandmh-ops/booca-all-sports — 🆕 免费浏览 3D 人体肌肉运动图鉴，支持通过 MCP 和技能微调动作（205★ 56.9/day）
+6. Valen-Team/Valen-Skydive — 用开源跨平台方案替代 OpenAI Skydive，支持语音或文字操控桌面（904★ 52.9/day）
+7. maiyulao-collective/maiyulao-cad — 让 AI 直接读写测量 DWG 图纸并自动算量，无需安装传统 CAD 软件（1227★ 52.7/day）
+8. ghostayame/data-broker-opt-out-skill — 🆕 自动排查泄露个人信息的数商网站并协助提交退出申请（116★ 50.0/day）
+9. forgoneops/blood-craft-anything — 🆕 将百余款逆向安全与无头智能体工具打包为单个轻量级原生二进制文件（83★ 49.0/day）
+10. Benchmarks-Last-Exam/BenchAuditor — 🆕 专门用于审计和检验各类 AI 基准测试本身可靠性的评估工具（163★ 28.7/day）
+🎯 今日趋势：去重后的 94 个候选中，AI 技能正加速向 **3D 建模、CAD 看图与桌面操控** 等垂直专业场景渗透，不再局限于纯文本对话。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 184 个日期段，比对 1,812 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 104 条、去重后 94 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 25 个。**代码硬规则剔除**：1 个 security_grade 为 unknown。**模型排除项**：①xraymemory/shrooms.md（678★ 417.0/day）：仓库描述仅写了“LOG IN, TURN ON, FREAK OUT”，内容过于空泛，无法判断具体功能。。**轻红旗**（保留）：luisMDev/game-mechanics-skill：作者其余仓库星数均为个位数，但本项目已有 50 个 fork；yasirnoori/unslop-dashboard：账号仅此一个仓库且粉丝极少，但已有 19 个 fork；sunmodza/picgrep：作者粉丝数为 0 且其余仓库星数较少；marcohildebrandmh-ops/booca-all-sports：账号较新且粉丝较少，但已有 44 个 fork；ghostayame/data-broker-opt-out-skill：新账号且名下仅此一个仓库，但已有 47 个 fork；Benchmarks-Last-Exam/BenchAuditor：新成立组织且名下仅此一个仓库。🆕 判定＝created_at 距今 14 天内：game-mechanics-skill（2.2 天）、unslop-dashboard（1.0 天）、picgrep（2.5 天）、conceptual-smooth-rigging（6.4 天）、booca-all-sports（3.6 天）、data-broker-opt-out-skill（2.3 天）、blood-craft-anything（1.7 天）、BenchAuditor（5.7 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2026-12-31
 1. DeadInternetStudios/wet-pixels — 🆕 生成带实时 3D 光照与天气的像素艺术，助力智能体和 Godot 游戏开发。（1610★ 1610.0/day）
 2. anomalyco/bleed — 🆕 让用户和智能体在浏览器同画布协作排版、修图、写 shader 与代码。（412★ 250.9/day）
