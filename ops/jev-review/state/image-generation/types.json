@@ -4562,5 +4562,33 @@
    "mcp": 0.81
   },
   "kind": "mcp"
+ },
+ {
+  "repo": "Langzaigg/ComfyUI-AnimaFlow",
+  "stars": 5,
+  "description": "AI Tool Use API for Anima anime/illustration image generation. Supports MCP Server, HTTP API, and CLI.",
+  "scores": {
+   "gpt_image": 0.02,
+   "nano_banana": 0.02,
+   "open_models": 0.6,
+   "editing": 0.1,
+   "design": 0.09,
+   "mcp": 0.91
+  },
+  "kind": "mcp"
+ },
+ {
+  "repo": "Protoxid/training-photoreal-character-lora",
+  "stars": 24,
+  "description": "Agent skill for training photorealistic character LoRAs without identity drift, waxy skin, lost marks, or wrong-side mirror tattoos",
+  "scores": {
+   "gpt_image": 0.37,
+   "nano_banana": 0.14,
+   "open_models": 0.56,
+   "editing": 0.04,
+   "design": 0.02,
+   "mcp": 0.06
+  },
+  "kind": "open_models"
  }
 ]

@@ -15298,5 +15298,113 @@
    "general": 0.02
   },
   "kind": "shorts"
+ },
+ {
+  "repo": "og-response/motion-designer",
+  "stars": 126,
+  "description": "Ogorama: AI video skill for Claude Code & Codex. One line in, finished MP4 out: motion design, product launch videos, photoreal 3D in Blender, music and sound, all made by code.",
+  "scores": {
+   "promo": 0.83,
+   "explainer": 0.48,
+   "music": 0.67,
+   "motion": 0.27,
+   "shorts": 0.18,
+   "editing": 0.05,
+   "demo": 0.43,
+   "story": 0.65,
+   "avatar": 0.07,
+   "general": 0.63
+  },
+  "kind": "general"
+ },
+ {
+  "repo": "sanskarprajapati/free-zack-d-animation",
+  "stars": 37,
+  "description": "A skill for AI agents: realistic narrated 3D story videos of any length, made with code (Blender light bake + three.js + Chrome)",
+  "scores": {
+   "promo": 0.1,
+   "explainer": 0.54,
+   "music": 0.04,
+   "motion": 0.05,
+   "shorts": 0.59,
+   "editing": 0.07,
+   "demo": 0.25,
+   "story": 0.87,
+   "avatar": 0.09,
+   "general": 0.1
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "behnamazimi/explanatory-videos",
+  "stars": 13,
+  "description": "A free skill that shows your coding agent how to make explainer videos",
+  "scores": {
+   "promo": 0.14,
+   "explainer": 0.93,
+   "music": 0.06,
+   "motion": 0.14,
+   "shorts": 0.41,
+   "editing": 0.08,
+   "demo": 0.46,
+   "story": 0.12,
+   "avatar": 0.14,
+   "general": 0.1
+  },
+  "kind": "explainer"
+ },
+ {
+  "repo": "99phx/destrincha-3d",
+  "stars": 12,
+  "description": "Skill do Claude Code: vídeos verticais que mostram por dentro como as coisas funcionam, em 3D só com código, com a sua marca.",
+  "scores": {
+   "promo": 0.7,
+   "explainer": 0.87,
+   "music": 0.03,
+   "motion": 0.4,
+   "shorts": 0.91,
+   "editing": 0.03,
+   "demo": 0.24,
+   "story": 0.12,
+   "avatar": 0.02,
+   "general": 0.06
+  },
+  "kind": "shorts"
+ },
+ {
+  "repo": "alisolanki/roblox-ai-video-skill",
+  "stars": 7,
+  "description": "Claude Code skill: turn one idea into an \"In this town...\" blocky 3D story short, with narrator, captions, music and heavy bass",
+  "scores": {
+   "promo": 0.15,
+   "explainer": 0.11,
+   "music": 0.26,
+   "motion": 0.09,
+   "shorts": 0.87,
+   "editing": 0.03,
+   "demo": 0.32,
+   "story": 0.98,
+   "avatar": 0.06,
+   "general": 0.04
+  },
+  "kind": "story"
+ },
+ {
+  "repo": "Sarthak-Sidhant/film-skills",
+  "stars": 6,
+  "description": "Claude skills for making short films: cinematic shots, promos, animated reels with 217 themes, AI shorts and voiceovers.",
+  "scores": {
+   "promo": 0.51,
+   "explainer": 0.43,
+   "music": 0.13,
+   "motion": 0.33,
+   "shorts": 0.61,
+   "editing": 0.12,
+   "demo": 0.15,
+   "story": 0.7,
+   "avatar": 0.11,
+   "general": 0.82
+  },
+  "kind": "general"
  }
 ]

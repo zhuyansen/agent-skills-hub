@@ -6110,5 +6110,37 @@
    "marketing": 0.08
   },
   "kind": "audit"
+ },
+ {
+  "repo": "aiagentslibrary/awesome-gemini-spark-skills",
+  "stars": 89,
+  "description": "29 free Gemini skills (SKILL.md) for Gmail, Calendar, Drive, Docs, Sheets, SEO and more. Made for Gemini chats and Gemini Task, formerly Gemini Spark. Made and kept free by AI Agents Library.",
+  "scores": {
+   "suite": 0.14,
+   "audit": 0.03,
+   "research": 0.04,
+   "data_mcp": 0.02,
+   "geo": 0.11,
+   "content": 0.14,
+   "links": 0.02,
+   "marketing": 0.51
+  },
+  "kind": "marketing"
+ },
+ {
+  "repo": "DreamwareDevelopment/bloodcrawler",
+  "stars": 5,
+  "description": "Headless site crawler, 58-rule SEO/GEO/CWV auditor, link-graph triage engine, and 12-tool stdio MCP server written in Blood. Open-source CLI alternative to desktop SEO crawlers.",
+  "scores": {
+   "suite": 0.49,
+   "audit": 0.95,
+   "research": 0.06,
+   "data_mcp": 0.92,
+   "geo": 0.16,
+   "content": 0.11,
+   "links": 0.1,
+   "marketing": 0.13
+  },
+  "kind": "audit"
  }
 ]

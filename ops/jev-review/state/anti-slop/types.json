@@ -5248,5 +5248,47 @@
    "rules": 0.65
   },
   "kind": "detector"
+ },
+ {
+  "repo": "anhnx000/viet-nhu-nguoi-vietnamese-humanizer",
+  "stars": 152,
+  "description": "Vietnamese humanizer skill for Claude Code, Codex and Cursor. Rewrites AI-sounding Vietnamese so it reads like a person wrote it, keeping names, numbers, dates and negations. Ships the Vietnamese Humanizer Benchmark (76 cases, run on Claude and GPT), no AI-detector tricks. MIT, copies keep the credit link. Viết tiếng Việt bớt giọng AI.",
+  "scores": {
+   "writing": 0.95,
+   "detector": 0.3,
+   "chinese": 0.01,
+   "code": 0.09,
+   "design": 0.07,
+   "rules": 0.7
+  },
+  "kind": "writing"
+ },
+ {
+  "repo": "jv-k/deslopper",
+  "stars": 5,
+  "description": "A deterministic linter for the mechanical tells of AI writing. deslopper finds slop in Markdown with plain patterns. Optionally, run Jev against the smells.",
+  "scores": {
+   "writing": 0.14,
+   "detector": 0.99,
+   "chinese": 0.04,
+   "code": 0.07,
+   "design": 0.08,
+   "rules": 0.36
+  },
+  "kind": "detector"
+ },
+ {
+  "repo": "minorun365/unslop-ai-text",
+  "stars": 46,
+  "description": "AI臭い日本語を、別のAIと一緒に直すスキル",
+  "scores": {
+   "writing": 0.9,
+   "detector": 0.78,
+   "chinese": 0.02,
+   "code": 0.09,
+   "design": 0.07,
+   "rules": 0.71
+  },
+  "kind": "writing"
  }
 ]

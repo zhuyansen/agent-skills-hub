@@ -2789,7 +2789,9 @@
     "deenukhan/deenu-anime-story",
     "Lukshys/chatgpt-comfyui-bridge",
     "hlibsuslov/web-parallax-studio",
-    "anymouschina/TapCanvas"
+    "anymouschina/TapCanvas",
+    "Protoxid/training-photoreal-character-lora",
+    "Langzaigg/ComfyUI-AnimaFlow"
    ],
    "exclude_repos": [
     "NimaChu/xiaohongshu-content-creator",
@@ -3052,7 +3054,13 @@
     "Motionsites-AI/3d-website-builder",
     "Jayanyixing/agent-creator-all",
     "AlbertAZ1992/every-landmark",
-    "ChangmenC/dango-engine"
+    "ChangmenC/dango-engine",
+    "og-response/motion-designer",
+    "mimmo-the-root/UEFN-dream-bot-team",
+    "proyecto26/procedural-island-skills",
+    "wzsgdb-gth/NX-Agent-Kit",
+    "Raymond8196/clay-to-frame",
+    "GeoffreyKnobloch/zerobloc-mcp"
    ],
    "exclude_repos": [
     "codepawl/67.js",
@@ -5742,7 +5750,10 @@
     "yasirnoori/unslop-dashboard",
     "rekty/deslop",
     "machina-exm/humanizer-pro",
-    "jvallejoarguez/deslop-game"
+    "jvallejoarguez/deslop-game",
+    "anhnx000/viet-nhu-nguoi-vietnamese-humanizer",
+    "minorun365/unslop-ai-text",
+    "jv-k/deslopper"
    ],
    "exclude_repos": [
     "simonlin1212/SDesign",
@@ -5759,7 +5770,8 @@
     "zomss/osdi-paper-audit",
     "Dodaios/ste80-humanizer",
     "styrene-lab/lipstyk",
-    "MoyLab/scislop-scan"
+    "MoyLab/scislop-scan",
+    "anhnx000/viet-nhu-nguoi"
    ]
   },
   "related": [
@@ -6344,7 +6356,9 @@
     "DreamwareDevelopment/BleedingFrog",
     "ogentoai/bloodseo",
     "petar-teodosiev/ai-visibility-skill",
-    "ArgiSam/webSavior"
+    "ArgiSam/webSavior",
+    "aiagentslibrary/awesome-gemini-spark-skills",
+    "DreamwareDevelopment/bloodcrawler"
    ],
    "featured": [
     "AgriciDaniel/claude-seo"
@@ -6395,7 +6409,8 @@
     "thatrebeccarae/claude-marketing",
     "adityaarsharma/technical-seo-audit-and-site-monitoring-mcp",
     "seoskillsai/seo-skills-ai",
-    "petar-nauka/ai-visibility-skill"
+    "petar-nauka/ai-visibility-skill",
+    "DreamwareDevelopment/BleedingFrog"
    ]
   },
   "related": [
@@ -9834,7 +9849,8 @@
     "tacticodotsi/Jevbridge",
     "uspraveen/Jevify",
     "tamkimd/tamev",
-    "AIAnytime/snapcall"
+    "AIAnytime/snapcall",
+    "t4zxxx1/colibri-mcp"
    ],
    "exclude_repos": [
     "Sheltercosmo/JevSDSQL",
@@ -10812,7 +10828,13 @@
     "bmz404/ReelCue",
     "victorjayeoba/product-launch-3d",
     "Saintainable/in-this-town-thai",
-    "makeviral-ai/in-this-town-video-skill"
+    "makeviral-ai/in-this-town-video-skill",
+    "og-response/motion-designer",
+    "sanskarprajapati/free-zack-d-animation",
+    "behnamazimi/explanatory-videos",
+    "99phx/destrincha-3d",
+    "alisolanki/roblox-ai-video-skill",
+    "Sarthak-Sidhant/film-skills"
    ],
    "sub_skills": [
     {

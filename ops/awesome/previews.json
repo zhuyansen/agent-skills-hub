@@ -183,6 +183,14 @@
   "type": "image/png",
   "bytes": 3068206
  },
+ "99phx/destrincha-3d": {
+  "repo": "99phx/destrincha-3d",
+  "url": "https://raw.githubusercontent.com/99phx/destrincha-3d/HEAD/docs/exemplo.jpg",
+  "alt": "Trechos do filme de exemplo: a caneta por dentro e o logo empurrando o metal",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 169746
+ },
  "ABC-xiaoxuan/award-level-web-design": {
   "repo": "ABC-xiaoxuan/award-level-web-design",
   "url": "https://raw.githubusercontent.com/ABC-xiaoxuan/award-level-web-design/HEAD/examples/screenshots/09-echo-desktop-demo.png",
@@ -1479,6 +1487,14 @@
   "type": "image/png",
   "bytes": 482688
  },
+ "GeoffreyKnobloch/zerobloc-mcp": {
+  "repo": "GeoffreyKnobloch/zerobloc-mcp",
+  "url": "https://raw.githubusercontent.com/GeoffreyKnobloch/zerobloc-mcp/HEAD/assets/zerobloc-demo.gif",
+  "alt": "ZeroBloc MCP x Car Soccer on NEANT TV demo (watch full 1080p60 showcase on YouTu",
+  "score": 4.6,
+  "type": "image/gif",
+  "bytes": 4161386
+ },
  "Gil2015/code-gate": {
   "repo": "Gil2015/code-gate",
   "url": "https://raw.githubusercontent.com/Gil2015/code-gate/HEAD/assets/review.png",
@@ -2150,6 +2166,14 @@
   "score": 1.65,
   "type": "image/png",
   "bytes": 1127637
+ },
+ "Langzaigg/ComfyUI-AnimaFlow": {
+  "repo": "Langzaigg/ComfyUI-AnimaFlow",
+  "url": "https://raw.githubusercontent.com/Langzaigg/ComfyUI-AnimaFlow/HEAD/assets/fuse_v15_picnic.jpg",
+  "alt": "Fuse v1.5 Picnic",
+  "score": -0.05,
+  "type": "image/jpeg",
+  "bytes": 337900
  },
  "Lanqiao-Luca/ai-video-marker": {
   "repo": "Lanqiao-Luca/ai-video-marker",
@@ -2847,6 +2871,14 @@
   "type": "image/png",
   "bytes": 1588070
  },
+ "Protoxid/training-photoreal-character-lora": {
+  "repo": "Protoxid/training-photoreal-character-lora",
+  "url": "https://raw.githubusercontent.com/Protoxid/training-photoreal-character-lora/HEAD/assets/lora_proof_sheet_multi_scene.png",
+  "alt": "Multi-scene identity and skin texture proof",
+  "score": 1.95,
+  "type": "image/png",
+  "bytes": 2147130
+ },
  "QromaDigital/sculptis": {
   "repo": "QromaDigital/sculptis",
   "url": "https://raw.githubusercontent.com/QromaDigital/sculptis/HEAD/docs/table.png",
@@ -2894,6 +2926,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 253942
+ },
+ "Raymond8196/clay-to-frame": {
+  "repo": "Raymond8196/clay-to-frame",
+  "url": "https://raw.githubusercontent.com/Raymond8196/clay-to-frame/HEAD/docs/gallery/rf/shots.jpg",
+  "alt": "Four renders from one RF-35 project. Main view, overhead, lens and film.",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 595229
  },
  "Real-WangLe/dsh-WikiBrain": {
   "repo": "Real-WangLe/dsh-WikiBrain",
@@ -3102,6 +3142,14 @@
   "score": -0.7,
   "type": "image/png",
   "bytes": 239124
+ },
+ "Sarthak-Sidhant/film-skills": {
+  "repo": "Sarthak-Sidhant/film-skills",
+  "url": "https://raw.githubusercontent.com/Sarthak-Sidhant/film-skills/HEAD/docs/kettle-paper.webp",
+  "alt": "Cut paper kettle and a cat",
+  "score": 0.0,
+  "type": "image/webp",
+  "bytes": 691396
  },
  "ScanLineDev/scanline": {
   "repo": "ScanLineDev/scanline",
@@ -4191,6 +4239,14 @@
   "type": "image/png",
   "bytes": 833780
  },
+ "alisolanki/roblox-ai-video-skill": {
+  "repo": "alisolanki/roblox-ai-video-skill",
+  "url": "https://raw.githubusercontent.com/alisolanki/roblox-ai-video-skill/HEAD/media/nobody-beats-renn.gif",
+  "alt": "Nobody beats Renn",
+  "score": 3.0,
+  "type": "image/gif",
+  "bytes": 5599579
+ },
  "allebee/pytest-jev": {
   "repo": "allebee/pytest-jev",
   "url": "https://raw.githubusercontent.com/allebee/pytest-jev/main/docs/demo/demo.gif",
@@ -4286,6 +4342,14 @@
   "score": -0.15,
   "type": "image/png",
   "bytes": 145210
+ },
+ "anhnx000/viet-nhu-nguoi-vietnamese-humanizer": {
+  "repo": "anhnx000/viet-nhu-nguoi-vietnamese-humanizer",
+  "url": "https://raw.githubusercontent.com/anhnx000/viet-nhu-nguoi-vietnamese-humanizer/HEAD/assets/vi-du-slide.png",
+  "alt": "Tiêu đề slide. Bộ AI làm, 48/100, bảy tiêu đề đều là nhãn. Bộ làm theo skill, 0/",
+  "score": -0.15,
+  "type": "image/png",
+  "bytes": 165469
  },
  "animaquill/animaquill": {
   "repo": "animaquill/animaquill",
@@ -4670,6 +4734,14 @@
   "score": 1.95,
   "type": "image/webp",
   "bytes": 3124660
+ },
+ "behnamazimi/explanatory-videos": {
+  "repo": "behnamazimi/explanatory-videos",
+  "url": "https://raw.githubusercontent.com/behnamazimi/explanatory-videos/HEAD/website/public/media/styles.jpg",
+  "alt": "One frame from each of the 15 styles. Opens the website with all the videos.",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 350580
  },
  "beriki770-ship-it/code-animations": {
   "repo": "beriki770-ship-it/code-animations",
@@ -7703,6 +7775,14 @@
   "type": "image/gif",
   "bytes": 3353155
  },
+ "jv-k/deslopper": {
+  "repo": "jv-k/deslopper",
+  "url": "https://raw.githubusercontent.com/jv-k/deslopper/main/img/deslopper-demo.gif",
+  "alt": "Animated demo: deslopper lint shows an em-dash error and four warnings, each tel",
+  "score": 4.95,
+  "type": "image/gif",
+  "bytes": 260862
+ },
  "k-telux/OpticalModeler": {
   "repo": "k-telux/OpticalModeler",
   "url": "https://raw.githubusercontent.com/k-telux/OpticalModeler/HEAD/assets/readme/formal-optics-detail.jpg",
@@ -8727,6 +8807,14 @@
   "type": "image/webp",
   "bytes": 130770
  },
+ "mimmo-the-root/UEFN-dream-bot-team": {
+  "repo": "mimmo-the-root/UEFN-dream-bot-team",
+  "url": "https://raw.githubusercontent.com/mimmo-the-root/UEFN-dream-bot-team/HEAD/docs/images/agent-console.png",
+  "alt": "Agent Console",
+  "score": -0.9,
+  "type": "image/png",
+  "bytes": 829939
+ },
  "minorun365/minorun-marp-skill": {
   "repo": "minorun365/minorun-marp-skill",
   "url": "https://raw.githubusercontent.com/minorun365/minorun-marp-skill/HEAD/examples/sample/preview.png",
@@ -9191,6 +9279,14 @@
   "type": "image/png",
   "bytes": 752614
  },
+ "og-response/motion-designer": {
+  "repo": "og-response/motion-designer",
+  "url": "https://raw.githubusercontent.com/og-response/motion-designer/HEAD/examples/behind-you/poster.jpg",
+  "alt": "Behind You: a car, a desert after sunset, and what stands up out of the sand",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 221144
+ },
  "ogentoai/bloodseo": {
   "repo": "ogentoai/bloodseo",
   "url": "https://raw.githubusercontent.com/ogentoai/bloodseo/HEAD/docs/play.jpg",
@@ -9590,6 +9686,14 @@
   "score": -0.05,
   "type": "image/png",
   "bytes": 854777
+ },
+ "proyecto26/procedural-island-skills": {
+  "repo": "proyecto26/procedural-island-skills",
+  "url": "https://raw.githubusercontent.com/proyecto26/procedural-island-skills/HEAD/docs/village.jpg",
+  "alt": "Village by the sea",
+  "score": -0.05,
+  "type": "image/jpeg",
+  "bytes": 508779
  },
  "puemos/lareview": {
   "repo": "puemos/lareview",
@@ -9998,6 +10102,14 @@
   "score": 3.0,
   "type": "image/gif",
   "bytes": 837484
+ },
+ "sanskarprajapati/free-zack-d-animation": {
+  "repo": "sanskarprajapati/free-zack-d-animation",
+  "url": "https://raw.githubusercontent.com/sanskarprajapati/free-zack-d-animation/HEAD/docs/night.jpg",
+  "alt": "Night scene",
+  "score": 2.0,
+  "type": "image/jpeg",
+  "bytes": 62394
  },
  "sanskarprajapati/parallax-doc": {
   "repo": "sanskarprajapati/parallax-doc",
@@ -10614,6 +10726,14 @@
   "score": 1.9,
   "type": "image/jpeg",
   "bytes": 484476
+ },
+ "t4zxxx1/colibri-mcp": {
+  "repo": "t4zxxx1/colibri-mcp",
+  "url": "https://raw.githubusercontent.com/t4zxxx1/colibri-mcp/HEAD/docs/assets/demo-0.6.0-en.gif",
+  "alt": "Colibri opens a shop, filters, compares and picks the cheapest lamp in stock",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 4567582
  },
  "taeold/djev-run": {
   "repo": "taeold/djev-run",
@@ -11398,6 +11518,14 @@
   "score": 2.0,
   "type": "image/png",
   "bytes": 1526501
+ },
+ "wzsgdb-gth/NX-Agent-Kit": {
+  "repo": "wzsgdb-gth/NX-Agent-Kit",
+  "url": "https://raw.githubusercontent.com/wzsgdb-gth/NX-Agent-Kit/HEAD/docs/showcase/nx-drawing-to-prt.gif",
+  "alt": "AI 操作 UG 建模演示。根据尺寸拉伸、打孔、重开核对偏孔并另建修正件",
+  "score": 5.0,
+  "type": "image/gif",
+  "bytes": 589536
  },
  "wzwailr/creating-explainer-videos-skill": {
   "repo": "wzwailr/creating-explainer-videos-skill",

@@ -4878,5 +4878,101 @@
    "gen3d": 0.28
   },
   "kind": "web3d"
+ },
+ {
+  "repo": "og-response/motion-designer",
+  "stars": 126,
+  "description": "Ogorama: AI video skill for Claude Code & Codex. One line in, finished MP4 out: motion design, product launch videos, photoreal 3D in Blender, music and sound, all made by code.",
+  "scores": {
+   "blender": 0.29,
+   "unity": 0.02,
+   "godot": 0.02,
+   "unreal": 0.02,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.04,
+   "gen3d": 0.17
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "mimmo-the-root/UEFN-dream-bot-team",
+  "stars": 52,
+  "description": "Free open-source Claude Code kit: 35 AI agents (30 + 5 UEFN MCP sub-agents), 86 skills and 387 proven UEFN MCP recipes to build, test and improve Fortnite maps (Verse, Niagara, UI)",
+  "scores": {
+   "blender": 0.01,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.27,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.01,
+   "gen3d": 0.03
+  },
+  "kind": "unreal"
+ },
+ {
+  "repo": "proyecto26/procedural-island-skills",
+  "stars": 51,
+  "description": "Agent skill with a three.js engine that builds detailed, repeatable 3D islands from a recipe and a seed: mountains, rivers, villages with houses to walk into, sea and a whale. No models or image files.",
+  "scores": {
+   "blender": 0.01,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.02,
+   "dcc": 0.02,
+   "web3d": 0.98,
+   "gen3d": 0.18
+  },
+  "kind": "web3d"
+ },
+ {
+  "repo": "wzsgdb-gth/NX-Agent-Kit",
+  "stars": 15,
+  "description": "Siemens NX MCP Server and NXOpen MCP tools for AI CAD automation and 3D modeling. Use Codex or WorkBuddy to turn engineering drawings into native PRT parts, then reopen them to check hole positions. UG MCP｜AI 操控 UG、UG 自动建模。支持后台建模、参数化建模和曲面建模。",
+  "scores": {
+   "blender": 0.01,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.95,
+   "dcc": 0.02,
+   "web3d": 0.01,
+   "gen3d": 0.26
+  },
+  "kind": "cad"
+ },
+ {
+  "repo": "Raymond8196/clay-to-frame",
+  "stars": 6,
+  "description": "Build photorealistic Blender scenes from Python. An AI agent skill for procedural modeling, visual review and iterative rendering. No external models or texture maps required.",
+  "scores": {
+   "blender": 0.97,
+   "unity": 0.01,
+   "godot": 0.01,
+   "unreal": 0.01,
+   "cad": 0.04,
+   "dcc": 0.02,
+   "web3d": 0.02,
+   "gen3d": 0.48
+  },
+  "kind": "blender"
+ },
+ {
+  "repo": "GeoffreyKnobloch/zerobloc-mcp",
+  "stars": 6,
+  "description": "ZeroBloc MCP by NEANT TV (v1.3.0): Zero-dep AI game studio MCP (20 tools) - 3D/2D starters, skyboxes, WebGPU TSL shaders, PBR/SFX synths, BFS prover, GLB audit & itch.io export.",
+  "scores": {
+   "blender": 0.06,
+   "unity": 0.04,
+   "godot": 0.05,
+   "unreal": 0.02,
+   "cad": 0.02,
+   "dcc": 0.03,
+   "web3d": 0.8,
+   "gen3d": 0.07
+  },
+  "kind": "web3d"
  }
 ]

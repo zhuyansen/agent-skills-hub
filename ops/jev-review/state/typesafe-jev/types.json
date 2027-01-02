@@ -5773,5 +5773,20 @@
    "general": 0.88
   },
   "kind": "general"
+ },
+ {
+  "repo": "t4zxxx1/colibri-mcp",
+  "stars": 5,
+  "description": "🐦 Colibri — the hummingbird browser for AI agents (Claude, Copilot, Cursor, Codex…): pages as compact text, not screenshots. 83x fewer tokens, local Jev-style form engine, 0 API keys.",
+  "scores": {
+   "replica": 0.13,
+   "agent": 0.87,
+   "devtool": 0.89,
+   "sdk": 0.5,
+   "business": 0.06,
+   "consumer": 0.4,
+   "general": 0.09
+  },
+  "kind": "devtool"
  }
 ]
