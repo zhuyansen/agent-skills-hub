@@ -15,6 +15,10 @@
  *   5. One log record per crawler request, posted to the crawler-log relay
  *      (forwardCrawlerLog, 2026-12). Off unless GEO_DRAIN_URL and
  *      GEO_DRAIN_SECRET are set as Worker secrets.
+ *   6. One `nav` point per page view by a person on any HTML page, keeping the
+ *      browser's Sec-Fetch-Site value and whether a Referer came with it
+ *      (navTelemetryPoint, 2026-12), so Direct visits that started on another
+ *      site can be told apart from typed ones.
  */
 
 import { OFFICIAL_BOT_CIDRS } from "./bot-ranges.js";
@@ -169,11 +173,11 @@ export function isTelemetryPath(pathname) {
  * Writes a structured edge telemetry point to Cloudflare Workers Analytics Engine.
  * Schema (dataset: ash_ai_crawl_log):
  *   indexes[0]: "<kind>:<actor>" (sampling key)
- *   blob1: kind ("crawl" | "ref")
- *   blob2: actor (bot name or referral engine)
+ *   blob1: kind ("crawl" | "ref" | "nav")
+ *   blob2: actor (bot name, referral engine, or the Sec-Fetch-Site value for nav)
  *   blob3: normalized path
- *   blob4: provider (crawl) or referer host (ref)
- *   blob5: purpose (training | ai_search | user_triggered | search_engine | referral)
+ *   blob4: provider (crawl) or referer host (ref, nav; "" when no Referer)
+ *   blob5: purpose (training | ai_search | user_triggered | search_engine | referral | with_referer | no_referer)
  *   blob6: ip_status (verified | unverified_ip | no_cidr_list | ipv6_unchecked | unknown_ip | "")
  *   blob7: content-type
  *   double1: HTTP status code
@@ -205,6 +209,8 @@ function scheduleTelemetry(env, _ctx, request, url, response) {
   const ae = env && env.AI_CRAWL_AE;
   if (!ae) return;
   const path = normalizePath(url.pathname);
+  const nav = navTelemetryPoint(request, path, response);
+  if (nav) writeTelemetryPoint(ae, nav);
   if (!isTelemetryPath(path)) return;
 
   const ua = request.headers.get("User-Agent") || "";
@@ -247,6 +253,61 @@ function scheduleTelemetry(env, _ctx, request, url, response) {
  * a visitor's address or path never leaves the Worker.
  */
 const DRAIN_CRAWLER = /bot|crawl|spider|slurp|fetch|agent|-user|cohere|anthropic|openai|perplexity|gemini|mistral|kimi|bytedance|petal/i;
+
+/** Sec-Fetch-Site values that get a nav point; same-origin is a click inside the site, not a way in. */
+const NAV_SITES_KEPT = new Set(["cross-site", "same-site", "none"]);
+const MAX_REFERER_HOST_LENGTH = 100;
+
+/**
+ * A page view by a person: a top-level GET navigation from a browser that sends Sec-Fetch-*
+ * headers, not a prefetch or prerender, and not a crawler. Older browsers, simple bots and plain
+ * HTTP send no Sec-Fetch-* at all; they count as unknown and get no point.
+ */
+export function isHumanNavigation(request) {
+  if (request.method !== "GET") return false;
+  const headers = request.headers;
+  if ((headers.get("Sec-Fetch-Mode") || "").toLowerCase() !== "navigate") return false;
+  if ((headers.get("Sec-Fetch-Dest") || "document").toLowerCase() !== "document") return false;
+  const purpose = `${headers.get("Sec-Purpose") || ""} ${headers.get("Purpose") || ""}`.toLowerCase();
+  if (purpose.includes("prefetch") || purpose.includes("prerender")) return false;
+  const ua = headers.get("User-Agent") || "";
+  return Boolean(ua) && !classifyAiCrawler(ua) && !DRAIN_CRAWLER.test(ua);
+}
+
+function refererHost(referer) {
+  if (!referer) return "";
+  try {
+    return new URL(referer).hostname.slice(0, MAX_REFERER_HOST_LENGTH);
+  } catch {
+    return "invalid";
+  }
+}
+
+/**
+ * The nav point for a page view by a person, or null (Jason's decision C, 2026-12-15). AI
+ * assistants often send no Referer and no UTM tag, so GA4 files the click under Direct; in SEJ's
+ * 2026-12-14 test that was 18 of 24 assistant and app combinations. The browser still says
+ * whether the navigation started on another site (cross-site) or was typed or opened from an app
+ * (none), and only the server sees that header. Kept: the value, the path, and the Referer's host
+ * when there is one. No IP, user agent or query string.
+ */
+export function navTelemetryPoint(request, path, response) {
+  const site = (request.headers.get("Sec-Fetch-Site") || "").toLowerCase();
+  if (!NAV_SITES_KEPT.has(site) || !isHumanNavigation(request)) return null;
+  const ct = (response.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
+  if (response.status !== 200 || ct !== "text/html") return null;
+  const referer = request.headers.get("Referer") || "";
+  return {
+    kind: "nav",
+    actor: site,
+    path,
+    providerOrHost: refererHost(referer),
+    purpose: referer ? "with_referer" : "no_referer",
+    ipStatus: "",
+    ct,
+    status: response.status,
+  };
+}
 
 /**
  * One request as a log-drain record (the shape Vercel Log Drains use, which the
