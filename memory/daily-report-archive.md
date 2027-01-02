@@ -1,5 +1,21 @@
 # Daily Report Archive
 
+## 2027-01-02
+1. wenfengwang/paddock — 🆕 构建可扩展的常驻型自进化智能体，提升长期自主运行能力。（103★ 87.3/day）
+2. ogentoai/bloodseo — 🆕 提供轻量开源 SEO 分析能力，助智能体替代付费竞品。（54★ 37.0/day）
+3. Asakitan/midolan-atelier-skills — 🆕 指导智能体从角色原画生成 Blender 绑定与物理模拟，附复现例图。（107★ 35.3/day）
+4. DanisFabric/pixel-city-atlas — 🆕 将真实地点转为可交互等距像素城市，扩展主流编程智能体玩法。（54★ 29.1/day）
+5. googlecreativelab/agent-skills — 复用 Google Creative Lab 开源技能与工作流，快速搭建创意智能体。（342★ 16.0/day）
+6. gokayfem/image-to-sculpt — 用单张图片驱动编程智能体生成精准 3D 雕刻，并输出 Blender 回放。（752★ 13.8/day）
+7. Niox1337/nimbeam — 🆕 提供轻量级原生工作区，让 AI 编程智能体协作更流畅高效。（73★ 12.2/day）
+8. minorun365/unslop-ai-text — 🆕 调用协同智能体消除日语文本 AI 味，大幅提升行文自然度。（46★ 11.7/day）
+9. jaredrhod/fullstack-agent — 配置全栈 AI 智能体所需记忆、语音与交互能力，提供向导式安装。（1322★ 9.6/day）
+10. qusong0627/QuantMind — 接入 AI 量化投研与模拟交易平台，通过 MCP 实现自动因子挖掘。（2155★ 8.2/day）
+🎯 今日趋势：近期入选项目聚焦**3D 创意生成**与**编程智能体工作流基础设施**，在去重后的 68 个候选中已有 15 个是 14 天内新建的高增速项目。
+> 注：GitHub Actions 自动生成（gemini-4-hydrogen 挑选和撰写，数据和格式由脚本核对）。去重范围＝repo 内 archive 全部 185 个日期段，比对 1,822 个 owner/repo。单连接查询（`connect_timeout=15`、`statement_timeout=30000`、NullPool）一次：`first_seen ≥72h`、stars ≥20 得 150 条；切回 48h 剩 72 条、去重后 68 条，未放宽到 72h。velocity = stars ÷ max(距 created_at 天数, 1)，按 velocity 往下用 `gh api` 抽查 28 个。**代码硬规则剔除**：RodolfoNavarro4251/token-meter：刷星嫌疑：137★ 却 0 个 fork；AFewWordsFromLeo/Cantonese-TTS-Skill：仓库已删除或不可访问；chenweihu1024/chen-ai-skill：刷星嫌疑：作者 0 粉、其余仓库最高 1★，79★ 只有 0 个 fork；1 个 security_grade 为 caution。**模型排除项**：①7shdcd77cb-ship-it/awesome-free-ai-apis（364★ 364.0/day）：账号 0 粉且名下仅 2 个仓库、另 1 个仅 1★，此仓库 0.9 天暴涨至 380★ 但仅 7 个 fork，刷星嫌疑明显。；②Zenshi-dev/zenshi（87★ 29.1/day）：组织刚创建且仅 1 个关注者，名下其余仓库仅 1★ 和 0★，此仓库 3 天涨至 116★ 存在刷星嫌疑。；③babysor/UniThroat（36850★ 18.7/day）：简介明确标注为 Not a AI，属于物理声道语音合成工具，与 AI 智能体或技能工具无关。；④babysor/UniversalThroat（36847★ 18.7/day）：与同作者 UniThroat 指向同一主页的物理声道合成项目，并非 AI 智能体技能或工具。；⑤uviapp/uvi（86★ 10.3/day）：组织仅 7 个关注者且其余 3 个仓库均只有 1★，此仓库 8.4 天涨至 172★ 反差较大，存在刷星嫌疑。；⑥rishabhx29/serumui（58★ 10.3/day）：该项目是 Blood 语言的 UI 组件库与注册表，不涉及 AI 智能体或 Agent 技能。；⑦Lunar13737/ds-control（54★ 9.6/day）：作者仅 12 粉且其余 11 个仓库最高只有 1★，此仓库 5.6 天涨至 61★ 符合单仓突增的刷星特征。。🆕 判定＝created_at 距今 14 天内：paddock（1.2 天）、bloodseo（1.5 天）、midolan-atelier-skills（3.0 天）、pixel-city-atlas（1.9 天）、nimbeam（6.0 天）、unslop-ai-text（3.9 天）。security_grade：入选 10 仓为 safe。表中 stars 为数据库快照。
+
+---
+
 ## 2027-01-01
 1. luisMDev/game-mechanics-skill — 🆕 为 Claude Code 注入 20 种经典游戏设计机制，提升开发趣味性（596★ 267.7/day）
 2. yasirnoori/unslop-dashboard — 🆕 将 AI 随手生成的粗糙仪表盘改造为更具设计感的专业界面（205★ 205.0/day）
