@@ -169,7 +169,7 @@ export function isTelemetryPath(pathname) {
  * Writes a structured edge telemetry point to Cloudflare Workers Analytics Engine.
  * Schema (dataset: ash_ai_crawl_log):
  *   indexes[0]: "<kind>:<actor>" (sampling key)
- *   blob1: kind ("crawl" | "ref")
+ *   blob1: kind ("crawl" | "ref" | "search", see searchLogPoint)
  *   blob2: actor (bot name or referral engine)
  *   blob3: normalized path
  *   blob4: provider (crawl) or referer host (ref)
@@ -199,6 +199,23 @@ export function writeTelemetryPoint(ae, point) {
   } catch {
     return false;
   }
+}
+
+const MAX_LOGGED_TERM = 100; // same limit as frontend/src/lib/searchLog.ts
+const EMAIL_IN_TERM = /[^\s@]+@[^\s@]+\.[^\s@]+/;
+// A long unbroken run of letters and digits together is a key or a token, not a search.
+const SECRET_IN_TERM = /(?=[\w-]*\d)(?=[\w-]*[a-z])[\w-]{24,}/i;
+
+/**
+ * What agents search for through /mcp and /.well-known/search: the term, the
+ * match count and which of the two it was. No IP, user agent or client name.
+ * Terms that are too long, or shaped like an email or a key, are dropped whole.
+ * Same dataset, kind "search": blob2 = surface, blob3 = term, double1 = matches.
+ */
+export function searchLogPoint(ae, surface, rawTerm, matches) {
+  const term = String(rawTerm ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+  if (!term || term.length > MAX_LOGGED_TERM || EMAIL_IN_TERM.test(term) || SECRET_IN_TERM.test(term)) return false;
+  return writeTelemetryPoint(ae, { kind: "search", actor: surface, path: term, status: matches });
 }
 
 function scheduleTelemetry(env, _ctx, request, url, response) {
@@ -476,10 +493,10 @@ async function finalizeNonHome(request, url, originResponse, isRead, twinPath) {
 async function handle(request, env, ctx) {
   const url = new URL(request.url);
   if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
-    return handleMcpRequest(request, url);
+    return handleMcpRequest(request, url, (term, n) => searchLogPoint(env?.AI_CRAWL_AE, "mcp", term, n));
   }
   if (url.pathname === "/.well-known/search" || url.pathname === "/.well-known/search/") {
-    return handleSearchRequest(request, url);
+    return handleSearchRequest(request, url, (term, n) => searchLogPoint(env?.AI_CRAWL_AE, "well-known", term, n));
   }
   const isRead = request.method === "GET" || request.method === "HEAD";
   const redirectResp = isRead ? hallucinationRedirect(url) : null;

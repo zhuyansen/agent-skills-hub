@@ -11,6 +11,7 @@ import worker, {
   verifyBotIp,
   isTelemetryPath,
   writeTelemetryPoint,
+  searchLogPoint,
   auditFallbackPath,
   drainEntry,
   forwardCrawlerLog,
@@ -666,4 +667,37 @@ test("search results and audit_skill print whole-number quality scores", async (
     globalThis.fetch = origFetch;
     resetMcpCacheForTests();
   }
+});
+
+test("agent searches are logged as term, matches and surface only; emails, keys and long text are dropped", async () => {
+  const points = [];
+  const ae = { writeDataPoint: (p) => points.push(p) };
+  assert.equal(searchLogPoint(ae, "mcp", "  PDF   to Markdown ", 12), true);
+  assert.deepEqual(points[0], { indexes: ["search:mcp"], blobs: ["search", "mcp", "pdf to markdown", "", "", "", ""], doubles: [12, 1] });
+  for (const bad of ["", "mail jo@example.com about it", "tok_" + "a1b2c3d4".repeat(4), "x ".repeat(80)]) {
+    assert.equal(searchLogPoint(ae, "mcp", bad, 0), false, bad);
+  }
+  assert.equal(searchLogPoint(ae, "mcp", "claude-code-video-editing-skills-for-shorts", 3), true);
+  assert.equal(searchLogPoint(undefined, "mcp", "seo", 1), false);
+  assert.equal(points.length, 2);
+});
+
+test("/mcp and /.well-known/search log the search but not the caller", async () => {
+  resetMcpCacheForTests();
+  const points = [];
+  const env = { AI_CRAWL_AE: { writeDataPoint: (p) => points.push(p) } };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ skills: [{ f: "a/ppt", n: "PPT", c: "claude-skill", s: 10, q: 50, g: "safe", d: "slides" }] }), { status: 200 });
+  try {
+    const headers = { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.9", "User-Agent": "SecretClient/1" };
+    const call = (params) => worker.fetch(new Request("https://agentskillshub.top/mcp", { method: "POST", headers, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params }) }), env, { waitUntil() {} });
+    await call({ name: "search_skills", arguments: { query: "PPT" } });
+    await call({ name: "audit_skill", arguments: { repo: "a/ppt" } });
+    await worker.fetch(new Request("https://agentskillshub.top/.well-known/search?q=slides", { headers }), env, { waitUntil() {} });
+  } finally {
+    globalThis.fetch = realFetch;
+    resetMcpCacheForTests();
+  }
+  assert.deepEqual(points.map((p) => [p.blobs[1], p.blobs[2], p.doubles[0]]), [["mcp", "ppt", 1], ["well-known", "slides", 1]]);
+  assert.ok(!JSON.stringify(points).match(/203\.0\.113|SecretClient/));
 });

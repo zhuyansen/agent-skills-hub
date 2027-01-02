@@ -79,6 +79,7 @@ def query_ae_sql(token: str, days: int) -> list[dict[str, Any]]:
         "SUM(_sample_interval) AS hits "
         f"FROM {AE_DATASET} "
         f"WHERE timestamp >= NOW() - INTERVAL '{int(days)}' DAY "
+        "AND blob1 IN ('crawl', 'ref') "  # "search" points hold agents' search words, not visits
         "GROUP BY day, kind, actor, path, ip_status "
         "FORMAT JSON"
     )
